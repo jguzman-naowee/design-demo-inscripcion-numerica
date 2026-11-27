@@ -1,4 +1,4 @@
-/* NAOWEE INSCRIPCIÓN NUMÉRICA — shell: header, maqueta a ancho completo y datos del demo.
+/* NAOWEE INSCRIPCIÓN NUMÉRICA — shell: menú lateral por rol, header, maqueta y datos del demo.
    Script clásico (no módulo) para que la demo abra también con file://.
    Expone window.InscNum: datos (ROLES, HU, FASE) y bootRole()/landing helpers. */
 (function () {
@@ -47,7 +47,7 @@
 
   /* [id, código, título, notas opcionales que se listan en Configuraciones → Pantallas] */
   var FASE = {
-    delegado: [['n1', 'N1', 'Hero con fases'], ['n2', 'N2', 'Grilla de captura'], ['n3', 'N3', 'Error de cupo'], ['n4', 'N4', 'Composición de equipo'], ['n5', 'N5', 'Tope de delegación'], ['n6', 'N6', 'Guardar y confirmar'], ['n7', 'N7', 'Cerrada y certificado'], ['estados', 'EV', 'Estados de la ventana']],
+    delegado: [['n2', 'N2', 'Inscripción numérica (etapas + grilla)'], ['n3', 'N3', 'Error de cupo'], ['n4', 'N4', 'Composición de equipo'], ['n5', 'N5', 'Tope de delegación'], ['n6', 'N6', 'Guardar y confirmar'], ['n7', 'N7', 'Cerrada y certificado'], ['estados', 'EV', 'Estados de la ventana']],
     admin: [['a5', 'A5', 'Ventana de la fase'], ['a1', 'A1', 'Pestaña Cupos'], ['a2', 'A2', 'Importar desde Excel'], ['a3', 'A3', 'Editar el cupo de una modalidad'], ['a4', 'A4', 'Límites conjuntos'], ['a6', 'A6', 'Cambios a mitad de fase']],
     comite: [['c1', 'C1', 'Consolidado: por deporte y por delegación'], ['c3', 'C3', 'Quién falta'], ['c4', 'C4', 'Exportar'], ['c5', 'C5', 'Reporte consolidado']].concat(!TABLERO ? [] : [['c6', 'C6', 'Tablero y membrete', ['Diseño del cambio: el tablero real vive en un dashboard externo, no en este repo.', 'Las cifras son de ejemplo (modelo simple y determinista); solo «Delegaciones Registradas» (33 sin filtros) es real.']]])
   };
@@ -69,8 +69,8 @@
   var BELL = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg>';
   var CHEV = '<svg viewBox="0 0 12 12" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l4 4 4-4"/></svg>';
   function headerHtml(role) {
-    return '<div class="header-brand"><img src="shared/logos/ministerio.svg" alt="Ministerio del Deporte" class="sb-logo-img"/><div class="logo-sep"></div>' +
-      '<img src="shared/logos/suid.png" alt="SUID" class="sb-logo-img"/></div>' +
+    /* SUID va en el menú lateral; la cabecera conserva el logo del tenant. */
+    return '<div class="header-brand"><img src="shared/logos/ministerio.svg" alt="Ministerio del Deporte" class="sb-logo-img"/></div>' +
       (role.usuario ? '<div class="hdr-user">' + BELL + '<span class="hdr-me"><span class="hdr-av">' + esc(role.usuario) + '</span>' + CHEV + '</span></div>' : '');
   }
 
@@ -91,23 +91,194 @@
   var frame = null;
   /* Navega la maqueta: kind 'fase' = pantalla (hash), 'hu' = recorrido de la HU. */
   function go(code, kind, id) {
+    if (!frame && current.code) render('numerica');
     if (frame) frame.src = urlFor(code, kind, id);
   }
+
+  /* ─── Menú lateral (forma de NwtSidebar): Inscripciones → fases, solo icono + label ─── */
+  var SVG = function (d, extra) { return '<svg class="nsb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' + (extra || '') + '>' + d + '</svg>'; };
+  var IC = {
+    grid: SVG('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
+    cal: SVG('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+    insc: SVG('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>'),
+    user: SVG('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'),
+    users: SVG('<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2.4.6 4 2.3 4 5.2"/>'),
+    out: SVG('<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/>'),
+    check: SVG('<path d="M5 12l4 4 10-10"/>', ' stroke-width="2"'),
+    dot: '<svg class="nsb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>',
+    chev: '<svg class="nsb-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
+    back: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>'
+  };
+
+  /* Fases del proceso; fechas oficiales (PREGUNTAS-PARA-DANIEL.md). done = ya pasó. */
+  var FASES = [
+    { id: 'intencion', label: 'Intención de participación', done: true, nota: 'Cerró el 30-08-2025' },
+    { id: 'intencion-dm', label: 'Intención en deportes y modalidades', done: true, nota: 'Cerró el 30-08-2026' },
+    { id: 'numerica', label: 'Numérica', done: false, nota: 'Del 01-03-2027 al 30-03-2027' },
+    { id: 'lista-larga', label: 'Lista larga', done: false, nota: 'Hasta el 30-05-2027' },
+    { id: 'nominal', label: 'Nominal', done: false, nota: 'Hasta el 30-09-2027' }
+  ];
+
+  /* Menú global por rol; 'insc' marca dónde cuelga Inscripciones. */
+  var MENUS = {
+    delegado: [['EVENTOS', [['mis-eventos', 'Mis eventos', 'grid'], 'insc']], ['MI DELEGACIÓN', [['delegacion', 'Mi delegación', 'users']]]],
+    admin: [['EVENTOS', [['eventos', 'Eventos', 'grid'], ['calendario', 'Calendario', 'cal'], 'insc']], ['CONSULTA', [['deportistas', 'Consulta deportistas', 'user']]], ['ADMINISTRACIÓN', [['usuarios', 'Usuarios', 'users']]]],
+    comite: [['EVENTOS', [['eventos', 'Eventos', 'grid'], ['calendario', 'Calendario', 'cal'], 'insc']], ['CONSULTA', [['deportistas', 'Consulta deportistas', 'user']]]]
+  };
+  var SB_KEY = P + 'sb-colapsado';
+
+  function itemHtml(id, label, icon, active) {
+    return '<li class="nsb-item' + (active ? ' nsb-item--active' : '') + '">' + (active ? '<span class="nsb-ind" aria-hidden="true"></span>' : '') +
+      '<a class="nsb-link" href="#' + id + '" data-nav="' + id + '"' + (active ? ' aria-current="page"' : '') + ' title="' + esc(label) + '">' + icon + '<span class="nsb-label">' + esc(label) + '</span></a></li>';
+  }
+
+  function sidebarHtml(code, cur) {
+    var inFase = FASES.some(function (f) { return f.id === cur; });
+    var nav = MENUS[code].map(function (sec) {
+      return '<li class="nsb-section"><span>' + sec[0] + '</span></li>' + sec[1].map(function (it) {
+        if (it !== 'insc') return itemHtml(it[0], it[1], IC[it[2]], cur === it[0]);
+        return '<li class="nsb-item nsb-item--parent nsb-item--expanded' + (inFase ? ' nsb-item--has-active' : '') + '">' +
+          '<button type="button" class="nsb-link" data-toggle="insc" aria-expanded="true" title="Inscripciones">' + IC.insc + '<span class="nsb-label">Inscripciones</span>' + IC.chev + '</button>' +
+          '<ul class="nsb-children">' + FASES.map(function (f) { return itemHtml(f.id, f.label, f.done ? IC.check : IC.dot, cur === f.id); }).join('') + '</ul></li>';
+      }).join('');
+    }).join('');
+    return '<div class="nsb-toolbar"><button type="button" class="nsb-toggle" aria-label="Colapsar menú">' + IC.back + '</button>' +
+      '<img src="shared/logos/suid.png" alt="SUID" class="nsb-logo"></div>' +
+      '<div class="nsb-content"><nav aria-label="Menú principal"><ul class="nsb-list">' + nav + '</ul></nav>' +
+      '<div class="nsb-footer"><a class="nsb-link" href="index.html" title="Cerrar sesión">' + IC.out + '<span class="nsb-label">Cerrar sesión</span></a></div></div>';
+  }
+
+  /* Mismo hero que la numérica (fase.html): etapas arriba y la card de la fase debajo. */
+  var FASE_TXT = {
+    'intencion': 'La delegación declaró su intención de participar en los Juegos.',
+    'intencion-dm': 'La delegación declaró en qué deportes y modalidades participará.',
+    'lista-larga': 'Se inscribe la lista larga de atletas y suplentes, hasta el máximo declarado en la inscripción numérica.',
+    'nominal': 'Se inscribe con nombre propio a cada atleta y suplente que viaja a los Juegos.'
+  };
+  var RAIL_LBL = { 'intencion-dm': 'Deportes y modalidades', 'numerica': 'Inscripción numérica' };
+  var P2 = function (n) { return (n < 10 ? '0' : '') + n; };
+  function dmy(s) { var d = new Date(s); return P2(d.getDate()) + '-' + P2(d.getMonth() + 1) + '-' + d.getFullYear(); }
+  /* Misma ventana que lee fase.html (la escribe A5 del admin). */
+  function numWin() {
+    var c = { abre: '2027-03-01T08:00', cierra: '2027-03-30T23:59', hoy: '2027-03-15T12:00' };
+    try { var j = JSON.parse(lsGet('naowee-inscnum-ventana') || 'null'); if (j) { if (j.abre) c.abre = j.abre; if (j.cierra) c.cierra = j.cierra; if ('hoy' in j) c.hoy = j.hoy; } } catch (_) { }
+    var n = c.hoy ? new Date(String(c.hoy).length === 10 ? c.hoy + 'T12:00' : c.hoy) : new Date();
+    c.st = n < new Date(c.abre) ? 'abre' : (n > new Date(c.cierra) ? 'cerrada' : 'activa');
+    return c;
+  }
+  /* Avance que fase.html guarda al pintar la declaración; sin avance real, el simulado de config-demo.js. */
+  function avance() {
+    var n = parseInt(lsGet('naowee-inscnum-avance'), 10), sim = (window.INSCNUM_CONFIG || {}).avanceSimulado || 0;
+    return isNaN(n) || n <= 0 ? sim : Math.min(100, n);
+  }
+  function railHtml(view) {
+    var w = numWin(), vi = -1, back = false;
+    var items = FASES.map(function (f, i) {
+      var k = f.done ? 'done' : 'next', sub = f.nota;
+      if (f.id === 'numerica') {
+        k = w.st === 'cerrada' ? 'done' : (w.st === 'abre' ? 'soon' : 'cur');
+        sub = w.st === 'cerrada' ? 'Cerró el ' + dmy(w.cierra) : (w.st === 'abre' ? 'Abre el ' + dmy(w.abre) : 'En curso');
+      }
+      if (f.id === view) { vi = i; back = k === 'done'; }
+      return { f: f, i: i, k: k, sub: sub, pct: f.id === 'numerica' && k === 'cur' ? avance() : null };
+    });
+    return '<nav class="ph-card ph-et" aria-label="Etapas de inscripción"><ol class="ph-rail' + (back ? ' is-back' : '') + '">' + items.map(function (it) {
+      var f = it.f, i = it.i, k = it.k, sub = it.sub;
+      return '<li class="' + k + (f.id === view ? ' is-view' : '') + (back && i > vi ? ' after' : '') + '"' + (k === 'cur' ? ' aria-current="step"' : '') + '>' +
+        '<span class="ph-bar" aria-hidden="true"' + (it.pct !== null ? ' style="background:linear-gradient(90deg,#d74009 ' + it.pct + '%,#ffd2b8 ' + it.pct + '%)"' : '') + '></span><span class="ph-x"><span class="ph-nd" aria-hidden="true">' + (k === 'done' ? IC.check : i + 1) + '</span>' +
+        '<span class="ph-t"><b title="' + esc(RAIL_LBL[f.id] || f.label) + '"><span class="ph-sr">Etapa ' + (i + 1) + ' de 5: </span>' + esc(RAIL_LBL[f.id] || f.label) + '</b><span>' + esc(sub) + '</span></span></span></li>';
+    }).join('') + '</ol></nav>';
+  }
+  function faseHero(f) {
+    var est = f.done ? ['gr', 'Cerrada'] : ['inf', 'Próximamente'];
+    return '<div class="ph">' + railHtml(f.id) +
+      '<section class="ph-card ph-dc" aria-labelledby="ph-h1"><div class="ph-tt"><h1 id="ph-h1">' + esc(f.label) + '</h1><span class="ph-st ' + est[0] + '">' + est[1] + '</span></div>' +
+      '<p>' + esc(FASE_TXT[f.id] || '') + '</p>' +
+      '<div class="ph-k"><div class="cz"><span class="ph-kl">' + (f.done ? 'Etapa cerrada' : 'Cierre de la etapa') + '</span><span class="ph-d">' + IC.cal + esc(f.nota) + '</span></div>' +
+      '<p class="ph-n">Esta fase todavía no tiene pantallas en la demo. Desde aquí se gestionará con los mismos permisos por rol que la numérica.</p></div></section></div>';
+  }
+
+  /* Pantalla de una fase o sección que la demo no cubre: solo su estado y fecha. */
+  function stubHtml(id) {
+    var f = FASES.filter(function (x) { return x.id === id; })[0];
+    if (f) return faseHero(f);
+    var label = f ? f.label : (document.querySelector('[data-nav="' + id + '"] .nsb-label') || {}).textContent || '';
+    var estado = f ? (f.done ? 'Cerrada' : 'Próximamente') : 'Fuera del alcance de la demo';
+    return '<section class="nsb-stub"><span class="nsb-stub__eyebrow">' + (f ? 'Inscripciones' : 'SUID') + '</span>' +
+      '<h1>' + esc(label) + '</h1><p class="nsb-stub__estado"><b>' + estado + '</b>' + (f ? ' · ' + esc(f.nota) : '') + '</p>' +
+      '<p class="nsb-stub__txt">' + (f ? 'Esta fase todavía no tiene pantallas en la demo. Desde aquí se gestionará con los mismos permisos por rol que la numérica.' : 'Esta sección existe en SUID pero no hace parte de esta demo.') + '</p></section>';
+  }
+
+  var current = { code: null, view: 'numerica' };
+
+  function render(view) {
+    var code = current.code, role = ROLES[code];
+    current.view = view;
+    var sb = document.getElementById('nsb');
+    sb.innerHTML = sidebarHtml(code, view);
+    var page = document.getElementById('page'), stage = document.getElementById('stage');
+    page.classList.toggle('page--vista', view !== 'numerica');
+    if (view === 'numerica') {
+      if (!frame || !stage.contains(frame)) {
+        page.classList.add('page--embed');
+        stage.innerHTML = '<div class="ph-wrap ph-slot"></div><iframe class="stage-frame" name="maqueta" title="Maqueta de ' + esc(role.label) + '"></iframe>';
+        frame = stage.querySelector('iframe');
+        frame.src = faseUrl(code);
+      }
+      /* Las etapas van fuera del iframe: una sola tarjeta, del mismo tamaño en todos los roles y fases. */
+      stage.querySelector('.ph-slot').innerHTML = '<div class="ph-m ph-m--top">' + railHtml('numerica') + '</div>';
+    } else if (view === 'lista-larga' && window.InscNumLL) {
+      frame = null;
+      page.classList.remove('page--embed');
+      stage.innerHTML = '<div class="ph-wrap"><div class="ph-m ph-m--top">' + railHtml(view) + '</div><div class="ph-m"><div class="ll-root"></div></div></div>';
+      window.InscNumLL.mount(stage.querySelector('.ll-root'), code);
+    } else {
+      frame = null;
+      page.classList.remove('page--embed');
+      stage.innerHTML = '<div class="ph-wrap"><div class="ph-m">' + stubHtml(view) + '</div></div>';
+    }
+    try { history.replaceState(null, '', '#' + view); } catch (_) { }
+  }
+
+  function bootSidebar() {
+    var shell = document.querySelector('.shell');
+    var aside = document.createElement('aside');
+    aside.id = 'nsb'; aside.className = 'nsb';
+    shell.insertBefore(aside, shell.firstChild);
+    if (lsGet(SB_KEY) === '1') shell.classList.add('shell--sb-collapsed');
+    aside.addEventListener('click', function (e) {
+      var t = e.target.closest('.nsb-toggle, [data-toggle], [data-nav]');
+      if (!t) return;
+      if (t.classList.contains('nsb-toggle')) {
+        var c = shell.classList.toggle('shell--sb-collapsed');
+        lsSet(SB_KEY, c ? '1' : '0');
+        return;
+      }
+      if (t.hasAttribute('data-toggle')) {
+        if (shell.classList.contains('shell--sb-collapsed')) { shell.classList.remove('shell--sb-collapsed'); lsSet(SB_KEY, '0'); return; }
+        var li = t.parentNode, open = li.classList.toggle('nsb-item--expanded');
+        t.setAttribute('aria-expanded', open ? 'true' : 'false');
+        return;
+      }
+      e.preventDefault();
+      render(t.getAttribute('data-nav'));
+    });
+  }
+
+  /* Si la numérica (en otra pestaña) cambia el avance, la barra en curso se repinta al momento. */
+  window.addEventListener('storage', function (e) { if ((e.key === 'naowee-inscnum-avance' || e.key === 'naowee-inscnum-ventana') && current.code) render(current.view); });
 
   function bootRole(code) {
     var role = ROLES[code];
     if (!role) { window.location.href = 'index.html'; return; }
     lsSet(ROL_KEY, code);
+    current.code = code;
 
-    var headerEl = document.getElementById('topHeader');
-    var page = document.getElementById('page');
-    var stage = document.getElementById('stage');
-
-    headerEl.innerHTML = headerHtml(role);
-    page.classList.add('page--embed');
-    stage.innerHTML = '<iframe class="stage-frame" name="maqueta" title="Maqueta de ' + esc(role.label) + '"></iframe>';
-    frame = stage.querySelector('iframe');
-    frame.src = faseUrl(code);
+    document.getElementById('topHeader').innerHTML = headerHtml(role);
+    bootSidebar();
+    var start = location.hash.replace('#', '');
+    var valid = FASES.some(function (f) { return f.id === start; }) || MENUS[code].some(function (s) { return s[1].some(function (it) { return it !== 'insc' && it[0] === start; }); });
+    render(valid ? start : 'numerica');
   }
 
   window.InscNum = {

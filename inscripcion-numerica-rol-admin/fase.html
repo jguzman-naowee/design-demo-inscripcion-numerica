@@ -249,6 +249,7 @@ tr.sel-r td{background:#fff7ed}tr[data-m]{cursor:pointer}
 <script src="../shared/datos-inscnum.js"></script>
 <script src="../shared/datos-consolidado.js"></script>
 <script src="../shared/limites-conjuntos.js?v=0.1.0"></script>
+<script src="../shared/sobreestimacion.js"></script>
 <main>
 <div class="board cur" id="a1" data-board><div class="app" id="a1-app"></div></div>
 <div class="board" id="a2" data-board><div class="app" id="a2-app"></div></div>
@@ -413,7 +414,7 @@ function a1View(){
  return '<div class="page">'+a1Head()+
  '<div class="kpis" id="a1-sum" role="group" aria-label="Resumen del catálogo"></div>'+
  '<div class="pre-n" id="a1-imp" role="status" hidden></div>'+
- '<section class="card" id="a1-card"><div class="card-h"><h2 class="ini-k">Cupos por modalidad</h2></div>'+
+ '<section class="card" id="a1-card"><div class="card-h"><h2 class="ini-k">Cupos por modalidad</h2><span class="badge inf" id="a1-sob" title="Las delegaciones declaran hasta el cupo oficial más la sobreestimación; se configura en Ventana"></span></div>'+
  '<div class="toolbar a1-tb"><div class="search" style="flex:1 1 280px;width:auto;min-width:200px">'+SEARCH+'<input id="a1-q" placeholder="Buscar deporte o modalidad" style="border:0;outline:0;font:inherit;flex:1;min-width:0;background:none" aria-label="Buscar"></div>'+
  '<select class="sel" id="a1-s" aria-label="Deporte"><option value="">Deportes</option></select>'+
  '<select class="sel" id="a1-g" aria-label="Género"><option value="">Géneros</option><option value="H">Hombres</option><option value="M">Mujeres</option><option value="X">Mixto</option></select>'+
@@ -436,6 +437,7 @@ function stk(){Array.prototype.forEach.call(document.querySelectorAll('.tbl.c'),
 window.addEventListener('scroll',stk,{passive:true});window.addEventListener('resize',stk);
 function a1Match0(r){return GH.some(function(g){return r.generos[g[0]]&&!gInfo(r,g[0]).sin&&sideOf(r,g[0]).suplentes===0})}
 function a1Draw(){
+ var sb=document.getElementById('a1-sob');if(sb)sb.textContent='Delegaciones: cupo + '+SOBR.pct()+' %';
  var c=counts(),all=ST.reglas,list=all.filter(a1Match),pn=Math.max(1,Math.ceil(list.length/PER));
  if(A1.p>pn)A1.p=pn;if(A1.p<1)A1.p=1;
  var kc=function(inner){return '<section class="card kpi1"><dl class="ini-dl">'+inner+'</dl></section>'},kv=function(t,n,lab){return kc('<div><dt>'+t+'</dt><dd><span class="ini-v"><b>'+n+'</b>'+lab+'</span></dd></div>')},nosN=all.filter(function(r){return a1Match0(r)}).length;
@@ -715,7 +717,9 @@ function wiz(){
  var h='<div class="page">'+header({title:'Ventana de la fase de inscripción numérica',tab:'a5'})+'<section class="card">'+
 '<dl class="ficha" aria-label="Datos del evento (solo lectura)"><div class="fi fi-w"><dt>Nombre del evento</dt><dd>XXIII Juegos Deportivos Nacionales</dd></div><div class="fi"><dt>Fecha de inicio (ejemplo)</dt><dd>01-11-2027</dd></div><div class="fi"><dt>Fecha final (ejemplo)</dt><dd>20-11-2027</dd></div><div class="fi"><dt>Categoría</dt><dd>Única</dd></div><div class="fi"><dt>Fases del evento</dt><dd>1</dd></div></dl></section>';
   h+='<div class="ini-row"><section class="card wiz" style="flex:999 1 560px"><div class="card-h"><h2 class="ini-k">Ventana de registro</h2></div>'+
-'<div class="win new"><h4>Inscripción numérica <span class="badge inf">Nuevo</span> <span class="badge">Fechas de ejemplo</span></h4><div class="g2">'+fld('Apertura (fecha)',VDEF.ao,'date','w-ao')+fld('Apertura (hora)',VDEF.ho,'time','w-ho')+fld('Cierre (fecha)',VDEF.ac,'date','w-ac')+fld('Cierre (hora)',VDEF.hc,'time','w-hc')+'</div><div class="fl" style="margin:0"><small class="e" id="w-err" hidden>El cierre debe ser posterior a la apertura.</small></div><p class="mini" style="margin:10px 0 0">La apertura del 01-03-2027 es presunta, sin confirmación oficial; el cierre del 30-03-2027 es el oficial.</p></div>';
+'<div class="win new"><h4>Inscripción numérica <span class="badge inf">Nuevo</span> <span class="badge">Fechas de ejemplo</span></h4><div class="g2">'+fld('Apertura (fecha)',VDEF.ao,'date','w-ao')+fld('Apertura (hora)',VDEF.ho,'time','w-ho')+fld('Cierre (fecha)',VDEF.ac,'date','w-ac')+fld('Cierre (hora)',VDEF.hc,'time','w-hc')+'</div><div class="fl" style="margin:0"><small class="e" id="w-err" hidden>El cierre debe ser posterior a la apertura.</small></div><p class="mini" style="margin:10px 0 0">La apertura del 01-03-2027 es presunta, sin confirmación oficial; el cierre del 30-03-2027 es el oficial.</p></div>'+
+'<div class="win" id="w-sob"><h4>Sobreestimación del cupo <span class="badge" id="w-sob-st"></span></h4><div class="g2">'+fld('Sobreestimación (%)',SOBR.pct(),'text','w-sp','inputmode="numeric" maxlength="3" aria-describedby="w-se w-sn"')+'<div class="fl"><label>Así queda</label><p class="mini" id="w-sx" style="margin:10px 0 0"></p></div></div><small class="e" id="w-se" hidden>Ingresa un número entero entre 0 y 100.</small>'+
+'<p class="mini" style="margin:10px 0 0">Un solo porcentaje para todos los juegos: aplica a atletas, suplentes y topes de delegación, y se redondea hacia arriba; los mínimos no cambian. La delegación ve el máximo ya elevado. Lo que declare es el máximo de su lista larga; en la nominal vuelve el cupo oficial y el comité organizador escoge quiénes quedan.</p><p class="mini" id="w-sn" style="margin:8px 0 0"></p></div>';
  h+='<div class="win" style="margin-top:14px"><h4>Intención de participación en deportes y modalidades <span class="badge">Cerrada</span></h4><p class="mini" style="margin:0">Cerró el 30-08-2026 · 23:59</p></div>'+
  '</section>';
  h+='<div class="ini-col" style="flex:1 1 300px">'+
@@ -737,6 +741,7 @@ function p2(n){return (n<10?'0':'')+n}
 /* Hora local en el mismo formato que la ventana; toISOString() iría en UTC y descuadra la comparación. */
 function nowLocal(){var d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+'T'+p2(d.getHours())+':'+p2(d.getMinutes())}
 /* Mismos valores de ejemplo que el delegado (abre, cierra y hoy en formato AAAA-MM-DDTHH:MM). */
+var SOBR=window.InscNumSobre||{pct:function(){return 0},set:function(){},reset:function(){},max:function(c){return c}};
 var pend=false,VKEY='naowee-inscnum-ventana',simOn=false,VDEF={ao:'2027-03-01',ho:'08:00',ac:'2027-03-30',hc:'23:59',hoy:'2027-03-15T12:00'};
 function nowVal(){var v=$('#w-now').value;return v==='real'?nowLocal():v}
 function a5Wire(){
@@ -747,7 +752,13 @@ function a5Wire(){
  function readV(){try{var v=JSON.parse(localStorage.getItem(VKEY)),T=/^\d{4}-\d\d-\d\dT\d\d:\d\d$/;
   if(v&&T.test(v.abre)&&T.test(v.cierra)&&v.cierra>v.abre&&(v.hoy==null||/^\d{4}-\d\d-\d\d(T\d\d:\d\d)?$/.test(v.hoy))){if(v.hoy&&v.hoy.length===10)v.hoy+='T12:00';return v}}catch(_){}return null}
  var sv=readV();setV(sv?{ao:sv.abre.slice(0,10),ho:sv.abre.slice(11),ac:sv.cierra.slice(0,10),hc:sv.cierra.slice(11),hoy:sv.hoy}:VDEF);
- window.a5Reset=function(){pend=false;try{localStorage.removeItem(VKEY)}catch(_){}setV(VDEF);upd();saveV()};
+ window.a5Reset=function(){pend=false;try{localStorage.removeItem(VKEY)}catch(_){}SOBR.reset();$('#w-sp').value=SOBR.pct();setV(VDEF);upd();saveV()};
+ /* El % solo se edita antes de la apertura: con la fase abierta o cerrada queda bloqueado. */
+ function sobUpd(st){var lock=st!=='Aún no abre'&&st!=='Revisar fechas',i=$('#w-sp'),p=SOBR.pct();i.disabled=lock;
+  var b=$('#w-sob-st');b.textContent=lock?'Bloqueada':'Editable hasta la apertura';b.className=lock?'badge':'badge inf';
+  $('#w-sx').innerHTML='Cupo 10 → <b>'+SOBR.max(10)+'</b> · cupo 1 → <b>'+SOBR.max(1)+'</b>';
+  $('#w-sn').textContent=lock?'La fase ya abrió: el '+p+' % quedó fijo. Para cambiarlo, simula una fecha anterior a la apertura.':'Se guarda al instante y la delegación lo toma de inmediato.'}
+ $('#w-sp').oninput=function(){var t=this.value.trim(),ok=/^\d{1,3}$/.test(t)&&+t<=100;$('#w-se').hidden=ok;if(ok){SOBR.set(+t);sobUpd($('#w-st').textContent)}};
  function saveV(){var o=$('#w-ao').value+'T'+$('#w-ho').value,c=$('#w-ac').value+'T'+$('#w-hc').value;
   if(!$('#w-ao').value||!$('#w-ac').value||!$('#w-ho').value||!$('#w-hc').value||c<=o)return false;
   try{localStorage.setItem(VKEY,JSON.stringify({abre:o,cierra:c,hoy:simOn&&$('#w-now').value!=='real'?$('#w-now').value:null}));return true}catch(_){return false}}
@@ -768,6 +779,7 @@ function a5Wire(){
   $('#w-etd').textContent=fd(c);$('#w-etn').textContent=st;
   $('#w-pp').textContent=pt;
   $('#w-sim').hidden=!pend;
+  sobUpd(st);
  }
  /* Sin pie de «Guardar»: cada cambio válido se guarda al instante y el delegado lo toma de inmediato. */
  function chg(){upd();if(saveV())pend=false;$('#w-sim').hidden=!pend}
@@ -915,6 +927,7 @@ mountTour({
   purpose:'Como administrador de la plataforma, quiero definir la fecha y hora de apertura y de cierre de la fase de inscripción numérica, para que las delegaciones solo registren dentro del plazo oficial y el cierre dispare la emisión de certificados.',
   steps:[
    {board:'a5',sel:'#a5-app .win.new',body:'La fase tiene su <b>propia ventana</b>, con fecha y hora de apertura y de cierre.'},
+   {board:'a5',sel:'#w-sob',body:'La <b>sobreestimación</b> es un solo porcentaje para todos los juegos: con '+(window.InscNumSobre?InscNumSobre.pct():40)+' %, un cupo de 10 deja declarar hasta '+(window.InscNumSobre?InscNumSobre.max(10):14)+' (redondeo hacia arriba). La delegación ve el máximo ya elevado. Se edita solo antes de la apertura; con la fase abierta queda bloqueada. Lo declarado es el máximo de la lista larga, y en la nominal vuelve el cupo oficial: el comité organizador escoge quiénes quedan.'},
    {board:'a5',sel:'#a5-app .prev',body:'El sistema acepta registros <b>únicamente dentro de la ventana</b>: el estado cambia entre Aún no abre, Abierta y Cerrada según la fecha.'},
    {board:'a5',sel:'#a5-app .warnb',body:'Al cerrar, <b>se congela lo registrado</b> y se habilita el certificado de cierre.'},
    {board:'a5',sel:'#a5-app .win:not(.new)',body:'Precedente: la intención de participación en deportes y modalidades cerró el <b>30-08-2026 · 23:59</b>, y esa fecha se imprime en el certificado.'},

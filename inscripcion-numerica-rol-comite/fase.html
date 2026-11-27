@@ -477,6 +477,7 @@ body{background:#fff;color:var(--fg);font-family:var(--font);margin:0;line-heigh
 <script src="../shared/iconos-deportes.js"></script>
 <script src="../shared/datos-consolidado.js"></script>
 <script src="../shared/limites-conjuntos.js?v=0.1.0"></script>
+<script src="../shared/sobreestimacion.js"></script>
 <script>
 (function(){
 var DATA=window.INSCNUM_DATA,CON=window.INSCNUM_CONSOLIDADO,PG=10,PG5=25;
@@ -490,6 +491,8 @@ var MAPA={};DATA.mapaNombres.forEach(function(m){MAPA[m.deporte+'|'+m.modalidad]
 // Si una combinación agrupa varias reglas con cupos distintos se muestra el rango.
 function pick(rs,f,k){var v=[];rs.forEach(function(r){var x=r[f][k];if(x!=null&&v.indexOf(x)<0)v.push(x)});if(!v.length)return null;if(v.length===1)return v[0];v.sort(function(a,b){return a-b});return v[0]+'–'+v[v.length-1]}
 var LC=window.INSCNUM_LC||{};
+// Por delegación se compara contra el máximo declarable (cupo + sobreestimación) y se muestra el oficial debajo.
+var SOB=window.InscNumSobre?window.InscNumSobre.max:function(c){return c};
 // D19: el límite conjunto H+M sale de shared/limites-conjuntos.js (el mismo que parametriza el Admin); null = sin definir.
 function rango(v){v=v.filter(function(x,i){return v.indexOf(x)===i}).sort(function(a,b){return a-b});return v.length>1?v[0]+'–'+v[v.length-1]:v[0]}
 function conjV(rs){var l=rs.filter(function(r){return LC[r.id]});
@@ -639,6 +642,7 @@ function newMod(i,c,sx){
  m.cj=!!cj;m.cja=cj?capOf(cj.a):null;m.cjs=cj&&capOf(cj.s)?capOf(cj.s):null;m.jA=m.cja!=null;m.jS=m.cjs!=null;
  m.cha=capOf(cp.mc);m.chs=capOf(cp.ms);m.cma=capOf(cp.fc);m.cms=capOf(cp.fs);
  var e=cp.mx&&/^([\d–]+)(?: \+ ([\d–]+) suplentes)?$/.exec(cp.mx);m.ecu=!!sx.Mixto&&!!e;m.cea=e?num(e[1]):null;m.ces=e&&e[2]?num(e[2]):null;
+ m.o={};['cja','cjs','cha','chs','cma','cms','cea','ces'].forEach(function(k){m.o[k]=m[k];m[k]=SOB(m[k])});
  return m}
 function genMod(i,m,mode,f){
  var k=i+'|'+m.d+'|'+m.m,fc=function(s){return Math.max(.1,Math.min(.95,f+(hr(k+s)-.5)*.3))},p;
@@ -686,22 +690,22 @@ function poItem(i,sel){
  var o=ORG[i],sub=DEPT[i]+' · '+(o.hab?'Sin intención registrada':(o.est==='Sin declarar'?'Sin declarar':o.tot+(o.tot===1?' deporte':' deportes')));
  return '<button type="button" class="po-it'+(sel?' on':'')+'" data-a="c1o:'+i+'"'+(sel?' aria-current="true"':'')+'><span class="po-tx"><b>'+esc(DISP[i])+'</b><small>'+esc(sub)+'</small>'+(o.hab?'':'<span class="po-rw"><i class="po-bar'+(o.est==='Completo'?' ok':'')+'"><u style="width:'+o.pct+'%"></u></i><span class="po-pc">'+o.pct+'%</span></span>')+'</span>'+(o.hab?'<span class="badge info">Habilitada</span>':'')+'</button>'}
 var ICO_Q='<svg class="po-ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2L17 17"/></svg>';
-function pv(v,cap){var k=v>cap?'err':(v<cap?'wa':'ok');return '<span class="po-v '+k+'">'+v+' <em>/ '+cap+'</em></span><i class="po-mn '+k+'"><u style="width:'+Math.min(100,Math.round(v/cap*100))+'%"></u></i>'}
+function pv(v,cap,of){var k=v>cap?'err':(v<cap?'wa':'ok');return '<span class="po-v '+k+'"'+(of!=null&&of!==cap?' title="Máximo declarable '+cap+' · cupo oficial '+of+'"':'')+'>'+v+' <em>/ '+cap+'</em></span><i class="po-mn '+k+'"><u style="width:'+Math.min(100,Math.round(v/cap*100))+'%"></u></i>'+(of!=null&&of!==cap?'<span class="po-s">oficial '+of+'</span>':'')}
 function tdc(h,c){return '<td class="c'+(c?' '+c:'')+'">'+h+'</td>'}
-function cellA(on,v,cap,jn){
+function cellA(on,v,cap,jn,of){
  if(!on)return tdc('—','po-nl');
  if(jn)return tdc('<span class="po-v">'+v+'</span><span class="po-s">suma al límite</span>');
- return cap==null?tdc('<span class="po-v">'+v+'</span><span class="po-s">sin tope</span>'):tdc(pv(v,cap))}
-function cellS(on,v,cap,jn){
+ return cap==null?tdc('<span class="po-v">'+v+'</span><span class="po-s">sin tope</span>'):tdc(pv(v,cap,of))}
+function cellS(on,v,cap,jn,of){
  if(!on)return tdc('—','po-nl');
  if(jn)return tdc('<span class="po-v">'+v+'</span><span class="po-s">suma al límite</span>');
- return cap?tdc(pv(v,cap)):tdc('—<span class="po-s">sin suplentes</span>','po-nl')}
+ return cap?tdc(pv(v,cap,of)):tdc('—<span class="po-s">sin suplentes</span>','po-nl')}
 function cellJ(m){
- if(m.ecu)return tdc(pv(m.ea,m.cea)+'<span class="po-s">mixto'+(m.ces!=null?' · suplentes '+m.es+' / '+m.ces:'')+'</span>');
+ if(m.ecu)return tdc(pv(m.ea,m.cea,m.o.cea)+'<span class="po-s">mixto'+(m.ces!=null?' · suplentes '+m.es+' / '+m.ces:'')+'</span>');
  if(!m.cj)return tdc('—','po-nl');
  if(!m.jA&&!m.jS)return tdc('Sin tope','po-nl');
  var t=m.ha+m.ma,s=m.hs+m.ms;
- return tdc((m.jA?pv(t,m.cja):'')+(m.jS?'<span class="po-s '+(s>m.cjs?'err':(s<m.cjs?'wa':'ok'))+'">suplentes '+s+' / '+m.cjs+'</span>':''))}
+ return tdc((m.jA?pv(t,m.cja,m.o.cja):'')+(m.jS?'<span class="po-s '+(s>m.cjs?'err':(s<m.cjs?'wa':'ok'))+'">suplentes '+s+' / '+m.cjs+'</span>':''))}
 function minTxt(m){
  if(m.mn==null||m.jA)return '';
  var l=[];if(m.ecu&&m.ea>0&&m.ea<m.mn)l.push('mixto');if(!m.ecu){if(m.hon&&m.ha>0&&m.ha<m.mn)l.push('H');if(m.mon&&m.ma>0&&m.ma<m.mn)l.push('M')}
@@ -709,7 +713,7 @@ function minTxt(m){
  return '<span class="po-s wa">Faltan '+(m.mn-v)+' para el mínimo de '+m.mn+' ('+l[0]+')</span>'}
 function mRow(m){
  var on=!m.ecu,stl=m.st==='Falta'?'Falta':'Completo';
- return '<tr><td class="po-m"><b>'+esc(m.m)+'</b>'+minTxt(m)+'</td>'+cellA(on&&m.hon,m.ha,m.cha,m.jA)+cellS(on&&m.hon,m.hs,m.chs,m.jS)+cellA(on&&m.mon,m.ma,m.cma,m.jA)+cellS(on&&m.mon,m.ms,m.cms,m.jS)+cellJ(m)+tdc('<span class="badge '+ebadge(m.st==='Falta'?'Parcial':m.st)+'">'+stl+'</span>')+'</tr>'}
+ return '<tr><td class="po-m"><b>'+esc(m.m)+'</b>'+minTxt(m)+'</td>'+cellA(on&&m.hon,m.ha,m.cha,m.jA,m.o.cha)+cellS(on&&m.hon,m.hs,m.chs,m.jS,m.o.chs)+cellA(on&&m.mon,m.ma,m.cma,m.jA,m.o.cma)+cellS(on&&m.mon,m.ms,m.cms,m.jS,m.o.cms)+cellJ(m)+tdc('<span class="badge '+ebadge(m.st==='Falta'?'Parcial':m.st)+'">'+stl+'</span>')+'</tr>'}
 var ICO_EX='<svg class="po-ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4l5 5 5-5M5 11l5 5 5-5"/></svg>',ICO_CO='<svg class="po-ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9l5-5 5 5M5 16l5-5 5 5"/></svg>';
 // Máximo por deporte: suma por modalidad (límite conjunto, o cupo de cada género); sin tope en alguna celda, la modalidad no suma.
 function mxTxt(ms){
@@ -1073,7 +1077,7 @@ var TOURS_COM={
    {board:'c1',sel:'#c1 .toolbar',body:'Lo de antes sigue igual: <b>Por deporte / Por delegación</b>, filtros, selector de delegación, conteo por fila y Exportar.'},
    {board:'c1',sel:'#c1 [data-t="po-list"]',open:'#c1 [data-a="fv:byOrg"]',body:'En <b>Por delegación</b> ves las 34 delegaciones con su avance y su estado (Completo, Parcial, Sin declarar o Habilitada). Busca por nombre, filtra por estado y elige una para ver su detalle al lado.'},
    {board:'c1',sel:'#c1 .po-hd',open:'#c1 [data-a="fv:byOrg"]',body:'El encabezado dice de qué delegación se trata: nombre, departamento, región, última modificación y estado (Completo, Parcial, Sin declarar o Habilitada).'},
-   {board:'c1',sel:'#c1 [data-t="po-chips"]',open:'#c1 [data-a="fv:byOrg"]',body:'Junto al cupo ves lo <b>declarado</b> en cada modalidad y si falta por declarar o ya está completo. Los chips filtran por estado y cada deporte se abre o se cierra.'},
+   {board:'c1',sel:'#c1 [data-t="po-chips"]',open:'#c1 [data-a="fv:byOrg"]',body:'Junto al cupo ves lo <b>declarado</b> en cada modalidad y si falta por declarar o ya está completo. Lo declarado se compara con el <b>máximo declarable</b> (cupo oficial + '+(window.InscNumSobre?InscNumSobre.pct():40)+' % de sobreestimación) y debajo se lee el cupo oficial: en la nominal vuelve ese cupo y el comité escoge quiénes quedan. Los chips filtran por estado y cada deporte se abre o se cierra.'},
    {board:'c1',sel:'#c1 .po-sp th.j',open:'#c1 [data-a="fv:byOrg"]',body:'Si la modalidad tiene límite conjunto, el estado compara la <b>suma de hombres y mujeres</b> con ese límite. Las columnas de cada género solo muestran lo declarado.'}
   ]},
  'HU-IN-10':{rol:'Comité organizador',title:'Renombrar y ajustar los indicadores del tablero',

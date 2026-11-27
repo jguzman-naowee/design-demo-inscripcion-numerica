@@ -1,0 +1,548 @@
+/* Lista larga: el delegado inscribe deportistas hasta lo que declaró en la numérica; Admin y Comité solo ven.
+   Lo monta sidebar.js en #lista-larga. Inscritos del delegado en localStorage (prefijo del demo). */
+window.InscNumLL = (function () {
+  'use strict';
+
+  var KEY = 'naowee-inscnum-lista-larga', RES = 'naowee-inscnum-decl-resumen';
+  var HOY = '24/04/2027', CIERRE = '30-05-2027', PG = 10;
+  var CON = window.INSCNUM_CONSOLIDADO || { delegaciones: [], filas: [] };
+  var GL = { H: 'Hombres', M: 'Mujeres', X: 'Mixto' }, SXG = { Hombres: 'H', Mujeres: 'M', Mixto: 'X' };
+  var SXN = { H: 'Hombre', M: 'Mujer' };
+
+  /* Nombre corto de cada delegación: el departamento con el que termina el nombre oficial. */
+  var DEPTOS = [['VALLE DEL CAUCA', 'Valle del Cauca'], ['NORTE DE SANTANDER', 'Norte de Santander'], ['LA GUAJIRA', 'La Guajira'], ['SAN ANDRES', 'San Andrés'],
+    ['AMAZONAS', 'Amazonas'], ['ANTIOQUIA', 'Antioquia'], ['ARAUCA', 'Arauca'], ['ATLÁNTICO', 'Atlántico'], ['BOGOTÁ', 'Bogotá'], ['BOLÍVAR', 'Bolívar'],
+    ['BOYACÁ', 'Boyacá'], ['CALDAS', 'Caldas'], ['CAQUETÁ', 'Caquetá'], ['CASANARE', 'Casanare'], ['CESAR', 'Cesar'], ['CHOCO', 'Chocó'], ['CÓRDOBA', 'Córdoba'],
+    ['CUNDINAMARCA', 'Cundinamarca'], ['GUAINÍA', 'Guainía'], ['GUAVIARE', 'Guaviare'], ['HUILA', 'Huila'], ['MAGDALENA', 'Magdalena'], ['META', 'Meta'],
+    ['NARIÑO', 'Nariño'], ['PUTUMAYO', 'Putumayo'], ['QUINDIO', 'Quindío'], ['RISARALDA', 'Risaralda'], ['SANTANDER', 'Santander'], ['SUCRE', 'Sucre'],
+    ['TOLIMA', 'Tolima'], ['VAUPÉS', 'Vaupés'], ['VICHADA', 'Vichada'], ['CAUCA', 'Cauca'], ['MILITAR', 'Federación Deportiva Militar']];
+  function corto(n) { for (var i = 0; i < DEPTOS.length; i++) if (n.slice(-DEPTOS[i][0].length) === DEPTOS[i][0]) return DEPTOS[i][1]; return n; }
+  var ATL = -1;
+  CON.delegaciones.forEach(function (n, i) { if (/ATL[ÁA]NTICO/.test(n)) ATL = i; });
+
+  /* ─── utilidades ─── */
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function hash(s) { var x = 2166136261; for (var i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } return x; }
+  function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim(); }
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (_) { } }
+  function modLbl(c) { return c.dep + ' · ' + c.mod + ' · ' + GL[c.g]; }
+  function ICO(d, sw) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
+  var I = {
+    search: ICO('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
+    down: ICO('<path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/>'),
+    up: ICO('<path d="M12 15V4m0 0-4 4m4-4 4 4M5 20h14"/>'),
+    plus: ICO('<path d="M12 5v14M5 12h14"/>'),
+    prev: ICO('<path d="m15 6-6 6 6 6"/>'), next: ICO('<path d="m9 6 6 6-6 6"/>'),
+    x: ICO('<path d="M6 6l12 12M18 6 6 18"/>'),
+    trash: ICO('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>', 1.8),
+    lock: ICO('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
+    info: ICO('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'),
+    file: ICO('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>'),
+    ok: ICO('<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>')
+  };
+
+  /* ─── datos ─── */
+  /* Resumen que guarda la numérica del delegado: { "Deporte|Modalidad|H": atletas + suplentes }. */
+  function resumen() { try { var j = JSON.parse(lsGet(RES) || 'null'); return j && typeof j === 'object' && Object.keys(j).length ? j : null; } catch (_) { return null; } }
+  function combos(idx) {
+    var seen = {}, out = [];
+    CON.filas.forEach(function (f) {
+      if (f[0] !== idx) return;
+      var c = { dep: f[1], mod: f[2], g: SXG[f[3]] || 'X' }; c.k = c.dep + '|' + c.mod + '|' + c.g;
+      if (!seen[c.k]) { seen[c.k] = 1; out.push(c); }
+    });
+    return out;
+  }
+  function cuposDe(idx) {
+    var r = idx === ATL ? resumen() : null, out;
+    if (r) out = Object.keys(r).map(function (k) { var p = k.split('|'); return { k: k, dep: p[0], mod: p[1], g: p[2], n: +r[k] }; }).filter(function (c) { return c.n > 0; });
+    else out = combos(idx).map(function (c) { c.n = 2 + hash(c.k + '#' + idx) % 9; return c; });
+    return out.sort(function (a, b) { return a.dep.localeCompare(b.dep, 'es') || a.mod.localeCompare(b.mod, 'es') || a.g.localeCompare(b.g); });
+  }
+  function esDeclarada() { return ATL >= 0 && !!resumen(); }
+
+  /* Personas de ejemplo, deterministas por semilla. */
+  var NOM = { M: ['Valentina', 'Luciana', 'María Paulina', 'Sofía', 'Isabella', 'Mariana', 'Daniela', 'Camila', 'Salomé', 'Gabriela', 'Laura', 'Juliana', 'Antonella', 'Sara'],
+    H: ['Santiago', 'Mateo', 'Samuel', 'Sebastián', 'Tomás', 'Julián', 'Emiliano', 'Andrés', 'Nicolás', 'Jerónimo', 'Martín', 'David', 'Juan José', 'Miguel Ángel'] };
+  var APE = ['Herrera', 'López', 'Paniagua', 'Meléndez', 'Osorio', 'Gómez', 'Correa', 'Ríos', 'Mejía', 'Ortiz', 'Vélez', 'Gil', 'Arenas', 'Pérez', 'Torres', 'Charris', 'De la Hoz', 'Barrios', 'Polo', 'Escorcia', 'Mendoza', 'Rada'];
+  function persona(seed, g, c) {
+    var h = hash(seed), sx = g === 'X' ? (h % 2 ? 'H' : 'M') : g, n = NOM[sx];
+    return { id: 'p' + h.toString(36) + seed.length, tipo: 'TI', doc: '10' + String(10000000 + h % 89999999),
+      nombres: n[h % n.length], apellidos: APE[(h >>> 5) % APE.length] + ' ' + APE[(h >>> 11) % APE.length],
+      sexo: sx, nac: (1 + (h >>> 3) % 28) + '/' + (1 + (h >>> 8) % 12) + '/' + (2005 + (h >>> 13) % 5),
+      dep: c.dep, mod: c.mod, g: c.g, fecha: (1 + (h >>> 17) % 24) + '/04/2027' };
+  }
+  function pad(f) { return f.split('/').map(function (x, i) { return i < 2 && x.length < 2 ? '0' + x : x; }).join('/'); }
+  function sembrar(idx, cupos, prog) {
+    var out = [];
+    cupos.forEach(function (c) {
+      var k = Math.min(c.n, Math.round(c.n * prog + (hash(c.k + 'v' + idx) % 3) - 1));
+      for (var i = 0; i < k; i++) { var p = persona(c.k + '#' + idx + '#' + i, c.g, c); p.nac = pad(p.nac); p.fecha = pad(p.fecha); out.push(p); }
+    });
+    return out.sort(function (a, b) { return fechaN(b.fecha) - fechaN(a.fecha) || a.nombres.localeCompare(b.nombres, 'es'); });
+  }
+  function fechaN(s) { var p = s.split('/'); return +p[2] * 10000 + +p[1] * 100 + +p[0]; }
+  function progreso(idx) { return idx % 9 === 4 ? 0 : 0.25 + (hash('p' + idx) % 60) / 100; }
+
+  /* Inscritos del delegado (Atlántico): se siembran la primera vez y luego viven en localStorage. */
+  /* Si se sembró con cupos de ejemplo y luego llega la declaración real, se vuelve a sembrar con esos cupos. */
+  function leerMios() {
+    var src = esDeclarada() ? 'decl' : 'ejemplo';
+    try { var j = JSON.parse(lsGet(KEY) || 'null'); if (Array.isArray(j) && (lsGet(KEY + '-src') || 'ejemplo') === src) return j; } catch (_) { }
+    var l = sembrar(ATL, cuposDe(ATL), 0.55); lsSet(KEY, JSON.stringify(l)); lsSet(KEY + '-src', src); return l;
+  }
+  function guardarMios(l) { lsSet(KEY, JSON.stringify(l)); }
+  function inscritosDe(idx) { return idx === ATL ? leerMios() : sembrar(idx, cuposDe(idx), progreso(idx)); }
+  function uso(cupos, ins) {
+    var u = {}; ins.forEach(function (p) { var k = p.dep + '|' + p.mod + '|' + p.g; u[k] = (u[k] || 0) + 1; });
+    return cupos.map(function (c) { var n = u[c.k] || 0; return { c: c, u: n, q: Math.max(0, c.n - n) }; });
+  }
+  function totales(idx) {
+    var cu = cuposDe(idx), ins = inscritosDe(idx), us = uso(cu, ins);
+    return { dec: cu.reduce(function (s, c) { return s + c.n; }, 0), ins: ins.length, comp: us.filter(function (x) { return x.u >= x.c.n; }).length, mods: cu.length,
+      ult: ins.length ? ins.reduce(function (m, p) { return fechaN(p.fecha) > fechaN(m) ? p.fecha : m; }, ins[0].fecha) : null };
+  }
+
+  /* ─── estado de la vista ─── */
+  var S = { el: null, code: null, ro: false, deleg: null, q: '', qd: '', qc: '', filtro: null, page: 1, dlg: null, imp: null, toast: '' };
+
+  function mount(el, code) {
+    S.el = el; S.code = code; S.ro = code !== 'delegado'; S.deleg = S.ro ? null : ATL; S.q = ''; S.filtro = null; S.page = 1;
+    el.addEventListener('click', onClick);
+    el.addEventListener('input', onInput);
+    el.addEventListener('change', onChange);
+    el.addEventListener('submit', onSubmit);
+    render();
+  }
+
+  function render() {
+    if (!S.el) return;
+    S.el.innerHTML = '<div class="ll">' + (S.deleg === null ? vistaDelegaciones() : vistaDelegacion()) + '</div>' + modalHtml() + '<div class="ll-toast" role="status" aria-live="polite"></div>';
+    var d = S.el.querySelector('dialog');
+    if (d && !d.open) { try { d.showModal(); } catch (_) { d.setAttribute('open', ''); } }
+    if (S.toast) toast(S.toast), S.toast = '';
+  }
+
+  /* ─── Admin y Comité: lista de delegaciones ─── */
+  function vistaDelegaciones() {
+    var rows = CON.delegaciones.map(function (n, i) { var t = totales(i); t.i = i; t.nom = corto(n); t.full = n; return t; });
+    var tIns = rows.reduce(function (s, r) { return s + r.ins; }, 0), tDec = rows.reduce(function (s, r) { return s + r.dec; }, 0);
+    var con = rows.filter(function (r) { return r.ins > 0; }).length;
+    var q = norm(S.qd), vis = rows.filter(function (r) { return !q || norm(r.nom + ' ' + r.full).indexOf(q) >= 0; });
+    return '<header class="ll-head"><div class="ll-head__txt"><div class="ll-tt"><h1>Lista larga por delegación</h1>' + estadoBadge() + '</div>' +
+      '<p>Lo que cada delegación ha inscrito frente a lo que declaró en la numérica. La inscripción la hace cada delegado; desde aquí solo se consulta.</p></div></header>' +
+      '<section class="ll-kpis" aria-label="Resumen">' +
+      kpi('Deportistas inscritos', fmt(tIns), 'de ' + fmt(tDec) + ' cupos') + kpi('Delegaciones con inscritos', con, 'de ' + rows.length) + kpi('Cierre de la etapa', CIERRE, '') + '</section>' +
+      '<section class="ll-card" aria-labelledby="ll-tdel"><div class="ll-bar"><h2 id="ll-tdel">Delegaciones</h2><div class="ll-acts">' +
+      search('qd', 'Buscar delegación', S.qd) +
+      '<button type="button" class="naowee-btn naowee-btn--mute" data-act="csv-del">' + I.down + 'Descargar consolidado</button></div></div>' +
+      '<div class="ll-scroll"><table class="ll-table"><thead><tr><th scope="col">Delegación</th><th scope="col" class="num">Inscritos</th><th scope="col" class="num">Cupos declarados</th>' +
+      '<th scope="col" class="ll-col-av">Avance</th><th scope="col">Modalidades completas</th><th scope="col">Última inscripción</th><th scope="col"><span class="ll-sr">Acción</span></th></tr></thead><tbody>' +
+      (vis.length ? vis.map(function (r) {
+        var pct = r.dec ? Math.round(r.ins / r.dec * 100) : 0;
+        return '<tr><th scope="row"><span class="ll-del">' + esc(r.nom) + '</span><span class="ll-del__full" title="' + esc(r.full) + '">' + esc(r.full) + '</span></th>' +
+          '<td class="num">' + fmt(r.ins) + '</td><td class="num muted">' + fmt(r.dec) + '</td>' +
+          '<td><div class="ll-av"><span class="ll-meter"><span style="width:' + pct + '%"></span></span><span class="ll-av__n">' + pct + '%</span></div></td>' +
+          '<td class="num-l">' + r.comp + ' de ' + r.mods + '</td><td class="muted">' + (r.ult || 'Sin inscripciones') + '</td>' +
+          '<td class="ll-go"><button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small" data-deleg="' + r.i + '">Ver detalle' + I.next + '</button></td></tr>';
+      }).join('') : '<tr><td colspan="7" class="ll-empty">Ninguna delegación coincide con «' + esc(S.qd) + '».</td></tr>') +
+      '</tbody></table></div></section>';
+  }
+  function kpi(l, v, s) { return '<div class="ll-kpi"><span class="ll-kpi__l">' + l + '</span><span class="ll-kpi__v">' + v + (s ? ' <small>' + s + '</small>' : '') + '</span></div>'; }
+  function estadoBadge() { return '<span class="naowee-badge naowee-badge--positive naowee-badge--quiet naowee-badge--large">Abierta · hasta el ' + CIERRE + '</span>'; }
+  function search(name, ph, val) {
+    return '<label class="naowee-searchbox ll-search"><span class="ll-sr">' + ph + '</span><span class="naowee-searchbox__input-wrap"><span class="naowee-searchbox__icon">' + I.search + '</span>' +
+      '<input class="naowee-searchbox__input" type="search" data-q="' + name + '" placeholder="' + ph + '" value="' + esc(val) + '"></span></label>';
+  }
+
+  /* ─── Una delegación: la del delegado (edita) o el detalle de Admin/Comité (solo lectura) ─── */
+  function ctx() {
+    var cu = cuposDe(S.deleg), ins = inscritosDe(S.deleg);
+    return { cu: cu, ins: ins, us: uso(cu, ins) };
+  }
+  function vistaDelegacion() {
+    var x = ctx(), dec = x.cu.reduce(function (s, c) { return s + c.n; }, 0), nom = corto(CON.delegaciones[S.deleg] || '');
+    var head = S.ro
+      ? '<header class="ll-head"><div class="ll-head__txt"><button type="button" class="ll-back" data-act="volver">' + I.prev + 'Delegaciones</button>' +
+        '<div class="ll-tt"><h1>' + esc(nom) + '</h1></div><p>' + fmt(x.ins.length) + ' de ' + fmt(dec) + ' cupos usados' + (x.ins.length ? ' · última inscripción el ' + totales(S.deleg).ult : '') + '</p></div>' +
+        '<span class="ll-lock">' + I.lock + 'Solo lectura: inscribe el delegado</span></header>'
+      : (esDeclarada() ? '' : '<div class="ll-demo" role="note">' + I.info + '<p><b>Datos de ejemplo de la demo.</b> Como aún no hay una declaración guardada en la numérica, los cupos e inscritos son de muestra. Al guardarla, los cupos salen de lo declarado.</p></div>') +
+        '<header class="ll-head"><div class="ll-head__txt"><div class="ll-tt"><h1>Lista larga</h1>' + estadoBadge() + '</div>' +
+        '<p>Inscribe a tus deportistas dentro de los cupos que declaraste en la inscripción numérica. Cada uno queda inscrito al guardarlo.</p></div>' +
+        '<div class="ll-big"><b>' + fmt(x.ins.length) + '</b><span>de ' + fmt(dec) + ' cupos usados</span></div></header>';
+    var cupos = S.ro ? '' : carrusel(x);
+    var tabla = '<section class="ll-card ll-card--tabla" aria-labelledby="ll-tins">' + tablaHtml(x) + '</section>';
+    if (!S.ro) return head + cupos + tabla;
+    return head + '<div class="ll-split"><aside class="ll-card ll-side" aria-labelledby="ll-tmod"><h2 id="ll-tmod">Cupos por modalidad</h2>' + listaCupos(x) + '</aside>' + tabla + '</div>';
+  }
+
+  function cupoItem(u, sel) {
+    var full = u.u >= u.c.n, pct = u.c.n ? Math.min(100, Math.round(u.u / u.c.n * 100)) : 0;
+    return { full: full, pct: pct, bar: '<span class="ll-meter' + (full ? ' is-full' : '') + '"><span style="width:' + pct + '%"></span></span>' };
+  }
+  function carrusel(x) {
+    return '<section class="ll-cupos" aria-labelledby="ll-tcup"><div class="ll-cupos__bar"><h2 id="ll-tcup">Cupos por modalidad <span>· ' + x.cu.length + ' modalidades</span></h2>' +
+      '<div class="ll-acts">' + search('qc', 'Buscar deporte o modalidad', S.qc) +
+      '<div class="ll-arrows"><button type="button" class="ll-arrow" data-scroll="-1" aria-label="Ver modalidades anteriores">' + I.prev + '</button>' +
+      '<button type="button" class="ll-arrow" data-scroll="1" aria-label="Ver más modalidades">' + I.next + '</button></div></div></div>' +
+      '<div class="ll-track-wrap"><div class="ll-track" tabindex="0" aria-label="Modalidades declaradas; elige una para filtrar la lista">' + trackHtml(x) + '</div></div></section>';
+  }
+  /* Las completas van al final: lo que aún tiene cupo queda a la vista (DC-003). */
+  function trackHtml(x) {
+    var q = norm(S.qc), l = x.us.filter(function (u) { return !q || norm(modLbl(u.c)).indexOf(q) >= 0; })
+      .map(function (u, i) { return { u: u, i: i }; })
+      .sort(function (a, b) { return (a.u.u >= a.u.c.n) - (b.u.u >= b.u.c.n) || a.i - b.i; }).map(function (o) { return o.u; });
+    if (!l.length) return '<p class="ll-track__empty">Ninguna modalidad coincide con «' + esc(S.qc) + '».</p>';
+    return l.map(function (u) {
+        var it = cupoItem(u), sel = S.filtro === u.c.k;
+        return '<button type="button" class="ll-cupo' + (sel ? ' is-sel' : '') + '" data-filtro="' + esc(u.c.k) + '" aria-pressed="' + sel + '">' +
+          '<span class="ll-cupo__top"><span class="ll-cupo__t"><b>' + esc(u.c.dep) + '</b><span>' + esc(u.c.mod) + ' · ' + GL[u.c.g] + '</span></span>' +
+          (it.full ? '<span class="naowee-badge naowee-badge--positive naowee-badge--quiet">Completo</span>' : '') + '</span>' + it.bar +
+          '<span class="ll-cupo__n"><b>' + u.u + '</b> de ' + u.c.n + ' · quedan ' + u.q + '</span></button>';
+      }).join('');
+  }
+  function listaCupos(x) {
+    var tot = x.cu.reduce(function (s, c) { return s + c.n; }, 0);
+    var all = '<button type="button" class="ll-mod' + (!S.filtro ? ' is-sel' : '') + '" data-filtro="" aria-pressed="' + !S.filtro + '"><span class="ll-mod__r"><b>Todas las modalidades</b><span>' + x.ins.length + ' / ' + tot + '</span></span>' +
+      '<span class="ll-meter"><span style="width:' + (tot ? Math.round(x.ins.length / tot * 100) : 0) + '%"></span></span></button>';
+    return '<div class="ll-mods">' + all + x.us.map(function (u) {
+      var it = cupoItem(u), sel = S.filtro === u.c.k;
+      return '<button type="button" class="ll-mod' + (sel ? ' is-sel' : '') + '" data-filtro="' + esc(u.c.k) + '" aria-pressed="' + sel + '"><span class="ll-mod__r"><span>' + esc(modLbl(u.c)) + '</span><span>' + u.u + ' / ' + u.c.n + '</span></span>' + it.bar + '</button>';
+    }).join('') + '</div>';
+  }
+
+  function filtrados(x) {
+    var q = norm(S.q);
+    return x.ins.filter(function (p) {
+      if (S.filtro && p.dep + '|' + p.mod + '|' + p.g !== S.filtro) return false;
+      return !q || norm(p.nombres + ' ' + p.apellidos + ' ' + p.doc + ' ' + p.dep + ' ' + p.mod).indexOf(q) >= 0;
+    });
+  }
+  function tablaHtml(x) {
+    var l = filtrados(x), pages = Math.max(1, Math.ceil(l.length / PG));
+    if (S.page > pages) S.page = pages;
+    var vis = l.slice((S.page - 1) * PG, S.page * PG), f = S.filtro && x.cu.filter(function (c) { return c.k === S.filtro; })[0];
+    var acts = S.ro
+      ? '<button type="button" class="naowee-btn naowee-btn--mute" data-act="csv">' + I.down + 'Descargar reporte</button>'
+      : '<button type="button" class="naowee-btn naowee-btn--mute" data-act="csv">' + I.down + 'Descargar reporte</button>' +
+        '<button type="button" class="naowee-btn naowee-btn--mute" data-act="importar">' + I.up + 'Importar inscripciones</button>' +
+        '<button type="button" class="naowee-btn naowee-btn--loud" data-act="inscribir">' + I.plus + 'Inscribir deportista</button>';
+    return '<div class="ll-bar">' + search('q', 'Buscar por nombre o documento', S.q) +
+      (f ? '<span class="ll-chip">' + esc(modLbl(f)) + '<button type="button" data-filtro="" aria-label="Quitar filtro">' + I.x + '</button></span>' : '') +
+      '<span class="ll-spacer"></span>' + pager(pages) + '</div>' +
+      '<div class="ll-bar"><h2 id="ll-tins">Deportistas inscritos <span class="ll-count">' + fmt(l.length) + '</span></h2><div class="ll-acts">' + acts + '</div></div>' +
+      '<div class="ll-scroll"><table class="ll-table"><thead><tr><th scope="col">Nombre completo</th><th scope="col">Número de documento</th><th scope="col">Sexo</th>' +
+      '<th scope="col">Fecha de inscripción</th><th scope="col">Información deportiva</th><th scope="col">Estado</th>' + (S.ro ? '' : '<th scope="col"><span class="ll-sr">Acciones</span></th>') + '</tr></thead><tbody>' +
+      (vis.length ? vis.map(function (p) {
+        return '<tr><td>' + esc(p.nombres + ' ' + p.apellidos) + '</td><td class="tab">' + esc(p.doc) + '</td><td>' + (SXN[p.sexo] || '') + '</td><td class="tab">' + esc(p.fecha) + '</td>' +
+          '<td>' + esc(p.dep) + ' / ' + esc(p.mod) + ' · ' + GL[p.g] + '</td><td><span class="naowee-badge naowee-badge--positive naowee-badge--quiet naowee-badge--large">Inscrito</span></td>' +
+          (S.ro ? '' : '<td class="ll-go"><button type="button" class="ll-icon" data-quitar="' + esc(p.id) + '" aria-label="Quitar a ' + esc(p.nombres + ' ' + p.apellidos) + ' de la lista" title="Quitar de la lista">' + I.trash + '</button></td>') + '</tr>';
+      }).join('') : '<tr><td colspan="7"><div class="naowee-empty-state"><p class="naowee-empty-state__title">' +
+        (x.ins.length ? 'Nadie coincide con la búsqueda' : 'Todavía no hay deportistas inscritos') + '</p><p class="naowee-empty-state__description">' +
+        (x.ins.length ? 'Prueba con otro nombre o documento, o quita el filtro.' : (S.ro ? 'La delegación aún no ha inscrito a nadie en la lista larga.' : 'Inscribe uno a uno o importa varios con la plantilla.')) + '</p></div></td></tr>') +
+      '</tbody></table></div>';
+  }
+  function pager(pages) {
+    return '<div class="ll-pager"><span>Página ' + S.page + ' de ' + pages + '</span>' +
+      '<button type="button" class="ll-icon" data-page="-1" aria-label="Página anterior"' + (S.page <= 1 ? ' disabled' : '') + '>' + I.prev + '</button>' +
+      '<button type="button" class="ll-icon" data-page="1" aria-label="Página siguiente"' + (S.page >= pages ? ' disabled' : '') + '>' + I.next + '</button></div>';
+  }
+  function repintarTabla() {
+    var t = S.el.querySelector('.ll-card--tabla'); if (!t) return render();
+    var foco = document.activeElement && document.activeElement.getAttribute('data-q'), pos = foco && document.activeElement.selectionStart;
+    t.innerHTML = tablaHtml(ctx());
+    if (foco) { var i = t.querySelector('[data-q="' + foco + '"]'); if (i) { i.focus(); try { i.setSelectionRange(pos, pos); } catch (_) { } } }
+  }
+
+  /* ─── Modales ─── */
+  function modalHtml() {
+    if (S.dlg === 'form') return formHtml();
+    if (S.dlg === 'imp') return impHtml();
+    if (S.dlg && S.dlg.quitar) return quitarHtml(S.dlg.quitar);
+    return '';
+  }
+  function dlg(id, title, sub, body, foot, wide) {
+    return '<dialog class="ll-dlg' + (wide ? ' ll-dlg--wide' : '') + '" aria-labelledby="' + id + '"><div class="ll-dlg__head"><div><h2 id="' + id + '">' + title + '</h2>' + (sub ? '<p>' + sub + '</p>' : '') + '</div>' +
+      '<button type="button" class="ll-icon" data-act="cerrar" aria-label="Cerrar">' + I.x + '</button></div>' + body + (foot ? '<div class="ll-dlg__foot">' + foot + '</div>' : '') + '</dialog>';
+  }
+
+  var F = null; // borrador del formulario
+  function formHtml() {
+    var x = ctx(), e = F.err || {};
+    var grupos = {}, orden = [];
+    x.us.forEach(function (u) { if (!grupos[u.c.dep]) { grupos[u.c.dep] = []; orden.push(u.c.dep); } grupos[u.c.dep].push(u); });
+    var opts = '<option value="">Elige la modalidad</option>' + orden.map(function (d) {
+      return '<optgroup label="' + esc(d) + '">' + grupos[d].map(function (u) {
+        return '<option value="' + esc(u.c.k) + '"' + (u.q <= 0 ? ' disabled' : '') + (F.k === u.c.k ? ' selected' : '') + '>' + esc(u.c.mod + ' · ' + GL[u.c.g]) + (u.q <= 0 ? ' (completa)' : ' (quedan ' + u.q + ')') + '</option>';
+      }).join('') + '</optgroup>';
+    }).join('');
+    var sel = x.us.filter(function (u) { return u.c.k === F.k; })[0];
+    var info = sel ? '<div class="ll-note">' + I.info + '<div><b>Quedan ' + sel.q + ' cupo' + (sel.q === 1 ? '' : 's') + ' en ' + esc(modLbl(sel.c)) + '</b><span>Declaraste ' + sel.c.n + ' en la inscripción numérica; hay ' + sel.u + ' inscrito' + (sel.u === 1 ? '' : 's') + '.</span></div></div>'
+      : '<p class="ll-hint">Solo aparecen los deportes y modalidades que declaraste. Las completas no se pueden elegir.</p>';
+    function fld(name, label, input) {
+      return '<label class="ll-f' + (e[name] ? ' has-err' : '') + '"><span>' + label + '</span>' + input + (e[name] ? '<small id="err-' + name + '">' + esc(e[name]) + '</small>' : '') + '</label>';
+    }
+    function inp(name, type, extra) { return '<input name="' + name + '" type="' + type + '" value="' + esc(F[name] || '') + '"' + (e[name] ? ' aria-invalid="true" aria-describedby="err-' + name + '"' : '') + (extra || '') + '>'; }
+    var body = '<form class="ll-form" id="ll-form" novalidate><fieldset><legend>Datos del deportista</legend><div class="ll-grid">' +
+      fld('tipo', 'Tipo de documento', '<select name="tipo"><option value="TI"' + (F.tipo !== 'CC' ? ' selected' : '') + '>Tarjeta de identidad</option><option value="CC"' + (F.tipo === 'CC' ? ' selected' : '') + '>Cédula de ciudadanía</option></select>') +
+      fld('doc', 'Número de documento', inp('doc', 'text', ' inputmode="numeric" autocomplete="off"')) +
+      fld('nombres', 'Nombres', inp('nombres', 'text')) + fld('apellidos', 'Apellidos', inp('apellidos', 'text')) +
+      fld('nac', 'Fecha de nacimiento', inp('nac', 'date', ' max="2015-12-31" min="1980-01-01"')) +
+      '<fieldset class="ll-f ll-radios' + (e.sexo ? ' has-err' : '') + '"><legend>Sexo</legend><div>' +
+      ['M', 'H'].map(function (s) { return '<label class="ll-radio' + (F.sexo === s ? ' is-on' : '') + '"><input type="radio" name="sexo" value="' + s + '"' + (F.sexo === s ? ' checked' : '') + '>' + SXN[s] + '</label>'; }).join('') +
+      '</div>' + (e.sexo ? '<small>' + esc(e.sexo) + '</small>' : '') + '</fieldset></div></fieldset>' +
+      '<fieldset><legend>Información deportiva</legend>' + fld('k', 'Deporte y modalidad', '<select name="k"' + (e.k ? ' aria-invalid="true" aria-describedby="err-k"' : '') + '>' + opts + '</select>') + info + '</fieldset></form>';
+    var foot = '<button type="button" class="naowee-btn naowee-btn--mute" data-act="cerrar">Cancelar</button><button type="submit" form="ll-form" class="naowee-btn naowee-btn--loud">Inscribir</button>';
+    return dlg('ll-tform', 'Inscribir deportista', 'Queda inscrito al guardar y usa un cupo de la modalidad.', body, foot);
+  }
+  function leerForm() {
+    var f = S.el.querySelector('#ll-form'); if (!f) return;
+    ['tipo', 'doc', 'nombres', 'apellidos', 'nac', 'k'].forEach(function (n) { if (f.elements[n]) F[n] = f.elements[n].value.trim(); });
+    var s = f.querySelector('input[name="sexo"]:checked'); F.sexo = s ? s.value : '';
+  }
+  function validarForm() {
+    var x = ctx(), e = {}, u = x.us.filter(function (u) { return u.c.k === F.k; })[0];
+    if (!/^\d{6,11}$/.test(F.doc || '')) e.doc = F.doc ? 'Escribe solo números, entre 6 y 11 dígitos.' : 'Escribe el número de documento.';
+    else { var d = x.ins.filter(function (p) { return p.doc === F.doc; })[0]; if (d) e.doc = 'Este documento ya está inscrito en ' + d.dep + ' · ' + d.mod + '.'; }
+    if (!F.nombres) e.nombres = 'Escribe los nombres.';
+    if (!F.apellidos) e.apellidos = 'Escribe los apellidos.';
+    if (!F.nac) e.nac = 'Elige la fecha de nacimiento.';
+    if (!F.sexo) e.sexo = 'Elige el sexo.';
+    if (!u) e.k = 'Elige el deporte y la modalidad.';
+    else if (u.q <= 0) e.k = 'Esta modalidad ya está completa.';
+    else if (F.sexo && u.c.g !== 'X' && u.c.g !== F.sexo) e.k = 'La modalidad es de ' + GL[u.c.g].toLowerCase() + '; no coincide con el sexo del deportista.';
+    return e;
+  }
+  function inscribirForm() {
+    leerForm();
+    var e = validarForm();
+    if (Object.keys(e).length) { F.err = e; render(); var first = S.el.querySelector('[aria-invalid="true"], .ll-radios.has-err input'); if (first) first.focus(); return; }
+    var c = cuposDe(ATL).filter(function (c) { return c.k === F.k; })[0], l = leerMios(), nac = F.nac.split('-').reverse().join('/');
+    l.unshift({ id: 'n' + Date.now().toString(36), tipo: F.tipo, doc: F.doc, nombres: F.nombres, apellidos: F.apellidos, sexo: F.sexo, nac: nac, dep: c.dep, mod: c.mod, g: c.g, fecha: HOY });
+    guardarMios(l);
+    S.dlg = null; S.page = 1; S.toast = F.nombres + ' ' + F.apellidos + ' ya está en la lista: ' + modLbl(c) + '.'; F = null;
+    render();
+  }
+
+  function quitarHtml(id) {
+    var p = leerMios().filter(function (p) { return p.id === id; })[0]; if (!p) return '';
+    return dlg('ll-tq', '¿Quitar a ' + esc(p.nombres + ' ' + p.apellidos) + '?', '', '<p class="ll-dlg__txt">Sale de la lista larga y se libera su cupo en ' + esc(p.dep + ' · ' + p.mod + ' · ' + GL[p.g]) + '. Puedes volver a inscribirlo después.</p>',
+      '<button type="button" class="naowee-btn naowee-btn--mute" data-act="cerrar">Cancelar</button><button type="button" class="naowee-btn naowee-btn--loud" data-act="quitar-ok" data-id="' + esc(id) + '">Quitar de la lista</button>');
+  }
+
+  /* ─── Carga masiva: plantilla → archivo → validación → inscribir ─── */
+  var COLS = ['tipo_documento', 'numero_documento', 'nombres', 'apellidos', 'sexo', 'fecha_nacimiento', 'deporte', 'modalidad'];
+  var PASOS = ['Descargar plantilla', 'Subir archivo', 'Revisar validación', 'Inscribir'];
+  function impHtml() {
+    var m = S.imp, body = '<ol class="ll-steps" aria-label="Pasos">' + PASOS.map(function (p, i) {
+      var n = i + 1; return '<li class="' + (n < m.step ? 'done' : n === m.step ? 'cur' : '') + '"' + (n === m.step ? ' aria-current="step"' : '') + '><span></span>' + n + '. ' + p + '</li>';
+    }).join('') + '</ol><div class="ll-imp">', foot = '';
+    if (m.step === 1) {
+      body += '<p class="ll-dlg__txt">Descarga la plantilla, llénala con una fila por deportista y guárdala como CSV. Las columnas son:</p>' +
+        '<ul class="ll-cols">' + COLS.map(function (c) { return '<li><code>' + c + '</code></li>'; }).join('') + '</ul>' +
+        '<p class="ll-hint">El sexo va como Mujer u Hombre y la fecha como dd/mm/aaaa. Deporte y modalidad se escriben como aparecen en tus cupos; el género lo toma del sexo.</p>';
+      foot = '<button type="button" class="naowee-btn naowee-btn--mute" data-act="plantilla">' + I.down + 'Descargar plantilla</button><span class="ll-spacer"></span><button type="button" class="naowee-btn naowee-btn--loud" data-act="imp-paso" data-n="2">Siguiente</button>';
+    } else if (m.step === 2) {
+      body += '<label class="ll-drop">' + I.up + '<b>Elige el archivo CSV</b><span>Revisamos cada fila antes de inscribir a nadie.</span><input type="file" accept=".csv,text/csv" data-act="archivo"></label>' +
+        (m.err ? '<div class="naowee-message naowee-message--negative ll-msg" role="alert"><div class="naowee-message__body"><p class="naowee-message__text">' + esc(m.err) + '</p></div></div>' : '') +
+        '<p class="ll-hint">¿No tienes un archivo a mano? <button type="button" class="ll-link" data-act="ejemplo">Usar un archivo de ejemplo</button></p>';
+      foot = '<button type="button" class="naowee-btn naowee-btn--mute" data-act="imp-paso" data-n="1">Atrás</button>';
+    } else if (m.step === 3) {
+      var r = m.res, ok = r.filter(function (x) { return !x.err; }).length, bad = r.length - ok;
+      body += '<div class="ll-file">' + I.file + '<b>' + esc(m.nombre) + '</b><span>' + r.length + ' filas</span></div>' +
+        '<div class="ll-kpis ll-kpis--3">' + kpi('Filas en el archivo', r.length, '') +
+        '<div class="ll-kpi ll-kpi--ok"><span class="ll-kpi__l">Listas para inscribir</span><span class="ll-kpi__v">' + ok + '</span></div>' +
+        '<div class="ll-kpi ll-kpi--bad"><span class="ll-kpi__l">Con error · no se inscriben</span><span class="ll-kpi__v">' + bad + '</span></div></div>' +
+        (bad ? '<h3>Filas con error</h3><div class="ll-scroll ll-scroll--box"><table class="ll-table ll-table--sm"><thead><tr><th scope="col">Fila</th><th scope="col">Deportista</th><th scope="col">Modalidad</th><th scope="col">Qué hay que corregir</th></tr></thead><tbody>' +
+          r.filter(function (x) { return x.err; }).map(function (x) {
+            return '<tr><td class="tab muted">' + x.fila + '</td><td>' + esc((x.p.nombres + ' ' + x.p.apellidos).trim() || '—') + '</td><td>' + esc([x.p.dep, x.p.mod].filter(Boolean).join(' · ') || '—') + '</td><td class="ll-bad">' + esc(x.err) + '</td></tr>';
+          }).join('') + '</tbody></table></div>' : '<div class="naowee-message naowee-message--positive ll-msg"><div class="naowee-message__body"><p class="naowee-message__text">Todas las filas están bien.</p></div></div>');
+      foot = (bad ? '<button type="button" class="naowee-btn naowee-btn--mute" data-act="csv-err">' + I.down + 'Descargar filas con error</button>' : '') + '<span class="ll-spacer"></span>' +
+        '<button type="button" class="naowee-btn naowee-btn--mute" data-act="imp-paso" data-n="2">Subir otro archivo</button>' +
+        '<button type="button" class="naowee-btn naowee-btn--loud" data-act="imp-ok"' + (ok ? '' : ' disabled') + '>Inscribir ' + ok + ' deportista' + (ok === 1 ? '' : 's') + '</button>';
+    } else {
+      body += '<div class="ll-done">' + I.ok + '<b>Se inscribieron ' + m.hechos + ' deportista' + (m.hechos === 1 ? '' : 's') + '</b><span>Ya aparecen en la lista con estado Inscrito.' + (m.malas ? ' Las ' + m.malas + ' filas con error no se inscribieron; corrígelas y vuelve a importarlas.' : '') + '</span></div>';
+      foot = '<span class="ll-spacer"></span><button type="button" class="naowee-btn naowee-btn--loud" data-act="cerrar">Ver la lista</button>';
+    }
+    return dlg('ll-timp', 'Importar inscripciones', 'Revisamos el archivo antes de inscribir a nadie.', body + '</div>', foot, true);
+  }
+
+  function parseCsv(txt) {
+    txt = txt.replace(/^﻿/, '');
+    var first = txt.split(/\r?\n/)[0] || '', sep = (first.match(/;/g) || []).length >= (first.match(/,/g) || []).length ? ';' : ',';
+    var rows = [], row = [], cell = '', q = false;
+    for (var i = 0; i < txt.length; i++) {
+      var ch = txt[i];
+      if (q) { if (ch === '"') { if (txt[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; }
+      else if (ch === '"') q = true;
+      else if (ch === sep) { row.push(cell); cell = ''; }
+      else if (ch === '\n' || ch === '\r') { if (ch === '\r' && txt[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+      else cell += ch;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows.filter(function (r) { return r.some(function (c) { return c.trim(); }); });
+  }
+  function sexoDe(s) { s = norm(s); return /^(m|f|mujer|femenino)$/.test(s) ? 'M' : /^(h|hombre|masculino)$/.test(s) ? 'H' : ''; }
+  function fechaOk(s) {
+    var m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s) || (/^(\d{4})-(\d{2})-(\d{2})$/.exec(s) ? [0, s.slice(8), s.slice(5, 7), s.slice(0, 4)] : null);
+    if (!m) return null; var d = +m[1], mo = +m[2], y = +m[3], dt = new Date(y, mo - 1, d);
+    return dt.getMonth() === mo - 1 && y > 1950 && y < 2020 ? pad(d + '/' + mo + '/' + y) : null;
+  }
+  function validarArchivo(txt) {
+    var rows = parseCsv(txt); if (!rows.length) return { err: 'El archivo está vacío.' };
+    var head = rows[0].map(function (h) { return norm(h).replace(/ /g, '_'); }), ix = {};
+    var falta = COLS.filter(function (c) { ix[c] = head.indexOf(c); return ix[c] < 0; });
+    if (falta.length) return { err: 'Al archivo le faltan columnas de la plantilla: ' + falta.join(', ') + '. Descarga la plantilla y vuelve a intentarlo.' };
+    if (rows.length < 2) return { err: 'El archivo solo tiene la fila de títulos; agrega al menos un deportista.' };
+    var x = ctx(), usados = {}, docs = {};
+    x.us.forEach(function (u) { usados[u.c.k] = u.u; });
+    var res = rows.slice(1).map(function (r, i) {
+      var g = function (c) { return String(r[ix[c]] || '').trim(); };
+      var p = { tipo: /^cc|cedula/.test(norm(g('tipo_documento'))) ? 'CC' : 'TI', doc: g('numero_documento').replace(/[.\s]/g, ''), nombres: g('nombres'), apellidos: g('apellidos'),
+        sexo: sexoDe(g('sexo')), sexoTxt: g('sexo'), nac: g('fecha_nacimiento'), dep: g('deporte'), mod: g('modalidad') };
+      (docs[p.doc] = docs[p.doc] || []).push(i + 2);
+      return { fila: i + 2, p: p };
+    });
+    res.forEach(function (x0) {
+      var p = x0.p, falt = [];
+      [['nombres', 'nombres'], ['apellidos', 'apellidos'], ['doc', 'número de documento'], ['sexoTxt', 'sexo'], ['nac', 'fecha de nacimiento'], ['dep', 'deporte'], ['mod', 'modalidad']]
+        .forEach(function (f) { if (!p[f[0]]) falt.push(f[1]); });
+      if (falt.length) return (x0.err = 'Falta: ' + falt.join(', ') + '.');
+      if (!/^\d{6,11}$/.test(p.doc)) return (x0.err = 'El número de documento no es válido (solo números, 6 a 11 dígitos).');
+      if (!p.sexo) return (x0.err = 'El sexo debe ser Mujer u Hombre.');
+      var f = fechaOk(p.nac); if (!f) return (x0.err = 'La fecha de nacimiento debe ir como dd/mm/aaaa.'); p.nac = f;
+      if (docs[p.doc].length > 1) return (x0.err = 'Este documento está ' + docs[p.doc].length + ' veces en el archivo (filas ' + docs[p.doc].join(' y ') + ').');
+      var ya = x.ins.filter(function (q) { return q.doc === p.doc; })[0];
+      if (ya) return (x0.err = 'Ya está inscrito en la lista (' + ya.dep + ' · ' + ya.mod + ').');
+      var mismas = x.cu.filter(function (c) { return norm(c.dep) === norm(p.dep) && norm(c.mod) === norm(p.mod); });
+      if (!mismas.length) return (x0.err = 'No declaraste esta modalidad en la inscripción numérica.');
+      var c = mismas.filter(function (c) { return c.g === p.sexo; })[0] || mismas.filter(function (c) { return c.g === 'X'; })[0];
+      if (!c) return (x0.err = 'El sexo no coincide con la modalidad (es de ' + GL[mismas[0].g].toLowerCase() + ').');
+      if ((usados[c.k] || 0) >= c.n) return (x0.err = 'La modalidad ya está completa (' + c.n + ' de ' + c.n + ').');
+      usados[c.k] = (usados[c.k] || 0) + 1; x0.c = c;
+    });
+    return { res: res };
+  }
+  function cargar(txt, nombre) {
+    var v = validarArchivo(txt);
+    if (v.err) { S.imp.err = v.err; S.imp.step = 2; }
+    else { S.imp = { step: 3, res: v.res, nombre: nombre }; }
+    render();
+  }
+  function ejemplo() {
+    var x = ctx(), out = [COLS.join(';')], n = 0, libres = x.us.filter(function (u) { return u.q > 0 && u.c.g !== 'X'; });
+    function fila(p, dep, mod, sx) { out.push([p.tipo, p.doc, p.nombres, p.apellidos, sx, p.nac, dep, mod].join(';')); }
+    libres.slice(0, 14).forEach(function (u, i) { var p = persona('ej' + i + u.c.k, u.c.g, u.c); fila(p, u.c.dep, u.c.mod, SXN[p.sexo]); n++; });
+    var lleno = x.us.filter(function (u) { return u.q <= 0 && u.c.g !== 'X'; })[0] || x.us.filter(function (u) { return u.c.g !== 'X'; }).sort(function (a, b) { return a.q - b.q; })[0];
+    if (lleno) for (var i = 0; i <= lleno.q; i++) { var p = persona('ll' + i, lleno.c.g, lleno.c); fila(p, lleno.c.dep, lleno.c.mod, SXN[p.sexo]); }
+    var u0 = libres[0] || x.us[0];
+    /* Para el error de sexo hace falta una modalidad de un solo género. */
+    var solo = x.us.filter(function (u) { return u.c.g !== 'X' && !x.cu.some(function (c) { return c !== u.c && c.dep === u.c.dep && c.mod === u.c.mod; }); })[0];
+    if (solo) { var o = solo.c.g === 'M' ? 'H' : 'M', ps = persona('sx', o, solo.c); fila(ps, solo.c.dep, solo.c.mod, SXN[o]); }
+    if (u0) {
+      var p2 = persona('dup', u0.c.g, u0.c); fila(p2, u0.c.dep, u0.c.mod, SXN[p2.sexo]); fila(p2, u0.c.dep, u0.c.mod, SXN[p2.sexo]);
+      var p3 = persona('nd', 'H', u0.c); fila(p3, 'Golf', 'Individual', 'Hombre');
+      var p4 = persona('nf', u0.c.g, u0.c); p4.nac = ''; fila(p4, u0.c.dep, u0.c.mod, SXN[p4.sexo]);
+      if (x.ins[0]) { var y = x.ins[0]; out.push([y.tipo, y.doc, y.nombres, y.apellidos, SXN[y.sexo], y.nac, y.dep, y.mod].join(';')); }
+    }
+    cargar(out.join('\n'), 'inscripciones-atlantico.csv');
+  }
+  function importarValidas() {
+    var l = leerMios(), ok = S.imp.res.filter(function (x) { return !x.err; });
+    ok.forEach(function (x, i) { var p = x.p; l.unshift({ id: 'i' + Date.now().toString(36) + i, tipo: p.tipo, doc: p.doc, nombres: p.nombres, apellidos: p.apellidos, sexo: p.sexo, nac: p.nac, dep: x.c.dep, mod: x.c.mod, g: x.c.g, fecha: HOY }); });
+    guardarMios(l);
+    S.imp = { step: 4, hechos: ok.length, malas: S.imp.res.length - ok.length }; S.page = 1;
+    render();
+  }
+
+  /* ─── Descargas ─── */
+  function bajar(nombre, filas) {
+    var csv = '﻿' + filas.map(function (r) { return r.map(function (c) { c = String(c == null ? '' : c); return /[;"\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(';'); }).join('\r\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = nombre;
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+  }
+  function slug(s) { return norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+
+  /* ─── Eventos ─── */
+  function cerrar() { S.dlg = null; S.imp = null; F = null; render(); }
+  function onClick(e) {
+    var t = e.target.closest('[data-act],[data-filtro],[data-deleg],[data-page],[data-scroll],[data-quitar]');
+    if (!t || !S.el.contains(t)) {
+      if (e.target.tagName === 'DIALOG') cerrar(); // clic en el fondo
+      return;
+    }
+    if (t.hasAttribute('data-scroll')) { var tr = S.el.querySelector('.ll-track'); if (tr) tr.scrollBy({ left: +t.getAttribute('data-scroll') * Math.max(240, tr.clientWidth * 0.8), behavior: 'smooth' }); return; }
+    if (t.hasAttribute('data-filtro')) {
+      var k = t.getAttribute('data-filtro'), tr2 = S.el.querySelector('.ll-track'), sl = tr2 && tr2.scrollLeft;
+      S.filtro = k && S.filtro !== k ? k : null; S.page = 1; render();
+      var tr3 = S.el.querySelector('.ll-track'); if (tr3) tr3.scrollLeft = sl || 0;
+      var b = S.el.querySelector('[data-filtro="' + (S.filtro || '').replace(/"/g, '\\"') + '"]'); if (b && t.closest('.ll-track, .ll-mods')) b.focus({ preventScroll: true });
+      return;
+    }
+    if (t.hasAttribute('data-deleg')) { S.deleg = +t.getAttribute('data-deleg'); S.filtro = null; S.q = ''; S.page = 1; render(); window.scrollTo(0, 0); var pg = document.getElementById('page'); if (pg) pg.scrollTop = 0; return; }
+    if (t.hasAttribute('data-page')) { S.page += +t.getAttribute('data-page'); repintarTabla(); return; }
+    if (t.hasAttribute('data-quitar')) { S.dlg = { quitar: t.getAttribute('data-quitar') }; render(); return; }
+    switch (t.getAttribute('data-act')) {
+      case 'volver': S.deleg = null; S.filtro = null; S.q = ''; render(); break;
+      case 'cerrar': cerrar(); break;
+      case 'inscribir': F = { tipo: 'TI', k: S.filtro || '' }; S.dlg = 'form'; render(); break;
+      case 'importar': S.imp = { step: 1 }; S.dlg = 'imp'; render(); break;
+      case 'imp-paso': S.imp = { step: +t.getAttribute('data-n') }; render(); break;
+      case 'ejemplo': ejemplo(); break;
+      case 'imp-ok': importarValidas(); break;
+      case 'plantilla': bajar('plantilla-lista-larga.csv', [COLS, ['TI', '1042318760', 'Valentina', 'Ríos Mejía', 'Mujer', '14/03/2009', 'Atletismo', 'Pista']]); break;
+      case 'csv-err': bajar('filas-con-error.csv', [['fila'].concat(COLS, ['error'])].concat(S.imp.res.filter(function (x) { return x.err; }).map(function (x) {
+        var p = x.p; return [x.fila, p.tipo, p.doc, p.nombres, p.apellidos, p.sexoTxt, p.nac, p.dep, p.mod, x.err]; }))); break;
+      case 'quitar-ok':
+        var id = t.getAttribute('data-id'), l = leerMios(), p = l.filter(function (q) { return q.id === id; })[0];
+        guardarMios(l.filter(function (q) { return q.id !== id; }));
+        S.dlg = null; S.toast = p ? p.nombres + ' ' + p.apellidos + ' salió de la lista; se liberó un cupo en ' + p.dep + ' · ' + p.mod + '.' : ''; render(); break;
+      case 'csv':
+        var x = ctx(), nom = corto(CON.delegaciones[S.deleg] || '');
+        bajar('lista-larga-' + slug(nom) + '.csv', [['Nombre completo', 'Tipo de documento', 'Número de documento', 'Sexo', 'Fecha de nacimiento', 'Fecha de inscripción', 'Deporte', 'Modalidad', 'Género', 'Estado']]
+          .concat(filtrados(x).map(function (p) { return [p.nombres + ' ' + p.apellidos, p.tipo, p.doc, SXN[p.sexo], p.nac, p.fecha, p.dep, p.mod, GL[p.g], 'Inscrito']; }))); break;
+      case 'csv-del':
+        bajar('lista-larga-delegaciones.csv', [['Delegación', 'Nombre oficial', 'Inscritos', 'Cupos declarados', 'Avance %', 'Modalidades completas', 'Modalidades declaradas', 'Última inscripción']]
+          .concat(CON.delegaciones.map(function (n, i) { var r = totales(i); return [corto(n), n, r.ins, r.dec, r.dec ? Math.round(r.ins / r.dec * 100) : 0, r.comp, r.mods, r.ult || '']; }))); break;
+    }
+  }
+  function onInput(e) {
+    var lab = e.target.closest && e.target.closest('#ll-form .has-err');
+    if (lab) { lab.classList.remove('has-err'); var sm = lab.querySelector('small'); if (sm) sm.remove(); e.target.removeAttribute('aria-invalid'); if (F && F.err) delete F.err[e.target.name]; }
+    var q = e.target.getAttribute && e.target.getAttribute('data-q');
+    if (q === 'q') { S.q = e.target.value; S.page = 1; repintarTabla(); }
+    else if (q === 'qc') { S.qc = e.target.value; var tr = S.el.querySelector('.ll-track'); if (tr) { tr.innerHTML = trackHtml(ctx()); tr.scrollLeft = 0; } }
+    else if (q === 'qd') {
+      S.qd = e.target.value; var pos = e.target.selectionStart; render();
+      var i = S.el.querySelector('[data-q="qd"]'); if (i) { i.focus(); try { i.setSelectionRange(pos, pos); } catch (_) { } }
+    }
+  }
+  function onChange(e) {
+    if (e.target.matches('[data-act="archivo"]')) {
+      var f = e.target.files && e.target.files[0]; if (!f) return;
+      if (!/\.csv$/i.test(f.name)) { S.imp.err = 'Sube el archivo en formato CSV. Desde Excel: Archivo › Guardar como › CSV.'; render(); return; }
+      var rd = new FileReader(); rd.onload = function () { cargar(String(rd.result), f.name); }; rd.readAsText(f, 'utf-8');
+      return;
+    }
+    if (S.dlg === 'form' && e.target.closest('#ll-form') && (e.target.name === 'k' || e.target.name === 'sexo')) {
+      leerForm(); if (F.err) { delete F.err[e.target.name]; } var n = e.target.name; render();
+      var el = S.el.querySelector(n === 'sexo' ? 'input[name="sexo"]:checked' : '[name="k"]'); if (el) el.focus();
+    }
+  }
+  function onSubmit(e) { if (e.target.id === 'll-form') { e.preventDefault(); inscribirForm(); } }
+  /* Esc del <dialog> nativo: se cierra por el estado para no dejar el modal "abierto" en S. */
+  document.addEventListener('cancel', function (e) { if (S.el && S.el.contains(e.target)) { e.preventDefault(); cerrar(); } }, true);
+
+  function toast(msg) {
+    var t = S.el.querySelector('.ll-toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('is-on');
+    clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove('is-on'); }, 4500);
+  }
+
+  /* Otra pestaña (el delegado inscribiendo) actualiza la vista de Admin/Comité al momento. */
+  window.addEventListener('storage', function (e) { if (S.el && document.body.contains(S.el) && !S.dlg && (e.key === KEY || e.key === RES)) render(); });
+
+  return { mount: mount };
+})();
