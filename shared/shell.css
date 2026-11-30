@@ -297,4 +297,6 @@ a:hover { text-decoration: none; }
 .page--embed .page-inner { display: flex; flex-direction: column; }
 .ph-slot { flex: none; background: #f5f6fa; }
 .ph-m.ph-m--top { padding-bottom: 4px; }
+/* Las etapas leen como la primera card de la pila: 24px hasta el hero, igual que entre cards (DC-014). */
+.ph-slot .ph-m--top { padding-bottom: 8px; }
 .page--embed .stage-frame { flex: 1 1 auto; min-height: 0; height: auto; }

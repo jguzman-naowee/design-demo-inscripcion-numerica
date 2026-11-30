@@ -37,6 +37,7 @@ window.InscNumLL = (function () {
     prev: ICO('<path d="m15 6-6 6 6 6"/>'), next: ICO('<path d="m9 6 6 6-6 6"/>'),
     x: ICO('<path d="M6 6l12 12M18 6 6 18"/>'),
     trash: ICO('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>', 1.8),
+    cal: ICO('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/>'),
     lock: ICO('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
     info: ICO('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'),
     file: ICO('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>'),
@@ -106,23 +107,35 @@ window.InscNumLL = (function () {
   }
 
   /* ─── estado de la vista ─── */
-  var S = { el: null, code: null, ro: false, deleg: null, q: '', qd: '', qc: '', filtro: null, page: 1, dlg: null, imp: null, toast: '' };
+  var S = { el: null, code: null, ro: false, deleg: null, sub: null, est: '', q: '', qd: '', qc: '', filtro: null, page: 1, dlg: null, imp: null, toast: '' };
 
   function mount(el, code) {
-    S.el = el; S.code = code; S.ro = code !== 'delegado'; S.deleg = S.ro ? null : ATL; S.q = ''; S.filtro = null; S.page = 1;
+    S.el = el; S.code = code; S.ro = code !== 'delegado'; S.deleg = S.ro ? null : ATL; S.sub = null; S.q = ''; S.filtro = null; S.page = 1;
     el.addEventListener('click', onClick);
     el.addEventListener('input', onInput);
     el.addEventListener('change', onChange);
     el.addEventListener('submit', onSubmit);
+    el.addEventListener('keydown', comboTecla);
+    // El popover es fixed: si el modal se desplaza, se cierra para no quedar despegado.
+    el.addEventListener('scroll', function (e) { if (!e.target.closest || !e.target.closest('.ll-pop')) comboAbrir(false); }, true);
     render();
   }
 
   function render() {
     if (!S.el) return;
-    S.el.innerHTML = '<div class="ll">' + (S.deleg === null ? vistaDelegaciones() : vistaDelegacion()) + '</div>' + modalHtml() + '<div class="ll-toast" role="status" aria-live="polite"></div>';
+    S.el.innerHTML = '<div class="ll">' + (S.deleg === null ? vistaDelegaciones() : S.sub === 'cupos' ? vistaCupos() : vistaDelegacion()) + '</div>' + modalHtml() + '<div class="ll-toast" role="status" aria-live="polite"></div>';
     var d = S.el.querySelector('dialog');
     if (d && !d.open) { try { d.showModal(); } catch (_) { d.setAttribute('open', ''); } }
     if (S.toast) toast(S.toast), S.toast = '';
+    avisoDemo();
+  }
+  /* El aviso va sobre la tarjeta de etapas, fuera de .ll-root (DC-009). */
+  function avisoDemo() {
+    var w = S.el.closest('.ph-wrap'); if (!w) return;
+    var a = w.querySelector(':scope > .ll-demo-top'), ver = !S.ro && !esDeclarada();
+    if (!ver) { if (a) a.remove(); return; }
+    if (a) return;
+    w.insertAdjacentHTML('afterbegin', '<div class="ph-m ph-m--top ll-demo-top"><div class="ll-demo" role="note">' + I.info + '<p><b>Datos de ejemplo de la demo.</b> Como aún no hay una declaración guardada en la numérica, los cupos e inscritos son de muestra. Al guardarla, los cupos salen de lo declarado.</p></div></div>');
   }
 
   /* ─── Admin y Comité: lista de delegaciones ─── */
@@ -131,14 +144,14 @@ window.InscNumLL = (function () {
     var tIns = rows.reduce(function (s, r) { return s + r.ins; }, 0), tDec = rows.reduce(function (s, r) { return s + r.dec; }, 0);
     var con = rows.filter(function (r) { return r.ins > 0; }).length;
     var q = norm(S.qd), vis = rows.filter(function (r) { return !q || norm(r.nom + ' ' + r.full).indexOf(q) >= 0; });
-    return '<header class="ll-head"><div class="ll-head__txt"><div class="ll-tt"><h1>Lista larga por delegación</h1>' + estadoBadge() + '</div>' +
-      '<p>Lo que cada delegación ha inscrito frente a lo que declaró en la numérica. La inscripción la hace cada delegado; desde aquí solo se consulta.</p></div></header>' +
-      '<section class="ll-kpis" aria-label="Resumen">' +
-      kpi('Deportistas inscritos', fmt(tIns), 'de ' + fmt(tDec) + ' cupos') + kpi('Delegaciones con inscritos', con, 'de ' + rows.length) + kpi('Cierre de la etapa', CIERRE, '') + '</section>' +
+    return cabecera({ title: 'Lista larga por delegación', pill: estadoBadge(),
+      p: 'Lo que cada delegación ha inscrito frente a lo que declaró en la numérica; la inscripción la hace cada delegado.',
+      dl: ind('Deportistas inscritos', fmt(tIns), 'de ' + fmt(tDec) + ' cupos', barra([[tIns, '#1f8923']], tDec)) +
+        ind('Delegaciones con inscritos', con, 'de ' + rows.length, barra([[con, '#1f6fbf']], rows.length)) + indCierre() }) +
       '<section class="ll-card" aria-labelledby="ll-tdel"><div class="ll-bar"><h2 id="ll-tdel">Delegaciones</h2><div class="ll-acts">' +
       search('qd', 'Buscar delegación', S.qd) +
       '<button type="button" class="naowee-btn naowee-btn--mute" data-act="csv-del">' + I.down + 'Descargar consolidado</button></div></div>' +
-      '<div class="ll-scroll"><table class="ll-table"><thead><tr><th scope="col">Delegación</th><th scope="col" class="num">Inscritos</th><th scope="col" class="num">Cupos declarados</th>' +
+      '<div class="ll-scroll"><table class="ll-table ll-table--del"><thead><tr><th scope="col">Delegación</th><th scope="col" class="num">Inscritos</th><th scope="col" class="num">Cupos declarados</th>' +
       '<th scope="col" class="ll-col-av">Avance</th><th scope="col">Modalidades completas</th><th scope="col">Última inscripción</th><th scope="col"><span class="ll-sr">Acción</span></th></tr></thead><tbody>' +
       (vis.length ? vis.map(function (r) {
         var pct = r.dec ? Math.round(r.ins / r.dec * 100) : 0;
@@ -151,7 +164,23 @@ window.InscNumLL = (function () {
       '</tbody></table></div></section>';
   }
   function kpi(l, v, s) { return '<div class="ll-kpi"><span class="ll-kpi__l">' + l + '</span><span class="ll-kpi__v">' + v + (s ? ' <small>' + s + '</small>' : '') + '</span></div>'; }
-  function estadoBadge() { return '<span class="naowee-badge naowee-badge--positive naowee-badge--quiet naowee-badge--large">Abierta · hasta el ' + CIERRE + '</span>'; }
+  function estadoBadge() { return '<span class="ll-st">Abierta</span>'; }
+  /* Cabecera con el mismo formato que la de la fase numérica (DC-011): card, título, estado e indicadores. */
+  function cabecera(o) {
+    return '<header class="ll-hd">' + (o.back || '') + '<div class="ll-hd__tt"><h1>' + o.title + '</h1>' + (o.pill || '') +
+      (o.acts ? '<span class="ll-hd__acts">' + o.acts + '</span>' : '') + '</div>' + (o.p ? '<p>' + o.p + '</p>' : '') + (o.dl ? '<dl class="ll-k">' + o.dl + '</dl>' : '') + '</header>';
+  }
+  function ind(dt, v, u, extra, cls) {
+    return '<div' + (cls ? ' class="' + cls + '"' : '') + '><dt>' + dt + '</dt><dd><span class="ll-v"><b>' + v + '</b>' + (u || '') + '</span>' + (extra || '') + '</dd></div>';
+  }
+  function barra(seg, tot) {
+    return '<span class="ll-sg" aria-hidden="true">' + seg.map(function (g) { return '<i style="background:' + g[1] + ';width:' + (tot ? (g[0] / tot * 100).toFixed(2) : 0) + '%"></i>'; }).join('') + '</span>';
+  }
+  function leyenda(l) { return '<span class="ll-lg">' + l.map(function (g) { return '<span><i style="background:' + g[1] + '"></i>' + g[0] + '</span>'; }).join('') + '</span>'; }
+  function indCierre() {
+    var p = HOY.split('/'), c = CIERRE.split('-'), d = Math.round((new Date(+c[2], c[1] - 1, +c[0]) - new Date(+p[2], p[1] - 1, +p[0])) / 864e5);
+    return ind('Cierre de la etapa', Math.max(d, 0), d === 1 ? 'día restante' : 'días restantes', '<span class="ll-d">' + I.cal + CIERRE + ' · 23:59</span>', 'cz');
+  }
   function search(name, ph, val) {
     return '<label class="naowee-searchbox ll-search"><span class="ll-sr">' + ph + '</span><span class="naowee-searchbox__input-wrap"><span class="naowee-searchbox__icon">' + I.search + '</span>' +
       '<input class="naowee-searchbox__input" type="search" data-q="' + name + '" placeholder="' + ph + '" value="' + esc(val) + '"></span></label>';
@@ -164,15 +193,17 @@ window.InscNumLL = (function () {
   }
   function vistaDelegacion() {
     var x = ctx(), dec = x.cu.reduce(function (s, c) { return s + c.n; }, 0), nom = corto(CON.delegaciones[S.deleg] || '');
+    var comp = x.us.filter(function (u) { return u.q <= 0; }).length, par = x.us.filter(function (u) { return u.u > 0 && u.q > 0; }).length, sin = x.us.length - comp - par;
+    var h = x.ins.filter(function (p) { return p.sexo === 'H'; }).length, m = x.ins.length - h;
+    var dl = ind('Avance por modalidad', comp, 'de ' + x.us.length + ' completas', barra([[comp, '#1f8923'], [par, '#e8a10c']], x.us.length) +
+        leyenda([[comp + ' completas', '#1f8923'], [par + (par === 1 ? ' parcial' : ' parciales'), '#e8a10c'], [sin + ' sin inscritos', '#c9ccdb']])) +
+      ind('Deportistas inscritos', fmt(x.ins.length), 'en total', barra([[h, '#1f6fbf'], [m, '#c0397a']], x.ins.length) + leyenda([[h + ' hombres', '#1f6fbf'], [m + ' mujeres', '#c0397a']]));
     var head = S.ro
-      ? '<header class="ll-head"><div class="ll-head__txt"><button type="button" class="ll-back" data-act="volver">' + I.prev + 'Delegaciones</button>' +
-        '<div class="ll-tt"><h1>' + esc(nom) + '</h1></div><p>' + fmt(x.ins.length) + ' de ' + fmt(dec) + ' cupos usados' + (x.ins.length ? ' · última inscripción el ' + totales(S.deleg).ult : '') + '</p></div>' +
-        '<span class="ll-lock">' + I.lock + 'Solo lectura: inscribe el delegado</span></header>'
-      : (esDeclarada() ? '' : '<div class="ll-demo" role="note">' + I.info + '<p><b>Datos de ejemplo de la demo.</b> Como aún no hay una declaración guardada en la numérica, los cupos e inscritos son de muestra. Al guardarla, los cupos salen de lo declarado.</p></div>') +
-        '<header class="ll-head"><div class="ll-head__txt"><div class="ll-tt"><h1>Lista larga</h1>' + estadoBadge() + '</div>' +
-        '<p>Inscribe a tus deportistas dentro de los cupos que declaraste en la inscripción numérica. Cada uno queda inscrito al guardarlo.</p></div>' +
-        '<div class="ll-big"><b>' + fmt(x.ins.length) + '</b><span>de ' + fmt(dec) + ' cupos usados</span></div></header>';
-    var cupos = S.ro ? '' : carrusel(x);
+      ? cabecera({ back: '<button type="button" class="ll-back" data-act="volver">' + I.prev + 'Delegaciones</button>', title: esc(nom),
+          acts: '<span class="ll-lock">' + I.lock + 'Solo lectura: inscribe el delegado</span>',
+          p: fmt(x.ins.length) + ' de ' + fmt(dec) + ' cupos usados' + (x.ins.length ? ' · última inscripción el ' + totales(S.deleg).ult : ''), dl: dl + indCierre() })
+      : cabecera({ title: 'Lista larga', pill: estadoBadge(), p: 'Inscribe a tus deportistas dentro de los cupos que declaraste en la inscripción numérica; cada uno queda inscrito al guardarlo.', dl: dl + indCierre() });
+    var cupos = S.ro ? '' : resumenCupos(x);
     var tabla = '<section class="ll-card ll-card--tabla" aria-labelledby="ll-tins">' + tablaHtml(x) + '</section>';
     if (!S.ro) return head + cupos + tabla;
     return head + '<div class="ll-split"><aside class="ll-card ll-side" aria-labelledby="ll-tmod"><h2 id="ll-tmod">Cupos por modalidad</h2>' + listaCupos(x) + '</aside>' + tabla + '</div>';
@@ -182,26 +213,60 @@ window.InscNumLL = (function () {
     var full = u.u >= u.c.n, pct = u.c.n ? Math.min(100, Math.round(u.u / u.c.n * 100)) : 0;
     return { full: full, pct: pct, bar: '<span class="ll-meter' + (full ? ' is-full' : '') + '"><span style="width:' + pct + '%"></span></span>' };
   }
-  function carrusel(x) {
-    return '<section class="ll-cupos" aria-labelledby="ll-tcup"><div class="ll-cupos__bar"><h2 id="ll-tcup">Cupos por modalidad <span>· ' + x.cu.length + ' modalidades</span></h2>' +
-      '<div class="ll-acts">' + search('qc', 'Buscar deporte o modalidad', S.qc) +
-      '<div class="ll-arrows"><button type="button" class="ll-arrow" data-scroll="-1" aria-label="Ver modalidades anteriores">' + I.prev + '</button>' +
-      '<button type="button" class="ll-arrow" data-scroll="1" aria-label="Ver más modalidades">' + I.next + '</button></div></div></div>' +
-      '<div class="ll-track-wrap"><div class="ll-track" tabindex="0" aria-label="Modalidades declaradas; elige una para filtrar la lista">' + trackHtml(x) + '</div></div></section>';
+  /* Resumen corto: 4 modalidades con cupo y el resto en su propia vista (DC-007). */
+  var MUESTRA = 4;
+  function resumenCupos(x) {
+    var libres = x.us.reduce(function (s, u) { return s + u.q; }, 0);
+    var l = x.us.filter(function (u) { return u.q > 0 || S.filtro === u.c.k; }).slice(0, MUESTRA);
+    return '<section class="ll-cupos" aria-labelledby="ll-tcup"><div class="ll-cupos__bar"><h2 id="ll-tcup">Cupos por modalidad <span>· ' + fmt(libres) + ' cupo' + (libres === 1 ? '' : 's') + ' libre' + (libres === 1 ? '' : 's') + '</span></h2>' +
+      '<button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small" data-act="ver-cupos">Ver todos los cupos' + I.next + '</button></div>' +
+      '<div class="ll-cupos__grid">' + l.map(cupoCard).join('') + masCard(x, x.cu.length - l.length) + '</div></section>';
   }
-  /* Las completas van al final: lo que aún tiene cupo queda a la vista (DC-003). */
-  function trackHtml(x) {
-    var q = norm(S.qc), l = x.us.filter(function (u) { return !q || norm(modLbl(u.c)).indexOf(q) >= 0; })
-      .map(function (u, i) { return { u: u, i: i }; })
-      .sort(function (a, b) { return (a.u.u >= a.u.c.n) - (b.u.u >= b.u.c.n) || a.i - b.i; }).map(function (o) { return o.u; });
-    if (!l.length) return '<p class="ll-track__empty">Ninguna modalidad coincide con «' + esc(S.qc) + '».</p>';
-    return l.map(function (u) {
-        var it = cupoItem(u), sel = S.filtro === u.c.k;
-        return '<button type="button" class="ll-cupo' + (sel ? ' is-sel' : '') + '" data-filtro="' + esc(u.c.k) + '" aria-pressed="' + sel + '">' +
-          '<span class="ll-cupo__top"><span class="ll-cupo__t"><b>' + esc(u.c.dep) + '</b><span>' + esc(u.c.mod) + ' · ' + GL[u.c.g] + '</span></span>' +
-          (it.full ? '<span class="naowee-badge naowee-badge--positive naowee-badge--quiet">Completo</span>' : '') + '</span>' + it.bar +
-          '<span class="ll-cupo__n"><b>' + u.u + '</b> de ' + u.c.n + ' · quedan ' + u.q + '</span></button>';
-      }).join('');
+  /* Cierre del resumen: cuántas modalidades faltan por ver y el avance general (DC-010). */
+  function masCard(x, resto) {
+    var dec = x.cu.reduce(function (s, c) { return s + c.n; }, 0), pct = dec ? Math.round(x.ins.length / dec * 100) : 0;
+    return '<button type="button" class="ll-cupo ll-cupo--mas" data-act="ver-cupos"><span class="ll-cupo__t"><b>' + (resto > 0 ? '+' + fmt(resto) + ' modalidades más' : 'Todas las modalidades') + '</b>' +
+      '<span>Inscripción general: ' + pct + '%</span></span><span class="ll-meter"><span style="width:' + pct + '%"></span></span>' +
+      '<span class="ll-cupo__n"><b>' + fmt(x.ins.length) + '</b> de ' + fmt(dec) + ' cupos usados</span></button>';
+  }
+  function cupoCard(u) {
+    var it = cupoItem(u), sel = S.filtro === u.c.k;
+    return '<button type="button" class="ll-cupo' + (sel ? ' is-sel' : '') + '" data-filtro="' + esc(u.c.k) + '" aria-pressed="' + sel + '">' +
+      '<span class="ll-cupo__top"><span class="ll-cupo__t"><b>' + esc(u.c.dep) + '</b><span>' + esc(u.c.mod) + ' · ' + GL[u.c.g] + '</span></span>' +
+      (it.full ? '<span class="naowee-badge naowee-badge--positive naowee-badge--quiet">Completo</span>' : '') + '</span>' + it.bar +
+      '<span class="ll-cupo__n"><b>' + u.u + '</b> de ' + u.c.n + ' · quedan ' + u.q + '</span></button>';
+  }
+
+  /* Vista propia de cupos del delegado: todas las modalidades, con búsqueda y estado. */
+  var EST = [['', 'Todas'], ['libre', 'Con cupo'], ['comp', 'Completas']];
+  function vistaCupos() {
+    var x = ctx(), comp = x.us.filter(function (u) { return u.q <= 0; }).length, libres = x.us.reduce(function (s, u) { return s + u.q; }, 0);
+    var dec = x.cu.reduce(function (s, c) { return s + c.n; }, 0);
+    return cabecera({ back: '<button type="button" class="ll-back" data-act="cupos-volver">' + I.prev + 'Lista larga</button>', title: 'Cupos por modalidad',
+      p: 'Lo que declaraste en la inscripción numérica y cuántos cupos te quedan en cada modalidad.',
+      dl: ind('Modalidades con cupo libre', x.cu.length - comp, 'de ' + x.cu.length, barra([[x.cu.length - comp, '#e8a10c']], x.cu.length) + leyenda([[comp + ' completas', '#1f8923']])) +
+        ind('Cupos libres', fmt(libres), 'de ' + fmt(dec) + ' declarados', barra([[dec - libres, '#1f8923']], dec) + leyenda([[fmt(dec - libres) + ' usados', '#1f8923']])) }) +
+      '<section class="ll-card ll-card--cupos" aria-labelledby="ll-tcupos">' + cuposTabla(x) + '</section>';
+  }
+  function cuposTabla(x) {
+    var q = norm(S.qc), l = x.us.filter(function (u) {
+      if (S.est === 'libre' && u.q <= 0 || S.est === 'comp' && u.q > 0) return false;
+      return !q || norm(modLbl(u.c)).indexOf(q) >= 0;
+    }), prev = '';
+    return '<div class="ll-bar"><h2 id="ll-tcupos">Modalidades <span class="ll-count">' + l.length + '</span></h2><div class="ll-acts">' +
+      '<div class="ll-seg" role="group" aria-label="Estado del cupo">' + EST.map(function (o) {
+        return '<button type="button" data-est="' + o[0] + '" aria-pressed="' + ((S.est || '') === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>' +
+      search('qc', 'Buscar deporte o modalidad', S.qc) + '</div></div>' +
+      '<div class="ll-scroll"><table class="ll-table"><thead><tr><th scope="col">Deporte</th><th scope="col">Modalidad</th><th scope="col">Género</th>' +
+      '<th scope="col" class="num">Inscritos</th><th scope="col" class="num">Declarados</th><th scope="col" class="num">Quedan</th><th scope="col" class="ll-col-av">Avance</th><th scope="col"><span class="ll-sr">Acciones</span></th></tr></thead><tbody>' +
+      (l.length ? l.map(function (u) {
+        var it = cupoItem(u), dep = u.c.dep !== prev ? (prev = u.c.dep) : '';
+        return '<tr' + (dep ? ' class="ll-gr"' : '') + '><th scope="row">' + esc(dep) + '</th><td>' + esc(u.c.mod) + '</td><td>' + GL[u.c.g] + '</td>' +
+          '<td class="num">' + u.u + '</td><td class="num muted">' + u.c.n + '</td><td class="num">' + (it.full ? '<span class="naowee-badge naowee-badge--positive naowee-badge--quiet">Completa</span>' : u.q) + '</td>' +
+          '<td><div class="ll-av">' + it.bar + '<span class="ll-av__n">' + it.pct + '%</span></div></td><td class="ll-go">' +
+          (u.q > 0 ? '<button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small" data-inscribir-k="' + esc(u.c.k) + '">' + I.plus + 'Inscribir</button>' : '') +
+          (u.u ? '<button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small" data-ver-k="' + esc(u.c.k) + '">Ver inscritos</button>' : '') + '</td></tr>';
+      }).join('') : '<tr><td colspan="8" class="ll-empty">Ninguna modalidad coincide con la búsqueda.</td></tr>') + '</tbody></table></div>';
   }
   function listaCupos(x) {
     var tot = x.cu.reduce(function (s, c) { return s + c.n; }, 0);
@@ -271,13 +336,6 @@ window.InscNumLL = (function () {
   var F = null; // borrador del formulario
   function formHtml() {
     var x = ctx(), e = F.err || {};
-    var grupos = {}, orden = [];
-    x.us.forEach(function (u) { if (!grupos[u.c.dep]) { grupos[u.c.dep] = []; orden.push(u.c.dep); } grupos[u.c.dep].push(u); });
-    var opts = '<option value="">Elige la modalidad</option>' + orden.map(function (d) {
-      return '<optgroup label="' + esc(d) + '">' + grupos[d].map(function (u) {
-        return '<option value="' + esc(u.c.k) + '"' + (u.q <= 0 ? ' disabled' : '') + (F.k === u.c.k ? ' selected' : '') + '>' + esc(u.c.mod + ' · ' + GL[u.c.g]) + (u.q <= 0 ? ' (completa)' : ' (quedan ' + u.q + ')') + '</option>';
-      }).join('') + '</optgroup>';
-    }).join('');
     var sel = x.us.filter(function (u) { return u.c.k === F.k; })[0];
     var info = sel ? '<div class="ll-note">' + I.info + '<div><b>Quedan ' + sel.q + ' cupo' + (sel.q === 1 ? '' : 's') + ' en ' + esc(modLbl(sel.c)) + '</b><span>Declaraste ' + sel.c.n + ' en la inscripción numérica; hay ' + sel.u + ' inscrito' + (sel.u === 1 ? '' : 's') + '.</span></div></div>'
       : '<p class="ll-hint">Solo aparecen los deportes y modalidades que declaraste. Las completas no se pueden elegir.</p>';
@@ -293,9 +351,59 @@ window.InscNumLL = (function () {
       '<fieldset class="ll-f ll-radios' + (e.sexo ? ' has-err' : '') + '"><legend>Sexo</legend><div>' +
       ['M', 'H'].map(function (s) { return '<label class="ll-radio' + (F.sexo === s ? ' is-on' : '') + '"><input type="radio" name="sexo" value="' + s + '"' + (F.sexo === s ? ' checked' : '') + '>' + SXN[s] + '</label>'; }).join('') +
       '</div>' + (e.sexo ? '<small>' + esc(e.sexo) + '</small>' : '') + '</fieldset></div></fieldset>' +
-      '<fieldset><legend>Información deportiva</legend>' + fld('k', 'Deporte y modalidad', '<select name="k"' + (e.k ? ' aria-invalid="true" aria-describedby="err-k"' : '') + '>' + opts + '</select>') + info + '</fieldset></form>';
+      '<fieldset><legend>Información deportiva</legend>' + comboHtml(sel, e.k) + info + '</fieldset></form>';
     var foot = '<button type="button" class="naowee-btn naowee-btn--mute" data-act="cerrar">Cancelar</button><button type="submit" form="ll-form" class="naowee-btn naowee-btn--loud">Inscribir</button>';
     return dlg('ll-tform', 'Inscribir deportista', 'Queda inscrito al guardar y usa un cupo de la modalidad.', body, foot);
+  }
+  /* Selector de modalidad en popover con buscador (DC-008): 160 opciones no caben en un select. */
+  function comboHtml(sel, err) {
+    return '<div class="ll-f ll-combo' + (err ? ' has-err' : '') + '"><span id="ll-lk">Deporte y modalidad</span><input type="hidden" name="k" value="' + esc(F.k || '') + '">' +
+      '<button type="button" class="ll-combo__btn" data-act="combo" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ll-lk ll-combo-v"' + (err ? ' aria-invalid="true" aria-describedby="err-k"' : '') + '>' +
+      '<span id="ll-combo-v"' + (sel ? '><b>' + esc(sel.c.dep) + '</b> · ' + esc(sel.c.mod + ' · ' + GL[sel.c.g]) : ' class="is-ph">Elige el deporte y la modalidad') + '</span>' + I.next + '</button>' +
+      '<div class="ll-pop" hidden><div class="ll-pop__q">' + search('qk', 'Buscar deporte o modalidad', '') + '</div>' +
+      '<p class="ll-pop__hint"></p><div class="ll-pop__list" role="listbox" aria-labelledby="ll-lk"></div></div>' +
+      (err ? '<small id="err-k">' + esc(err) + '</small>' : '') + '</div>';
+  }
+  function comboLista(q) {
+    var x = ctx(), sx = F.sexo, n = 0, prev = '';
+    q = norm(q);
+    var l = x.us.filter(function (u) { return (!sx || u.c.g === 'X' || u.c.g === sx) && (!q || norm(modLbl(u.c)).indexOf(q) >= 0); });
+    var html = l.map(function (u) {
+      var full = u.q <= 0, g = u.c.dep !== prev ? '<div class="ll-pop__g" role="presentation">' + esc(prev = u.c.dep) + '</div>' : '';
+      n++;
+      return g + '<button type="button" role="option" class="ll-opt" data-k="' + esc(u.c.k) + '" aria-selected="' + (F.k === u.c.k) + '"' + (full ? ' aria-disabled="true"' : '') + ' tabindex="-1">' +
+        '<span>' + esc(u.c.mod) + ' · ' + GL[u.c.g] + '</span>' + (full ? '<span class="naowee-badge naowee-badge--positive naowee-badge--quiet">Completa</span>' : '<span class="ll-opt__q">quedan ' + u.q + '</span>') + '</button>';
+    }).join('');
+    return { html: html || '<p class="ll-pop__empty">Ninguna modalidad coincide.</p>', n: n,
+      hint: sx ? 'Solo modalidades para ' + SXN[sx].toLowerCase() + ' y mixtas.' : 'Elige el sexo para ver solo las modalidades que le corresponden.' };
+  }
+  function comboPintar() {
+    var p = S.el.querySelector('.ll-pop'); if (!p) return;
+    var r = comboLista(p.querySelector('[data-q="qk"]').value);
+    p.querySelector('.ll-pop__list').innerHTML = r.html; p.querySelector('.ll-pop__hint').textContent = r.hint;
+  }
+  function comboAbrir(on) {
+    var b = S.el.querySelector('.ll-combo__btn'), p = S.el.querySelector('.ll-pop'); if (!b || !p) return;
+    if (on && p.hidden) {
+      leerForm(); comboPintar(); p.hidden = false; b.setAttribute('aria-expanded', 'true');
+      var r = b.getBoundingClientRect(), abajo = innerHeight - r.bottom - 16, h = Math.min(360, Math.max(abajo, r.top - 16));
+      p.style.left = r.left + 'px'; p.style.width = r.width + 'px'; p.style.maxHeight = h + 'px';
+      if (abajo >= Math.min(360, r.top - 16)) { p.style.top = r.bottom + 4 + 'px'; p.style.bottom = ''; } else { p.style.bottom = innerHeight - r.top + 4 + 'px'; p.style.top = ''; }
+      p.querySelector('[data-q="qk"]').focus();
+    } else if (!on && !p.hidden) { p.hidden = true; b.setAttribute('aria-expanded', 'false'); }
+  }
+  function comboElegir(k) {
+    leerForm(); F.k = k; if (F.err) delete F.err.k; render();
+    var b = S.el.querySelector('.ll-combo__btn'); if (b) b.focus();
+  }
+  function comboTecla(e) {
+    var p = S.el.querySelector('.ll-pop'); if (!p || p.hidden || !p.contains(e.target)) return;
+    var ops = [].slice.call(p.querySelectorAll('.ll-opt:not([aria-disabled])')), i = ops.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault(); if (!ops.length) return;
+      i = e.key === 'ArrowDown' ? Math.min(ops.length - 1, i + 1) : i - 1;
+      if (i < 0) p.querySelector('[data-q="qk"]').focus(); else ops[i].focus();
+    } else if (e.key === 'Enter' && e.target.matches('[data-q="qk"]')) { e.preventDefault(); if (ops[0]) comboElegir(ops[0].getAttribute('data-k')); }
   }
   function leerForm() {
     var f = S.el.querySelector('#ll-form'); if (!f) return;
@@ -468,25 +576,31 @@ window.InscNumLL = (function () {
   /* ─── Eventos ─── */
   function cerrar() { S.dlg = null; S.imp = null; F = null; render(); }
   function onClick(e) {
-    var t = e.target.closest('[data-act],[data-filtro],[data-deleg],[data-page],[data-scroll],[data-quitar]');
+    if (!e.target.closest('.ll-combo')) comboAbrir(false);
+    var t = e.target.closest('[data-act],[data-filtro],[data-deleg],[data-page],[data-quitar],[data-k],[data-est],[data-inscribir-k],[data-ver-k]');
     if (!t || !S.el.contains(t)) {
       if (e.target.tagName === 'DIALOG') cerrar(); // clic en el fondo
       return;
     }
-    if (t.hasAttribute('data-scroll')) { var tr = S.el.querySelector('.ll-track'); if (tr) tr.scrollBy({ left: +t.getAttribute('data-scroll') * Math.max(240, tr.clientWidth * 0.8), behavior: 'smooth' }); return; }
+    if (t.hasAttribute('data-k')) { if (!t.hasAttribute('aria-disabled')) comboElegir(t.getAttribute('data-k')); return; }
+    if (t.hasAttribute('data-est')) { S.est = t.getAttribute('data-est'); repintarCupos(); return; }
+    if (t.hasAttribute('data-inscribir-k')) { F = { tipo: 'TI', k: t.getAttribute('data-inscribir-k') }; S.dlg = 'form'; render(); return; }
+    if (t.hasAttribute('data-ver-k')) { S.filtro = t.getAttribute('data-ver-k'); S.sub = null; S.q = ''; S.page = 1; render(); arriba(); return; }
     if (t.hasAttribute('data-filtro')) {
-      var k = t.getAttribute('data-filtro'), tr2 = S.el.querySelector('.ll-track'), sl = tr2 && tr2.scrollLeft;
+      var k = t.getAttribute('data-filtro');
       S.filtro = k && S.filtro !== k ? k : null; S.page = 1; render();
-      var tr3 = S.el.querySelector('.ll-track'); if (tr3) tr3.scrollLeft = sl || 0;
-      var b = S.el.querySelector('[data-filtro="' + (S.filtro || '').replace(/"/g, '\\"') + '"]'); if (b && t.closest('.ll-track, .ll-mods')) b.focus({ preventScroll: true });
+      var b = S.el.querySelector('[data-filtro="' + (S.filtro || '').replace(/"/g, '\\"') + '"]'); if (b && t.closest('.ll-cupos, .ll-mods')) b.focus({ preventScroll: true });
       return;
     }
-    if (t.hasAttribute('data-deleg')) { S.deleg = +t.getAttribute('data-deleg'); S.filtro = null; S.q = ''; S.page = 1; render(); window.scrollTo(0, 0); var pg = document.getElementById('page'); if (pg) pg.scrollTop = 0; return; }
+    if (t.hasAttribute('data-deleg')) { S.deleg = +t.getAttribute('data-deleg'); S.filtro = null; S.q = ''; S.page = 1; render(); arriba(); return; }
     if (t.hasAttribute('data-page')) { S.page += +t.getAttribute('data-page'); repintarTabla(); return; }
     if (t.hasAttribute('data-quitar')) { S.dlg = { quitar: t.getAttribute('data-quitar') }; render(); return; }
     switch (t.getAttribute('data-act')) {
       case 'volver': S.deleg = null; S.filtro = null; S.q = ''; render(); break;
       case 'cerrar': cerrar(); break;
+      case 'combo': comboAbrir(S.el.querySelector('.ll-pop').hidden); break;
+      case 'ver-cupos': S.sub = 'cupos'; S.qc = ''; S.est = ''; render(); arriba(); break;
+      case 'cupos-volver': S.sub = null; render(); arriba(); break;
       case 'inscribir': F = { tipo: 'TI', k: S.filtro || '' }; S.dlg = 'form'; render(); break;
       case 'importar': S.imp = { step: 1 }; S.dlg = 'imp'; render(); break;
       case 'imp-paso': S.imp = { step: +t.getAttribute('data-n') }; render(); break;
@@ -513,7 +627,8 @@ window.InscNumLL = (function () {
     if (lab) { lab.classList.remove('has-err'); var sm = lab.querySelector('small'); if (sm) sm.remove(); e.target.removeAttribute('aria-invalid'); if (F && F.err) delete F.err[e.target.name]; }
     var q = e.target.getAttribute && e.target.getAttribute('data-q');
     if (q === 'q') { S.q = e.target.value; S.page = 1; repintarTabla(); }
-    else if (q === 'qc') { S.qc = e.target.value; var tr = S.el.querySelector('.ll-track'); if (tr) { tr.innerHTML = trackHtml(ctx()); tr.scrollLeft = 0; } }
+    else if (q === 'qc') { S.qc = e.target.value; repintarCupos(); }
+    else if (q === 'qk') comboPintar();
     else if (q === 'qd') {
       S.qd = e.target.value; var pos = e.target.selectionStart; render();
       var i = S.el.querySelector('[data-q="qd"]'); if (i) { i.focus(); try { i.setSelectionRange(pos, pos); } catch (_) { } }
@@ -532,8 +647,20 @@ window.InscNumLL = (function () {
     }
   }
   function onSubmit(e) { if (e.target.id === 'll-form') { e.preventDefault(); inscribirForm(); } }
-  /* Esc del <dialog> nativo: se cierra por el estado para no dejar el modal "abierto" en S. */
-  document.addEventListener('cancel', function (e) { if (S.el && S.el.contains(e.target)) { e.preventDefault(); cerrar(); } }, true);
+  function arriba() { window.scrollTo(0, 0); var pg = document.getElementById('page'); if (pg) pg.scrollTop = 0; }
+  function repintarCupos() {
+    var c = S.el.querySelector('.ll-card--cupos'); if (!c) return;
+    var a = document.activeElement, foco = a && (a.getAttribute('data-q') ? '[data-q="qc"]' : a.hasAttribute('data-est') ? '[data-est="' + S.est + '"]' : ''), pos = a && a.selectionStart;
+    c.innerHTML = cuposTabla(ctx());
+    var i = foco && c.querySelector(foco); if (i) { i.focus(); try { if (pos != null) i.setSelectionRange(pos, pos); } catch (_) { } }
+  }
+  /* Esc del <dialog> nativo: primero cierra el popover; si no hay, cierra por el estado. */
+  document.addEventListener('cancel', function (e) {
+    if (!S.el || !S.el.contains(e.target)) return;
+    e.preventDefault();
+    var p = S.el.querySelector('.ll-pop');
+    if (p && !p.hidden) { comboAbrir(false); S.el.querySelector('.ll-combo__btn').focus(); } else cerrar();
+  }, true);
 
   function toast(msg) {
     var t = S.el.querySelector('.ll-toast'); if (!t) return;

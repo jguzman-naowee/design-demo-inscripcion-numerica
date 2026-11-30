@@ -41,15 +41,22 @@ body{margin:0;background:#f5f6fa;color:var(--fg);font-family:var(--font);line-he
 .ph :focus-visible{outline:2px solid var(--n-700);outline-offset:2px;border-radius:6px}
 .ph-back{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-8px 0 -4px -10px;padding:0 10px;color:var(--n-700);font-weight:600;font-size:15px;text-decoration:none}
 .ph-back:hover{text-decoration:underline}
-.ph-card{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;padding:8px 0 0}
-.ph-card .ph-row{justify-content:center}.ph-card .ph-sub{margin-inline:auto}
+.ph-card{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid #e7e9f3;border-radius:12px;box-shadow:0 0 2px rgba(145,158,171,.2),0 12px 24px -4px rgba(145,158,171,.12);padding:28px 32px}
+/* Header estándar: mismo formato que la Lista larga (DC-017). Datos del evento como indicadores con divisores. */
+.ph-k{margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px 0}
+.ph-k>div{padding:4px 24px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ph-k>div:first-child{padding-left:0}
+.ph-k>div+div{border-left:1px solid #e7e9f3}
+.ph-k dt{font-size:13px;font-weight:600;color:var(--g-700)}
+.ph-k dd{margin:0;font-size:16px;font-weight:700;color:var(--g-900);overflow-wrap:anywhere}
+.ph-k dd small{display:block;font-size:12px;font-weight:500;color:var(--g-700)}
 .ph-ctx{margin:0;font-size:13px;font-weight:600;line-height:1.4;color:var(--g-700)}
 .ph-lead{margin:16px 0 0;color:var(--g-700);font-size:15px;max-width:720px}
 .ph-row{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;min-width:0}
-.ph h1{flex:1 1 360px;min-width:0;margin:0;font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+.ph h1{flex:1 1 360px;min-width:0;margin:0;font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.02em}
 .ph-act{display:flex;gap:10px;flex-wrap:wrap}
 .ph-act .btn{min-height:44px}
-.ph-sub{margin:0;color:var(--g-700);font-size:16px;max-width:720px}
+.ph-sub{margin:0;color:var(--g-700);font-size:15px;line-height:1.5}
 /* Las pestañas y el texto de cada vista van sueltos, debajo de la card del título. */
 .ph-air{margin:0}
 /* Título suelto a la izquierda y los chips de filtro a la derecha, sobre la card de la tabla. */
@@ -112,7 +119,6 @@ body{margin:0;background:#f5f6fa;color:var(--fg);font-family:var(--font);line-he
 /* A5: cards con 16px de padding y separaciones internas acordes; A1/A4 conservan el suyo. */
 #a5-app .card{padding:16px}
 #a5-app .card-h{margin-bottom:12px}
-#a5-app .ficha{margin:0;gap:8px}
 #a5-app .ini-row,#a5-app .ini-col{gap:16px}
 #a5-app .wiz .win+.win{margin-top:12px!important}
 /* A4: «Editar límite» en una línea; la tabla scrollea dentro de su card solo si no cabe. */
@@ -173,11 +179,6 @@ body{margin:0;background:#f5f6fa;color:var(--fg);font-family:var(--font);line-he
 .comp .r span.l{font-weight:600;font-size:14px}.comp .r label{font-size:12px;color:var(--g-700);display:block;margin-bottom:3px}
 .comp .tot{font-size:14px;color:var(--g-700);padding-top:8px;border-top:1px solid var(--g-200)}.comp .tot b{color:var(--g-900)}
 tr.sel-r td{background:#fff7ed}tr[data-m]{cursor:pointer}
-.ficha{margin:0 0 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.ficha .fi{background:var(--g-050);border:1px solid var(--g-200);border-radius:12px;padding:12px 16px;min-width:0}
-.ficha .fi-w{grid-column:1/-1}
-.ficha dt{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--g-700)}
-.ficha dd{margin:4px 0 0;font:600 15px/1.3 var(--font-mono);color:var(--g-900)}
 .wiz{width:100%}
 .wiz .sec{font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--g-700);margin:22px 0 10px;padding-top:18px;border-top:1px solid var(--g-200)}
 .win{border:1px solid var(--g-200);border-radius:14px;padding:16px;background:#fff}
@@ -234,7 +235,7 @@ tr.sel-r td{background:#fff7ed}tr[data-m]{cursor:pointer}
 .modal{max-width:100%}.modal-bg{max-width:100vw}
 @media (max-width:640px){
  .page{padding:16px 16px 32px;gap:20px}
- .ph-card{padding:20px}.ini-dl,.sum,.sum.s4{grid-template-columns:1fr}
+ .ph-card{padding:20px}.ph-k>div{padding:4px 0}.ph-k>div+div{border-left:0;border-top:1px solid #e7e9f3;padding-top:12px}.ini-dl,.sum,.sum.s4{grid-template-columns:1fr}
  .card{padding:20px 16px}.modal{padding:20px 16px}
  .g2,.g3,.info{grid-template-columns:1fr}.info>div+div{border-left:0;border-top:1px solid var(--g-300);padding-top:14px;margin-top:14px}
  .steps{flex-wrap:wrap;gap:10px 16px}.steps div{flex:0 1 auto}.steps div:not(:last-child):after{display:none}
@@ -266,13 +267,14 @@ var SEARCH='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20
 /* Header único de las 6 pantallas. o: {title, sub, actions, tab:'a1'|'a4'|'a5' (pestañas), back (enlace a Cupos)}. */
 var CTX='XXIII Juegos Deportivos Nacionales · Inscripción numérica',TABS=[['a5','Ventana de la fase'],['a1','Cupos'],['a4','Límites conjuntos']];
 /* Con pestañas, el título y la bajada no cambian entre vistas; lo propio de cada una va como texto bajo las pestañas. */
+var EVT='<dl class="ph-k" aria-label="Datos del evento (solo lectura)"><div><dt>Evento</dt><dd>XXIII Juegos Deportivos Nacionales</dd></div><div><dt>Fechas del evento</dt><dd>01-11-2027 al 20-11-2027<small>Fechas de ejemplo</small></dd></div><div><dt>Categoría</dt><dd>Única</dd></div><div><dt>Fases del evento</dt><dd>1</dd></div></dl>';
 var HTIT='Parametrización de la fase de inscripción numérica',HSUB='Cupos, límites conjuntos y ventana de registro de las delegaciones; se define al crear el evento.';
 function header(o){
  var fijo=!!o.tab;
  var tabs=o.tab?'<div class="tabs" role="tablist" aria-label="Secciones de la fase">'+TABS.map(function(t){var on=t[0]===o.tab;return '<button type="button" role="tab" data-go="'+t[0]+'" aria-selected="'+on+'" tabindex="'+(on?0:-1)+'"'+(on?' class="on"':'')+'>'+t[1]+'</button>'}).join('')+'</div>':'';
  return '<header class="ph">'+(o.back?'<a class="ph-back" href="#a1" data-go="a1"><span aria-hidden="true">‹</span> Volver a Cupos</a>':'')+
  '<div class="ph-card"><p class="ph-ctx">'+CTX+'</p><div class="ph-row"><h1>'+(fijo?HTIT:o.title)+'</h1>'+(!fijo&&o.actions?'<div class="ph-act">'+o.actions+'</div>':'')+'</div>'+
- '<p class="ph-sub">'+(fijo?HSUB:(o.sub||''))+'</p></div></header>'+tabs+
+ '<p class="ph-sub">'+(fijo?HSUB:(o.sub||''))+'</p>'+(fijo?EVT:'')+'</div></header>'+tabs+
  (fijo&&(o.sub||o.actions)?'<div class="ph-leadrow">'+(o.sub?'<p class="ph-lead ph-air">'+o.sub+'</p>':'<span></span>')+(o.actions?'<div class="ph-act">'+o.actions+'</div>':'')+'</div>':'')}
 function a1Head(){return header({title:'Cupos por deporte, modalidad y género',sub:'Máximo de atletas y de suplentes que cada delegación puede registrar, de acuerdo con las reglas oficiales de cada deporte.',actions:'<button type="button" class="btn pri" data-go="a2">Importar desde Excel</button>',tab:'a1'})}
 
@@ -714,8 +716,7 @@ var a4Select=function(){};
 /* ---------- A5 ---------- */
 function fld(l,v,t,id,extra){return '<div class="fl"><label'+(id?' for="'+id+'"':'')+'>'+l+'</label><input class="in" '+(id?'id="'+id+'" ':'')+'type="'+(t||'text')+'" value="'+v+'" '+(extra||'')+'></div>'}
 function wiz(){
- var h='<div class="page">'+header({title:'Ventana de la fase de inscripción numérica',tab:'a5'})+'<section class="card">'+
-'<dl class="ficha" aria-label="Datos del evento (solo lectura)"><div class="fi fi-w"><dt>Nombre del evento</dt><dd>XXIII Juegos Deportivos Nacionales</dd></div><div class="fi"><dt>Fecha de inicio (ejemplo)</dt><dd>01-11-2027</dd></div><div class="fi"><dt>Fecha final (ejemplo)</dt><dd>20-11-2027</dd></div><div class="fi"><dt>Categoría</dt><dd>Única</dd></div><div class="fi"><dt>Fases del evento</dt><dd>1</dd></div></dl></section>';
+ var h='<div class="page">'+header({title:'Ventana de la fase de inscripción numérica',tab:'a5'});
   h+='<div class="ini-row"><section class="card wiz" style="flex:999 1 560px"><div class="card-h"><h2 class="ini-k">Ventana de registro</h2></div>'+
 '<div class="win new"><h4>Inscripción numérica <span class="badge inf">Nuevo</span> <span class="badge">Fechas de ejemplo</span></h4><div class="g2">'+fld('Apertura (fecha)',VDEF.ao,'date','w-ao')+fld('Apertura (hora)',VDEF.ho,'time','w-ho')+fld('Cierre (fecha)',VDEF.ac,'date','w-ac')+fld('Cierre (hora)',VDEF.hc,'time','w-hc')+'</div><div class="fl" style="margin:0"><small class="e" id="w-err" hidden>El cierre debe ser posterior a la apertura.</small></div><p class="mini" style="margin:10px 0 0">La apertura del 01-03-2027 es presunta, sin confirmación oficial; el cierre del 30-03-2027 es el oficial.</p></div>'+
 '<div class="win" id="w-sob"><h4>Sobreestimación del cupo <span class="badge" id="w-sob-st"></span></h4><div class="g2">'+fld('Sobreestimación (%)',SOBR.pct(),'text','w-sp','inputmode="numeric" maxlength="3" aria-describedby="w-se w-sn"')+'<div class="fl"><label>Así queda</label><p class="mini" id="w-sx" style="margin:10px 0 0"></p></div></div><small class="e" id="w-se" hidden>Ingresa un número entero entre 0 y 100.</small>'+

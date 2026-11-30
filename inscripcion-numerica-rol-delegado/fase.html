@@ -421,12 +421,13 @@ body.en-shell .sim-d{display:none}
 .np-rail .cur .np-t b,.np-rail .is-view .np-t b{font-weight:700;color:#282834}
 .np-rail .cur .np-t span,.np-rail .soon .np-t span{font-weight:600;color:#b23305}
 .np-dc{gap:24px;padding:28px 32px}
-.np-h{display:flex;flex-wrap:wrap;align-items:flex-start;gap:16px 24px}
-.np-h>div{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.np-h{display:flex;flex-direction:column;gap:8px;min-width:0}
+/* Acciones en la fila del título: el texto queda en una sola línea (DC-013). */
+.np-acts{margin-left:auto;display:flex;flex-wrap:wrap;gap:10px}
+.np-acts .ini-cta{width:auto;flex:none;min-height:44px}
 .np-tt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .np-tt h1{margin:0;font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.02em}
-.np-h p{margin:0;font-size:15px;line-height:1.5;color:#646587;max-width:680px}
-.np-h .ini-cta.sec{width:auto;flex:none}
+.np-h p{margin:0;font-size:15px;line-height:1.5;color:#646587}
 .np-st{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:99px;font-size:13px;font-weight:700}
 .np-st::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
 .np-st.wa{background:#ffedc7;color:#942700}.np-st.ok{background:#defade;color:#17641a}.np-st.gr{background:#f4f5f9;color:#282834}.np-st.inf{background:#cef4ff;color:#002b5b}
@@ -917,24 +918,28 @@ function capsPanel(x,an){
  return '<aside class="sidep" id="caps-'+x.id+'" aria-label="Topes y validaciones"><div class="sp-h"><h4>Topes y validaciones'+(an.topes.length?'<span class="cn"> · '+plural(an.topes.length,'regla','reglas')+'</span>':'')+'</h4><button type="button" class="sp-x" data-act="caps" aria-label="Cerrar el panel">×</button></div>'+
   (chips?'<div class="sp-chips">'+chips+'</div>':'')+'<div class="sp-b">'+(x.id==='n2'?'<div class="sp-act">'+(x.dis?'<span title="La inscripción aún no abre"><button class="btn sec sm" type="button" disabled>'+I.dl+'Descargar avance</button></span>':'<button class="btn sec sm" type="button" data-act="avance" title="Descarga un borrador con lo declarado hasta ahora">'+I.dl+'Descargar avance</button>')+'</div>':'')+errs+(rows?'<h5>Topes de la delegación</h5><div class="cps">'+rows+'</div>':'')+(jrows?'<h5>Límite conjunto · Hombres + Mujeres</h5><div class="cps">'+jrows+'</div>':'')+'</div></aside>';
 }
+/* Acciones de la declaración: van en la barra inferior si hay cambios; si no, en la cabecera (DC-012). */
+function accs(x,an){
+ var t=an.t,o={right:'',hd:'',side:''};
+ if(x.ro){o.right='<button class="btn pri sm" type="button" data-act="cert">'+I.dl+'Descargar certificado (PDF)'+'</button>';return o}
+ var lk=isLocked(x),vacio=!(t.ah+t.sh+t.am+t.sm+t.mx);
+ /* Guardar solo aparece con cambios; confirmar exige algo declarado y cambios desde la última confirmación. */
+ var noConf=(vacio?'Declare al menos una cantidad para confirmar':((x.confirmed&&!x.dirty)?'No hay cambios por confirmar':''));
+ var nbe=x.tried?an.all.length:0,ncp=an.topes.length;
+ var pct=SPN.length?Math.round(an.nd/SPN.length*100):0;
+ o.side=(x.caps||x.tried)&&(ncp||nbe)?'<button type="button" class="sp-btn sp-fab'+(x.capsOpen?' on':'')+'" data-act="caps" aria-expanded="'+!!x.capsOpen+'" aria-controls="caps-'+x.id+'" title="'+pct+'% de avance · Revisión: topes y validaciones ('+(nbe||ncp)+')" aria-label="'+pct+'% de avance. Revisa tu progreso: topes y validaciones ('+(nbe||ncp)+')"><span class="sp-l">Revisión</span><svg class="sp-ring" viewBox="0 0 66 66" aria-hidden="true"><circle class="t" cx="33" cy="33" r="30"/><circle class="p" cx="33" cy="33" r="30" stroke-dasharray="188.5" stroke-dashoffset="'+(188.5*(1-pct/100)).toFixed(1)+'"/></svg><span class="sp-t"><b>'+pct+'%</b> Revisa tu progreso</span>'+I.shield+'<span class="sp-n'+(nbe?' err':'')+'">'+(nbe||ncp)+'</span></button>':'';
+ if(x.dis)return o;
+ var b=function(cls){return lk?'<button class="'+cls+'" type="button" data-act="modify">Modificar declaración</button>':(noConf?'<span title="'+noConf+'"><button class="'+cls+'" type="button" disabled>Confirmar</button></span>':'<button class="'+cls+'" type="button" data-act="confirm">Confirmar</button>')};
+ if(x.dirty)o.right=(lk?'':'<button class="btn sec sm" type="button" data-act="save">Guardar borrador</button>')+b('btn pri sm');
+ else o.hd=b('ini-cta');
+ return o;
+}
 function bar(x,an){
- var t=an.t;
+ var t=an.t,a=accs(x,an);
+ if(!x.ro&&!x.dirty)return a.side;
  var tiles=FL.filter(function(f){return f[0]!=='mx'||t.mx>0}).map(function(f){return [f[1],t[f[0]]]}).map(function(a){return '<div class="tot" role="group" aria-label="'+a[0]+': '+a[1]+'"><b>'+a[1]+'</b><small>'+a[0]+'</small></div>'}).join('');
- var right;
- if(x.ro)right='<button class="btn pri sm" type="button" data-act="cert">'+I.dl+'Descargar certificado (PDF)'+'</button>';
- else{
-  var lk=isLocked(x),vacio=!(t.ah+t.sh+t.am+t.sm+t.mx);
-  /* Guardar solo aparece con cambios; confirmar exige algo declarado y cambios desde la última confirmación. */
-  var noConf=(vacio?'Declare al menos una cantidad para confirmar':((x.confirmed&&!x.dirty)?'No hay cambios por confirmar':''));
-  var nbe=x.tried?an.all.length:0,ncp=an.topes.length;
-  var pct=SPN.length?Math.round(an.nd/SPN.length*100):0;
-  var side=(x.caps||x.tried)&&(ncp||nbe)?'<button type="button" class="sp-btn sp-fab'+(x.capsOpen?' on':'')+'" data-act="caps" aria-expanded="'+!!x.capsOpen+'" aria-controls="caps-'+x.id+'" title="'+pct+'% de avance · Revisión: topes y validaciones ('+(nbe||ncp)+')" aria-label="'+pct+'% de avance. Revisa tu progreso: topes y validaciones ('+(nbe||ncp)+')"><span class="sp-l">Revisión</span><svg class="sp-ring" viewBox="0 0 66 66" aria-hidden="true"><circle class="t" cx="33" cy="33" r="30"/><circle class="p" cx="33" cy="33" r="30" stroke-dasharray="188.5" stroke-dashoffset="'+(188.5*(1-pct/100)).toFixed(1)+'"/></svg><span class="sp-t"><b>'+pct+'%</b> Revisa tu progreso</span>'+I.shield+'<span class="sp-n'+(nbe?' err':'')+'">'+(nbe||ncp)+'</span></button>':'';
-  var dav=x.id==='n2'?(x.dis?'<span title="La inscripción aún no abre"><button class="btn sec sm" type="button" disabled>'+I.dl+'Descargar avance</button></span>':'<button class="btn sec sm" type="button" data-act="avance" title="Descarga un borrador con lo declarado hasta ahora">'+I.dl+'Descargar avance</button>'):'';
-  right=(x.dis?'':lk?'<button class="btn pri sm" type="button" data-act="modify">Modificar declaración</button>':(x.dirty?'<button class="btn sec sm" type="button" data-act="save">Guardar borrador</button>':'')+
-   (noConf?'<span title="'+noConf+'"><button class="btn pri sm" type="button" disabled>Confirmar</button></span>':'<button class="btn pri sm" type="button" data-act="confirm">Confirmar</button>'));
- }
  var role=x.ro?'':'<span class="rolchip">'+(x.role==='aux'?'Auxiliar':'Gestor')+'</span>';
- return '<div class="tbar"><div class="tb-l">'+role+'<span class="own" title="'+esc(DELE)+'">'+esc(DELE)+'</span></div><div class="tb-c">'+tiles+'</div><div class="tb-r">'+right+'</div></div>'+side;
+ return '<div class="tbar"><div class="tb-l">'+role+'<span class="own" title="'+esc(DELE)+'">'+esc(DELE)+'</span></div><div class="tb-c">'+tiles+'</div><div class="tb-r">'+a.right+'</div></div>'+a.side;
 }
 function filterBar(x,an,extra){
  var ch=[['todos','Todos',x.sports.length],['pend','Pendientes',an.pend]];
@@ -981,8 +986,8 @@ function hdCard(x,an){
  var lg=function(col,txt){return '<span><i style="background:'+col+'"></i>'+txt+'</span>'};
  return (EN_SHELL?(avanceN2(),''):railCard(avanceN2()||(window.INSCNUM_CONFIG||{}).avanceSimulado||0))+
   '<section class="ini-card np-dc" aria-labelledby="n2-h1">'+
-  '<div class="np-h"><div><div class="np-tt"><h1 id="n2-h1">Declaración numérica</h1><span class="np-st '+st[0]+'">'+st[1]+'</span></div>'+
-  '<p>'+(x.ro?'Resumen de lo que la delegación declaró al cierre de la ventana.':'Indique cuántos atletas y suplentes, hombres y mujeres, llevará la delegación en cada modalidad. Lo que declare es el máximo de su lista larga.')+'</p></div>'+act+'</div>'+
+  '<div class="np-h"><div class="np-tt"><h1 id="n2-h1">Declaración numérica</h1><span class="np-st '+st[0]+'">'+st[1]+'</span><span class="np-acts">'+act+accs(x,an).hd+'</span></div>'+
+  '<p>'+(x.ro?'Resumen de lo que la delegación declaró al cierre de la ventana.':'Indique cuántos atletas y suplentes, hombres y mujeres, llevará la delegación en cada modalidad. Lo que declare es el máximo de su lista larga.')+'</p></div>'+
   '<dl class="np-k">'+
    '<div><dt>Avance por deporte</dt><dd><span class="np-v"><b>'+comp+'</b>de '+tot+' completos</span>'+
     '<span class="np-sg" aria-hidden="true"><i style="background:#1f8923;width:'+w(comp,tot)+'%"></i><i style="background:#e8a10c;width:'+w(par,tot)+'%"></i></span>'+
@@ -1323,7 +1328,7 @@ function go(id,cert){show(id);if(id==='n7'&&cert){BN.n7.x.cert=true;draw(BN.n7)}
 function flash1(msg){flash(BN.n2,msg)}
 function flash(b,msg){b.x.toast=msg;draw(b);clearTimeout(b.tt);b.tt=setTimeout(function(){b.x.toast='';draw(b)},2800)}
 /* Marca la barra del deporte como «pegada» solo cuando el scroll ya pasó su posición natural. */
-function stk(){var tb=document.querySelector('.scr.cur .tbar')||document.querySelector('.tbar');if(tb)document.documentElement.style.setProperty('--tbarh',tb.offsetHeight+'px');Array.prototype.forEach.call(document.querySelectorAll('.pruebas.g .gr.gh'),function(h){var p=h.parentElement,top=parseFloat(getComputedStyle(h).top)||0,nat=p.getBoundingClientRect().top+(parseFloat(getComputedStyle(p).paddingTop)||0);var st=nat<top-0.5;h.style.setProperty('--ghh',h.offsetHeight+'px');h.classList.toggle('is-stuck',st);h.classList.toggle('is-pin',st&&Math.abs(h.getBoundingClientRect().top-top)<1)})}
+function stk(){var cur=document.querySelector('.scr.cur'),tb=cur?cur.querySelector('.tbar'):document.querySelector('.tbar');document.documentElement.style.setProperty('--tbarh',(tb?tb.offsetHeight:0)+'px');Array.prototype.forEach.call(document.querySelectorAll('.pruebas.g .gr.gh'),function(h){var p=h.parentElement,top=parseFloat(getComputedStyle(h).top)||0,nat=p.getBoundingClientRect().top+(parseFloat(getComputedStyle(p).paddingTop)||0);var st=nat<top-0.5;h.style.setProperty('--ghh',h.offsetHeight+'px');h.classList.toggle('is-stuck',st);h.classList.toggle('is-pin',st&&Math.abs(h.getBoundingClientRect().top-top)<1)})}
 window.addEventListener('scroll',stk,{passive:true});window.addEventListener('resize',stk);
 function draw(b){
  var st=b.stage,ae=document.activeElement,fk=null,pos=0;
@@ -1413,7 +1418,7 @@ mountTour({
   steps:[
    {board:'n2',sel:'#n2 .ini-flt',body:'La grilla lista <b>únicamente</b> los deportes, modalidades y géneros que la delegación declaró en la intención de participación ('+(window.INSCNUM_FILAS||'')+' filas de captura; donde hay cupo mixto, Mixto se captura como hombres + mujeres). Ningún otro aparece para capturar.'},
    {board:'n2',sel:'#n2 .sport-r',body:'Cada deporte se abre en una fila por <b>declaración</b> (modalidad + género) y dice cuántas lleva declaradas («N de M») y en qué estado está: Sin declarar, Parcial o Completo.'},
-   {board:'n2',sel:'#n2 .tbar .own',body:'<b>La delegación solo ve y edita lo suyo.</b> La barra fija nombra a la delegación y nunca muestra datos de otras delegaciones.'}
+   {board:'n2',sel:'#n2 .np-dc',body:'<b>La delegación solo ve y edita lo suyo.</b> La declaración nunca muestra datos de otras delegaciones. La barra inferior, con el nombre de la delegación, aparece al hacer cambios.'}
   ]},
  'HU-IN-06':{rol:'Gestor de una delegación',title:'Registro de cantidad de atletas y suplentes',
   purpose:'Como Gestor de una Delegación, quiero ingresar la cantidad de atletas y de suplentes por deporte, modalidad y género, para declarar formalmente cuántas personas llevará mi delegación.',

@@ -211,6 +211,17 @@
 
   var current = { code: null, view: 'numerica' };
 
+  /* El scroll vive dentro del iframe: la tarjeta de etapas sube con él (DC-006). */
+  function sigueScroll(fr, slot) {
+    var w; try { w = fr.contentWindow; w.document; } catch (_) { return; }
+    w.addEventListener('scroll', function () {
+      var h = slot.firstElementChild ? slot.firstElementChild.offsetHeight : 0;
+      var de = w.document.documentElement, ya = -parseFloat(slot.style.marginTop) || 0;
+      var sobra = de.scrollHeight - (de.clientHeight - ya) > h;
+      slot.style.marginTop = (sobra ? -Math.min(w.scrollY, h) : 0) + 'px';
+    }, { passive: true });
+  }
+
   function render(view) {
     var code = current.code, role = ROLES[code];
     current.view = view;
@@ -224,6 +235,7 @@
         stage.innerHTML = '<div class="ph-wrap ph-slot"></div><iframe class="stage-frame" name="maqueta" title="Maqueta de ' + esc(role.label) + '"></iframe>';
         frame = stage.querySelector('iframe');
         frame.src = faseUrl(code);
+        frame.addEventListener('load', function () { sigueScroll(frame, stage.querySelector('.ph-slot')); });
       }
       /* Las etapas van fuera del iframe: una sola tarjeta, del mismo tamaño en todos los roles y fases. */
       stage.querySelector('.ph-slot').innerHTML = '<div class="ph-m ph-m--top">' + railHtml('numerica') + '</div>';
