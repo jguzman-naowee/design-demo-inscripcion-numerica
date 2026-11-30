@@ -258,19 +258,21 @@ a:hover { text-decoration: none; }
 .ph-rail .cur .ph-t > span, .ph-rail .soon .ph-t > span { font-weight: 600; color: #b23305; }
 .ph-rail .is-view .ph-t b { color: #282834; font-weight: 700; }
 .ph-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.ph-dc { padding: 28px 32px; display: flex; flex-direction: column; gap: 16px; }
+.ph-dc { padding: 28px 32px; display: flex; flex-direction: column; gap: 8px; }
 .ph-tt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .ph-tt h1 { margin: 0; font-size: 32px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; }
-.ph-dc > p { margin: 0; font-size: 15px; line-height: 1.5; color: #646587; max-width: 680px; }
+.ph-dc > p { margin: 0; font-size: 15px; line-height: 1.5; color: #646587; }
 .ph-st { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 99px; font-size: 13px; font-weight: 700; }
 .ph-st::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .ph-st.gr { background: #f4f5f9; color: #282834; } .ph-st.inf { background: #cef4ff; color: #002b5b; }
-.ph-k { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 8px; }
-.ph-k .cz { flex: 0 1 320px; background: #fff6ee; border-radius: 12px; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; }
+.ph-st.ok { background: #defade; color: #17641a; } .ph-st.wa { background: #ffedc7; color: #942700; }
+/* Indicadores del hero oficial (DC-023): sin caja, con divisor vertical entre columnas. */
+.ph-k { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px 0; margin-top: 16px; }
+.ph-k .cz { flex: 0 1 320px; padding: 4px 24px 4px 0; display: flex; flex-direction: column; gap: 8px; }
 .ph-kl { font-size: 13px; font-weight: 600; color: #942700; }
 .ph-d { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
 .ph-d svg { width: 16px; height: 16px; flex: none; stroke: #646587; }
-.ph-n { flex: 1 1 280px; margin: 0; font-size: 13px; line-height: 1.5; color: #646587; }
+.ph-n { flex: 1 1 280px; margin: 0; padding: 4px 0 4px 24px; border-left: 1px solid #e7e9f3; font-size: 13px; line-height: 1.5; color: #646587; }
 @media (max-width: 760px) {
   .ph-et, .ph-dc { padding: 20px; }
   .ph-tt h1 { font-size: 26px; }
@@ -295,8 +297,5 @@ a:hover { text-decoration: none; }
 
 /* Numérica: la tarjeta de etapas va en el shell, sobre el iframe, con los mismos márgenes que las demás vistas. */
 .page--embed .page-inner { display: flex; flex-direction: column; }
-.ph-slot { flex: none; background: #f5f6fa; }
 .ph-m.ph-m--top { padding-bottom: 4px; }
-/* Las etapas leen como la primera card de la pila: 24px hasta el hero, igual que entre cards (DC-014). */
-.ph-slot .ph-m--top { padding-bottom: 8px; }
 .page--embed .stage-frame { flex: 1 1 auto; min-height: 0; height: auto; }

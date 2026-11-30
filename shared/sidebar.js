@@ -58,7 +58,14 @@
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (_) { } }
 
   /* ─── URLs del contenido embebido ─── */
-  function faseUrl(code) { return ROLES[code].dir + '/fase.html?embed=1'; }
+  /* ?p= (pantalla) y ?v= (variante) del rol se reenvían a la maqueta solo en su primera carga; ?preview=1 siempre. */
+  var INI = (function () { var q = new URLSearchParams(location.search); return { p: q.get('p'), v: q.get('v'), pv: q.get('preview') === '1' }; })();
+  function faseUrl(code) { return ROLES[code].dir + '/fase.html?embed=1' + (INI.pv ? '&preview=1' : ''); }
+  function faseInicial(code) {
+    var u = faseUrl(code) + (INI.v ? '&v=' + encodeURIComponent(INI.v) : '') + (INI.p ? '#' + INI.p : '');
+    INI.p = INI.v = null;
+    return u;
+  }
   function urlFor(code, kind, id) {
     if (kind === 'fase') return faseUrl(code) + '#' + id;
     if (kind === 'hu') return faseUrl(code) + '&tour=HU-IN-' + id;
@@ -152,8 +159,8 @@
   var FASE_TXT = {
     'intencion': 'La delegación declaró su intención de participar en los Juegos.',
     'intencion-dm': 'La delegación declaró en qué deportes y modalidades participará.',
-    'lista-larga': 'Se inscribe la lista larga de atletas y suplentes, hasta el máximo declarado en la inscripción numérica.',
-    'nominal': 'Se inscribe con nombre propio a cada atleta y suplente que viaja a los Juegos.'
+    'lista-larga': 'Inscriba atletas y suplentes hasta el máximo declarado.',
+    'nominal': 'Inscriba con nombre propio a quienes viajan a los Juegos.'
   };
   var RAIL_LBL = { 'intencion-dm': 'Deportes y modalidades', 'numerica': 'Inscripción numérica' };
   var P2 = function (n) { return (n < 10 ? '0' : '') + n; };
@@ -173,9 +180,14 @@
   }
   function railHtml(view) {
     var w = numWin(), vi = -1, back = false;
+    var iv = FASES.map(function (f) { return f.id; }).indexOf(view), inum = 2;
     var items = FASES.map(function (f, i) {
       var k = f.done ? 'done' : 'next', sub = f.nota;
-      if (f.id === 'numerica') {
+      if (iv > inum && i <= iv) {
+        // En una fase futura se simula que las previas ya cerraron y esa está en curso (DC-025).
+        k = i === iv ? 'cur' : 'done';
+        sub = i === iv ? 'En curso' : (f.id === 'numerica' ? 'Cerró el ' + dmy(w.cierra) : sub.replace(/^Hasta el/, 'Cerró el'));
+      } else if (f.id === 'numerica') {
         k = w.st === 'cerrada' ? 'done' : (w.st === 'abre' ? 'soon' : 'cur');
         sub = w.st === 'cerrada' ? 'Cerró el ' + dmy(w.cierra) : (w.st === 'abre' ? 'Abre el ' + dmy(w.abre) : 'En curso');
       }
@@ -190,7 +202,8 @@
     }).join('') + '</ol></nav>';
   }
   function faseHero(f) {
-    var est = f.done ? ['gr', 'Cerrada'] : ['inf', 'Próximamente'];
+    // Al visitarla, una fase futura se simula abierta (DC-025): coincide con la tarjeta de etapas.
+    var est = f.done ? ['gr', 'Cerrada'] : ['ok', 'Abierta'];
     return '<div class="ph">' + railHtml(f.id) +
       '<section class="ph-card ph-dc" aria-labelledby="ph-h1"><div class="ph-tt"><h1 id="ph-h1">' + esc(f.label) + '</h1><span class="ph-st ' + est[0] + '">' + est[1] + '</span></div>' +
       '<p>' + esc(FASE_TXT[f.id] || '') + '</p>' +
@@ -211,15 +224,26 @@
 
   var current = { code: null, view: 'numerica' };
 
-  /* El scroll vive dentro del iframe: la tarjeta de etapas sube con él (DC-006). */
-  function sigueScroll(fr, slot) {
-    var w; try { w = fr.contentWindow; w.document; } catch (_) { return; }
-    w.addEventListener('scroll', function () {
-      var h = slot.firstElementChild ? slot.firstElementChild.offsetHeight : 0;
-      var de = w.document.documentElement, ya = -parseFloat(slot.style.marginTop) || 0;
-      var sobra = de.scrollHeight - (de.clientHeight - ya) > h;
-      slot.style.marginTop = (sobra ? -Math.min(w.scrollY, h) : 0) + 'px';
-    }, { passive: true });
+  /* Las etapas van dentro de la columna de contenido de cada pantalla, en el flujo (DC-020, DC-022):
+     cada maqueta pone <inscnum-rail> en su header y el shell lo pinta. Shadow DOM aísla shell.css. */
+  var CSS_SHELL = null;
+  function shellCss() {
+    if (CSS_SHELL !== null) return CSS_SHELL;
+    var l = document.querySelector('link[href*="shell.css"]'), t = '';
+    try { t = [].map.call(l.sheet.cssRules, function (r) { return r.cssText; }).join(''); } catch (_) { return '@import url("' + (l ? l.href : '') + '");'; }
+    return (CSS_SHELL = t);
+  }
+  function pintarRail(el) {
+    var sr = el.shadowRoot || el.attachShadow({ mode: 'open' });
+    sr.innerHTML = '<style>' + shellCss() + ':host{display:block}*,*::before,*::after{box-sizing:border-box}</style><div class="ph-wrap">' + railHtml('numerica') + '</div>';
+  }
+  function railEnFrame(fr) {
+    var w, d; try { w = fr.contentWindow; d = fr.contentDocument; } catch (_) { return; }
+    if (!w || !d || !w.customElements) return;
+    w.__inscnumRail = pintarRail;
+    // La clase se crea en el contexto del iframe: un custom element debe extender su propio HTMLElement.
+    if (!w.customElements.get('inscnum-rail')) w.customElements.define('inscnum-rail', w.Function('return class extends HTMLElement{connectedCallback(){if(window.__inscnumRail)window.__inscnumRail(this)}}')());
+    [].forEach.call(d.querySelectorAll('inscnum-rail'), pintarRail);
   }
 
   function render(view) {
@@ -232,18 +256,21 @@
     if (view === 'numerica') {
       if (!frame || !stage.contains(frame)) {
         page.classList.add('page--embed');
-        stage.innerHTML = '<div class="ph-wrap ph-slot"></div><iframe class="stage-frame" name="maqueta" title="Maqueta de ' + esc(role.label) + '"></iframe>';
+        stage.innerHTML = '<iframe class="stage-frame" name="maqueta" title="Maqueta de ' + esc(role.label) + '"></iframe>';
         frame = stage.querySelector('iframe');
-        frame.src = faseUrl(code);
-        frame.addEventListener('load', function () { sigueScroll(frame, stage.querySelector('.ph-slot')); });
+        frame.src = faseInicial(code);
+        var fr = frame; fr.addEventListener('load', function () { railEnFrame(fr); });
       }
-      /* Las etapas van fuera del iframe: una sola tarjeta, del mismo tamaño en todos los roles y fases. */
-      stage.querySelector('.ph-slot').innerHTML = '<div class="ph-m ph-m--top">' + railHtml('numerica') + '</div>';
+      /* Una sola tarjeta de etapas, del mismo tamaño en todos los roles y fases. */
+      railEnFrame(frame);
     } else if (view === 'lista-larga' && window.InscNumLL) {
       frame = null;
       page.classList.remove('page--embed');
       stage.innerHTML = '<div class="ph-wrap"><div class="ph-m ph-m--top">' + railHtml(view) + '</div><div class="ph-m"><div class="ll-root"></div></div></div>';
       window.InscNumLL.mount(stage.querySelector('.ll-root'), code);
+      /* ?v=ll:<acción> abre la lista larga con esa acción ya hecha (mapa de flujos). */
+      var llv = INI.v && /(?:^|,)ll:([\w-]+)/.exec(INI.v); INI.v = null;
+      var llb = llv && stage.querySelector('[data-act="' + llv[1] + '"]'); if (llb) llb.click();
     } else {
       frame = null;
       page.classList.remove('page--embed');

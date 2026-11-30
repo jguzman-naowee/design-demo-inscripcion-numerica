@@ -145,7 +145,7 @@ window.InscNumLL = (function () {
     var con = rows.filter(function (r) { return r.ins > 0; }).length;
     var q = norm(S.qd), vis = rows.filter(function (r) { return !q || norm(r.nom + ' ' + r.full).indexOf(q) >= 0; });
     return cabecera({ title: 'Lista larga por delegación', pill: estadoBadge(),
-      p: 'Lo que cada delegación ha inscrito frente a lo que declaró en la numérica; la inscripción la hace cada delegado.',
+      p: 'Lo inscrito por cada delegación frente a lo que declaró.',
       dl: ind('Deportistas inscritos', fmt(tIns), 'de ' + fmt(tDec) + ' cupos', barra([[tIns, '#1f8923']], tDec)) +
         ind('Delegaciones con inscritos', con, 'de ' + rows.length, barra([[con, '#1f6fbf']], rows.length)) + indCierre() }) +
       '<section class="ll-card" aria-labelledby="ll-tdel"><div class="ll-bar"><h2 id="ll-tdel">Delegaciones</h2><div class="ll-acts">' +
@@ -202,7 +202,7 @@ window.InscNumLL = (function () {
       ? cabecera({ back: '<button type="button" class="ll-back" data-act="volver">' + I.prev + 'Delegaciones</button>', title: esc(nom),
           acts: '<span class="ll-lock">' + I.lock + 'Solo lectura: inscribe el delegado</span>',
           p: fmt(x.ins.length) + ' de ' + fmt(dec) + ' cupos usados' + (x.ins.length ? ' · última inscripción el ' + totales(S.deleg).ult : ''), dl: dl + indCierre() })
-      : cabecera({ title: 'Lista larga', pill: estadoBadge(), p: 'Inscribe a tus deportistas dentro de los cupos que declaraste en la inscripción numérica; cada uno queda inscrito al guardarlo.', dl: dl + indCierre() });
+      : cabecera({ title: 'Lista larga', pill: estadoBadge(), p: 'Inscriba a sus deportistas dentro de los cupos que declaró.', dl: dl + indCierre() });
     var cupos = S.ro ? '' : resumenCupos(x);
     var tabla = '<section class="ll-card ll-card--tabla" aria-labelledby="ll-tins">' + tablaHtml(x) + '</section>';
     if (!S.ro) return head + cupos + tabla;
@@ -243,7 +243,7 @@ window.InscNumLL = (function () {
     var x = ctx(), comp = x.us.filter(function (u) { return u.q <= 0; }).length, libres = x.us.reduce(function (s, u) { return s + u.q; }, 0);
     var dec = x.cu.reduce(function (s, c) { return s + c.n; }, 0);
     return cabecera({ back: '<button type="button" class="ll-back" data-act="cupos-volver">' + I.prev + 'Lista larga</button>', title: 'Cupos por modalidad',
-      p: 'Lo que declaraste en la inscripción numérica y cuántos cupos te quedan en cada modalidad.',
+      p: 'Cupos declarados y cuántos le quedan en cada modalidad.',
       dl: ind('Modalidades con cupo libre', x.cu.length - comp, 'de ' + x.cu.length, barra([[x.cu.length - comp, '#e8a10c']], x.cu.length) + leyenda([[comp + ' completas', '#1f8923']])) +
         ind('Cupos libres', fmt(libres), 'de ' + fmt(dec) + ' declarados', barra([[dec - libres, '#1f8923']], dec) + leyenda([[fmt(dec - libres) + ' usados', '#1f8923']])) }) +
       '<section class="ll-card ll-card--cupos" aria-labelledby="ll-tcupos">' + cuposTabla(x) + '</section>';

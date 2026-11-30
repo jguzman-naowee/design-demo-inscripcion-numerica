@@ -436,6 +436,8 @@ body.en-shell .sim-d{display:none}
 .np-k>div{padding:4px 24px;display:flex;flex-direction:column;gap:8px}
 .np-k>div:first-child{padding-left:0}
 .np-k>div+div{border-left:1px solid #e7e9f3}
+/* Columna angosta (panel de topes abierto): los indicadores se apilan con divisor horizontal. */
+@container (max-width:960px){.np-k{grid-template-columns:minmax(0,1fr)}.np-k>div{padding:4px 0}.np-k>div+div{border-left:0;border-top:1px solid #e7e9f3;padding-top:14px}}
 .np-k dt{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#646587}
 .np-k .cz dt{color:#942700}
 .np-k dd{margin:0;display:flex;flex-direction:column;gap:8px}
@@ -611,6 +613,7 @@ body.en-shell .sim-d{display:none}
 <div class="scr" id="estados"></div>
 </main>
 
+<script src="../shared/preview.js?v=0.1.0"></script>
 <script src="../shared/config-demo.js?v=0.1.0"></script>
 <script src="../shared/datos-inscnum.js"></script>
 <script src="../shared/limites-conjuntos.js?v=0.1.0"></script>
@@ -984,10 +987,10 @@ function hdCard(x,an){
   :(WIN==='abre'?(dayDiff(c.abre)>0?[dayDiff(c.abre),dayDiff(c.abre)===1?'día para abrir':'días para abrir']:['Por abrir','']).concat(['Abre el '+wDmy(c.abre)+' · '+wHm(c.abre)+' (presunta)','La declaración se habilita cuando abra la ventana de inscripción.'])
   :[Math.max(d,0),d===1?'día restante':'días restantes',wDmy(c.cierra)+' · '+wHm(c.cierra),'Puede modificarla hasta el cierre; vale la última versión guardada.']);
  var lg=function(col,txt){return '<span><i style="background:'+col+'"></i>'+txt+'</span>'};
- return (EN_SHELL?(avanceN2(),''):railCard(avanceN2()||(window.INSCNUM_CONFIG||{}).avanceSimulado||0))+
+ return (EN_SHELL?(avanceN2(),'<inscnum-rail></inscnum-rail>'):railCard(avanceN2()||(window.INSCNUM_CONFIG||{}).avanceSimulado||0))+
   '<section class="ini-card np-dc" aria-labelledby="n2-h1">'+
   '<div class="np-h"><div class="np-tt"><h1 id="n2-h1">Declaración numérica</h1><span class="np-st '+st[0]+'">'+st[1]+'</span><span class="np-acts">'+act+accs(x,an).hd+'</span></div>'+
-  '<p>'+(x.ro?'Resumen de lo que la delegación declaró al cierre de la ventana.':'Indique cuántos atletas y suplentes, hombres y mujeres, llevará la delegación en cada modalidad. Lo que declare es el máximo de su lista larga.')+'</p></div>'+
+  '<p>'+(x.ro?'Resumen de lo que la delegación declaró al cierre de la ventana.':'Indique cuántos atletas y suplentes llevará en cada modalidad.')+'</p></div>'+
   '<dl class="np-k">'+
    '<div><dt>Avance por deporte</dt><dd><span class="np-v"><b>'+comp+'</b>de '+tot+' completos</span>'+
     '<span class="np-sg" aria-hidden="true"><i style="background:#1f8923;width:'+w(comp,tot)+'%"></i><i style="background:#e8a10c;width:'+w(par,tot)+'%"></i></span>'+
@@ -1248,8 +1251,14 @@ function n7Ahora(b){
 var EST=[['Aún no abre','⏳','La inscripción numérica aún no abre',null,'<span class="chip-gr">Aún no abre</span>'],
  ['Abierta','✎','Inscripción numérica abierta',null,'<button class="btn pri sm" type="button" data-go="n2">{CTA}</button>'],
  ['Cerrada','✓','Inscripción numérica cerrada',null,'<button class="btn sec sm" type="button" data-go="n7" data-cert>Descargar certificado</button>']];
-function estTxt(x){return x[0]==='Abierta'?pillTxt()+'. Puede modificar la declaración cuantas veces quiera hasta el cierre; vale la última versión guardada.':(x[0]==='Cerrada'?'Cerró el '+cierreDmy()+' · '+wHm(winCfg().cierra)+'. Solo puede consultar lo declarado y descargar los reportes y el certificado.':'Abre el '+abreTxt()+' (presunta, sin confirmación oficial). Cuando abra podrá declarar los atletas y suplentes de su delegación.')}
-function estAhora(b){var x=EST[{abre:0,abierta:1,cerrada:2}[b.state]];return '<div class="app">'+nav(['Inicio',DELE,'Inscripción numérica'])+'<div class="page"><div class="card"><div class="emp"><div class="ic">'+x[1]+'</div><b>'+x[2]+'</b><p>'+estTxt(x)+'</p>'+x[4].replace('{CTA}',ctaLbl())+'</div></div></div></div>'}
+/* Pantalla de entrada con el hero oficial de fase (DC-023): estado, acción y cierre como indicador. */
+function estAhora(b){var x=EST[{abre:0,abierta:1,cerrada:2}[b.state]],c=winCfg(),d=x[0]==='Abierta'?daysLeft():(x[0]==='Aún no abre'?dayDiff(c.abre):0);
+ var st={'Aún no abre':'inf','Abierta':'wa','Cerrada':'gr'}[x[0]],p={'Aún no abre':'Cuando abra podrá declarar los cupos de la delegación.','Abierta':'Declare cuántos atletas y suplentes llevará la delegación.','Cerrada':'Consulte lo declarado y descargue el certificado.'}[x[0]];
+ var act=x[0]==='Abierta'?'<button class="ini-cta" type="button" data-go="n2">'+ctaLbl()+'</button>':(x[0]==='Cerrada'?'<button class="ini-cta sec" type="button" data-go="n7" data-cert>'+IC.dl+'Descargar certificado</button>':'');
+ var v=x[0]==='Cerrada'?['Cerrada','','Cerró el '+wDmy(c.cierra)+' · '+wHm(c.cierra)]:(x[0]==='Abierta'?[Math.max(d,0),d===1?'día restante':'días restantes',wDmy(c.cierra)+' · '+wHm(c.cierra)]:[Math.max(d,0),d===1?'día para abrir':'días para abrir','Abre el '+wDmy(c.abre)+' · '+wHm(c.abre)]);
+ return '<div class="app">'+nav(['Inicio',DELE,'Inscripción numérica'])+'<div class="page">'+(window.parent!==window?'<inscnum-rail></inscnum-rail>':'')+
+  '<section class="ini-card np-dc" aria-labelledby="est-h1"><div class="np-h"><div class="np-tt"><h1 id="est-h1">Inscripción numérica</h1><span class="np-st '+st+'">'+x[0]+'</span>'+(act?'<span class="np-acts">'+act+'</span>':'')+'</div><p>'+p+'</p></div>'+
+  '<dl class="np-k"><div class="cz"><dt>'+(x[0]==='Cerrada'?'Etapa cerrada':'Cierre de la etapa')+'</dt><dd><span class="np-v"><b>'+v[0]+'</b>'+v[1]+'</span><span class="np-d">'+IC.cal+v[2]+'</span></dd></div></dl></section></div></div>'}
 var BOARDS=[
  {id:'n2',win:true,mk:function(){var x=mkInst({caps:true,filters:true,conf:true,sports:SPN,open:['Actividades Subacuáticas']});loadDecl(x);return x}},
  {id:'n3',mk:function(){return mkInst({sports:['Actividades Subacuáticas','Esgrima'],open:['Actividades Subacuáticas'],caps:true,capsOpen:true,v:pv([['Actividades Subacuáticas','Cortas - Piscina','Hombres','ah',Math.ceil(SOB(4)/2)],['Actividades Subacuáticas','Cortas - Piscina','Hombres','sh',SOB(2)],['Actividades Subacuáticas','Cortas - Piscina','Mujeres','am',SOB(4)-Math.ceil(SOB(4)/2)],['Actividades Subacuáticas','Cortas - Piscina','Mujeres','sm',1]])})}},
@@ -1399,6 +1408,17 @@ if(!EN_SHELL){
  document.body.appendChild(dd);
 }
 show(hashId()||'n2');
+/* Variante pedida por ?v= (mapa de flujos): fija el estado sin navegar, a diferencia de los clics de «Simular». */
+(function(v){
+ var b=BN[curScr];if(!b)return;
+ if(v.rol==='auxiliar'){try{localStorage.setItem('naowee-inscnum-rol-ver','auxiliar')}catch(_){}applyRol()}
+ if(v.ventana){SIMWIN=WIN=v.ventana;syncWin()}
+ if(v.vista&&b.ctl)setCtl(b,v.vista);
+ if(v.confirmada&&b.x){b.x.dirty=false;b.x.confirmed=true;b.x.editing=false;b.x.meta.conf=new Date()}
+ if(v.accion==='save'&&b.x){b.x.sv=true;v.accion=null}
+ draw(b);
+ var t=v.accion&&b.el.querySelector('.stage [data-act="'+v.accion+'"]');if(t)t.click();
+})(window.InscNumV?InscNumV():{});
 simEstado();
 })();
 </script>
