@@ -24,6 +24,40 @@
   var simDisp = false, simAbierto = false;   // estado de la barra «Simular» de la pantalla (inscnum-simular-estado)
   var simG = [];   // grupos de «Simular» que manda la maqueta (inscnum-sim)
 
+  /* Dentro del marco de demos (?marco=1) no hay flotante: su panel es el único y esto solo traduce
+     inscnum-* ↔ demo-sim (simulación, barra de controles y perfil del delegado). */
+  if (new URLSearchParams(location.search).get('marco') === '1') return puente();
+  function puente() {
+    var mq = function () { return document.querySelector('iframe[name="maqueta"]'); };
+    var aMaqueta = function (m) { try { mq().contentWindow.postMessage(m, '*'); } catch (_) { } };
+    var opc = function (os) { return os.map(function (o) { return { valor: o[0], etiqueta: o[1] }; }); };
+    function publicar() {
+      var gs = simG.map(function (g) { return { id: g.attr, etiqueta: g.label, valor: g.cur, opciones: opc(g.opts) }; });
+      if (simDisp) gs.unshift({ id: 'barra', etiqueta: 'Controles en pantalla', valor: simAbierto ? 'si' : 'no', opciones: opc([['no', 'Ocultos'], ['si', 'Visibles']]) });
+      if (esDelegado) gs.push({ id: 'perfil', etiqueta: 'Perfil del delegado', valor: rolVer, opciones: opc([['gestor', 'Gestor'], ['auxiliar', 'Auxiliar']]) });
+      try { parent.postMessage({ type: 'demo-sim', grupos: gs }, '*'); } catch (_) { }
+    }
+    window.addEventListener('message', function (e) {
+      var d = e.data || {};
+      if (mq() && e.source === mq().contentWindow) {
+        if (d.type === 'inscnum-sim') { simG = d.grupos || []; publicar(); }
+        if (d.type === 'inscnum-simular-estado') { simDisp = d.disponible === true; simAbierto = simDisp && d.abierto === true; publicar(); }
+        return;
+      }
+      if (d.type === 'demo-sim-get') { publicar(); aMaqueta({ type: 'inscnum-sim-get' }); }
+      if (d.type !== 'demo-sim-set') return;
+      if (d.id === 'barra') aMaqueta({ type: 'inscnum-simular', accion: d.valor === 'si' ? 'abrir' : 'cerrar' });
+      else if (d.id === 'perfil') { rolVer = d.valor === 'auxiliar' ? 'auxiliar' : 'gestor'; lsS(K_ROL, rolVer); enviarRol(); publicar(); }
+      else aMaqueta({ type: 'inscnum-sim-set', attr: d.id, val: d.valor });
+    });
+    /* La maqueta se recrea al cambiar de vista: su load se escucha en captura. */
+    document.addEventListener('load', function (e) {
+      if (e.target !== mq()) return;
+      simG = []; simDisp = simAbierto = false; publicar(); aMaqueta({ type: 'inscnum-sim-get' }); if (esDelegado) enviarRol();
+    }, true);
+    publicar();
+  }
+
   var b = document.createElement('button');
   b.id = 'ttLaunch'; b.className = 'tt-launch'; b.type = 'button';
   b.setAttribute('aria-haspopup', 'true'); b.setAttribute('aria-expanded', 'false');
