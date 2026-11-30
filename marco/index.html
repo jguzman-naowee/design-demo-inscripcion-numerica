@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proyectos · Demo</title>
+<link rel="stylesheet" href="motor/vendor/foundations/styles.css">
+<link rel="stylesheet" href="motor/vendor/foundations/components.css">
+<link rel="stylesheet" href="motor/tokens.css">
+<link rel="stylesheet" href="motor/marco.css">
+</head>
+<body class="marco">
+<div id="root"></div>
+<script src="proyectos/index.js"></script>
+<script src="motor/marco.js"></script>
+<script>
+(() => {
+  "use strict";
+  const M = window.Marco, { esc } = M, P = M.PROYECTOS, qs = new URLSearchParams(location.search);
+  document.title = M.DEMO.nombre + " · Proyectos";
+  /* Regla 8: con un solo proyecto no hay portada, se entra directo. */
+  if (P.length === 1 && !qs.has("todos")) { location.replace("proyecto/?p=" + encodeURIComponent(P[0].id)); return; }
+
+  const root = document.getElementById("root");
+  let filtro = "todos";
+  const card = (p) => {
+    const ks = M.plataformas(p), n = (p.apps || []).length, docs = ((p.docs || {}).fases || []).length, v = (((p.cambios || {}).versiones || [])[0] || {}).version, url = "proyecto/?p=" + encodeURIComponent(p.id);
+    return '<article class="nwt-card" nwt-variant="quiet" nwt-size="large"><div class="nwt-card__body"><div class="nwt-card__header"><div class="ph">Vista previa</div>' +
+      '<h3 class="titulo">' + esc(p.nombre) + (p.fase ? M.insignia(esc(p.fase), "neutral", { variante: "loud" }) : "") + "</h3></div>" +
+      '<div class="nwt-card__content">' + (p.descripcion ? '<p class="mu">' + esc(p.descripcion) + "</p>" : "") +
+      '<div class="fila">' + M.badges(ks) + M.insignia(n + (n === 1 ? " app" : " apps"), "neutral") + (v ? M.insignia("v" + esc(v), "neutral") : "") + "</div></div>" +
+      '<div class="nwt-card__footer">' + M.boton("Entrar", { href: url }) +
+      (docs ? M.boton("Documentación", { href: url + "&v=docs", variante: "quiet" }) : M.boton("Sin documentación", { variante: "quiet", disabled: true })) +
+      "</div></div></article>";
+  };
+  const FILTROS = [["todos", "Todos"], ["web", "Web"], ["mobile", "Móvil"]];
+  const pintar = () => {
+    const lista = P.filter((p) => filtro === "todos" || M.plataformas(p).includes(filtro));
+    document.getElementById("grid").innerHTML = lista.map(card).join("") ||
+      '<div class="vacia">' + M.vacio("Sin proyectos", "Crea uno con <code>proyecto.json</code>") + "</div>";
+    const f = document.getElementById("filtro");
+    M.activarSegmento(f, (b) => b.dataset.f === filtro);
+    M.indicadores(f);
+  };
+  root.innerHTML = M.header("", "") +
+    '<main class="vista"><div class="wrap"><h1>Proyectos</h1><div id="filtro" class="filtro">' + M.segmento("Filtrar por plataforma", FILTROS, filtro, (o) => ({ "data-f": o[0] })) + "</div>" +
+    '<div class="grid" id="grid"></div></div></main>';
+  document.getElementById("filtro").addEventListener("click", (e) => { const b = e.target.closest("button[data-f]"); if (b) { filtro = b.dataset.f; pintar(); } });
+  pintar();
+})();
+</script>
+</body>
+</html>
