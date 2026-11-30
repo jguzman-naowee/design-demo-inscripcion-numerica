@@ -55,10 +55,7 @@ body{background:#fff;color:var(--fg);font-family:var(--font);margin:0;line-heigh
 .btn[disabled]{opacity:.5;cursor:not-allowed}
 .btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8}
 .tbl{width:100%;border-collapse:separate;border-spacing:0}
-.tbl th{background:var(--g-100);text-align:left;font-weight:600;color:var(--g-700);font-size:13px;padding:12px 10px;white-space:nowrap}
 .tbl th.c,.tbl td.c{text-align:center}
-.tbl th.grp{text-align:center;border-bottom:1px solid var(--g-300)}
-.tbl td{padding:12px 10px;border-bottom:1px solid var(--g-200);font-size:14px;vertical-align:middle}
 .tbl td.sub{color:var(--g-700)}
 .mini-n{display:block;font-size:11px;color:var(--g-700);font-weight:400}
 .tbl .vsep{border-left:1px solid var(--g-300)}
@@ -83,12 +80,23 @@ body{background:#fff;color:var(--fg);font-family:var(--font);margin:0;line-heigh
 .menu .it b{display:block;font-size:14px}
 .menu .it small{display:block;color:var(--g-700);font-size:12.5px;margin:2px 0 6px}
 .callout{border:1px solid #f2d27a;background:var(--warn-100);color:#6b3c06;border-radius:12px;padding:12px 16px;font-size:13px}
-.xl{border:1px solid var(--g-300);border-radius:6px;overflow:auto}
-.xl table{border-collapse:collapse;font-size:12.5px;min-width:1250px;width:100%}
-.xl th{background:#e9f3ea;border:1px solid var(--g-300);padding:6px 10px;text-align:left;white-space:nowrap;font-weight:600}
-.xl td{border:1px solid var(--g-200);padding:5px 10px;white-space:nowrap}
+.xl{border:1px solid var(--nt-line);border-radius:12px;overflow:auto}
+.xl table{border-collapse:separate;border-spacing:0;font-size:12.5px;min-width:1250px;width:100%;font-variant-numeric:tabular-nums}
+.xl th{background:var(--nt-head-bg);color:var(--nt-head-fg);border:0;border-bottom:1px solid var(--nt-line-strong);padding:8px 10px;text-align:left;white-space:nowrap;font-weight:600;text-transform:none}
+/* Encabezado fijo en 12px (patrón .nt); el cuerpo queda denso a 12.5px. */
+.xl table.nt thead th{background:var(--nt-head-bg);color:var(--nt-head-fg);border:0;border-bottom:1px solid var(--nt-line-strong);padding:8px 10px;text-align:left;white-space:nowrap;font-size:12px;line-height:16px;font-weight:600;text-transform:none}
+.xl table.nt thead th.nt-h{background:var(--nt-h-head);color:var(--nt-h-fg)}
+.xl table.nt thead th.nt-m{background:var(--nt-m-head);color:var(--nt-m-fg)}
+.xl table.nt tbody td{font-size:12.5px;line-height:normal;padding:6px 10px}
+.xl td{border:0;border-bottom:1px solid var(--nt-line);padding:6px 10px;white-space:nowrap}
+.xl tbody tr:last-child td{border-bottom:0}
 .xl td.r{text-align:right}
-.xl .rn{background:var(--g-100);color:var(--g-700);text-align:center;width:34px}
+.xl thead tr.nt-grp th{text-align:center;padding:6px 10px}
+.xl thead th.nt-h{background:var(--nt-h-head);color:var(--nt-h-fg)}
+.xl thead th.nt-m{background:var(--nt-m-head);color:var(--nt-m-fg)}
+.xl tbody td.nt-h{background:var(--nt-h-band)}
+.xl tbody td.nt-m{background:var(--nt-m-band)}
+.xl .rn{background:var(--nt-head-bg);color:var(--nt-head-fg);text-align:center;width:34px}
 .tab-x{display:flex;gap:2px;font-size:12px;margin-top:8px}.tab-x span{padding:4px 14px;border:1px solid var(--g-300);border-top:0;border-radius:0 0 6px 6px;background:#fff}.tab-x span.on{font-weight:700;background:var(--g-100,#f2f2f5)}
 .pager-note{color:var(--g-700);font-size:12px}
 .chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--g-200);font-size:14.5px;cursor:pointer}
@@ -108,17 +116,17 @@ body{background:#fff;color:var(--fg);font-family:var(--font);margin:0;line-heigh
 .ptoast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:40;background:#fff;color:#282834;border:1px solid #e8e9f2;border-left:5px solid #28bf2d;border-radius:12px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.14);font-size:14px;max-width:340px}
 /* ---------- Consolidado real (C1), hoja (C5) y tablero (C6) ---------- */
 .cq-h,.rw-h{display:grid;grid-template-columns:24px minmax(84px,1.15fr) minmax(84px,1fr) repeat(4,100px) 104px 150px 130px;align-items:center;column-gap:8px}
-.cq-h{padding:0 38px;margin:6px -20px 0;color:var(--g-700);font-size:12px;font-weight:600}
+.cq-h{padding:0 38px;margin:6px -20px 0;color:var(--nt-head-fg);font-size:12px;font-weight:600}
 /* Cabecera de columnas fija a todo el ancho; la fila abierta fija su título justo debajo. */
 .cq-h{position:sticky;top:0;z-index:6;background:#fff;padding-block:8px}
 .rw-h{margin-top:16px}
 .rw.op>.rw-h{margin-top:0;padding-top:24px;position:sticky;top:var(--cqh,40px);z-index:5;background:#fff;border-bottom:1px solid var(--g-200)}
 /* Ya pegadas, cada barra lleva detrás una banda fija del ancho del viewport. */
 .cq-h.is-pin::before,.rw.op>.rw-h.is-pin::before{content:'';position:fixed;left:0;right:0;top:inherit;height:var(--ph,40px);z-index:-1;background:#fff}
-.cq-h.is-pin::before{background:#e9eaf0}
+.cq-h.is-pin::before{background:var(--nt-head-bg)}
 .cq-h.is-pin:not(.has-sub)::before,.rw.op>.rw-h.is-pin::before{box-shadow:0 8px 12px -8px rgba(40,40,52,.28)}
 @media(min-width:1160px){.sc>.scr:has(>.hsi),.sc>.scr:has(>.tbl){overflow:visible}}
-.cq-h .sh{text-align:center;font-size:10.5px;white-space:nowrap}.cq-h .sh.m{color:var(--info-700)}.cq-h .sh.f{color:#a3185f}.cq-h .sh.l{text-align:left;color:var(--g-700)}.cq-h .sh.j{color:var(--g-700);white-space:normal;line-height:1.2}
+.cq-h .sh{text-align:center;font-size:12px;line-height:16px;white-space:normal}.cq-h .sh.m{color:var(--nt-h-fg);background:var(--nt-h-head)}.cq-h .sh.f{color:var(--nt-m-fg);background:var(--nt-m-head)}.cq-h .sh.l{text-align:left;color:var(--nt-head-fg)}.cq-h .sh.j{color:var(--nt-head-fg)}
 .cq.cj{font-size:13px;line-height:1.25;padding-inline:4px}
 .rws{display:grid;gap:0;background:#fff}
 .rw{border:0;border-bottom:1px solid var(--g-200);border-radius:0;background:#fff;overflow:clip}.rw:last-child{border-bottom:0}
@@ -130,17 +138,12 @@ body{background:#fff;color:var(--fg);font-family:var(--font);margin:0;line-heigh
 .rw.op .chv{transform:rotate(180deg)}
 .chs{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
 .chp{font-size:11px;font-weight:600;background:var(--g-100);color:var(--g-900);border-radius:99px;padding:3px 10px}
-.cq{text-align:center;font-weight:600;font-size:15px}
+.cq{text-align:center;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
 .cq.nil{color:var(--g-500);font-weight:400}
-.cq.sep{border-left:1px solid var(--g-300)}
-.rw-b{background:#fafafa;border-top:1px solid var(--g-200);padding:12px 18px 14px 56px;font-size:13px}
-.rw-b ul{margin:6px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:4px 24px}
-.rw-b li{padding:3px 0;border-bottom:1px solid var(--g-200)}
-.rw-b li.hit{font-weight:700;color:var(--n-700)}
+.cq.sep{border-left:1px solid var(--nt-line)}
 /* Cebra y alto fijo en filas y listas de C1: el contenido no empuja el tamaño (DC-241, DC-243). */
-.rws>.rw:nth-child(even)>.rw-h:not([aria-expanded=true]){background:var(--g-100)}
-.rws>.rw:nth-child(even)>.rw-h .chp{background:#fff}
-.rws>.rw>.rw-h:hover{background:var(--g-200)}
+.rws>.rw{border-bottom:1px solid var(--nt-line)}
+.rws>.rw>.rw-h:hover{background:var(--nt-hover)}
 .rw-h{height:64px;min-height:0}
 .rws>.rw>.rw-h,.rws>.rw.op>.rw-h{margin-top:0;padding-block:8px}
 .rw-h .md{text-align:left}
@@ -148,13 +151,10 @@ body{background:#fff;color:var(--fg);font-family:var(--font);margin:0;line-heigh
 .rw-h .md{align-self:center}
 .rw-h .cq{display:flex;align-items:center;justify-content:center;align-self:stretch}
 .rw-h .chs{flex-wrap:nowrap}
-.rw-b{background:#fff;padding:16px 18px 20px 56px}
-.rw-b>b{display:block;margin-bottom:10px}
-.rw-b ul{margin:0;gap:0;grid-template-columns:repeat(3,minmax(0,1fr))}
-.rw-b li{display:flex;align-items:center;min-height:56px;padding:8px 16px;border-bottom:0;line-height:1.35}
-.rw-b ul li:nth-child(6n+4),.rw-b ul li:nth-child(6n+5),.rw-b ul li:nth-child(6n+6){background:var(--g-100)}
-/* Sin caja: solo divisores verticales finos entre columnas. */
-.rw-b ul li:not(:nth-child(3n+1)){border-left:1px solid var(--g-200)}
+.rw-b{background:var(--nt-open);padding:16px 18px 20px 56px;font-size:13px}
+.rw-b .pager-note{display:flex;align-items:center;gap:6px;margin:0 0 12px}.rw-b .pager-note svg{flex:none}
+.nt-card>b{display:block;margin-bottom:12px}
+.rw-b li.hit{background:var(--nt-head-bg);border-radius:8px;margin:-4px -8px;padding:4px 8px}.rw-b li.hit .nt-name{font-weight:700}
 .pgn{display:flex;align-items:center;gap:8px;color:var(--g-700);font-size:13px;flex-wrap:wrap}
 .pgn input{border:1px solid var(--g-700);border-radius:8px;height:34px;width:56px;text-align:center;font:inherit;color:var(--g-900);background:#fff}
 .pgn .ar{border:0;background:none;font-size:18px;color:var(--n-700);cursor:pointer;width:28px;height:30px}
@@ -169,7 +169,7 @@ body{background:#fff;color:var(--fg);font-family:var(--font);margin:0;line-heigh
 .sheet-t{text-align:center;padding:14px 16px 10px}
 .sheet-t b{display:block;font-size:15px}
 .sheet-t span{display:block;color:var(--g-700);font-size:12.5px}
-.sheet .xl{border:0;border-top:1px solid var(--g-300);border-radius:0}
+.sheet .xl{border:0;border-top:1px solid var(--nt-line);border-radius:0}
 .td-t{max-width:230px;overflow:hidden;text-overflow:ellipsis}
 /* tablero, dibujado con HTML y SVG */
 .dsh{background:#f7f8fc;border:1px solid var(--g-200);border-radius:16px;padding:22px;display:grid;gap:18px}
@@ -257,7 +257,7 @@ body{background:#fff;color:var(--fg);font-family:var(--font);margin:0;line-heigh
 .cd-out{margin-bottom:-12px}.ini-nb{border:0;box-shadow:none;padding:0;--cp:0px;background:transparent}
 /* Encabezado de columnas como una card, alineada con las filas. */
 .hsi{border:1px solid var(--g-300);border-radius:14px;background:#fff;overflow:clip}
-.ini-nb .cq-h{background:#e9eaf0;border:0;border-bottom:1px solid var(--g-300);border-radius:0;padding-inline:18px;margin:0}
+.ini-nb .cq-h{background:var(--nt-head-bg);border:0;border-bottom:1px solid var(--nt-line);border-radius:0;padding-inline:18px;margin:0}
 .ini-nb{gap:12px}
 /* El paginador queda pegado a la card de arriba (misma card), con 24 px de espacio arriba. */
 .ini-nb>.pgn-b.toolbar{margin-top:-12px;background:#fff;border:1px solid var(--g-300);border-top:0;border-radius:0 0 14px 14px;padding:24px 18px 20px}
@@ -272,14 +272,14 @@ body{background:#fff;color:var(--fg);font-family:var(--font);margin:0;line-heigh
 @media(max-width:640px){.tb2-r .seg{flex-basis:100%}.tb2-r .sel:not(.flt){flex:1 1 100%}}
 /* Tablas de C2 y C3: una sola card; encabezado en gris y filas con divisores, sin huecos. */
 .ini-nb .tbl{border-spacing:0}
-.ini-nb .tbl thead th{background:#e9eaf0;border-bottom:0;position:sticky;top:0;z-index:5}
+.ini-nb .tbl thead th{position:sticky;top:0;z-index:5}
 .ini-nb .tbl thead tr:nth-child(2) th{top:var(--th1,44px)}
-.ini-nb .tbl.is-pin thead tr:first-child th:first-child::before{content:'';position:fixed;left:0;right:0;top:0;height:var(--ph,52px);z-index:-1;background:#e9eaf0;box-shadow:0 8px 12px -8px rgba(40,40,52,.28)}
+.ini-nb .tbl.is-pin thead tr:first-child th:first-child::before{content:'';position:fixed;left:0;right:0;top:0;height:var(--ph,52px);z-index:-1;background:var(--nt-head-bg);box-shadow:0 8px 12px -8px rgba(40,40,52,.28)}
 .ini-nb .tbl thead tr:first-child th{border-top:1px solid var(--g-300)}
-.ini-nb .tbl thead tr:last-child th,.ini-nb .tbl thead th[rowspan],.ini-nb .tbl thead th.grp{border-bottom:1px solid var(--g-300)}
+.ini-nb .tbl thead tr:last-child th,.ini-nb .tbl thead th[rowspan],.ini-nb .tbl thead th.grp{border-bottom:1px solid var(--nt-line)}
 .ini-nb .tbl thead tr:first-child th:first-child{border-left:1px solid var(--g-300);border-top-left-radius:14px;padding-left:18px}
 .ini-nb .tbl thead tr:first-child th:last-child{border-right:1px solid var(--g-300);border-top-right-radius:14px;padding-right:18px}
-.ini-nb .tbl tbody td{background:#fff;border-bottom:1px solid var(--g-200);padding:20px 10px}
+.ini-nb .tbl tbody td{background:#fff}
 .ini-nb .tbl tbody tr:last-child td{border-bottom:1px solid var(--g-300)}
 .ini-nb .tbl tbody td:first-child{border-left:1px solid var(--g-300);padding-left:18px}
 .ini-nb .tbl tbody td:last-child{border-right:1px solid var(--g-300);padding-right:18px}
@@ -408,15 +408,15 @@ body{background:#fff;color:var(--fg);font-family:var(--font);margin:0;line-heigh
 .po-chv{display:inline-grid;color:var(--g-700);transform:rotate(180deg);transition:transform .15s}.po-chv.cl{transform:none}
 .po-t{width:100%;border-collapse:collapse;table-layout:fixed}
 .po-t th:first-child{width:24%}.po-t th:nth-child(6){width:14%}.po-t th:last-child{width:12%}
-.po-t th{font-size:12px;font-weight:700;text-align:center;padding:10px 4px;line-height:1.2;position:sticky;top:0;z-index:2}
-.po-t th.b{background:var(--g-100);color:var(--g-700);text-align:left;padding-left:16px}
-.po-t th.h{background:#e4effd;color:#1b4f9c}.po-t th.m{background:#fbe7f0;color:#a2174f}.po-t th.j{background:var(--g-200);color:var(--g-900)}
-.po-t th.b:last-child{text-align:center;padding-left:4px}
-.po-t td{padding:6px 4px;height:52px;border-top:1px solid var(--g-200);vertical-align:middle;text-align:center;font-size:14px}
-.po-t tbody tr:nth-child(even) td{background:#f8f9fc}
-.po-t td.po-m{padding-left:16px;text-align:left;overflow-wrap:anywhere}
+.nt.po-t thead th{text-align:center;padding:12px 6px;position:sticky;top:0;z-index:2;white-space:normal}
+.nt.po-t thead th.b{text-align:left;padding-left:16px}
+.nt.po-t thead th.h{background:var(--nt-h-head);color:var(--nt-h-fg)}.nt.po-t thead th.m{background:var(--nt-m-head);color:var(--nt-m-fg)}
+.nt.po-t thead th.b:last-child{text-align:center;padding-left:6px}
+.nt.po-t tbody td{padding:6px 4px;height:52px;text-align:center}
+.nt.po-t tbody td:nth-child(2),.nt.po-t tbody td:nth-child(3){background:var(--nt-h-band)}
+.nt.po-t tbody td:nth-child(4),.nt.po-t tbody td:nth-child(5){background:var(--nt-m-band)}
+.nt.po-t tbody td.po-m{padding-left:16px;text-align:left;overflow-wrap:anywhere}
 .po-t td.po-m b{font-size:14px;font-weight:500}
-.po-t .badge{font-size:11px;padding:3px 6px}
 .po-v{display:block;font-size:15px;font-weight:700;line-height:1.2}
 .po-v em{font-style:normal;font-weight:500;color:var(--g-700)}
 .po-v.wa{color:var(--warn-700)}.po-v.ok{color:var(--ok-700)}.po-v.err{color:var(--err-700)}
@@ -468,7 +468,16 @@ body{background:#fff;color:var(--fg);font-family:var(--font);margin:0;line-heigh
  .leg{min-width:0}
 }
 .c3-n{font-weight:500}
+/* C1: la cabecera es una banda continua y las columnas de género llevan su tinte (patrón nt). */
+.cq-h{padding-block:0}.cq-h .sh{display:flex;align-items:center;justify-content:center;align-self:stretch;padding:10px 4px}.cq-h .sh.l{justify-content:flex-start}
+.cq-h .sh.m,.cq-h .sh.f,.rw-h>:nth-child(n+4):nth-child(-n+7){margin-inline:-4px}
+.rw-h>:nth-child(4),.rw-h>:nth-child(5){background:var(--nt-h-band)}.rw-h>:nth-child(6),.rw-h>:nth-child(7){background:var(--nt-m-band)}
+/* Cabecera de dos pisos (grupo de género arriba) y deporte como cabecera de grupo. */
+.cq-h .sh{align-items:flex-end}.cq-h .sh.g{align-items:center;padding-block:8px;border-bottom:1px solid #fff}
+.cq-h .sh.m:not(.g),.cq-h .sh.f:not(.g){align-items:center;padding-block:8px}
+.rw-grp{background:#fff;font-size:18px;line-height:26px;font-weight:600;color:var(--nt-fg);padding:20px 18px 10px;border-bottom:1px solid var(--nt-line-strong)}
 </style>
+<link rel="stylesheet" href="../shared/tablas.css?v=0.1.1">
 </head>
 <body>
 <main>
@@ -568,6 +577,7 @@ function opts(list,sel,all){return '<option value="">'+all+'</option>'+list.map(
 function optsI(list,sel,all){return '<option value="">'+all+'</option>'+list.map(function(x,i){return '<option value="'+i+'"'+(String(i)===String(sel)?' selected':'')+'>'+esc(x)+'</option>'}).join('')}
 var ICO_DL='<svg viewBox="0 0 20 20"><path d="M10 3v10M6 9.5l4 4 4-4M3.5 16.5h13"/></svg>';
 var ICO_FL='<svg viewBox="0 0 20 20"><path d="M3 5h14M6 10h8M9 15h2"/></svg>';
+var ICO_INF='<svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.5v.01"/></svg>';
 var CHV='<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l5 5 5-5"/></svg>';
 /* Hero oficial (DC-023): back, título con acciones, descripción de una línea e indicadores; pestañas debajo. */
 function HEAD(o){
@@ -616,13 +626,13 @@ var TIPOV='Valor acordado; las reglas aún no traen este cupo';
 function rowSport(c){
  var cp=c.cp,tip=cp.ov?TIPOV:'',open=!!S.c1.open[c.i],f=S.f;
  var jt=jtxt(cp.cj),cells=cqv(cp.mc,1,tip)+cqv(cp.ms,0,tip)+cqv(cp.fc,1)+cqv(cp.fs,0)+(jt?'<span class="cq sep cj" title="Límite conjunto Hombres + Mujeres: lo declarado en ambos se suma y se compara con este valor">'+jt+'</span>':'<span class="cq sep nil">—</span>');
- var body=open?'<div class="rw-b">'+(jt?'<p class="pager-note">Aquí se declaran Hombres y Mujeres. El límite es la suma de los dos: <b>'+jt+'</b>.</p>':'')+'<b>Delegaciones que declararon esta combinación ('+c.orgIdx.length+')</b><ul>'+c.orgIdx.map(function(i){return '<li'+(f.org!==''&&+f.org===i?' class="hit"':'')+'>'+esc(DELN[i])+'</li>'}).join('')+'</ul></div>':'';
- return '<div class="rw'+(open?' op':'')+'"><button type="button" class="rw-h" data-a="c1x:'+c.i+'" aria-expanded="'+open+'"><span class="chv">'+CHV+'</span><b class="dp" title="'+esc(c.deporte)+'">'+esc(c.deporte)+'</b><span class="md" title="'+esc(c.modalidad)+'">'+esc(c.modalidad)+'</span>'+cells+'<span class="chs">'+chipsOf(c.porSexo)+'</span><span class="badge info">'+c.organizaciones+' delegaciones</span></button>'+body+'</div>'}
+ var body=open?'<div class="rw-b">'+(jt?'<p class="pager-note">'+ICO_INF+'<span>Aquí se declaran Hombres y Mujeres. El límite es la suma de los dos: <b>'+jt+'</b>.</span></p>':'')+'<div class="nt-card"><b>Delegaciones que declararon esta combinación ('+c.orgIdx.length+')</b><ul class="nt-names">'+c.orgIdx.map(function(i){return '<li'+(f.org!==''&&+f.org===i?' class="hit"':'')+'><span class="nt-name">'+esc(DEPT[i])+'</span><span class="nt-of" title="'+esc(DISP[i])+'">'+esc(DISP[i])+'</span></li>'}).join('')+'</ul></div></div>':'';
+ return '<div class="rw'+(open?' op':'')+'"><button type="button" class="rw-h" data-a="c1x:'+c.i+'" aria-expanded="'+open+'" aria-label="'+esc(c.deporte)+', '+esc(c.modalidad)+'"><span class="chv">'+CHV+'</span><b class="dp" aria-hidden="true"></b><span class="md" title="'+esc(c.modalidad)+'">'+esc(c.modalidad)+'</span>'+cells+'<span class="chs">'+chipsOf(c.porSexo)+'</span><span class="badge info">'+c.organizaciones+' delegaciones</span></button>'+body+'</div>'}
 function sexOpts(sel){return '<option value="">Todos</option>'+SEXK.map(function(k){return '<option value="'+k+'"'+(sel===k?' selected':'')+'>'+(k==='Mixto'?'Mixto (solo Ecuestre)':SEXL[k])+'</option>'}).join('')}
 function c1Ahora(){
  var st=S.c1,f=S.f,body,pages=1,total,nf=(f.sport?1:0)+(f.sexo?1:0);
  if(f.view==='bySport'){var l=combsFiltered();total=l.length;pages=Math.max(1,Math.ceil(total/PG));st.page=clamp(st.page,pages);
-  body=total?'<div class="sc"><div class="scr" tabindex="0" role="region" aria-label="Tabla que se desplaza hacia los lados"><div class="hsi"><div class="cq-h"><span></span><span class="sh l">Deporte</span><span class="sh l">Modalidad</span><span class="sh m">Cupos hombres</span><span class="sh m">Suplentes hombres</span><span class="sh f">Cupos mujeres</span><span class="sh f">Suplentes mujeres</span><span class="sh j">Límite conjunto H+M</span><span style="grid-column:9/11"></span></div><div class="rws">'+l.slice((st.page-1)*PG,st.page*PG).map(rowSport).join('')+'</div></div></div></div>':'<div class="nores">'+(f.org!==''&&isHab(+f.org)?esc(DELN[+f.org])+' no declaró deportes ni modalidades; quedó habilitada por precaución.':'Ninguna combinación coincide con tus filtros. Prueba quitando alguno.')+'</div>'}
+  body=total?'<div class="sc"><div class="scr" tabindex="0" role="region" aria-label="Tabla que se desplaza hacia los lados"><div class="hsi"><div class="cq-h"><span style="grid-area:1/1/3/2"></span><span class="sh l" style="grid-area:1/2/3/3">Deporte</span><span class="sh l" style="grid-area:1/3/3/4">Modalidad</span><span class="sh m g" style="grid-area:1/4/2/6">Hombres</span><span class="sh f g" style="grid-area:1/6/2/8">Mujeres</span><span class="sh m" style="grid-area:2/4">Cupos</span><span class="sh m" style="grid-area:2/5">Suplentes</span><span class="sh f" style="grid-area:2/6">Cupos</span><span class="sh f" style="grid-area:2/7">Suplentes</span><span class="sh j" style="grid-area:1/8/3/9">Límite conjunto H+M</span><span style="grid-area:1/9/3/11"></span></div><div class="rws">'+l.slice((st.page-1)*PG,st.page*PG).map(function(c,k,a){return (k&&a[k-1].deporte===c.deporte?'':'<div class="rw-grp" role="presentation">'+esc(c.deporte)+'</div>')+rowSport(c)}).join('')+'</div></div></div></div>':'<div class="nores">'+(f.org!==''&&isHab(+f.org)?esc(DELN[+f.org])+' no declaró deportes ni modalidades; quedó habilitada por precaución.':'Ninguna combinación coincide con tus filtros. Prueba quitando alguno.')+'</div>'}
  else{total=orgsFiltered().length;body=poView()}
  var panel=st.fm?'<div class="fpanel" role="dialog" aria-label="Filtros"><label>Deporte<select data-a="fs">'+opts(DEPS,f.sport,'Todos')+'</select></label><label>Género<select data-a="fg">'+sexOpts(f.sexo)+'</select></label><button type="button" class="btn sec sm" data-a="c1clr">Limpiar filtros</button></div>':'';
  var tb='<div class="toolbar tb2"><div class="tb2-h"><h2 class="ini-k">Declaraciones</h2><span class="ini-b inf">'+fmt(total)+(f.view==='bySport'?' combinaciones':' delegaciones')+'</span></div><div class="tb2-r"><div class="seg seg-fill"><button data-a="fv:bySport" class="'+(f.view==='bySport'?'on':'')+'">Por deporte</button><button data-a="fv:byOrg" class="'+(f.view==='byOrg'?'on':'')+'">Por delegación</button></div>'+
@@ -722,7 +732,7 @@ function minTxt(m){
  return '<span class="po-s wa">Faltan '+(m.mn-v)+' para el mínimo de '+m.mn+' ('+l[0]+')</span>'}
 function mRow(m){
  var on=!m.ecu,stl=m.st==='Falta'?'Falta':'Completo';
- return '<tr><td class="po-m"><b>'+esc(m.m)+'</b>'+minTxt(m)+'</td>'+cellA(on&&m.hon,m.ha,m.cha,m.jA,m.o.cha)+cellS(on&&m.hon,m.hs,m.chs,m.jS,m.o.chs)+cellA(on&&m.mon,m.ma,m.cma,m.jA,m.o.cma)+cellS(on&&m.mon,m.ms,m.cms,m.jS,m.o.cms)+cellJ(m)+tdc('<span class="badge '+ebadge(m.st==='Falta'?'Parcial':m.st)+'">'+stl+'</span>')+'</tr>'}
+ return '<tr><td class="po-m"><b>'+esc(m.m)+'</b>'+minTxt(m)+'</td>'+cellA(on&&m.hon,m.ha,m.cha,m.jA,m.o.cha)+cellS(on&&m.hon,m.hs,m.chs,m.jS,m.o.chs)+cellA(on&&m.mon,m.ma,m.cma,m.jA,m.o.cma)+cellS(on&&m.mon,m.ms,m.cms,m.jS,m.o.cms)+cellJ(m)+tdc('<span class="nt-badge nt-badge--'+(m.st==='Falta'?'warn':'pos')+'">'+stl+'</span>')+'</tr>'}
 var ICO_EX='<svg class="po-ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4l5 5 5-5M5 11l5 5 5-5"/></svg>',ICO_CO='<svg class="po-ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9l5-5 5 5M5 16l5-5 5 5"/></svg>';
 // Máximo por deporte: suma por modalidad (límite conjunto, o cupo de cada género); sin tope en alguna celda, la modalidad no suma.
 function mxTxt(ms){
@@ -748,7 +758,7 @@ function poDetail(i){
   var g=x.g,ky=i+'|'+g.d,closed=!!st.col[ky],rows=x.ms.filter(function(m){return st.ms==='Todas'||m.st===st.ms});
   if(!rows.length)return '';
   var n=g.ms.length,cp=g.comp,sub=n+(n===1?' modalidad':' modalidades')+' · '+(cp===0?'ninguna completa':(cp===1?'1 completa':cp+' completas')),sl=g.st,id='po-s'+i+'-'+hsh(g.d);
-  var tb='<div class="sc" id="'+id+'"'+(closed?' hidden':'')+'><div class="scr" tabindex="0" role="region" aria-label="Modalidades de '+esc(g.d)+', con desplazamiento horizontal"><table class="po-t"><thead><tr><th scope="col" class="b">Modalidad</th><th scope="col" class="h">Atletas H</th><th scope="col" class="h">Suplentes H</th><th scope="col" class="m">Atletas M</th><th scope="col" class="m">Suplentes M</th><th scope="col" class="j">Límite conjunto H+M</th><th scope="col" class="b">Estado</th></tr></thead><tbody>'+rows.map(mRow).join('')+'</tbody></table></div></div>';
+  var tb='<div class="sc" id="'+id+'"'+(closed?' hidden':'')+'><div class="scr" tabindex="0" role="region" aria-label="Modalidades de '+esc(g.d)+', con desplazamiento horizontal"><table class="po-t nt"><thead><tr><th scope="col" class="b">Modalidad</th><th scope="col" class="h">Atletas H</th><th scope="col" class="h">Suplentes H</th><th scope="col" class="m">Atletas M</th><th scope="col" class="m">Suplentes M</th><th scope="col" class="j">Límite conjunto H+M</th><th scope="col" class="b">Estado</th></tr></thead><tbody>'+rows.map(mRow).join('')+'</tbody></table></div></div>';
   return '<section class="po-sp" data-t="po-sport"><h3 class="po-sh"><button type="button" data-a="c1sp:'+esc(ky)+'" aria-expanded="'+!closed+'" aria-controls="'+id+'"><span class="po-av" aria-hidden="true">'+InscNum.iconoDeporteHTML(g.d,24)+'</span><span class="po-st"><b>'+esc(g.d)+'</b><small>'+sub+'</small></span><span class="po-mx">Máximo para inscribir: '+mxTxt(g.ms)+'</span><span class="badge po-bg '+ebadge(g.st)+'">'+sl+'</span><span class="po-chv'+(closed?' cl':'')+'">'+CHV+'</span></button></h3>'+tb+'</section>'}).join('');
  var none=!cards?'<div class="nores">Ninguna modalidad coincide con tus filtros. Prueba quitando alguno.</div>':'';
  var lg='<p class="po-lg"><span><i class="po-dot d-wa"></i>Falta por declarar</span><span><i class="po-dot d-ok"></i>Completo</span></p>';
@@ -773,10 +783,10 @@ function c3Ahora(){
  var avg=Math.round(CI.reduce(function(a,d){return a+d[2]},0)/CI.length);
  var cnt=function(k){return DEL.filter(function(d){return d[1]===k}).length};
  var segs=[['#1f8923',cnt('Completo'),'completo'+(cnt('Completo')===1?'':'s')],['#e8a10c',cnt('Parcial'),cnt('Parcial')===1?'parcial':'parciales'],['#c9ccdb',cnt('Sin declarar'),'sin declarar'],['#1f6fbf',HAB.length,HAB.length===1?'habilitada':'habilitadas']];
- var bd=function(k){return k==='Completo'?'ok':(k==='Parcial'||k===ESTH?'warn':'')};
+ var bd=function(k){return k==='Completo'?'pos':(k==='Parcial'?'warn':(k===ESTH||k==='Habilitada'?'info':'off'))};
  var rows=list.map(function(d){var sent=st.sent[d[4]];
-  return '<tr><td><span class="c3-n">'+esc(titulo(d[0]))+'</span></td><td><span class="badge '+bd(d[1])+'">'+d[1]+'</span></td><td style="width:220px">'+(isHab(d[4])?'<span class="pager-note">—</span>':'<b>'+d[2]+'%</b><span class="mini"><i class="'+(d[2]===100?'ok':'warn')+'" style="width:'+d[2]+'%"></i></span>')+'</td><td class="c">'+d[3]+'</td><td class="td-rec">'+(isHab(d[4])?'<span class="pager-note">Sin correo registrado</span>':d[1]==='Completo'?'<span class="pager-note">—</span>':'<button class="btn sec sm btn-rec" data-a="c3r:'+d[4]+'"'+(sent?' disabled':'')+'>'+(sent?'Recordatorio enviado':'Recordar')+'</button>')+'</td></tr>'}).join('');
- var tbl='<div class="sc"><div class="scr" tabindex="0" role="region" aria-label="Tabla que se desplaza hacia los lados"><table class="tbl"><thead><tr><th>Delegación</th><th>Estado</th><th>Avance</th><th class="c">Modalidades</th><th class="th-rec">Recordar</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>'+
+  return '<tr><td><span class="c3-n">'+esc(titulo(d[0]))+'</span></td><td><span class="nt-badge nt-badge--'+bd(d[1])+'">'+d[1]+'</span></td><td style="width:220px">'+(isHab(d[4])?'<span class="pager-note">—</span>':'<b>'+d[2]+'%</b><span class="mini"><i class="'+(d[2]===100?'ok':'warn')+'" style="width:'+d[2]+'%"></i></span>')+'</td><td class="c">'+d[3]+'</td><td class="td-rec">'+(isHab(d[4])?'<span class="pager-note">Sin correo registrado</span>':d[1]==='Completo'?'<span class="pager-note">—</span>':'<button class="btn sec sm btn-rec" data-a="c3r:'+d[4]+'"'+(sent?' disabled':'')+'>'+(sent?'Recordatorio enviado':'Recordar')+'</button>')+'</td></tr>'}).join('');
+ var tbl='<div class="sc"><div class="scr" tabindex="0" role="region" aria-label="Tabla que se desplaza hacia los lados"><table class="tbl nt"><thead><tr><th>Delegación</th><th>Estado</th><th>Avance</th><th class="c">Modalidades</th><th class="th-rec">Recordar</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>'+
  '<p class="pager-note">Son '+DELN.length+' delegaciones ('+DELTXT+'). VICHADA no hizo la intención y quedó habilitada por precaución, por eso no cuenta en el avance.</p>';
  return '<div class="page">'+HEAD({t:'Inscripción numérica',s:'Siga el avance de cada delegación mientras la etapa está abierta.',tab:'c3',w:1,kt:'Avance de las delegaciones',
   k:IND('Avance global',avg+'%','de avance','<span class="np-sg" aria-hidden="true"><i style="background:#1f8923;width:'+avg+'%"></i></span>')+
@@ -785,12 +795,19 @@ function c3Ahora(){
  CARD('Delegaciones',tbl,{c:'<span class="ini-b inf">'+list.length+' de '+DEL.length+'</span>',a:'<div class="seg cd-seg">'+['Todas','Sin declarar','Parcial','Completo','Habilitada'].map(function(f){return '<button data-a="c3f:'+f+'" class="'+(st.f===f?'on':'')+'">'+f+'</button>'}).join('')+'</div>'})+'</div>'}
 
 /* C4 */
-var NOTA_CJ='<b>Límite conjunto Hombres + Mujeres.</b> En las modalidades con pruebas mixtas se declaran Hombres y Mujeres, y el límite es la suma de los dos. Por eso «Cupos Mixtos» queda vacía; solo Ecuestre la usa.';
+var NOTA_CJ='<b>Límite conjunto Hombres + Mujeres.</b> En las modalidades con pruebas mixtas se declaran Hombres y Mujeres, y el límite es la suma de los dos. Por eso «Mixtos» queda vacía; solo Ecuestre la usa.';
 function c4Rows(){return S.c4.mode==='completo'?ALL:filasFiltered()}
+// Vocabulario de pantalla; el Excel/CSV sigue con COLS y rowCells (encabezados oficiales).
+var PVG={Hombre:'Hombres',Mujer:'Mujeres'};
+function pvHead(rn){var r=rn?' rowspan="2"':'',h=function(t){return '<th rowspan="2">'+t+'</th>'};
+ return '<tr class="nt-grp">'+(rn?'<th class="rn" rowspan="2"></th>':'')+h('Delegación')+h('Deporte')+h('Modalidad')+h('Género')+'<th class="nt-h" colspan="2">Hombres</th><th class="nt-m" colspan="2">Mujeres</th>'+h('Mixtos')+h('Fecha de registro')+h('Rol registrador')+h('Correo electrónico')+'</tr>'+
+ '<tr><th class="nt-h">Atletas</th><th class="nt-h">Suplentes</th><th class="nt-m">Atletas</th><th class="nt-m">Suplentes</th></tr>'}
+function pvCells(r){return rowCells(r).map(function(v,j){return j===0?tit(v):(j===3?(PVG[v]||v):v)})}
+function pvCls(j){return (j>=4&&j<=8?'r':'')+(j===4||j===5?' nt-h':'')+(j===6||j===7?' nt-m':'')}
 function prevTable(rows){
- var th='<tr>'+COLS.map(function(c){return '<th>'+c+'</th>'}).join('')+'</tr>';
- var tb=rows.slice(0,5).map(function(r){return '<tr>'+rowCells(r).map(function(v,j){return '<td'+((j>=4&&j<=8)?' class="r"':'')+'>'+(j===11?'<i>solo en el archivo</i>':(v==null?'—':esc(v)))+'</td>'}).join('')+'</tr>'}).join('');
- return '<div class="sc"><div class="xl scr" tabindex="0" role="region" aria-label="Tabla que se desplaza hacia los lados"><table><thead>'+th+'</thead><tbody>'+tb+'</tbody></table></div></div>'}
+ var th=pvHead(0);
+ var tb=rows.slice(0,5).map(function(r){return '<tr>'+pvCells(r).map(function(v,j){return '<td'+(pvCls(j)?' class="'+pvCls(j)+'"':'')+'>'+(j===11?'<i>solo en el archivo</i>':(v==null?'—':esc(v)))+'</td>'}).join('')+'</tr>'}).join('');
+ return '<div class="sc"><div class="xl scr" tabindex="0" role="region" aria-label="Tabla que se desplaza hacia los lados"><table class="nt"><thead>'+th+'</thead><tbody>'+tb+'</tbody></table></div></div>'}
 function c4Ahora(){
  var st=S.c4,f=S.f,rows=c4Rows(),full=st.mode==='completo';
  var chips=full?'<span class="chipf">Reporte completo · <b>sin filtros</b></span>':filtChips();
@@ -810,10 +827,10 @@ function c4Ahora(){
 function c5Ahora(){
  var st=S.c5,pages=Math.ceil(ALL.length/PG5);st.page=clamp(st.page,pages);
  var a=(st.page-1)*PG5,part=ALL.slice(a,a+PG5);
- var th='<tr><th class="rn"></th>'+COLS.map(function(c){return '<th>'+c+'</th>'}).join('')+'</tr>';
- var tb=part.map(function(r,i){return '<tr><td class="rn">'+(a+i+2)+'</td>'+rowCells(r).map(function(v,j){return '<td'+((j>=4&&j<=8)?' class="r"':'')+(j===0||j===8?' title="'+esc(v==null?'':v)+'"':'')+'>'+(j===0||j===8?'<div class="td-t">'+(v==null?'—':esc(v))+'</div>':(v==null?'—':esc(v)))+'</td>'}).join('')+'</tr>'}).join('');
- var sh='<div class="sheet"><div class="mb" role="img" aria-label="Membrete oficial: XXIII Juegos Deportivos Nacionales 2027"></div><div class="sheet-t"><b>REPORTE CONSOLIDADO DE INSCRIPCIÓN NUMÉRICA</b><span>XXIII Juegos deportivos nacionales · Córdoba – Sucre 2027</span></div>'+
- '<div class="sc"><div class="xl scr" tabindex="0" role="region" aria-label="Tabla que se desplaza hacia los lados"><table><thead>'+th+'</thead><tbody>'+tb+'</tbody></table></div></div></div>'+
+ var th=pvHead(1);
+ var tb=part.map(function(r,i){return '<tr><td class="rn">'+(a+i+2)+'</td>'+pvCells(r).map(function(v,j){return '<td'+(pvCls(j)?' class="'+pvCls(j)+'"':'')+(j===0||j===8?' title="'+esc(v==null?'':v)+'"':'')+'>'+(j===0||j===8?'<div class="td-t">'+(v==null?'—':esc(v))+'</div>':(v==null?'—':esc(v)))+'</td>'}).join('')+'</tr>'}).join('');
+ var sh='<div class="sheet"><div class="mb" role="img" aria-label="Membrete oficial: XXIII Juegos Deportivos Nacionales 2027"></div><div class="sheet-t"><b>Reporte consolidado de inscripción numérica</b><span>XXIII Juegos deportivos nacionales · Córdoba – Sucre 2027</span></div>'+
+ '<div class="sc"><div class="xl scr" tabindex="0" role="region" aria-label="Tabla que se desplaza hacia los lados"><table class="nt"><thead>'+th+'</thead><tbody>'+tb+'</tbody></table></div></div></div>'+
  '<div class="tab-x"><span>Membrete</span><span class="on">Consolidado</span></div>'+
  '<p class="pager-note nota-conj">'+NOTA_CJ+'</p>'+
  '<p class="pager-note">Una fila por cada delegación × deporte × modalidad × sexo. Son '+fmt(ALL.length)+' en total; aquí ves '+PG5+' por página.</p>'+
@@ -1131,8 +1148,8 @@ var TOURS_COM={
  'HU-IN-14':{rol:'Comité organizador',title:'Reporte consolidado de inscripción numérica',
   purpose:'Como comité organizador, quiero descargar un reporte consolidado de lo declarado por todas las delegaciones, para hacer seguimiento y apoyar la planeación del evento.',
   steps:[
-   {board:'c5',sel:'#c5 .xl thead',body:'El reporte tiene <b>doce columnas</b>, de Delegación a Correo electrónico: Delegación, Deporte, Modalidad, Sexo, cupos y suplentes por género, Cupos Mixtos (vacía salvo Ecuestre), Fecha de registro, Rol registrador y Correo electrónico.'},
-   {board:'c5',sel:'#c5 .nota-conj',body:'Al pie está la nota <b>«Límite conjunto Hombres + Mujeres»</b>. Esas modalidades salen con cupos y suplentes masculinos y femeninos (Sexo va en cada fila) y «Cupos Mixtos» queda vacía; solo Ecuestre la usa.'},
+   {board:'c5',sel:'#c5 .xl thead',body:'El reporte tiene <b>doce columnas</b>, de Delegación a Correo electrónico: Delegación, Deporte, Modalidad, Género, atletas y suplentes de Hombres y de Mujeres, Mixtos (vacía salvo Ecuestre), Fecha de registro, Rol registrador y Correo electrónico. El archivo descargado conserva los encabezados oficiales (Sexo, Cupos Masculinos…).'},
+   {board:'c5',sel:'#c5 .nota-conj',body:'Al pie está la nota <b>«Límite conjunto Hombres + Mujeres»</b>. Esas modalidades salen con atletas y suplentes de Hombres y de Mujeres (el género va en cada fila) y «Mixtos» queda vacía; solo Ecuestre la usa.'},
    {board:'c5',sel:'#c5 .pager-note:not(.nota-conj)',body:'Cada fila es una combinación de <b>delegación × deporte × modalidad × sexo</b>. Hoy el reporte tiene '+fmt2(window.INSCNUM_CONSOLIDADO.filas.length)+' filas.'},
    {board:'c5',sel:'#c5 .hdr-a .btn.pri',body:'Se descarga en <b>Excel</b>: un archivo .xlsx con las pestañas «Membrete» y «Consolidado» (doce columnas). Si no se puede preparar, se baja un CSV y te avisamos.'}
   ]},

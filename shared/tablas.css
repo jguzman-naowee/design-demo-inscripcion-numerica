@@ -1,0 +1,72 @@
+/* Patrón único de tabla (anatomía de nwt-datatable del SDK) para los tres roles.
+   Sin mayúsculas en encabezados ni datos, sin tintes cálidos de resaltado.
+   Se aplica con la clase .nt en <table>; los grids (C1, N2) usan las variables. */
+:root {
+  --nt-head-bg: #f4f5f9;
+  --nt-head-fg: #646587;
+  --nt-line: #e8e9f2;
+  --nt-line-strong: #d4d5e4;
+  --nt-hover: #fafbff;
+  --nt-fg: #282834;
+  --nt-muted: #646587;
+  --nt-radius: 12px;
+  --nt-h-head: #e6f1fb; --nt-h-band: #f3f8fd; --nt-h-fg: #0b4a8a;
+  --nt-m-head: #fbe8f0; --nt-m-band: #fdf4f8; --nt-m-fg: #8a1450;
+  --nt-open: #fafbff;
+}
+
+/* Encabezado: caption 12/16 semibold, frase normal (nunca uppercase). */
+.nt { width: 100%; border-collapse: separate; border-spacing: 0; color: var(--nt-fg); }
+.nt thead th {
+  background: var(--nt-head-bg); color: var(--nt-head-fg);
+  font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .01em;
+  text-transform: none; text-align: left; white-space: nowrap;
+  padding: 12px 16px; border: 0;
+}
+.nt thead tr:first-child th:first-child { border-top-left-radius: var(--nt-radius); }
+.nt thead tr:first-child th:last-child { border-top-right-radius: var(--nt-radius); }
+.nt tbody td, .nt tbody th {
+  font-size: 14px; line-height: 20px; font-weight: 400; text-transform: none;
+  padding: 12px 16px; border-bottom: 1px solid var(--nt-line); vertical-align: middle; text-align: left;
+}
+.nt tbody tr:last-child > * { border-bottom: 0; }
+.nt tbody tr:hover > * { background-color: var(--nt-hover); }
+.nt .num, .nt th.num, .nt td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.nt .sub, .nt-sub { display: block; font-size: 12px; line-height: 16px; color: var(--nt-muted); margin-top: 2px; }
+.nt tfoot td, .nt tr.nt-total > * { font-weight: 600; background: var(--nt-head-bg); border-bottom: 0; }
+
+/* Encabezado de dos pisos: Hombres / Mujeres arriba, Atletas / Suplentes abajo. */
+.nt thead tr.nt-grp th { padding-top: 8px; padding-bottom: 8px; text-align: center; }
+.nt thead tr.nt-grp + tr th { border-top: 1px solid #fff; }
+.nt-h-head, .nt thead th.nt-h { background: var(--nt-h-head); color: var(--nt-h-fg); }
+.nt-m-head, .nt thead th.nt-m { background: var(--nt-m-head); color: var(--nt-m-fg); }
+.nt tbody td.nt-h { background: var(--nt-h-band); }
+.nt tbody td.nt-m { background: var(--nt-m-band); }
+
+/* Deporte como cabecera de grupo dentro de la tabla. */
+.nt tbody tr.nt-dep > * {
+  background: #fff; font-size: 18px; line-height: 26px; font-weight: 600;
+  padding-top: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--nt-line-strong);
+}
+.nt tbody tr.nt-dep:hover > * { background: #fff; }
+.nt-dep-meta { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--nt-muted); margin-left: 10px; }
+
+/* Fila desplegada: gris muy claro y el detalle en tarjeta blanca. */
+.nt-open, .nt-open > * { background: var(--nt-open) !important; }
+.nt-card { background: #fff; border: 1px solid var(--nt-line); border-radius: var(--nt-radius); padding: 16px 20px 20px; }
+.nt-names { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 32px; }
+.nt-names li { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.nt-name { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--nt-fg); }
+.nt-of { font-size: 12px; line-height: 16px; color: var(--nt-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 900px) { .nt-names { grid-template-columns: minmax(0, 1fr); } }
+
+/* Chips de género y badges de estado con los colores del SDK. */
+.nt-chip-h, .nt-chip-m { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+.nt-chip-h { background: var(--nt-h-head); color: var(--nt-h-fg); }
+.nt-chip-m { background: var(--nt-m-head); color: var(--nt-m-fg); }
+.nt-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 12px; font-size: 11px; line-height: 14px; font-weight: 700; white-space: nowrap; text-transform: none; }
+.nt-badge--pos { background: #1f8923; color: #fff; }
+.nt-badge--warn { background: #fbd100; color: #282834; }
+.nt-badge--neg { background: #da1630; color: #fff; }
+.nt-badge--info { background: #006aff; color: #fff; }
+.nt-badge--off { background: transparent; color: #646587; box-shadow: inset 0 0 0 1px #d4d5e4; }

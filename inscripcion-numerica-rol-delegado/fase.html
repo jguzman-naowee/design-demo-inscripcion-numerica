@@ -51,7 +51,7 @@ body{color:var(--fg);font-family:var(--font);margin:0;line-height:1.5}
 .sport-r{display:flex;align-items:center;gap:16px;padding:16px 22px;cursor:pointer}
 .sport.open>.sport-r{background:#e9eaf0}
 .sport-ico{width:40px;height:40px;border-radius:12px;background:#eaf1fb;display:grid;place-items:center;flex:none;color:var(--g-700);font-size:13px;font-weight:600}
-.sport-t{flex:1;min-width:0}.sport-t b{display:block;font-size:18px;font-weight:600}.sport-t small{color:var(--g-700);font-size:14px}
+.sport-t{flex:1;min-width:0}.sport-t b{display:block;font-size:18px;line-height:26px;font-weight:600}.sport-t small{color:var(--nt-muted);font-size:14px;line-height:20px}
 .sport-c{color:var(--g-700);font-size:16px}
 /* Avance y estado de cada deporte juntos, como un solo botón. */
 .sport-sum{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--g-300);border-radius:99px;padding:4px 6px 4px 14px;background:#fff}
@@ -93,7 +93,7 @@ body{color:var(--fg);font-family:var(--font);margin:0;line-height:1.5}
 .pruebas.g.c4 .gr{grid-template-columns:minmax(190px,1.5fr) repeat(4,minmax(128px,1fr))}
 .gr:last-child{border-bottom:0}
 /* Columnas con el color de su género (H azul, M rosa, mixto violeta), cebra y hover de fila. */
-.pruebas.g .gr{column-gap:0;padding:0;align-items:stretch;border-bottom:0}
+.pruebas.g .gr{column-gap:0;padding:0;align-items:stretch;border-bottom:1px solid var(--nt-line)}
 .pruebas.g{padding:12px 16px 16px 22px}
 .pruebas.g .gr>*{padding:16px 8px}
 .pruebas.g .gr>:nth-child(n+2){text-align:center}
@@ -103,15 +103,14 @@ body{color:var(--fg);font-family:var(--font);margin:0;line-height:1.5}
 .pruebas.g .gr:not(.gh)>.cell{display:flex;flex-direction:column;align-items:center;justify-content:center}
 .pruebas.g .cell.off .na,.pruebas.g .cell .ns{padding:0}
 .gnote{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--g-100);color:var(--g-700);font-size:13px;line-height:1.5}.gnote b{color:var(--g-900);font-weight:600}
-.pruebas.g .gr:not(.gh)>.cell:not(.off):nth-child(n+2):nth-child(-n+3){background:rgba(31,120,209,.07)}
-.pruebas.g .gr:not(.gh)>.cell:not(.off):nth-child(n+4):nth-child(-n+5){background:rgba(163,24,95,.06)}
+.pruebas.g .gr:not(.gh)>.cell:not(.off):nth-child(n+2):nth-child(-n+3){background:var(--nt-h-band)}
+.pruebas.g .gr:not(.gh)>.cell:not(.off):nth-child(n+4):nth-child(-n+5){background:var(--nt-m-band)}
 .pruebas.g .gr:not(.gh)>.cell:not(.off):nth-child(6){background:rgba(91,42,166,.07)}
-.pruebas.g .gr.gh>*{padding:6px 8px;font-size:14px}
-.pruebas.g .gr.gh>:nth-child(n+2):nth-child(-n+3){background:rgba(31,120,209,.15);color:var(--info-700)}
-.pruebas.g .gr.gh>:nth-child(n+4):nth-child(-n+5){background:rgba(163,24,95,.13);color:#a3185f}
+.pruebas.g .gr.gh>*{padding:6px 8px;font-size:12px;font-weight:600;line-height:16px;text-transform:none}
+.pruebas.g .gr.gh>:nth-child(n+2):nth-child(-n+3){background:var(--nt-h-head);color:var(--nt-h-fg)}
+.pruebas.g .gr.gh>:nth-child(n+4):nth-child(-n+5){background:var(--nt-m-head);color:var(--nt-m-fg)}
 .pruebas.g .gr.gh>:nth-child(6){background:rgba(91,42,166,.15);color:#5b2aa6}
-.pruebas.g .gr:not(.gh):nth-child(odd){background:rgba(40,40,52,.04)}
-.pruebas.g .gr:not(.gh):hover{background:rgba(215,64,9,.08)}
+.pruebas.g .gr:not(.gh):hover{background:var(--nt-hover)}
 /* Donde termina un género, el divisor se marca más fuerte. */
 .pruebas.g .gr.gend{border-bottom:2px solid var(--g-600)}
 .gr.gh{font-size:12px;font-weight:600;color:var(--g-700);padding:2px 0 8px;border-bottom:1px solid var(--g-300)}
@@ -171,11 +170,12 @@ body{color:var(--fg);font-family:var(--font);margin:0;line-height:1.5}
 .cp.lim .trk i{background:var(--info-700)}
 .cp .cpl{display:block;font-size:12px;font-weight:600;color:var(--info-700);margin-left:6px}
 .cp .v{text-align:right;font-size:14px}
-.smt{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 6px}
-.smt th{text-align:right;font-size:12px;color:var(--g-700);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--g-300)}
+.smt{margin:4px 0 6px}
+/* El Total usa nt-total; la banda de género queda en las celdas, no en el total. */
+.smt th,.smt td{text-align:right}
 .smt th:first-child,.smt td:first-child{text-align:left}
-.smt td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--g-200)}
-.smt tr.t td{font-weight:700;border-bottom:0;background:var(--g-100)}
+.smt thead tr.nt-grp th{text-align:center}
+.smt thead tr.nt-grp th:first-child{text-align:left}
 .modal.w{width:660px}
 .modal .chiprow{margin:0 0 12px}
 .docbg{background:var(--g-200);padding:28px 20px;min-height:300px}
@@ -540,9 +540,9 @@ body.en-shell .sim-d{display:none}
 .pruebas.g .gr.gh.is-pin{box-shadow:none}
 .pruebas.g .gr.gh.is-pin::before{content:'';position:fixed;left:0;right:0;top:inherit;height:var(--ghh,70px);z-index:-1;background:#fff;box-shadow:0 8px 10px -8px rgba(40,40,52,.3)}
 .pre-top+.ini .pruebas.g .gr.gh{top:64px}
-.gh-s{flex-direction:column;align-items:flex-start!important;gap:1px;line-height:1.25}.gh-s b{display:none;font-size:18px;font-weight:600;color:var(--g-900)}.is-pin .gh-s b{display:block}.gh-s small{font-size:12px;font-weight:500;color:var(--g-700)}
+.gh-s{flex-direction:column;align-items:flex-start!important;gap:1px;line-height:1.25}.gh-s b{display:none;font-size:16px;font-weight:600;color:var(--g-900)}.is-pin .gh-s b{display:block}.gh-s small{font-size:12px;font-weight:500;color:var(--g-700)}
 /* Sin pegarse, «Modalidad · género» luce como los demás encabezados; pegada, pasa a texto pequeño bajo el nombre. */
-.pruebas.g .gr.gh>.gh-s small{font-size:14px;font-weight:600;color:var(--g-900)}
+.pruebas.g .gr.gh>.gh-s small{font-size:12px;font-weight:600;color:var(--nt-head-fg)}
 .pruebas.g .gr.gh.is-pin>.gh-s small{font-size:12px;font-weight:500;color:var(--g-700)}
 @media(min-width:1000px){.ini-app .pruebas.g{overflow:visible}}
 .ini-app .caps{padding:0 32px;scroll-margin-top:16px}
@@ -570,8 +570,8 @@ body.en-shell .sim-d{display:none}
 .doc .rule{border:0;border-top:1px solid #4e8a73;margin:14px 56px}
 .doc .dec{position:relative;padding:0 56px;font-size:13px;line-height:1.6;text-align:left;margin:0 0 12px}
 .doc table.ct{width:calc(100% - 112px);margin:0 56px;border-collapse:collapse;font-size:10.5px;table-layout:fixed}
-.doc .ct th{background:#145c43;color:#fff;font-weight:700;text-align:center;padding:8px 4px;border:0;line-height:1.2}
-.doc .ct td{background:#f6f6f6;border:0;border-bottom:1px solid #cfcfcf;padding:6px 4px;text-align:center;height:34px;overflow-wrap:anywhere}
+.doc .ct th{background:#145c43;color:#fff;font-weight:600;text-transform:none;font-variant-numeric:tabular-nums;text-align:center;padding:8px 4px;border:0;line-height:1.2}
+.doc .ct td{background:#f6f6f6;border:0;border-bottom:1px solid #cfcfcf;padding:6px 4px;text-align:center;height:34px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .doc .ct td:nth-child(1),.doc .ct td:nth-child(2){text-align:left;padding-left:8px}
 .doc .ct th:nth-child(1),.doc .ct th:nth-child(2){text-align:left;padding-left:8px}
 .doc .cf{position:absolute;left:56px;right:56px;bottom:38px}
@@ -588,6 +588,11 @@ body.en-shell .sim-d{display:none}
 .doc.av .avn2{margin:6px 56px 8px;font-size:10.5px;color:#4a4d57;line-height:1.4}
 .doc.av table.ct td{height:24px;padding:3px 4px;font-size:10px}
 .doc.av .ct th{padding:6px 4px;font-size:10px}
+.doc .ct tr.nt-grp+tr th{text-align:center;padding-left:4px}
+.doc .ct th.nt-h{background:var(--nt-h-head);color:var(--nt-h-fg)}.doc .ct th.nt-m{background:var(--nt-m-head);color:var(--nt-m-fg)}
+.doc .ct td.nt-h{background:var(--nt-h-band)}.doc .ct td.nt-m{background:var(--nt-m-band)}
+.doc .ct tr.nt-grp th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.doc .ct td.nt-h,.doc .ct td.nt-m{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .doc.av .avs td:first-child,.doc.av .avs th:first-child{text-align:left;padding-left:8px}
 .doc.av .wm{position:absolute;inset:0;pointer-events:none;z-index:2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='100'%3E%3Cg transform='rotate(-30 85 50)' fill='%23d74009' fill-opacity='.09' font-family='Google Sans,Arial,sans-serif' text-anchor='middle'%3E%3Ctext x='85' y='48' font-size='19' font-weight='700'%3EBORRADOR%3C/text%3E%3Ctext x='85' y='58' font-size='7' font-weight='700'%3Eno es el certificado%3C/text%3E%3C/g%3E%3C/svg%3E") 0 0/170px 100px repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .doc.av .wm>*{display:none}
@@ -601,6 +606,7 @@ body.en-shell .sim-d{display:none}
   #print-root .doc.sheet:last-child{break-after:auto;page-break-after:auto}
 }
 </style>
+<link rel="stylesheet" href="../shared/tablas.css?v=0.1.1">
 </head>
 <body>
 <main>
@@ -1099,9 +1105,9 @@ function n6Data(){
 function n6Ahora(b){
  var s=b.state,t=[0,0,0,0,0],data=n6Data();
  data.forEach(function(r){for(var i=0;i<5;i++)t[i]+=r[i+1]});
- var nc=t[4]>0?6:5,cl=function(r){return r.slice(0,nc).map(function(v,i){return '<td>'+(i?v:esc(v))+'</td>'}).join('')};
+ var nc=t[4]>0?6:5,cl=function(r,tt){return r.slice(0,nc).map(function(v,i){return '<td class="'+(i?'num':'')+(!tt&&i>=1&&i<=2?' nt-h':!tt&&i>=3&&i<=4?' nt-m':'')+'">'+(i?v:esc(v))+'</td>'}).join('')};
  var rows=data.map(function(r){return '<tr>'+cl(r)+'</tr>'}).join('')||'<tr><td colspan="'+nc+'" style="text-align:left;color:#646587">Aún no se han capturado cantidades en la grilla.</td></tr>';
- var tbl='<table class="smt"><thead><tr><th>Deporte</th><th>Atletas H</th><th>Suplentes H</th><th>Atletas M</th><th>Suplentes M</th>'+(t[4]>0?'<th>Mixtos</th>':'')+'</tr></thead><tbody>'+rows+'<tr class="t">'+cl(['Total'].concat(t))+'</tr></tbody></table><p style="margin:8px 0 0;font-size:13px">Hombres: '+(t[0]+t[1])+' · Mujeres: '+(t[2]+t[3])+' · '+data.length+' deportes</p>';
+ var tbl='<table class="smt nt"><thead><tr class="nt-grp"><th rowspan="2">Deporte</th><th class="nt-h" colspan="2">Hombres</th><th class="nt-m" colspan="2">Mujeres</th>'+(t[4]>0?'<th rowspan="2" class="num">Mixtos</th>':'')+'</tr><tr><th class="nt-h num">Atletas</th><th class="nt-h num">Suplentes</th><th class="nt-m num">Atletas</th><th class="nt-m num">Suplentes</th></tr></thead><tbody>'+rows+'<tr class="t nt-total">'+cl(['Total'].concat(t),1)+'</tr></tbody></table><p style="margin:8px 0 0;font-size:13px">Hombres: '+(t[0]+t[1])+' · Mujeres: '+(t[2]+t[3])+' · '+data.length+' deportes</p>';
  var hm=nowHM();
  var chip=s==='sin'?'<div class="chiprow"><span class="unsaved"><i></i>Cambios sin guardar</span></div>':s==='ok'?'<div class="chiprow"><span class="chip-ok">Guardado a las '+hm+'</span></div>':'';
  var err=s==='err'?'<div class="errs" role="alert" style="margin-top:12px"><b>No se pudo guardar la declaración.</b>Revise su conexión e inténtelo de nuevo; lo que escribió sigue en pantalla.</div>':'';
@@ -1120,17 +1126,23 @@ function lastUpd(){
  /* La fuente solo trae la fecha de la intención; sin edición en esta sesión la hora no se conoce. */
  var mx=AT.reduce(function(a,r){return r.fecha>a?r.fecha:a},'');var a=mx.split('-');return a[2]+'-'+a[1]+'-'+a[0];
 }
-function certHtml(x){
- var n=Math.max(1,Math.ceil(x.rows.length/CERT_PER)),out='',up=lastUpd(),now=new Date(),today=dmy(now)+' a las '+p2(now.getHours())+':'+p2(now.getMinutes());
+/* Pantalla: vocabulario normalizado. Con of=true (PDF impreso) se conserva el oficial. */
+var SXG={H:'Hombres',M:'Mujeres',X:'Mixto'},BD=['nt-h','nt-h','nt-m','nt-m',''];
+function ctHead(of,first,mid){
+ if(of)return '<tr>'+first.map(function(c){return '<th>'+c+'</th>'}).join('')+FL.map(function(f){return '<th>'+(mid?mid(f):f[1])+'</th>'}).join('')+'</tr>';
+ return '<tr class="nt-grp">'+first.map(function(c){return '<th rowspan="2">'+c+'</th>'}).join('')+'<th class="nt-h" colspan="2">Hombres</th><th class="nt-m" colspan="2">Mujeres</th><th rowspan="2">Mixtos</th></tr><tr><th class="nt-h">Atletas</th><th class="nt-h">Suplentes</th><th class="nt-m">Atletas</th><th class="nt-m">Suplentes</th></tr>';
+}
+function certHtml(x,of){
+ var DS=of?'–':'—',SG=of?SXS:SXG,n=Math.max(1,Math.ceil(x.rows.length/CERT_PER)),out='',up=lastUpd(),now=new Date(),today=dmy(now)+' a las '+p2(now.getHours())+':'+p2(now.getMinutes());
  for(var p=0;p<n;p++){
   var rs=x.rows.slice(p*CERT_PER,(p+1)*CERT_PER);
   out+='<section class="doc sheet" aria-label="Página '+(p+1)+' de '+n+'"><div class="cb" role="img" aria-label="Banner XXIII Juegos Deportivos Nacionales 2027"></div>'+
    '<div class="dh"><p class="c1">XXIII Juegos deportivos nacionales</p><p class="c2">Córdoba – Sucre 2027</p>'+
-   '<h2>REPORTE DE<br>INSCRIPCIÓN NUMÉRICA EN DEPORTES, MODALIDADES Y GÉNERO</h2>'+
-   '<p class="c3">Fecha de última actualización de inscripción numérica: <mark>'+up+'</mark></p><p class="c3"><mark>DELEGACIÓN: '+esc(DELE_UP)+'</mark></p>'+'</div>'+
+   '<h2>'+(of?'REPORTE DE<br>INSCRIPCIÓN NUMÉRICA EN DEPORTES, MODALIDADES Y GÉNERO':'Reporte de<br>inscripción numérica en deportes, modalidades y género')+'</h2>'+
+   '<p class="c3">Fecha de última actualización de inscripción numérica: <mark>'+up+'</mark></p><p class="c3"><mark>'+(of?'DELEGACIÓN: '+esc(DELE_UP):'Delegación: '+esc(DELE))+'</mark></p>'+'</div>'+
    (p===0?'<hr class="rule"><p class="dec">La delegación <mark>'+esc(DELE)+'</mark> ha declarado la cantidad de atletas y suplentes que llevará a los juegos, por deporte, modalidad y género, en los siguientes registros:</p>':'<hr class="rule">')+
-   '<table class="ct"><colgroup><col style="width:15%"><col style="width:17%"><col style="width:8%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:10%"></colgroup><thead><tr><th>Deporte</th><th>Modalidad</th><th>Género</th><th>Fecha de intención</th><th>Cupos MASC</th><th>Suplentes MASC</th><th>Cupos FEM</th><th>Suplentes FEM</th><th>Cupos mixtos</th></tr></thead><tbody>'+
-   rs.map(function(r){return '<tr><td>'+esc(r.dep)+'</td><td>'+esc(r.mod)+'</td><td>'+SXS[r.sx]+'</td><td>'+isoS(r.fecha)+'</td>'+FL.map(function(fl){var k=cs(r,fl[0]).k;return '<td>'+(k==='off'||k==='nosup'?'–':gv(x,r,fl[0]))+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>'+
+   '<table class="ct"><colgroup><col style="width:15%"><col style="width:17%"><col style="width:8%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:10%"></colgroup><thead>'+ctHead(of,['Deporte','Modalidad','Género','Fecha de intención'],function(f){return {ah:'Cupos MASC',sh:'Suplentes MASC',am:'Cupos FEM',sm:'Suplentes FEM',mx:'Cupos mixtos'}[f[0]]})+'</thead><tbody>'+
+   rs.map(function(r){return '<tr><td>'+esc(r.dep)+'</td><td>'+esc(r.mod)+'</td><td>'+SG[r.sx]+'</td><td>'+isoS(r.fecha)+'</td>'+FL.map(function(fl,i){var k=cs(r,fl[0]).k;return '<td'+(!of&&BD[i]?' class="'+BD[i]+'"':'')+'>'+(k==='off'||k==='nosup'?DS:gv(x,r,fl[0]))+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>'+
    '<div class="cf"><b>Informe generado el '+today+'</b><span>Fecha de cierre de inscripción numérica: '+cierreDmy()+'</span><div class="cf2"><img class="lg" src="../shared/logos/naowee.svg" alt="Naowee"><span class="pgn">Pág '+(p+1)+' de '+n+'</span></div></div></section>';
  }
  return out;
@@ -1140,8 +1152,8 @@ var AV_P1=22,AV_PER=29,AV_LEY='BORRADOR — no es el certificado';
 /* Cupo conjunto hombres + mujeres (D19) que cubre esta celda, si lo hay. */
 function jf(row,f){var g=row.mj;if(!g)return null;var m=(f==='ah'||f==='am')?g.a:g.s;return m==null?null:SOB(m)}
 function avCap(x,row,f){var s=cs(row,f),m=jf(row,f),c=s.k==='cap'?s.c:null;return m==null?c:(c==null?m:Math.min(c,m))}
-function avCell(x,row,f){
- var s=cs(row,f);if(s.k==='off'||s.k==='nosup')return '–';
+function avCell(x,row,f,of){
+ var s=cs(row,f);if(s.k==='off'||s.k==='nosup')return of?'–':'—';
  var v=gv(x,row,f),c=avCap(x,row,f),m=jf(row,f);return c!=null?v+' de '+c+(m!=null?' (suma H + M: '+m+')':''):v+' · sin tope';
 }
 function avFlds(row){return row.sx==='H'?['ah','sh']:(row.sx==='M'?['am','sm']:['mx',null])}
@@ -1158,25 +1170,26 @@ function avMeta(x){
  var now=new Date();
  return {hoy:dmy(now)+' a las '+p2(now.getHours())+':'+p2(now.getMinutes()),est:'Borrador, sin confirmar'+(x.dirty?' · con cambios sin guardar':'')};
 }
-function avHtml(x){
- var st=avStat(x),m=avMeta(x),an=analyze(x),rows=x.rows,pages=[],i=AV_P1;
+function avHtml(x,of){
+ var DS=of?'–':'—',SG=of?SXS:SXG,st=avStat(x),m=avMeta(x),an=analyze(x),rows=x.rows,pages=[],i=AV_P1;
  pages.push(rows.slice(0,AV_P1));
  while(i<rows.length){pages.push(rows.slice(i,i+AV_PER));i+=AV_PER}
  var n=pages.length,out='';
- var sum='<table class="ct avs"><colgroup><col style="width:24%"><col style="width:15%"><col style="width:15%"><col style="width:15%"><col style="width:15%"><col style="width:16%"></colgroup><thead><tr><th></th>'+FL.map(function(f){return '<th>'+f[1]+'</th>'}).join('')+'</tr></thead><tbody>'+
-  '<tr><td><b>Declarados</b></td>'+FL.map(function(f){return '<td>'+st.t[f[0]].d+'</td>'}).join('')+'</tr>'+
-  '<tr><td>Máximo declarable (filas con tope)</td>'+FL.map(function(f){return '<td>'+st.t[f[0]].c+'</td>'}).join('')+'</tr></tbody></table>'+
+ var cb=function(f){var b=of?'':BD[FL.indexOf(f)];return b?' class="'+b+'"':''};
+ var sum='<table class="ct avs"><colgroup><col style="width:24%"><col style="width:15%"><col style="width:15%"><col style="width:15%"><col style="width:15%"><col style="width:16%"></colgroup><thead>'+ctHead(of,[''])+'</thead><tbody>'+
+  '<tr><td><b>Declarados</b></td>'+FL.map(function(f){return '<td'+cb(f)+'>'+st.t[f[0]].d+'</td>'}).join('')+'</tr>'+
+  '<tr><td>Máximo declarable (filas con tope)</td>'+FL.map(function(f){return '<td'+cb(f)+'>'+st.t[f[0]].c+'</td>'}).join('')+'</tr></tbody></table>'+
   '<p class="avn2">Deportes con cantidades: <b>'+an.nd+' de '+SPN.length+'</b> · Declaraciones con cantidades: <b>'+st.nr+' de '+st.nd+'</b>. El máximo declarable suma solo las filas que tienen tope definido. Donde hay cupo mixto, hombres + mujeres lo cuentan una sola vez.</p>';
  pages.forEach(function(rs,p){
   out+='<section class="doc sheet av" aria-label="Página '+(p+1)+' de '+n+'"><div class="cb" role="img" aria-label="Banner XXIII Juegos Deportivos Nacionales 2027"></div>'+
    '<div class="wm" aria-hidden="true"><b>BORRADOR</b><span>no es el certificado</span></div>'+
    '<div class="dh"><p class="c1">XXIII Juegos deportivos nacionales · Córdoba – Sucre 2027</p>'+
-   '<h2>AVANCE DE LA INSCRIPCIÓN NUMÉRICA<br>DEPORTES, MODALIDADES Y GÉNERO</h2>'+
-   (p===0?'<p class="c3">Estado: <mark>'+m.est+'</mark></p><p class="c3"><mark>DELEGACIÓN: '+esc(DELE_UP)+'</mark></p><p class="c3">Generado el '+m.hoy+'</p>':'<p class="c3">DELEGACIÓN: '+esc(DELE_UP)+' · '+m.est+'</p>')+'</div>'+
+   '<h2>'+(of?'AVANCE DE LA INSCRIPCIÓN NUMÉRICA<br>DEPORTES, MODALIDADES Y GÉNERO':'Avance de la inscripción numérica<br>deportes, modalidades y género')+'</h2>'+
+   (p===0?'<p class="c3">Estado: <mark>'+m.est+'</mark></p><p class="c3"><mark>'+(of?'DELEGACIÓN: '+esc(DELE_UP):'Delegación: '+esc(DELE))+'</mark></p><p class="c3">Generado el '+m.hoy+'</p>':'<p class="c3">'+(of?'DELEGACIÓN: '+esc(DELE_UP):'Delegación: '+esc(DELE))+' · '+m.est+'</p>')+'</div>'+
    '<p class="avb">'+AV_LEY+' · Declaración sin confirmar</p>'+
    (p===0?sum:'')+
    '<table class="ct at"><colgroup><col style="width:24%"><col style="width:28%"><col style="width:11%"><col style="width:18.5%"><col style="width:18.5%"></colgroup><thead><tr><th>Deporte</th><th>Modalidad</th><th>Género</th><th>Atletas</th><th>Suplentes</th></tr></thead><tbody>'+
-   rs.map(function(r){var f=avFlds(r);return '<tr><td>'+esc(r.dep)+'</td><td>'+esc(r.mod)+'</td><td>'+SXS[r.sx]+'</td><td>'+avCell(x,r,f[0])+'</td><td>'+(f[1]?avCell(x,r,f[1]):'–')+'</td></tr>'}).join('')+'</tbody></table>'+
+   rs.map(function(r){var f=avFlds(r);return '<tr><td>'+esc(r.dep)+'</td><td>'+esc(r.mod)+'</td><td>'+SG[r.sx]+'</td><td>'+avCell(x,r,f[0],of)+'</td><td>'+(f[1]?avCell(x,r,f[1],of):DS)+'</td></tr>'}).join('')+'</tbody></table>'+
    (p===n-1?'<p class="avn2">En el género Mixto, la columna Atletas corresponde a los cupos mixtos.</p>':'')+
    '<div class="cf"><b>Avance generado el '+m.hoy+' · '+AV_LEY+'</b><span>Fecha de cierre de inscripción numérica: '+cierreDmy()+'</span><div class="cf2"><img class="lg" src="../shared/logos/naowee.svg" alt="Naowee"><span class="pgn">Pág '+(p+1)+' de '+n+'</span></div></div></section>';
  });
@@ -1237,7 +1250,7 @@ function dlFile(name,mime,txt){
 }
 function avBar(x){return '<div class="cert-top"><span>Avance de la declaración · borrador</span><span class="acts"><button class="btn sec sm" type="button" data-act="avclose">Volver</button><button class="btn sec sm" type="button" data-act="avxlsx">'+I.dl+'Descargar Excel</button><button class="btn pri sm" type="button" data-act="avprint">Imprimir / Guardar como PDF</button></span></div>'+(x.avnote?'<p class="avwarn" role="status">'+esc(x.avnote)+'</p>':'')}
 function printOn(){return !!((BN.n7&&BN.n7.x.cert&&curScr==='n7')||(BN.n2&&BN.n2.x.av&&curScr==='n2'))}
-function fillPrint(){var el=document.getElementById('print-root');if(el)el.innerHTML=(BN.n2.x.av&&curScr==='n2')?avHtml(BN.n2.x):certHtml(BN.n2.x)}
+function fillPrint(){var el=document.getElementById('print-root');if(el)el.innerHTML=(BN.n2.x.av&&curScr==='n2')?avHtml(BN.n2.x,true):certHtml(BN.n2.x,true)}
 function doPrint(){
  fillPrint();document.body.classList.add('cert-open');
  try{window.print()}catch(_){}

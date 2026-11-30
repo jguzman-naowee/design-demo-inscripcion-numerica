@@ -76,13 +76,13 @@
 
 .ll-scroll { overflow-x: auto; border-radius: 12px; }
 .ll-scroll--box { border: 1px solid var(--border); max-height: 320px; overflow-y: auto; }
-.ll-table { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 14px; }
-.ll-table--sm { min-width: 640px; font-size: 13px; }
-.ll-table thead th { position: sticky; top: 0; background: var(--th-bg, #f4f5f9); color: var(--text-secondary); font-weight: 500; text-align: left; padding: 14px 16px; white-space: nowrap; }
-.ll-table--sm thead th { padding: 10px 14px; }
-.ll-table td, .ll-table tbody th { padding: 14px 16px; border-bottom: 1px solid var(--border); text-align: left; font-weight: 400; vertical-align: middle; }
-.ll-table--sm td { padding: 10px 14px; }
-.ll-table tbody tr:hover { background: #fafbfd; }
+/* Alineada al patrón compartido de tablas.css (.nt): encabezado 12px semibold, filas 12/16. */
+.ll-table { width: 100%; min-width: 860px; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+.ll-table--sm { min-width: 640px; }
+.ll-table thead th { position: sticky; top: 0; z-index: 1; background: var(--nt-head-bg, #f4f5f9); color: var(--nt-head-fg, #646587); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .01em; text-transform: none; text-align: left; padding: 12px 16px; white-space: nowrap; }
+.ll-table td, .ll-table tbody th { padding: 12px 16px; font-size: 14px; line-height: 20px; border-bottom: 1px solid var(--nt-line, #e8e9f2); text-align: left; font-weight: 400; vertical-align: middle; }
+.ll-table tbody tr:last-child > * { border-bottom: 0; }
+.ll-table tbody tr:hover > * { background-color: var(--nt-hover, #fafbff); }
 .ll-table .num { text-align: right; font-variant-numeric: tabular-nums; }
 .ll-table .tab, .ll-table .num-l { font-variant-numeric: tabular-nums; }
 .ll-table .muted { color: var(--text-secondary); }
@@ -90,7 +90,7 @@
 .ll-table .ll-empty { text-align: center; color: var(--text-secondary); padding: 32px; }
 .ll-bad { color: #942700; }
 .ll-del { display: block; font-weight: 500; }
-.ll-del__full { display: block; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--text-secondary); }
+.ll-del__full { display: block; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; line-height: 16px; margin-top: 2px; text-transform: none; color: var(--nt-muted, #646587); }
 .ll-col-av { width: 180px; }
 /* La tabla de delegaciones cabe en la card sin scroll lateral (DC-018). */
 .ll-table--del th, .ll-table--del td { padding-left: 12px; padding-right: 12px; }
@@ -127,7 +127,7 @@
 .ll-seg button { height: 34px; padding: 0 14px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 13px; font-weight: 500; color: var(--text-secondary); cursor: pointer; }
 .ll-seg button[aria-pressed="true"] { background: var(--surface); color: var(--text-primary); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
 .ll-seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.ll-table tr.ll-gr > * { border-top: 1px solid var(--field-border-idle); }
+.ll-table tr.ll-gr > * { border-top: 1px solid var(--nt-line-strong, #d4d5e4); }
 .ll-table tbody th { font-weight: 600; }
 .ll-table .ll-go .naowee-btn { vertical-align: middle; }
 .ll-table .ll-go .naowee-btn + .naowee-btn { margin-left: 6px; }

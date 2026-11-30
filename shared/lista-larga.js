@@ -138,6 +138,13 @@ window.InscNumLL = (function () {
     w.insertAdjacentHTML('afterbegin', '<div class="ph-m ph-m--top ll-demo-top"><div class="ll-demo" role="note">' + I.info + '<p><b>Datos de ejemplo de la demo.</b> Como aún no hay una declaración guardada en la numérica, los cupos e inscritos son de muestra. Al guardarla, los cupos salen de lo declarado.</p></div></div>');
   }
 
+  /* Solo para mostrar: el oficial viene en MAYÚSCULAS; el dato no cambia. */
+  function tituloNombre(s) {
+    var peq = ' de del la las el los y e para en a ';
+    return String(s).toLowerCase().replace(/\S+/g, function (w, i) {
+      return i > 0 && peq.indexOf(' ' + w + ' ') >= 0 ? w : w.charAt(0).toUpperCase() + w.slice(1);
+    });
+  }
   /* ─── Admin y Comité: lista de delegaciones ─── */
   function vistaDelegaciones() {
     var rows = CON.delegaciones.map(function (n, i) { var t = totales(i); t.i = i; t.nom = corto(n); t.full = n; return t; });
@@ -151,11 +158,11 @@ window.InscNumLL = (function () {
       '<section class="ll-card" aria-labelledby="ll-tdel"><div class="ll-bar"><h2 id="ll-tdel">Delegaciones</h2><div class="ll-acts">' +
       search('qd', 'Buscar delegación', S.qd) +
       '<button type="button" class="naowee-btn naowee-btn--mute" data-act="csv-del">' + I.down + 'Descargar consolidado</button></div></div>' +
-      '<div class="ll-scroll"><table class="ll-table ll-table--del"><thead><tr><th scope="col">Delegación</th><th scope="col" class="num">Inscritos</th><th scope="col" class="num">Cupos declarados</th>' +
+      '<div class="ll-scroll"><table class="nt ll-table ll-table--del"><thead><tr><th scope="col">Delegación</th><th scope="col" class="num">Inscritos</th><th scope="col" class="num">Cupos declarados</th>' +
       '<th scope="col" class="ll-col-av">Avance</th><th scope="col">Modalidades completas</th><th scope="col">Última inscripción</th><th scope="col"><span class="ll-sr">Acción</span></th></tr></thead><tbody>' +
       (vis.length ? vis.map(function (r) {
         var pct = r.dec ? Math.round(r.ins / r.dec * 100) : 0;
-        return '<tr><th scope="row"><span class="ll-del">' + esc(r.nom) + '</span><span class="ll-del__full" title="' + esc(r.full) + '">' + esc(r.full) + '</span></th>' +
+        return '<tr><th scope="row"><span class="ll-del">' + esc(r.nom) + '</span><span class="ll-del__full" title="' + esc(r.full) + '">' + esc(tituloNombre(r.full)) + '</span></th>' +
           '<td class="num">' + fmt(r.ins) + '</td><td class="num muted">' + fmt(r.dec) + '</td>' +
           '<td><div class="ll-av"><span class="ll-meter"><span style="width:' + pct + '%"></span></span><span class="ll-av__n">' + pct + '%</span></div></td>' +
           '<td class="num-l">' + r.comp + ' de ' + r.mods + '</td><td class="muted">' + (r.ult || 'Sin inscripciones') + '</td>' +
@@ -257,12 +264,12 @@ window.InscNumLL = (function () {
       '<div class="ll-seg" role="group" aria-label="Estado del cupo">' + EST.map(function (o) {
         return '<button type="button" data-est="' + o[0] + '" aria-pressed="' + ((S.est || '') === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>' +
       search('qc', 'Buscar deporte o modalidad', S.qc) + '</div></div>' +
-      '<div class="ll-scroll"><table class="ll-table"><thead><tr><th scope="col">Deporte</th><th scope="col">Modalidad</th><th scope="col">Género</th>' +
+      '<div class="ll-scroll"><table class="nt ll-table"><thead><tr><th scope="col">Deporte</th><th scope="col">Modalidad</th><th scope="col">Género</th>' +
       '<th scope="col" class="num">Inscritos</th><th scope="col" class="num">Declarados</th><th scope="col" class="num">Quedan</th><th scope="col" class="ll-col-av">Avance</th><th scope="col"><span class="ll-sr">Acciones</span></th></tr></thead><tbody>' +
       (l.length ? l.map(function (u) {
         var it = cupoItem(u), dep = u.c.dep !== prev ? (prev = u.c.dep) : '';
         return '<tr' + (dep ? ' class="ll-gr"' : '') + '><th scope="row">' + esc(dep) + '</th><td>' + esc(u.c.mod) + '</td><td>' + GL[u.c.g] + '</td>' +
-          '<td class="num">' + u.u + '</td><td class="num muted">' + u.c.n + '</td><td class="num">' + (it.full ? '<span class="naowee-badge naowee-badge--positive naowee-badge--quiet">Completa</span>' : u.q) + '</td>' +
+          '<td class="num">' + u.u + '</td><td class="num muted">' + u.c.n + '</td><td class="num">' + (it.full ? '<span class="nt-badge nt-badge--pos">Completa</span>' : u.q) + '</td>' +
           '<td><div class="ll-av">' + it.bar + '<span class="ll-av__n">' + it.pct + '%</span></div></td><td class="ll-go">' +
           (u.q > 0 ? '<button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small" data-inscribir-k="' + esc(u.c.k) + '">' + I.plus + 'Inscribir</button>' : '') +
           (u.u ? '<button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small" data-ver-k="' + esc(u.c.k) + '">Ver inscritos</button>' : '') + '</td></tr>';
@@ -298,11 +305,11 @@ window.InscNumLL = (function () {
       (f ? '<span class="ll-chip">' + esc(modLbl(f)) + '<button type="button" data-filtro="" aria-label="Quitar filtro">' + I.x + '</button></span>' : '') +
       '<span class="ll-spacer"></span>' + pager(pages) + '</div>' +
       '<div class="ll-bar"><h2 id="ll-tins">Deportistas inscritos <span class="ll-count">' + fmt(l.length) + '</span></h2><div class="ll-acts">' + acts + '</div></div>' +
-      '<div class="ll-scroll"><table class="ll-table"><thead><tr><th scope="col">Nombre completo</th><th scope="col">Número de documento</th><th scope="col">Sexo</th>' +
+      '<div class="ll-scroll"><table class="nt ll-table"><thead><tr><th scope="col">Nombre completo</th><th scope="col">Número de documento</th><th scope="col">Sexo</th>' +
       '<th scope="col">Fecha de inscripción</th><th scope="col">Información deportiva</th><th scope="col">Estado</th>' + (S.ro ? '' : '<th scope="col"><span class="ll-sr">Acciones</span></th>') + '</tr></thead><tbody>' +
       (vis.length ? vis.map(function (p) {
         return '<tr><td>' + esc(p.nombres + ' ' + p.apellidos) + '</td><td class="tab">' + esc(p.doc) + '</td><td>' + (SXN[p.sexo] || '') + '</td><td class="tab">' + esc(p.fecha) + '</td>' +
-          '<td>' + esc(p.dep) + ' / ' + esc(p.mod) + ' · ' + GL[p.g] + '</td><td><span class="naowee-badge naowee-badge--positive naowee-badge--quiet naowee-badge--large">Inscrito</span></td>' +
+          '<td>' + esc(p.dep) + ' / ' + esc(p.mod) + ' · ' + GL[p.g] + '</td><td><span class="nt-badge nt-badge--pos">Inscrito</span></td>' +
           (S.ro ? '' : '<td class="ll-go"><button type="button" class="ll-icon" data-quitar="' + esc(p.id) + '" aria-label="Quitar a ' + esc(p.nombres + ' ' + p.apellidos) + ' de la lista" title="Quitar de la lista">' + I.trash + '</button></td>') + '</tr>';
       }).join('') : '<tr><td colspan="7"><div class="naowee-empty-state"><p class="naowee-empty-state__title">' +
         (x.ins.length ? 'Nadie coincide con la búsqueda' : 'Todavía no hay deportistas inscritos') + '</p><p class="naowee-empty-state__description">' +
@@ -463,7 +470,7 @@ window.InscNumLL = (function () {
         '<div class="ll-kpis ll-kpis--3">' + kpi('Filas en el archivo', r.length, '') +
         '<div class="ll-kpi ll-kpi--ok"><span class="ll-kpi__l">Listas para inscribir</span><span class="ll-kpi__v">' + ok + '</span></div>' +
         '<div class="ll-kpi ll-kpi--bad"><span class="ll-kpi__l">Con error · no se inscriben</span><span class="ll-kpi__v">' + bad + '</span></div></div>' +
-        (bad ? '<h3>Filas con error</h3><div class="ll-scroll ll-scroll--box"><table class="ll-table ll-table--sm"><thead><tr><th scope="col">Fila</th><th scope="col">Deportista</th><th scope="col">Modalidad</th><th scope="col">Qué hay que corregir</th></tr></thead><tbody>' +
+        (bad ? '<h3>Filas con error</h3><div class="ll-scroll ll-scroll--box"><table class="nt ll-table ll-table--sm"><thead><tr><th scope="col">Fila</th><th scope="col">Deportista</th><th scope="col">Modalidad</th><th scope="col">Qué hay que corregir</th></tr></thead><tbody>' +
           r.filter(function (x) { return x.err; }).map(function (x) {
             return '<tr><td class="tab muted">' + x.fila + '</td><td>' + esc((x.p.nombres + ' ' + x.p.apellidos).trim() || '—') + '</td><td>' + esc([x.p.dep, x.p.mod].filter(Boolean).join(' · ') || '—') + '</td><td class="ll-bad">' + esc(x.err) + '</td></tr>';
           }).join('') + '</tbody></table></div>' : '<div class="naowee-message naowee-message--positive ll-msg"><div class="naowee-message__body"><p class="naowee-message__text">Todas las filas están bien.</p></div></div>');

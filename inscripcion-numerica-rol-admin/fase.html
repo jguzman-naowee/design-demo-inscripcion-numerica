@@ -31,10 +31,6 @@ body{margin:0;background:#f5f6fa;color:var(--fg);font-family:var(--font);line-he
 .pager .box{border:1px solid var(--g-700);border-radius:8px;height:42px;width:62px;display:grid;place-items:center;color:var(--g-900)}
 .pager svg{width:16px;height:16px;fill:none;stroke-width:2}
 .tbl{width:100%;border-collapse:separate;border-spacing:0}
-.tbl th{background:var(--g-100);text-align:left;font-weight:600;color:var(--g-700);font-size:14px;padding:18px 11px;white-space:nowrap}
-.tbl th:first-child{border-radius:14px 0 0 14px}.tbl th:last-child{border-radius:0 14px 14px 0}
-.tbl td{padding:14px 11px;border-bottom:1px solid var(--g-200);font-size:15px;vertical-align:middle}
-.tbl td .sub{display:block;color:var(--g-700);font-size:13px;margin-top:2px}
 .tbl td .ev{font-weight:600;font-size:17px}
 /* Hero oficial de fase (DC-023): una card con título, estado, acciones, descripción de una línea e indicadores. */
 .ph{display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -115,12 +111,12 @@ body{margin:0;background:#f5f6fa;color:var(--fg);font-family:var(--font);line-he
 /* Selectores con flecha propia, a 12 px del borde derecho. */
 #a1-app .toolbar select.sel{appearance:none;-webkit-appearance:none;padding-right:36px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%23282834' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 12px center}
 .sel{border:1px solid var(--g-300);border-radius:99px;height:42px;padding:0 14px;font-size:14px;background:#fff;color:var(--g-900)}
-.tbl.c td,.tbl.c th{padding:12px 11px;font-size:14px}
 /* Cabecera fija: al pegarse lleva detrás una banda fija de borde a borde del viewport, que proyecta la sombra. */
 .tbl.c thead th{position:sticky;top:0;z-index:5;border-radius:0}
-.tbl.c.is-pin thead th:first-child::before{content:'';position:fixed;left:0;right:0;top:0;height:var(--ph,52px);z-index:-1;background:var(--g-100);box-shadow:0 10px 12px -10px rgba(40,40,52,.32)}
+.tbl.c.is-pin thead th:first-child::before{content:'';position:fixed;left:0;right:0;top:0;height:var(--ph,52px);z-index:-1;background:var(--nt-head-bg);box-shadow:0 10px 12px -10px rgba(40,40,52,.32)}
 @media(min-width:1160px){.card:has(>.tbl.c){overflow:visible;background:#fff}}
-.tbl tr.hl td{background:#fff7ed}
+/* Fila destacada: gris azulado neutro; la identifica la insignia, no un tinte cálido. */
+.tbl tr.hl td{background:var(--nt-open)}
 /* A5: cards con 16px de padding y separaciones internas acordes; A1/A4 conservan el suyo. */
 #a5-app .card{padding:16px}
 #a5-app .card-h{margin-bottom:12px}
@@ -129,11 +125,11 @@ body{margin:0;background:#f5f6fa;color:var(--fg);font-family:var(--font);line-he
 /* A4: «Editar límite» en una línea; la tabla scrollea dentro de su card solo si no cabe. */
 #a4-limites .tbl .lk{white-space:nowrap}
 #a4-limites .tbl td:last-child{width:1%;white-space:nowrap}
-/* A1: «Editar cupo» sin saltos, Notas con ancho fijo y cebra por modalidad. */
+/* A1: «Editar cupo» sin saltos y Notas con ancho fijo. */
 #a1-card .tbl .lk{white-space:nowrap}
 #a1-card .tbl{table-layout:fixed;min-width:1040px}#a1-card .tbl th{white-space:normal}
 #a1-card .tbl th:nth-child(1){width:130px}#a1-card .tbl th:nth-child(2){width:130px}#a1-card .tbl th:nth-child(3){width:170px}#a1-card .tbl th:nth-child(4){width:90px}#a1-card .tbl th:nth-child(5){width:110px}#a1-card .tbl th:nth-child(6){width:300px}#a1-card .tbl th:nth-child(7){width:110px}
-#a1-b tr:nth-child(even)>td{background:var(--g-100)}#a1-b tr.hl>td{background:#fff7ed}
+#a1-b tr.hl>td{background:var(--nt-open)}
 .tbl td.num,.tbl th.num{text-align:right}
 .badge{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:3px 10px;background:var(--g-100);color:var(--g-700)}
 .badge.mx{background:#efe6ff;color:#4b2a99}.badge.ok{background:var(--ok-100);color:var(--ok-700)}.badge.er{background:var(--err-100);color:var(--err-700)}.badge.wa{background:var(--warn-100);color:var(--warn-700)}.badge.inf{background:var(--info-100);color:var(--info-700)}
@@ -183,7 +179,7 @@ body{margin:0;background:#f5f6fa;color:var(--fg);font-family:var(--font);line-he
 .comp .r{display:grid;grid-template-columns:200px 1fr 1fr;gap:12px;align-items:center;margin-bottom:12px}
 .comp .r span.l{font-weight:600;font-size:14px}.comp .r label{font-size:12px;color:var(--g-700);display:block;margin-bottom:3px}
 .comp .tot{font-size:14px;color:var(--g-700);padding-top:8px;border-top:1px solid var(--g-200)}.comp .tot b{color:var(--g-900)}
-tr.sel-r td{background:#fff7ed}tr[data-m]{cursor:pointer}
+tr.sel-r td{background:var(--nt-h-band)}tr[data-m]{cursor:pointer}
 .wiz{width:100%}
 .wiz .sec{font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--g-700);margin:22px 0 10px;padding-top:18px;border-top:1px solid var(--g-200)}
 .win{border:1px solid var(--g-200);border-radius:14px;padding:16px;background:#fff}
@@ -208,7 +204,7 @@ tr.sel-r td{background:#fff7ed}tr[data-m]{cursor:pointer}
 .ul li{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--g-200);font-size:14px}.ul li:last-child{border:0}
 .mini{font-size:13px;color:var(--g-700)}
 .tbl td .sub{max-width:340px}
-.tbl td .badge{white-space:nowrap}
+.tbl td .badge,.tbl td .nt-badge{white-space:nowrap}
 #pbar{position:fixed;top:16px;right:16px;z-index:30;font-size:13px}
 #pbar .sim-panel{width:min(320px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.18);display:grid;gap:12px}
 #pbar .sim-hd{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:14px}
@@ -247,6 +243,7 @@ tr.sel-r td{background:#fff7ed}tr[data-m]{cursor:pointer}
  .ptoast,.toast{max-width:calc(100vw - 32px);min-width:0;left:16px;right:16px;transform:none}
 }
 </style>
+<link rel="stylesheet" href="../shared/tablas.css?v=0.1.1">
 </head><body>
 <script src="../shared/preview.js?v=0.1.0"></script>
 <script src="../shared/config-demo.js?v=0.1.0"></script>
@@ -411,7 +408,7 @@ function gTxt(r,g){var sd=sideOf(r,g);
  if(sd.atletas==null)return 'sin definir';
  return (sd.hasta?'hasta ':'')+sd.atletas+(sd.suplentes>0?' + '+sd.suplentes:sd.suplentes===0?' · sin suplentes':' · suplentes sin definir')}
 function cupoCell(r){var hm=GH.filter(function(g){return r.generos[g[0]]}),sin=hm.filter(function(g){return gInfo(r,g[0]).sin}),out='';
- if(r.sinCupo||(hm.length&&sin.length===hm.length&&!r.mixtoAbierto))return '<span class="badge" title="La delegación solo declara que va; no se valida un tope">Sin tope definido</span> <button class="lk" data-go="a3" data-mx="'+r.id+'">Poner tope</button>';
+ if(r.sinCupo||(hm.length&&sin.length===hm.length&&!r.mixtoAbierto))return '<span class="nt-badge nt-badge--off" title="La delegación solo declara que va; no se valida un tope">Sin tope definido</span> <button class="lk" data-go="a3" data-mx="'+r.id+'">Poner tope</button>';
  var t=hm.map(function(g){return gTxt(r,g[0])});
  if(hm.length===2&&t[0]===t[1])out='<span class="gt"><b>'+t[0]+'</b></span><span class="sub">Hombres y Mujeres</span>';
  else out=hm.map(function(g,i){return '<span class="gt"><b>'+g[1].charAt(0)+':</b> '+t[i]+'</span>'}).join(' · ');
@@ -429,7 +426,7 @@ function a1View(){
  '<select class="sel" id="a1-s" aria-label="Deporte"><option value="">Deportes</option></select>'+
  '<select class="sel" id="a1-g" aria-label="Género"><option value="">Géneros</option><option value="H">Hombres</option><option value="M">Mujeres</option><option value="X">Mixto</option></select>'+
  '<select class="sel" id="a1-e" aria-label="Estado"><option value="">Estados</option><option value="nos">Sin suplentes</option><option value="dist">Cupo distinto por género</option><option value="lc">Con límite conjunto Hombres + Mujeres</option></select></div>'+
- '<table class="tbl c"><thead><tr><th>Deporte</th><th>Modalidad</th><th>Cupo Hombres / Mujeres</th><th>Mínimo</th><th>Tope por delegación</th><th>Notas</th><th></th></tr></thead><tbody id="a1-b"></tbody></table>'+
+ '<table class="tbl c nt"><thead><tr><th>Deporte</th><th>Modalidad</th><th>Cupo Hombres / Mujeres</th><th class="num">Mínimo</th><th>Tope por delegación</th><th>Notas</th><th></th></tr></thead><tbody id="a1-b"></tbody></table>'+
  '<div class="bar" style="margin-top:14px;padding-top:24px;justify-content:center"><div class="pager"><button class="lk" id="a1-prev" aria-label="Página anterior">‹ Anterior</button>Página <span class="box" id="a1-p">1</span> de <b style="font-weight:600" id="a1-pn">1</b><button class="lk" id="a1-next" aria-label="Página siguiente">Siguiente ›</button></div></div></section></div>'+
  '<div class="modal-bg" id="a1-cm" hidden><div class="modal w" role="dialog" aria-label="Criterios aplicados"><h3>Criterios aplicados</h3><p>Manda lo documentado, con precedencia: primero las reglas oficiales, después las historias (decisión del 9-oct-2026). Donde se complementan, valen las dos.</p><div id="a1-cl" style="max-height:340px;overflow:auto"></div><div class="foot"><button class="btn pri sm" id="a1-cc">Cerrar</button></div></div></div>';
 }
@@ -457,7 +454,7 @@ function a1Draw(){
  var im=$('#a1-imp');if(ST.imp){im.hidden=false;im.textContent='Última importación: '+ST.imp.n+' filas guardadas ('+ST.imp.a+' con alerta) y '+ST.imp.e+' omitidas por error.'}else im.hidden=true;
  var page=list.slice((A1.p-1)*PER,A1.p*PER);
  $('#a1-b').innerHTML=page.length?page.map(function(r){var nt=notasR(r),k=r.id+'|'+(gKeys(r)[0]||'H'),x={r:r,g:'H'},ln=lcNote(r);
-  return '<tr data-k="'+k+'"><td><b>'+esc(r.nombre.d)+'</b></td><td>'+esc(r.nombre.m)+'</td><td>'+cupoCell(r)+'</td><td>'+minCell(x)+'</td><td>'+topeCell(x)+'</td><td class="mini">'+(ln||'')+(ln&&nt.length?'<br>':'')+(nt.length?esc(nt.join(' · ')):(ln?'':DIM))+'</td><td><button class="lk" data-go="a3" data-mx="'+r.id+'">Editar cupo</button></td></tr>'}).join(''):'<tr><td colspan="7"><div class="empty"><b>Sin resultados</b>Prueba con otro deporte, género o término.</div></td></tr>';
+  return '<tr data-k="'+k+'"><td><b>'+esc(r.nombre.d)+'</b></td><td>'+esc(r.nombre.m)+'</td><td>'+cupoCell(r)+'</td><td class="num">'+minCell(x)+'</td><td>'+topeCell(x)+'</td><td class="mini">'+(ln||'')+(ln&&nt.length?'<br>':'')+(nt.length?esc(nt.join(' · ')):(ln?'':DIM))+'</td><td><button class="lk" data-go="a3" data-mx="'+r.id+'">Editar cupo</button></td></tr>'}).join(''):'<tr><td colspan="7"><div class="empty"><b>Sin resultados</b>Prueba con otro deporte, género o término.</div></td></tr>';
  $('#a1-p').textContent=A1.p;$('#a1-pn').textContent=pn;stk();
  $('#a1-prev').disabled=A1.p<=1;$('#a1-next').disabled=A1.p>=pn;
  $('#a1-prev').style.opacity=A1.p<=1?'.4':'1';$('#a1-next').style.opacity=A1.p>=pn?'.4':'1';
@@ -534,9 +531,9 @@ function a2Pane(st){
   '<div class="sum s4" style="margin-top:16px"><div><b>'+s.t+'</b><span>Filas leídas</span></div><div class="v"><b>'+s.ok+'</b><span>Válidas</span></div><div><b style="color:var(--warn-700)">'+s.wa+'</b><span>Válidas con alerta</span></div><div class="e"><b>'+s.er+'</b><span>Con error</span></div></div>'+
   '<div class="warnb"><b style="display:block;margin-bottom:4px">Calidad de datos</b><ul style="margin:0;padding-left:20px">'+a2Facts(rows).map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>')+
   sc('Vista previa de las filas','<div class="chips" style="margin-bottom:14px" id="a2-f">'+[['all','Todas ('+s.t+')'],['er','Con error ('+s.er+')'],['wa','Con alerta ('+s.wa+')'],['ok','Válidas ('+s.ok+')']].map(function(b){return '<button class="'+(A2.k===b[0]?'on':'')+'" data-k="'+b[0]+'">'+b[1]+'</button>'}).join('')+'</div>'+
-  '<table class="tbl c"><thead><tr><th>Fila</th><th>Deporte</th><th>Modalidad</th><th>Género</th><th class="num">Atletas</th><th class="num">Suplentes</th><th>Límite conjunto H + M</th><th>Resultado</th></tr></thead><tbody id="a2-t">'+
+  '<table class="tbl c nt"><thead><tr><th>Fila</th><th>Deporte</th><th>Modalidad</th><th>Género</th><th class="num">Atletas</th><th class="num">Suplentes</th><th>Límite conjunto H + M</th><th>Resultado</th></tr></thead><tbody id="a2-t">'+
   pg.map(function(r){var x=r.x,at=x.g==='X'||x.side.atletas==null?'—':x.side.atletas,su=x.g==='X'||x.side.suplentes==null?'—':x.side.suplentes,lcl=x.g!=='X'&&lcDef(x.r)?lcLine(x.r):'—';
-   return '<tr data-k="'+r.sev+'"><td>'+r.n+'</td><td>'+esc(x.r.nombre.d)+'</td><td>'+esc(x.r.nombre.m)+'</td><td>'+x.gn+'</td><td class="num">'+esc(at)+'</td><td class="num">'+su+'</td><td>'+esc(lcl)+'</td><td><span class="badge '+r.sev+'">'+({ok:'Válida',wa:'Alerta',er:'Error'})[r.sev]+'</span> <span class="'+(r.sev==='er'?'msg':'mini')+'">'+a2Msg(r)+'</span></td></tr>'}).join('')+(pg.length?'':'<tr><td colspan="8"><div class="empty"><b>Sin filas</b>No hay filas con ese resultado.</div></td></tr>')+'</tbody></table>'+
+   return '<tr data-k="'+r.sev+'"><td>'+r.n+'</td><td>'+esc(x.r.nombre.d)+'</td><td>'+esc(x.r.nombre.m)+'</td><td>'+x.gn+'</td><td class="num">'+esc(at)+'</td><td class="num">'+su+'</td><td>'+esc(lcl)+'</td><td><span class="nt-badge nt-badge--'+({ok:'pos',wa:'warn',er:'neg'})[r.sev]+'">'+({ok:'Válida',wa:'Alerta',er:'Error'})[r.sev]+'</span> <span class="'+(r.sev==='er'?'msg':'mini')+'">'+a2Msg(r)+'</span></td></tr>'}).join('')+(pg.length?'':'<tr><td colspan="8"><div class="empty"><b>Sin filas</b>No hay filas con ese resultado.</div></td></tr>')+'</tbody></table>'+
   '<div class="bar" style="margin-top:10px"><span class="mini">'+vis.length+' filas · página '+A2.p+' de '+pn+'</span><div class="pager"><button class="lk" id="a2-prev"'+(A2.p<=1?' disabled':'')+'>‹ Anterior</button><button class="lk" id="a2-next"'+(A2.p>=pn?' disabled':'')+'>Siguiente ›</button></div></div>'+
   '<div class="warnb" style="margin:16px 0 14px">Se guardan las '+s.save+' filas válidas ('+s.wa+' con alerta, que se marcan para revisar). Las '+s.er+' con error quedan en un informe descargable y se corrigen en el archivo o fila por fila.</div><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><button class="btn ter" id="a2-back">Atrás</button><button class="btn sec sm" id="a2-dl">Descargar errores (.csv)</button></div><button class="btn pri" id="a2-go">Importar '+s.save+' filas, '+s.wa+' con alerta</button></div>');
  }
@@ -603,7 +600,7 @@ function a3Form(x){
  '<div class="foot" style="align-items:center"><span class="msg" id="f-why" role="alert" style="margin-right:auto"></span><button class="btn ter" id="f-cancel">Cancelar</button><button class="btn pri" id="f-ok">Guardar cupo</button></div>';
 }
 function a3Mount(){
- $('#a3-app').innerHTML='<div class="page">'+a1Head()+'<div class="chips" id="a3-ex"><button class="on" data-e="bal">Ejemplo: Baloncesto 5x5</button><button data-e="lc">Ejemplo: Cheer Nivel 4 · límite conjunto</button><button data-e="box">Ejemplo: Boxeo</button><button data-e="sub">Ejemplo: Subacuáticas · total 4</button><button data-e="tiro">Ejemplo: Tiro · Rifle</button><button data-e="ecu">Ejemplo: Ecuestre · Mixto</button></div><section class="card"><div class="card-h"><h2 class="ini-k">Cupos de la modalidad</h2></div><table class="tbl c"><thead><tr><th>Deporte</th><th>Modalidad</th><th>Género</th><th class="num">Cupo atletas</th><th class="num">Cupo suplentes</th></tr></thead><tbody id="a3-bg"></tbody></table></section></div><div class="modal-bg"><div class="modal w" id="a3-m" role="dialog" aria-label="Editar cupo"></div></div>';
+ $('#a3-app').innerHTML='<div class="page">'+a1Head()+'<div class="chips" id="a3-ex"><button class="on" data-e="bal">Ejemplo: Baloncesto 5x5</button><button data-e="lc">Ejemplo: Cheer Nivel 4 · límite conjunto</button><button data-e="box">Ejemplo: Boxeo</button><button data-e="sub">Ejemplo: Subacuáticas · total 4</button><button data-e="tiro">Ejemplo: Tiro · Rifle</button><button data-e="ecu">Ejemplo: Ecuestre · Mixto</button></div><section class="card"><div class="card-h"><h2 class="ini-k">Cupos de la modalidad</h2></div><table class="tbl c nt"><thead><tr><th>Deporte</th><th>Modalidad</th><th>Género</th><th class="num">Cupo atletas</th><th class="num">Cupo suplentes</th></tr></thead><tbody id="a3-bg"></tbody></table></section></div><div class="modal-bg"><div class="modal w" id="a3-m" role="dialog" aria-label="Editar cupo"></div></div>';
  function draw(k){
   var key=EXK[k]||(k==='row'&&EDIT.key)||EXK.bal,x=rowByKey(key);if(!x){key=EXK.bal;x=rowByKey(key)}
   if(!x.r.generos[x.g]){key=x.r.id+'|'+gKeys(x.r)[0];x=rowByKey(key)}
@@ -702,19 +699,19 @@ function nav(id,o){go(id,o)}
 var MXSEL=null;
 function sideTxt(r,sd){if(r.sinCupo||!sd||sd.atletas==null)return '<span class="dim">Sin tope definido</span>';return pl(sd.atletas,'atleta','atletas')+(sd.suplentes?' + '+pl(sd.suplentes,'suplente','suplentes'):'')}
 function sideLc(r,sd){if(sd&&sd.atletas==null&&lcDef(r)&&!r.sinCupo)return '<span class="dim">Solo límite conjunto</span>';return sideTxt(r,sd)}
-function lcBadge(r){if(!lcDef(r))return '<span class="badge" title="Esta modalidad no tiene cupo mixto definido: no se valida un límite conjunto">Sin límite definido</span>';
- return lcRev(r)?'<span class="badge wa" title="El límite conjunto es menor que el cupo de un género: ese cupo no se puede completar">Por revisar</span>':'<span class="badge ok">Definido</span>'}
+function lcBadge(r){if(!lcDef(r))return '<span class="nt-badge nt-badge--off" title="Esta modalidad no tiene cupo mixto definido: no se valida un límite conjunto">Sin límite definido</span>';
+ return lcRev(r)?'<span class="nt-badge nt-badge--warn" title="El límite conjunto es menor que el cupo de un género: ese cupo no se puede completar">Por revisar</span>':'<span class="nt-badge nt-badge--pos">Definido</span>'}
 function a4Mount(){
  var ab=ST.reglas.filter(function(r){return r.mixtoAbierto}),lm=ST.reglas.filter(function(r){return r.lc}),nd=lm.filter(lcDef).length;
  var h='<div class="page">'+header({title:'Límites conjuntos',sub:'En modalidades mixtas, Hombres y Mujeres comparten un límite general.',tab:'a4'})+
  '<section class="card" id="a4-limites"><div class="card-h"><h2 class="ini-k">Límite conjunto Hombres + Mujeres</h2><span class="badge mx">'+pl(lm.length,'modalidad','modalidades')+'</span></div>'+
  '<p class="mini" style="margin:0 0 14px">El límite general es la suma de hombres y mujeres, atletas con atletas y suplentes con suplentes, contra el cupo mixto total: «4 en total · 2 MASC + 2 FEM» significa hombres + mujeres ≤ 4. Si la modalidad ya tiene cupo propio por género, cada uno se mantiene y además aplica el límite conjunto. '+pl(nd,'modalidad trae','modalidades traen')+' el límite definido; las otras '+(lm.length-nd)+' no lo definen y no se valida.</p>'+
- '<table class="tbl c"><thead><tr><th>Deporte</th><th>Modalidad</th><th>Hombres</th><th>Mujeres</th><th class="num">Límite atletas</th><th class="num">Límite suplentes</th><th>Estado</th><th></th></tr></thead><tbody id="m-b">'+
+ '<table class="tbl c nt"><thead><tr><th>Deporte</th><th>Modalidad</th><th>Hombres</th><th>Mujeres</th><th class="num">Límite atletas</th><th class="num">Límite suplentes</th><th>Estado</th><th></th></tr></thead><tbody id="m-b">'+
  lm.map(function(r){var l=r.lc;return '<tr data-r="'+r.id+'" data-k="'+r.id+'|H"><td><b>'+esc(r.nombre.d)+'</b></td><td>'+esc(r.nombre.m)+'</td><td>'+sideLc(r,r.masc)+'</td><td>'+sideLc(r,r.fem)+'</td><td class="num">'+(l.atletas==null?DIM:l.atletas)+'</td><td class="num">'+(l.suplentes==null?DIM:l.suplentes)+'</td><td>'+lcBadge(r)+'</td><td><button class="lk" data-go="a3" data-mx="'+r.id+'">Editar límite</button></td></tr>'}).join('')+'</tbody></table></section>'+
  '<section class="card" id="a4-mixto"><div class="card-h"><h2 class="ini-k">Mixto abierto</h2><span class="badge mx">Solo Ecuestre</span></div>'+
  '<p class="mini" style="margin:0 0 14px">Hombres y mujeres compiten juntos: la delegación declara su participación en Mixto sin composición fija y conserva el cupo mixto. El cupo por género es el oficial de la modalidad.</p>'+
- '<table class="tbl c"><thead><tr><th>Deporte</th><th>Modalidad</th><th>Mixto</th><th>Hombres</th><th>Mujeres</th><th></th></tr></thead><tbody>'+
- ab.map(function(r){return '<tr data-r="'+r.id+'" data-k="'+r.id+'|H"><td><b>'+esc(r.nombre.d)+'</b></td><td>'+esc(r.nombre.m)+'</td><td><span class="badge mx">Mixto abierto</span>'+(r.mixto&&r.mixto.atletas!=null?'<span class="sub">'+sideTxt(r,r.mixto)+'</span>':'')+'</td><td>'+sideTxt(r,r.masc)+'</td><td>'+sideTxt(r,r.fem)+'</td><td><button class="lk" data-go="a3" data-mx="'+r.id+'">Editar cupos</button></td></tr>'}).join('')+'</tbody></table></section></div>';
+ '<table class="tbl c nt"><thead><tr><th>Deporte</th><th>Modalidad</th><th>Mixto</th><th>Hombres</th><th>Mujeres</th><th></th></tr></thead><tbody>'+
+ ab.map(function(r){return '<tr data-r="'+r.id+'" data-k="'+r.id+'|H"><td><b>'+esc(r.nombre.d)+'</b></td><td>'+esc(r.nombre.m)+'</td><td><span class="nt-badge nt-badge--info">Mixto abierto</span>'+(r.mixto&&r.mixto.atletas!=null?'<span class="sub">'+sideTxt(r,r.mixto)+'</span>':'')+'</td><td>'+sideTxt(r,r.masc)+'</td><td>'+sideTxt(r,r.fem)+'</td><td><button class="lk" data-go="a3" data-mx="'+r.id+'">Editar cupos</button></td></tr>'}).join('')+'</tbody></table></section></div>';
  $('#a4-app').innerHTML=h;
  a4Select=function(rid){MXSEL=rid||null;$$('#a4-app tr[data-r]').forEach(function(tr){tr.className=rid&&tr.getAttribute('data-r')===rid?'sel-r':''})};
  a4Select(null);
@@ -807,11 +804,11 @@ function a6Mount(){
   var x=rowByKey(SC.key),r=x.r,ids=declOrgs(r.id,x.g),n=ids.length,grp=(PAIRS[r.id]||[]).some(function(m){return m.reglaIds.length>1}),dn=SC.done;
   $('#g-dyn').innerHTML=
   (dn?'<section class="card" id="g-ok" role="status"><div class="card-h"><h2 class="ini-k">Cambio aplicado</h2></div><div class="okbox"><b>'+esc(r.nombre.d+' '+r.nombre.m)+' · '+x.gn+': cupo de atletas '+dn.old+' → '+dn.nw+'</b>'+dn.when+' · Tú (admin de plataforma)</div><div style="margin-top:14px">'+a6Res(dn.n,dn.old,dn.nw,true)+'</div><div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="btn pri sm" data-go="a1">Volver a Cupos</button></div></section>':'')+
-  '<section class="card"><div class="card-h"><h2 class="ini-k">Cupo a modificar</h2></div><table class="tbl c"><thead><tr><th>Deporte</th><th>Modalidad</th><th>Género</th><th class="num">Cupo atletas</th><th>Declarado hasta ahora</th></tr></thead><tbody><tr class="hl"><td><b>'+esc(r.nombre.d)+'</b></td><td>'+esc(r.nombre.m)+'</td><td>'+x.gn+'</td><td class="num"><input class="in" id="g-v" type="text" inputmode="numeric" value="'+SC.nw+'" style="width:90px;height:36px;text-align:right" aria-label="Cupo de atletas"> <span class="mini">antes: '+SC.old+'</span></td><td>'+pl(n,'delegación declaró','delegaciones declararon')+' esta modalidad<span class="sub">Afectadas: '+n+' de '+UNIV+' delegaciones</span></td></tr></tbody></table><div style="display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:16px"><span class="msg" id="g-why" role="alert" style="margin-right:auto"></span><button class="btn pri sm" id="g-s">Guardar cupo</button></div></section>'+
+  '<section class="card"><div class="card-h"><h2 class="ini-k">Cupo a modificar</h2></div><table class="tbl c nt"><thead><tr><th>Deporte</th><th>Modalidad</th><th>Género</th><th class="num">Cupo atletas</th><th>Declarado hasta ahora</th></tr></thead><tbody><tr class="hl"><td><b>'+esc(r.nombre.d)+'</b></td><td>'+esc(r.nombre.m)+'</td><td>'+x.gn+'</td><td class="num"><input class="in" id="g-v" type="text" inputmode="numeric" value="'+SC.nw+'" style="width:90px;height:36px;text-align:right" aria-label="Cupo de atletas"> <span class="mini">antes: '+SC.old+'</span></td><td>'+pl(n,'delegación declaró','delegaciones declararon')+' esta modalidad<span class="sub">Afectadas: '+n+' de '+UNIV+' delegaciones</span></td></tr></tbody></table><div style="display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:16px"><span class="msg" id="g-why" role="alert" style="margin-right:auto"></span><button class="btn pri sm" id="g-s">Guardar cupo</button></div></section>'+
   '<section class="card" id="g-que"><div class="card-h"><h2 class="ini-k">Si el cupo baja y ya hay declaraciones</h2></div>'+(dn?'':a6Res(n,SC.old,SC.nw,false))+
   '<p class="mini" style="margin:14px 0 0">El límite conjunto Hombres + Mujeres se baja con el mismo procedimiento: se recalcula, se avisa y se registra.</p><div class="warnb" style="margin-top:14px">El encargado departamental solo puede cambiar dentro de la ventana de la fase; fuera de ella la plataforma no permite cambios, salvo un cambio extraordinario autorizado por el comité.</div>'+
   '<p class="mini" style="margin:12px 0 0">El universo son '+UNIV+' delegaciones: 33 con intención en deportes y modalidades y Vichada, habilitada de forma preventiva por un posible permiso extraordinario.</p></section>'+
-  '<section class="card"><div class="card-h"><h2 class="ini-k">Registro de cambios</h2></div><table class="tbl c"><thead><tr><th>Cambio</th><th>Quién</th><th>Cuándo</th><th>Delegaciones avisadas</th></tr></thead><tbody id="g-reg"></tbody></table></section>'+
+  '<section class="card"><div class="card-h"><h2 class="ini-k">Registro de cambios</h2></div><table class="tbl c nt"><thead><tr><th>Cambio</th><th>Quién</th><th>Cuándo</th><th>Delegaciones avisadas</th></tr></thead><tbody id="g-reg"></tbody></table></section>'+
   '<div class="modal-bg" id="g-m"'+(modal?'':' hidden')+'><div class="modal w2" role="alertdialog" aria-label="Confirmar cambio de cupo"><div><h3>'+pl(n,'delegación declaró','delegaciones declararon')+' '+esc(r.nombre.d+' '+r.nombre.m)+' · '+x.gn+'</h3><p>Estás bajando el cupo de atletas de '+SC.old+' a '+SC.nw+'.'+(grp?' Las declaraciones agrupan varias modalidades bajo este nombre.':'')+' Al confirmar ocurre lo siguiente:</p></div>'+a6Res(n,SC.old,SC.nw,false)+'<div class="sel-sum">'+orgNames(ids).map(function(t){return '<div>'+esc(t)+'</div>'}).join('')+'</div><p class="mini" style="margin:0 0 4px">Las declaraciones dicen qué modalidades registró cada delegación, no cuántos atletas.</p><div class="foot"><button class="btn ter" id="g-c">Cancelar</button><button class="btn pri" id="g-a">Recalcular, avisar y registrar</button></div></div></div>';
   $('#g-reg').innerHTML=ST.log.slice(0,8).map(function(g,i){return '<tr'+(dn&&i===0?' class="hl"':'')+'><td>'+esc(g[0])+'</td><td>'+esc(g[1])+'</td><td>'+esc(g[2])+'</td><td>'+(g[3]!=null?g[3]+' de '+UNIV:DIM)+'</td></tr>'}).join('');
   var inp=$('#g-v');
