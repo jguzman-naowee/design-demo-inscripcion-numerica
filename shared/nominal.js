@@ -141,6 +141,11 @@ window.InscNumNom = (function () {
 
   function mount(el, code) {
     S.el = el; S.code = code; S.deleg = code === 'delegado' ? (LL() ? LL().ATL : 0) : null; S.fila = null; S.q = ''; S.est = ''; S.dlg = null;
+    /* Variante pedida por ?v= (mapa de flujos): detalle de Atlántico, un diálogo o un filtro, sin clics. */
+    var V = window.InscNumV ? window.InscNumV() : {};
+    if (code !== 'delegado' && V.nom === 'detalle' && LL()) S.deleg = LL().ATL;
+    if (code === 'comite' && /^(fin|sol|cerrar)$/.test(V.dlg || '')) { if (V.dlg !== 'cerrar' && LL()) S.deleg = LL().ATL; S.dlg = V.dlg; }
+    if (/^(pend|borr|fin)$/.test(V.est || '')) S.est = V.est;
     el.addEventListener('click', onClick); el.addEventListener('input', onInput); el.addEventListener('change', onCampo);
     render();
   }

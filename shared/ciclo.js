@@ -1,0 +1,35 @@
+/* Ciclo de vida de cada fase (Aún no abre · Abierta · Cerrada): fechas propias y un «hoy» simulado.
+   La numérica usa la misma clave que escribe A5 del admin; las demás fases, la suya. */
+window.InscNumCiclo = (function () {
+  'use strict';
+  var DEF = {
+    'numerica': { k: 'naowee-inscnum-ventana', abre: '2027-03-01T08:00', cierra: '2027-03-30T23:59', hoy: '2027-03-15T12:00' },
+    'lista-larga': { k: 'naowee-inscnum-ll-ventana', abre: '2027-04-01T08:00', cierra: '2027-05-30T23:59', hoy: '2027-04-24T12:00' }
+  };
+  var ST = { antes: 'Aún no abre', abierta: 'Abierta', cerrada: 'Cerrada' };
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  function loc(d) { return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + 'T' + p2(d.getHours()) + ':' + p2(d.getMinutes()); }
+  function cfg(f) {
+    var d = DEF[f], c = { fase: f, abre: d.abre, cierra: d.cierra, hoy: d.hoy };
+    try { var j = JSON.parse(localStorage.getItem(d.k) || 'null'); if (j && j.abre && j.cierra) { c.abre = j.abre; c.cierra = j.cierra; if ('hoy' in j) c.hoy = j.hoy; } } catch (_) { }
+    if (c.hoy && c.hoy.length === 10) c.hoy += 'T12:00';
+    var n = c.hoy || loc(new Date());
+    c.st = n < c.abre ? 'antes' : n > c.cierra ? 'cerrada' : 'abierta';
+    c.label = ST[c.st];
+    return c;
+  }
+  /* Simular un momento: el día antes de abrir, la mitad de la ventana o el día después del cierre. */
+  function simular(f, st) {
+    var c = cfg(f), a = new Date(c.abre).getTime(), z = new Date(c.cierra).getTime();
+    var h = st === 'antes' ? a - 864e5 : st === 'cerrada' ? z + 864e5 : (a + z) / 2;
+    try { localStorage.setItem(DEF[f].k, JSON.stringify({ abre: c.abre, cierra: c.cierra, hoy: loc(new Date(h)) })); } catch (_) { }
+  }
+  function dmy(s) { return s.slice(8, 10) + '-' + s.slice(5, 7) + '-' + s.slice(0, 4); }
+  function dias(desde, hasta) { return Math.round((new Date(hasta.slice(0, 10)) - new Date(desde.slice(0, 10))) / 864e5); }
+  /* Grupo de «Simular» con el mismo nombre y opciones en todos los roles. */
+  function grupo(f, det) {
+    return { attr: 'ciclo', label: 'Ciclo de vida de la fase', cur: cfg(f).st,
+      opts: [['antes', ST.antes, det.antes], ['abierta', ST.abierta, det.abierta], ['cerrada', ST.cerrada, det.cerrada]] };
+  }
+  return { cfg: cfg, simular: simular, dmy: dmy, dias: dias, grupo: grupo, key: function (f) { return DEF[f].k; } };
+})();

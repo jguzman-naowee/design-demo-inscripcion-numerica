@@ -192,6 +192,12 @@
         k = w.st === 'cerrada' ? 'done' : (w.st === 'abre' ? 'soon' : 'cur');
         sub = w.st === 'cerrada' ? 'Cerró el ' + dmy(w.cierra) : (w.st === 'abre' ? 'Abre el ' + dmy(w.abre) : 'En curso');
       }
+      // En su propia vista, la lista larga sigue su ciclo de vida (shared/ciclo.js).
+      if (f.id === 'lista-larga' && view === 'lista-larga' && window.InscNumCiclo) {
+        var ll = window.InscNumCiclo.cfg('lista-larga');
+        k = ll.st === 'cerrada' ? 'done' : (ll.st === 'antes' ? 'soon' : 'cur');
+        sub = ll.st === 'cerrada' ? 'Cerró el ' + dmy(ll.cierra) : (ll.st === 'antes' ? 'Abre el ' + dmy(ll.abre) : 'En curso');
+      }
       if (f.id === view) { vi = i; back = k === 'done'; }
       return { f: f, i: i, k: k, sub: sub, pct: f.id === 'numerica' && k === 'cur' ? avance() : null };
     });
@@ -250,8 +256,12 @@
   function render(view) {
     var code = current.code, role = ROLES[code];
     current.view = view;
+    // Dentro del marco, la vista viaja como «demo-ruta»: al cambiar de rol se abre la misma (DC-097).
+    if (window.parent !== window) { try { parent.postMessage({ type: 'demo-ruta', hash: '#' + view }, '*'); } catch (_) { } }
     var sb = document.getElementById('nsb');
     sb.innerHTML = sidebarHtml(code, view);
+    // Cada vista vuelve a registrar su simulador local (la lista larga lo hace al montarse).
+    window.__inscnumLocalSim = null; try { window.dispatchEvent(new CustomEvent('inscnum-local-sim')); } catch (_) { }
     var page = document.getElementById('page'), stage = document.getElementById('stage');
     page.classList.toggle('page--vista', view !== 'numerica');
     if (view === 'numerica') {
@@ -311,7 +321,11 @@
   }
 
   /* Si la numérica (en otra pestaña) cambia el avance, la barra en curso se repinta al momento. */
-  window.addEventListener('storage', function (e) { if ((e.key === 'naowee-inscnum-avance' || e.key === 'naowee-inscnum-ventana') && current.code) render(current.view); });
+  /* Al simular el ciclo en la misma pestaña solo se repinta la barra de etapas, sin remontar la vista. */
+  window.addEventListener('inscnum-ciclo', function () {
+    var r = document.querySelector('#stage .ph-m--top:not(.ll-demo-top)'); if (r && current.view) r.innerHTML = railHtml(current.view);
+  });
+  window.addEventListener('storage', function (e) { if ((e.key === 'naowee-inscnum-avance' || e.key === 'naowee-inscnum-ventana' || e.key === 'naowee-inscnum-ll-ventana') && current.code) render(current.view); });
 
   function bootRole(code) {
     var role = ROLES[code];

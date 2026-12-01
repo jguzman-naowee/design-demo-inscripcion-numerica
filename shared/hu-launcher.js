@@ -29,12 +29,17 @@
   if (new URLSearchParams(location.search).get('marco') === '1') return puente();
   function puente() {
     var mq = function () { return document.querySelector('iframe[name="maqueta"]'); };
-    var aMaqueta = function (m) { try { mq().contentWindow.postMessage(m, '*'); } catch (_) { } };
+    /* Vistas sin iframe (lista larga) registran su simulador en window.__inscnumLocalSim. */
+    var local = function () { return !mq() && window.__inscnumLocalSim; };
+    var aMaqueta = function (m) {
+      var l = local(); if (l) { if (m.type === 'inscnum-sim-set') { l.set(m.attr, m.val); publicar(); } return; }
+      try { mq().contentWindow.postMessage(m, '*'); } catch (_) { } };
     var opc = function (os) { return os.map(function (o) { return o[2] ? { valor: o[0], etiqueta: o[1], detalle: o[2] } : { valor: o[0], etiqueta: o[1] }; }); };
     function publicar() {
       // «Reiniciar» ya está en el encabezado del panel del marco: no se repite como grupo.
-      var gs = simG.filter(function (g) { return g.label !== 'Datos de la sesión'; }).map(function (g) { return { id: g.attr, etiqueta: g.label, valor: g.cur, opciones: opc(g.opts), accion: !!g.accion }; });
-      if (simDisp && !simG.length) gs.unshift({ id: 'barra', etiqueta: 'Controles en pantalla', valor: simAbierto ? 'si' : 'no', opciones: opc([['no', 'Ocultos'], ['si', 'Visibles']]) });
+      var src = local() ? local().grupos() : simG;
+      var gs = src.filter(function (g) { return g.label !== 'Datos de la sesión'; }).map(function (g) { return { id: g.attr, etiqueta: g.label, valor: g.cur, opciones: opc(g.opts), accion: !!g.accion }; });
+      if (simDisp && !src.length && !local()) gs.unshift({ id: 'barra', etiqueta: 'Controles en pantalla', valor: simAbierto ? 'si' : 'no', opciones: opc([['no', 'Ocultos'], ['si', 'Visibles']]) });
       if (esDelegado) gs.unshift({ id: 'perfil', etiqueta: 'Ver como', valor: rolVer, opciones: opc([['gestor', 'Gestor'], ['auxiliar', 'Auxiliar']]) });
       try { parent.postMessage({ type: 'demo-sim', grupos: gs }, '*'); } catch (_) { }
     }
@@ -59,6 +64,7 @@
       // La maqueta ya avisó su estado antes de su load: solo se vuelve a pedir, sin borrarlo.
       aMaqueta({ type: 'inscnum-sim-get' }); if (esDelegado) enviarRol();
     }, true);
+    window.addEventListener('inscnum-local-sim', function () { if (!mq()) simG = []; publicar(); });
     publicar();
   }
 
@@ -98,7 +104,8 @@
       var r = N.ROLES[c], on = c === role;
       return '<a class="tt-seg-b' + (on ? ' is-active' : '') + '" href="' + r.page + '" data-perfil="' + c + '"' + (on ? ' aria-current="page"' : '') + '>' + esc(CORTO[c] || r.label) + '</a>';
     }).join('');
-    var sim = simG.map(function (g) {
+    var lsim = !document.querySelector('iframe[name="maqueta"]') && window.__inscnumLocalSim;
+    var sim = (lsim ? lsim.grupos() : simG).map(function (g) {
       return '<div class="tt-sim-l">' + esc(g.label) + '</div><div class="tt-seg" role="group" aria-label="' + esc(g.label) + '">' + g.opts.map(function (o) {
         var on = o[0] === g.cur;
         return '<button type="button" class="tt-seg-b' + (on ? ' is-active' : '') + '" data-sim="' + esc(g.attr) + '" data-val="' + esc(o[0]) + '" aria-pressed="' + on + '">' + esc(o[1]) + '</button>';
@@ -227,6 +234,7 @@
     var sm = e.target.closest('[data-sim]');
     if (sm) {
       var f = document.querySelector('iframe[name="maqueta"]');
+      if (!f && window.__inscnumLocalSim) { window.__inscnumLocalSim.set(sm.dataset.sim, sm.dataset.val); return render(); }
       if (f && f.contentWindow) { try { f.contentWindow.postMessage({ type: 'inscnum-sim-set', attr: sm.dataset.sim, val: sm.dataset.val }, '*'); } catch (_) { } }
       return;
     }

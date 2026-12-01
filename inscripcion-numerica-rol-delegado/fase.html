@@ -666,6 +666,11 @@ function winCfg(){
  return c;
 }
 function winNow(c){return c.hoy?hoyD(c.hoy):new Date()}
+function fijarMomento(m){
+ var c=winCfg(),a=new Date(c.abre),z=new Date(c.cierra),h=m==='abre'?new Date(a.getTime()-864e5):m==='cerrada'?new Date(z.getTime()+864e5):(winNow(c)>=a&&winNow(c)<=z?winNow(c):new Date((a.getTime()+z.getTime())/2));
+ var iso=h.getFullYear()+'-'+p2(h.getMonth()+1)+'-'+p2(h.getDate())+'T'+p2(h.getHours())+':'+p2(h.getMinutes());
+ try{localStorage.setItem(WK,JSON.stringify({abre:c.abre,cierra:c.cierra,hoy:iso}))}catch(_){}
+}
 function winState(){var c=winCfg(),n=winNow(c);return n<new Date(c.abre)?'abre':(n>new Date(c.cierra)?'cerrada':'activa')}
 function wDmy(s){var d=new Date(s);return p2(d.getDate())+'-'+p2(d.getMonth()+1)+'-'+d.getFullYear()}
 function wHm(s){var d=new Date(s);return p2(d.getHours())+':'+p2(d.getMinutes())}
@@ -1275,14 +1280,14 @@ function estAhora(b){var x=EST[{abre:0,abierta:1,cerrada:2}[b.state]],c=winCfg()
   '<dl class="np-k"><div class="cz"><dt>'+(x[0]==='Cerrada'?'Etapa cerrada':'Cierre de la etapa')+'</dt><dd><span class="np-v"><b>'+v[0]+'</b>'+v[1]+'</span><span class="np-d">'+IC.cal+v[2]+'</span></dd></div></dl></section></div></div>'}
 var BOARDS=[
  {id:'n2',win:true,mk:function(){var x=mkInst({caps:true,filters:true,conf:true,sports:SPN,open:['Actividades Subacuáticas']});loadDecl(x);return x}},
- {id:'n3',mk:function(){return mkInst({sports:['Actividades Subacuáticas','Esgrima'],open:['Actividades Subacuáticas'],caps:true,capsOpen:true,v:pv([['Actividades Subacuáticas','Cortas - Piscina','Hombres','ah',Math.ceil(SOB(4)/2)],['Actividades Subacuáticas','Cortas - Piscina','Hombres','sh',2],['Actividades Subacuáticas','Cortas - Piscina','Mujeres','am',SOB(4)-Math.ceil(SOB(4)/2)],['Actividades Subacuáticas','Cortas - Piscina','Mujeres','sm',1]])})}},
- {id:'n4',mk:function(){return mkInst({sports:['Baloncesto','Tiro Deportivo'],open:['Baloncesto','Tiro Deportivo'],caps:true,v:pv([['Baloncesto','Conjunto 5x5','Hombres','ah',8],['Baloncesto','Conjunto 5x5','Mujeres','am',12],['Tiro Deportivo','Pistola','Hombres','sh',1]])})},
+ {id:'n3',win:true,mk:function(){return mkInst({sports:['Actividades Subacuáticas','Esgrima'],open:['Actividades Subacuáticas'],caps:true,capsOpen:true,v:pv([['Actividades Subacuáticas','Cortas - Piscina','Hombres','ah',Math.ceil(SOB(4)/2)],['Actividades Subacuáticas','Cortas - Piscina','Hombres','sh',2],['Actividades Subacuáticas','Cortas - Piscina','Mujeres','am',SOB(4)-Math.ceil(SOB(4)/2)],['Actividades Subacuáticas','Cortas - Piscina','Mujeres','sm',1]])})}},
+ {id:'n4',win:true,mk:function(){return mkInst({sports:['Baloncesto','Tiro Deportivo'],open:['Baloncesto','Tiro Deportivo'],caps:true,v:pv([['Baloncesto','Conjunto 5x5','Hombres','ah',8],['Baloncesto','Conjunto 5x5','Mujeres','am',12],['Tiro Deportivo','Pistola','Hombres','sh',1]])})},
   ctl:{label:'Vista',opts:[['edit','Al editar'],['conf','Al confirmar']]}},
- {id:'n5',mk:function(){return mkInst({sports:['Esgrima','Atletismo'],open:['Esgrima','Atletismo'],caps:true,capsOpen:true,conf:true,v:pv([['Esgrima','Espada','Hombres','ah',SOB(12)-7],['Esgrima','Florete','Hombres','ah',4],['Esgrima','Sable','Hombres','ah',3],['Esgrima','Espada','Mujeres','am',4],['Atletismo','Pista','Hombres','ah',40],['Atletismo','Campo','Hombres','ah',30],['Atletismo','Marcha','Mujeres','am',10]])})}},
+ {id:'n5',win:true,mk:function(){return mkInst({sports:['Esgrima','Atletismo'],open:['Esgrima','Atletismo'],caps:true,capsOpen:true,conf:true,v:pv([['Esgrima','Espada','Hombres','ah',SOB(12)-7],['Esgrima','Florete','Hombres','ah',4],['Esgrima','Sable','Hombres','ah',3],['Esgrima','Espada','Mujeres','am',4],['Atletismo','Pista','Hombres','ah',40],['Atletismo','Campo','Hombres','ah',30],['Atletismo','Marcha','Mujeres','am',10]])})}},
  {id:'n6',ahora:n6Ahora,state:'sin',ctl:{label:'Estado',opts:[['sin','Sin guardar'],['ok','Guardado'],['err','Error']]}},
  /* Cerrada también publica «Ventana»: si no, el panel pierde cómo volver a Abierta (DC-087). */
  {id:'n7',win:true,mk:function(){return mkInst({sports:SPN,open:['Actividades Subacuáticas'],ro:true,v:BN.n2.x.v,meta:BN.n2.x.meta})},ahora:n7Ahora},
- {id:'estados',ahora:estAhora,state:'abierta',ctl:{label:'Ventana',opts:[['abre','Aún no abre','La grilla se ve, pero deshabilitada hasta la apertura.'],['abierta','Abierta','La delegación declara atletas y suplentes contra el cupo.'],['cerrada','Cerrada','Solo lectura; lleva al certificado de cierre.']]}}
+ {id:'estados',ahora:estAhora,state:'abierta',ctl:{label:'Ciclo de vida de la fase',opts:[['abre','Aún no abre','La grilla se ve, pero deshabilitada hasta la apertura.'],['abierta','Abierta','La delegación declara atletas y suplentes contra el cupo.'],['cerrada','Cerrada','Solo lectura; lleva al certificado de cierre.']]}}
 ];
 
 function setCtl(b,v){
@@ -1293,7 +1298,7 @@ function setCtl(b,v){
 function simGroups(b){
  var gs=[];
  if(b.ctl)gs.push(['data-ctl',b.ctl]);
- if(b.win)gs.push(['data-win',{label:'Ventana',opts:[['abre','Aún no abre','La grilla se ve, pero deshabilitada hasta la apertura.'],['activa','Abierta','La delegación declara atletas y suplentes contra el cupo.'],['cerrada','Cerrada','Solo lectura; lleva al certificado de cierre.']]}]);
+ if(b.win)gs.push(['data-win',{label:'Ciclo de vida de la fase',opts:[['abre','Aún no abre','La grilla se ve, pero deshabilitada hasta la apertura.'],['activa','Abierta','La delegación declara atletas y suplentes contra el cupo.'],['cerrada','Cerrada','Solo lectura; lleva al certificado de cierre.']]}]);
  return gs;
 }
 /* Dentro del shell «Simular» vive en su panel: se le mandan los grupos y él devuelve la opción elegida. */
@@ -1348,7 +1353,8 @@ function show(id){
  if(location.hash!=='#'+id){try{location.hash=id}catch(_){}}
 }
 /* La grilla (N2) sigue a la ventana: solo lectura al cerrar, deshabilitada antes de abrir. */
-function syncWin(){if(BN.n2&&BN.n2.x){BN.n2.x.ro=WIN==='cerrada';BN.n2.x.dis=WIN==='abre'}}
+/* N3–N5 también: con la fase cerrada ningún caso de edición se puede dar (N7 ya es solo lectura). */
+function syncWin(){['n2','n3','n4','n5'].forEach(function(k){var x=BN[k]&&BN[k].x;if(x){x.ro=WIN==='cerrada';x.dis=WIN==='abre'}})}
 function go(id,cert){show(id);if(id==='n7'&&cert){BN.n7.x.cert=true;draw(BN.n7)}}
 function flash1(msg){flash(BN.n2,msg)}
 function flash(b,msg){b.x.toast=msg;draw(b);clearTimeout(b.tt);b.tt=setTimeout(function(){b.x.toast='';draw(b)},2800)}
@@ -1382,7 +1388,9 @@ BOARDS.forEach(function(b){
  b.el.addEventListener('click',function(e){
   var t;
   if(e.target.closest('[data-av]')){BN.n2.x.av=true;go('n2');return}
-  if((t=e.target.closest('[data-win]'))){SIMWIN=WIN=t.getAttribute('data-win');syncWin();if(WIN==='cerrada'&&b.id!=='n7')go('n7');else if(WIN!=='cerrada'&&b.id==='n7')go('n2');else draw(b);return}
+  /* El momento se guarda en la ventana compartida (la leen los tres roles) y no cambia de pantalla (DC-097).
+     Solo N7, que es el cierre, vuelve a la grilla si se elige un momento abierto. */
+  if((t=e.target.closest('[data-win]'))){fijarMomento(t.getAttribute('data-win'));SIMWIN=null;WIN=winState();syncWin();if(WIN!=='cerrada'&&b.id==='n7')go('n2');else draw(b);return}
   if(e.target.closest('[data-n6]')){if(b.state!=='err'){BN.n2.x.dirty=false;BN.n2.x.confirmed=true;BN.n2.x.editing=false;BN.n2.x.meta.conf=new Date();saveDecl(BN.n2.x);go('n2');flash1('Declaración confirmada')}return}
   if((t=e.target.closest('[data-go]'))){go(t.getAttribute('data-go'),t.hasAttribute('data-cert'));return}
   var c=e.target.closest('[data-ctl]');

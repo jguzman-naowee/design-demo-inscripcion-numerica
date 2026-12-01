@@ -4,7 +4,20 @@ window.InscNumLL = (function () {
   'use strict';
 
   var KEY = 'naowee-inscnum-lista-larga', RES = 'naowee-inscnum-decl-resumen';
-  var HOY = '24/04/2027', CIERRE = '30-05-2027', PG = 10;
+  var PG = 10;
+  /* Ciclo de vida propio (shared/ciclo.js): solo con la etapa abierta el delegado inscribe, importa o quita. */
+  var CI = window.InscNumCiclo;
+  function fase() { return CI ? CI.cfg('lista-larga') : { st: 'abierta', label: 'Abierta', abre: '2027-04-01T08:00', cierra: '2027-05-30T23:59', hoy: '2027-04-24T12:00' }; }
+  function dmyF(s) { return s.slice(8, 10) + '-' + s.slice(5, 7) + '-' + s.slice(0, 4); }
+  function hoyTxt() { var h = fase().hoy || ''; return h.slice(8, 10) + '/' + h.slice(5, 7) + '/' + h.slice(0, 4); }
+  function edita() { return !S.ro && fase().st === 'abierta'; }
+  function motivo() { var f = fase(); return f.st === 'antes' ? 'La lista larga abre el ' + dmyF(f.abre) + ' a las ' + f.abre.slice(11) + '.' : 'La lista larga cerró el ' + dmyF(f.cierra) + ': quedó en firme.'; }
+  function simGrupo() { return CI.grupo('lista-larga', { antes: 'Se ven los cupos; inscribir e importar abren con la etapa.', abierta: 'El delegado inscribe, importa y quita.', cerrada: 'Solo lectura: la lista pasa a la nominal.' }); }
+  function simLocal() {
+    if (!CI) return;
+    window.__inscnumLocalSim = { grupos: function () { return [simGrupo()]; }, set: function (a, v) { if (a === 'ciclo') { CI.simular('lista-larga', v); S.dlg = null; render(); try { window.dispatchEvent(new CustomEvent('inscnum-ciclo')); } catch (_) { } } } };
+    try { window.dispatchEvent(new CustomEvent('inscnum-local-sim')); } catch (_) { }
+  }
   var CON = window.INSCNUM_CONSOLIDADO || { delegaciones: [], filas: [] };
   var GL = { H: 'Hombres', M: 'Mujeres', X: 'Mixto' }, SXG = { Hombres: 'H', Mujeres: 'M', Mixto: 'X' };
   var SXN = { H: 'Hombre', M: 'Mujer' }, RLN = { A: 'Atleta', S: 'Suplente' };
@@ -194,7 +207,12 @@ window.InscNumLL = (function () {
     el.addEventListener('keydown', comboTecla);
     // El popover es fixed: si el modal se desplaza, se cierra para no quedar despegado.
     el.addEventListener('scroll', function (e) { if (!e.target.closest || !e.target.closest('.ll-pop')) comboAbrir(false); }, true);
-    render();
+    /* Variante pedida por ?v= (mapa de flujos): abre la acción sin que nadie haga clic. */
+    var V = window.InscNumV ? window.InscNumV() : {};
+    if (!S.ro && V.ll === 'inscribir') { F = { tipo: 'TI', k: '' }; S.dlg = 'form'; }
+    else if (!S.ro && V.ll === 'importar') { S.imp = { step: 1 }; S.dlg = 'imp'; }
+    else if (V.ll === 'ver-cupos') S.sub = 'cupos';
+    render(); simLocal();
   }
 
   function render() {
@@ -250,7 +268,7 @@ window.InscNumLL = (function () {
       '</tbody></table></div></section>';
   }
   function kpi(l, v, s) { return '<div class="ll-kpi"><span class="ll-kpi__l">' + l + '</span><span class="ll-kpi__v">' + v + (s ? ' <small>' + s + '</small>' : '') + '</span></div>'; }
-  function estadoBadge() { return '<span class="ll-st">Abierta</span>'; }
+  function estadoBadge() { var f = fase(); return '<span class="ll-st' + (f.st === 'abierta' ? '' : ' ll-st--' + f.st) + '">' + f.label + '</span>'; }
   /* Cabecera con el mismo formato que la de la fase numérica (DC-011): card, título, estado e indicadores. */
   function cabecera(o) {
     return '<header class="ll-hd">' + (o.back || '') + '<div class="ll-hd__tt"><h1>' + o.title + '</h1>' + (o.pill || '') +
@@ -264,8 +282,11 @@ window.InscNumLL = (function () {
   }
   function leyenda(l) { return '<span class="ll-lg">' + l.map(function (g) { return '<span><i style="background:' + g[1] + '"></i>' + g[0] + '</span>'; }).join('') + '</span>'; }
   function indCierre() {
-    var p = HOY.split('/'), c = CIERRE.split('-'), d = Math.round((new Date(+c[2], c[1] - 1, +c[0]) - new Date(+p[2], p[1] - 1, +p[0])) / 864e5);
-    return ind('Cierre de la etapa', Math.max(d, 0), d === 1 ? 'día restante' : 'días restantes', '<span class="ll-d">' + I.cal + CIERRE + ' · 23:59</span>', 'cz');
+    var f = fase(), h = f.hoy || f.abre;
+    if (f.st === 'cerrada') return ind('Etapa cerrada', 'Cerrada', '', '<span class="ll-d">' + I.cal + 'Cerró el ' + dmyF(f.cierra) + ' · ' + f.cierra.slice(11) + '</span>', 'cz');
+    var a = CI ? CI.dias(h, f.abre) : 0, d = CI ? CI.dias(h, f.cierra) : 0;
+    if (f.st === 'antes') return ind('Apertura de la etapa', Math.max(a, 0), a === 1 ? 'día para abrir' : 'días para abrir', '<span class="ll-d">' + I.cal + 'Abre el ' + dmyF(f.abre) + ' · ' + f.abre.slice(11) + '</span>', 'cz');
+    return ind('Cierre de la etapa', Math.max(d, 0), d === 1 ? 'día restante' : 'días restantes', '<span class="ll-d">' + I.cal + dmyF(f.cierra) + ' · ' + f.cierra.slice(11) + '</span>', 'cz');
   }
   function search(name, ph, val) {
     return '<label class="naowee-searchbox ll-search"><span class="ll-sr">' + ph + '</span><span class="naowee-searchbox__input-wrap"><span class="naowee-searchbox__icon">' + I.search + '</span>' +
@@ -288,7 +309,7 @@ window.InscNumLL = (function () {
       ? cabecera({ back: '<button type="button" class="ll-back" data-act="volver">' + I.prev + 'Delegaciones</button>', title: esc(nom),
           acts: '<span class="ll-lock">' + I.lock + 'Solo lectura: inscribe el delegado</span>',
           p: fmt(x.ins.length) + ' de ' + fmt(dec) + ' cupos usados' + (x.ins.length ? ' · última inscripción el ' + totales(S.deleg).ult : ''), dl: dl + indCierre() })
-      : cabecera({ title: 'Lista larga', pill: estadoBadge(), p: 'Inscriba a sus deportistas dentro de los cupos que declaró.', dl: dl + indCierre() });
+      : cabecera({ title: 'Lista larga', pill: estadoBadge(), p: fase().st === 'cerrada' ? 'La etapa cerró: su lista quedó en firme y pasa a la nominal.' : fase().st === 'antes' ? 'Revise sus cupos: podrá inscribir desde el ' + dmyF(fase().abre) + '.' : 'Inscriba a sus deportistas dentro de los cupos que declaró.', dl: dl + indCierre() });
     var cupos = S.ro ? '' : resumenCupos(x);
     var tabla = '<section class="ll-card ll-card--tabla" aria-labelledby="ll-tins">' + tablaHtml(x) + '</section>';
     if (!S.ro) return head + cupos + tabla;
@@ -350,7 +371,7 @@ window.InscNumLL = (function () {
         return '<tr' + (dep ? ' class="ll-gr"' : '') + '><th scope="row">' + esc(dep) + '</th><td>' + esc(u.c.mod) + '</td><td>' + GL[u.c.g] + '</td>' +
           '<td class="num">' + u.ua + ' de ' + u.c.a + '</td><td class="num">' + (u.c.s || u.us ? u.us + ' de ' + u.c.s : '<span class="muted">No declaró</span>') + '</td><td class="num">' + (it.full ? '<span class="nt-badge nt-badge--pos">Completa</span>' : u.q) + '</td>' +
           '<td><div class="ll-av">' + it.bar + '<span class="ll-av__n">' + it.pct + '%</span></div></td><td class="ll-go">' +
-          (u.q > 0 ? '<button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small" data-inscribir-k="' + esc(u.c.k) + '">' + I.plus + 'Inscribir</button>' : '') +
+          (u.q > 0 && edita() ? '<button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small" data-inscribir-k="' + esc(u.c.k) + '">' + I.plus + 'Inscribir</button>' : '') +
           (u.u ? '<button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small" data-ver-k="' + esc(u.c.k) + '">Ver inscritos</button>' : '') + '</td></tr>';
       }).join('') : '<tr><td colspan="8" class="ll-empty">Ninguna modalidad coincide con la búsqueda.</td></tr>') + '</tbody></table></div>';
   }
@@ -376,8 +397,8 @@ window.InscNumLL = (function () {
     var l = filtrados(x), pages = Math.max(1, Math.ceil(l.length / PG));
     if (S.page > pages) S.page = pages;
     var vis = l.slice((S.page - 1) * PG, S.page * PG), f = S.filtro && x.cu.filter(function (c) { return c.k === S.filtro; })[0];
-    var acts = S.ro
-      ? '<button type="button" class="naowee-btn naowee-btn--mute" data-act="csv">' + I.down + 'Descargar reporte</button>'
+    var acts = !edita()
+      ? '<button type="button" class="naowee-btn naowee-btn--mute" data-act="csv">' + I.down + 'Descargar reporte</button>' + (S.ro ? '' : '<span class="ll-lock">' + I.lock + esc(motivo()) + '</span>')
       : '<button type="button" class="naowee-btn naowee-btn--mute" data-act="csv">' + I.down + 'Descargar reporte</button>' +
         '<button type="button" class="naowee-btn naowee-btn--mute" data-act="importar">' + I.up + 'Importar inscripciones</button>' +
         '<button type="button" class="naowee-btn naowee-btn--loud" data-act="inscribir">' + I.plus + 'Inscribir deportista</button>';
@@ -386,14 +407,14 @@ window.InscNumLL = (function () {
       '<span class="ll-spacer"></span>' + pager(pages) + '</div>' +
       '<div class="ll-bar"><h2 id="ll-tins">Deportistas inscritos <span class="ll-count">' + fmt(l.length) + '</span></h2><div class="ll-acts">' + acts + '</div></div>' +
       '<div class="ll-scroll"><table class="nt ll-table"><thead><tr><th scope="col">Nombre completo</th><th scope="col" class="nt-doc">Documento</th><th scope="col">Sexo</th>' +
-      '<th scope="col">Fecha de inscripción</th><th scope="col">Información deportiva</th><th scope="col">Pruebas</th><th scope="col">Estado</th>' + (S.ro ? '' : '<th scope="col"><span class="ll-sr">Acciones</span></th>') + '</tr></thead><tbody>' +
+      '<th scope="col">Fecha de inscripción</th><th scope="col">Información deportiva</th><th scope="col">Pruebas</th><th scope="col">Estado</th>' + (!edita() ? '' : '<th scope="col"><span class="ll-sr">Acciones</span></th>') + '</tr></thead><tbody>' +
       (vis.length ? vis.map(function (p) {
         return '<tr><td>' + esc(p.nombres + ' ' + p.apellidos) + '</td><td class="tab">' + esc(p.doc) + '</td><td>' + (SXN[p.sexo] || '') + '</td><td class="tab">' + esc(p.fecha) + '</td>' +
           '<td>' + esc(p.dep) + ' / ' + esc(p.mod) + ' · ' + GL[p.g] + ' · <span class="muted">' + RLN[p.rol === 'S' ? 'S' : 'A'] + '</span></td><td class="ll-pr">' + prCelda(p.pr) + '</td><td><span class="nt-badge nt-badge--pos">Inscrito</span></td>' +
-          (S.ro ? '' : '<td class="ll-go"><button type="button" class="ll-icon" data-quitar="' + esc(p.id) + '" aria-label="Quitar a ' + esc(p.nombres + ' ' + p.apellidos) + ' de la lista" title="Quitar de la lista">' + I.trash + '</button></td>') + '</tr>';
+          (!edita() ? '' : '<td class="ll-go"><button type="button" class="ll-icon" data-quitar="' + esc(p.id) + '" aria-label="Quitar a ' + esc(p.nombres + ' ' + p.apellidos) + ' de la lista" title="Quitar de la lista">' + I.trash + '</button></td>') + '</tr>';
       }).join('') : '<tr><td colspan="8"><div class="naowee-empty-state"><p class="naowee-empty-state__title">' +
         (x.ins.length ? 'Nadie coincide con la búsqueda' : 'Todavía no hay deportistas inscritos') + '</p><p class="naowee-empty-state__description">' +
-        (x.ins.length ? 'Prueba con otro nombre o documento, o quita el filtro.' : (S.ro ? 'La delegación aún no ha inscrito a nadie en la lista larga.' : 'Inscribe uno a uno o importa varios con la plantilla.')) + '</p></div></td></tr>') +
+        (x.ins.length ? 'Prueba con otro nombre o documento, o quita el filtro.' : (S.ro ? 'La delegación aún no ha inscrito a nadie en la lista larga.' : edita() ? 'Inscribe uno a uno o importa varios con la plantilla.' : motivo())) + '</p></div></td></tr>') +
       '</tbody></table></div>';
   }
   function pager(pages) {
@@ -558,7 +579,7 @@ window.InscNumLL = (function () {
     var e = validarForm();
     if (Object.keys(e).length) { F.err = e; render(); var first = S.el.querySelector('[aria-invalid="true"], .ll-radios.has-err input, .ll-pruebas.has-err input'); if (first) first.focus(); return; }
     var c = cuposDe(ATL).filter(function (c) { return c.k === F.k; })[0], l = leerMios(), nac = F.nac.split('-').reverse().join('/');
-    l.unshift({ id: 'n' + Date.now().toString(36), tipo: F.tipo, doc: F.doc, nombres: F.nombres, apellidos: F.apellidos, sexo: F.sexo, nac: nac, dep: c.dep, mod: c.mod, g: c.g, fecha: HOY, rol: F.rol, pr: F.pr || [] });
+    l.unshift({ id: 'n' + Date.now().toString(36), tipo: F.tipo, doc: F.doc, nombres: F.nombres, apellidos: F.apellidos, sexo: F.sexo, nac: nac, dep: c.dep, mod: c.mod, g: c.g, fecha: hoyTxt(), rol: F.rol, pr: F.pr || [] });
     guardarMios(l);
     S.dlg = null; S.page = 1; S.toast = F.nombres + ' ' + F.apellidos + ' ya está en la lista como ' + RLN[F.rol].toLowerCase() + ': ' + modLbl(c) + '.'; F = null;
     render();
@@ -707,7 +728,7 @@ window.InscNumLL = (function () {
   }
   function importarValidas() {
     var l = leerMios(), ok = S.imp.res.filter(function (x) { return !x.err; });
-    ok.forEach(function (x, i) { var p = x.p; l.unshift({ id: 'i' + Date.now().toString(36) + i, tipo: p.tipo, doc: p.doc, nombres: p.nombres, apellidos: p.apellidos, sexo: p.sexo, nac: p.nac, dep: x.c.dep, mod: x.c.mod, g: x.c.g, fecha: HOY, rol: p.rol, pr: p.pr }); });
+    ok.forEach(function (x, i) { var p = x.p; l.unshift({ id: 'i' + Date.now().toString(36) + i, tipo: p.tipo, doc: p.doc, nombres: p.nombres, apellidos: p.apellidos, sexo: p.sexo, nac: p.nac, dep: x.c.dep, mod: x.c.mod, g: x.c.g, fecha: hoyTxt(), rol: p.rol, pr: p.pr }); });
     guardarMios(l);
     S.imp = { step: 4, hechos: ok.length, malas: S.imp.res.length - ok.length }; S.page = 1;
     render();
@@ -730,6 +751,7 @@ window.InscNumLL = (function () {
       if (e.target.tagName === 'DIALOG') cerrar(); // clic en el fondo
       return;
     }
+    if (!edita() && (t.hasAttribute('data-quitar') || t.hasAttribute('data-inscribir-k') || /^(inscribir|importar|imp-ok|quitar-ok)$/.test(t.getAttribute('data-act') || ''))) { toast(motivo()); return; }
     if (t.hasAttribute('data-k')) { if (!t.hasAttribute('aria-disabled')) comboElegir(t.getAttribute('data-k')); return; }
     if (t.hasAttribute('data-est')) { S.est = t.getAttribute('data-est'); repintarCupos(); return; }
     if (t.hasAttribute('data-inscribir-k')) { F = { tipo: 'TI', k: t.getAttribute('data-inscribir-k') }; S.dlg = 'form'; render(); return; }
@@ -794,7 +816,7 @@ window.InscNumLL = (function () {
       var el = S.el.querySelector(n === 'sexo' || n === 'rol' ? 'input[name="' + n + '"]:checked' : '[name="k"]'); if (el) el.focus();
     }
   }
-  function onSubmit(e) { if (e.target.id === 'll-form') { e.preventDefault(); inscribirForm(); } }
+  function onSubmit(e) { if (e.target.id === 'll-form') { e.preventDefault(); if (edita()) inscribirForm(); else toast(motivo()); } }
   function arriba() { window.scrollTo(0, 0); var pg = document.getElementById('page'); if (pg) pg.scrollTop = 0; }
   function repintarCupos() {
     var c = S.el.querySelector('.ll-card--cupos'); if (!c) return;

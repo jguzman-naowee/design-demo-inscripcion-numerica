@@ -11,6 +11,7 @@
 .ll-hd > p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text-secondary); }
 .ll-hd__acts { margin-left: auto; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .ll-st { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 700; background: #defade; color: #17641a; }
+.ll-st--antes { background: #cef4ff; color: #002b5b; } .ll-st--cerrada { background: #ececf3; color: #45465e; }
 .ll-st::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .ll-k { margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px 0; }
 .ll-k > div { padding: 4px 24px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }

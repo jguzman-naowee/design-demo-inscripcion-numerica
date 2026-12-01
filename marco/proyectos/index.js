@@ -1,7 +1,7 @@
 /* Generado por scripts/registrar.mjs: no editar a mano. */
 window.DEMO = {
   "nombre": "Inscripción numérica",
-  "cliente": "Ministerio del Deporte",
+  "cliente": "Juegos Deportivos Nacionales 2027",
   "iniciales": "IN",
   "sdk": "original",
   "logo": "demo-logo.png"
@@ -292,7 +292,7 @@ window.PROYECTOS = [
             },
             {
               "id": "descargas",
-              "etiqueta": "Descargas",
+              "etiqueta": "Archivos generables",
               "url": "../../../comparativo-descargas.html"
             }
           ]
