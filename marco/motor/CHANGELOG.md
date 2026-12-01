@@ -2,6 +2,11 @@
 
 Versión en `motor/motor.json`. Patch: arreglo · minor: función nueva · major: cambia el contrato de `proyecto.json` (con migración en `registrar`).
 
+## 1.3.0 · sin publicar
+
+- **Secciones del modelo IVC SVN** (fase 4 del plan): **Para qué existe** (`trabajos.json`: trabajo de fondo y JTBD con cuándo, quiero, para y «lo hacemos bien si»), **Roles** rehecha (tarjeta por rol con lo que puede, sus historias y «Ver la demo como…»; matriz rol × acción con `origen`), **Datos** (`datos.json`: entidades, campos, obligatoriedad y reglas), **Base técnica** (`tecnica.json`: alcance, decisiones y por confirmar), **Anexos** (`anexos.json`), **Responsive** (`responsive.json`: cada vista en vivo a 375, 768 y 1280 px más hallazgos), y **Cambios** y **Casos** como sección. Una sección declarada reemplaza a la pestaña fija del mismo nombre.
+- Qué hace una copia: `npm run update-motor`; para aprovecharlo, declarar en cada fase las pestañas `para`, `datos`, `tecnica`, `anexos` y `responsive` con su `fuente`, y `capacidades[].desc`/`.origen`.
+
 ## 1.2.0 · sin publicar
 
 - **Documentación desde JSON** (fase 2 de `PLAN-DOCUMENTACION.md`): una pestaña puede ser `seccion` en vez de `url`. Secciones: **Historias** (agrupadas, filtro por rol, criterios, adjuntos, Jira y enlaces a vistas o pantallas), **Superficie** (catálogo `docs/vistas.json` con miniatura en vivo de cada vista y «Abrir en la demo») y **Roles**.

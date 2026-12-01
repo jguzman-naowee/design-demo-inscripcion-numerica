@@ -1,0 +1,161 @@
+{
+  "$schema": "../../../motor/schema/docs/trabajos.schema.json",
+  "titulo": "Para qué existe",
+  "sub": "La inscripción a los Juegos Deportivos Nacionales contada en lo que tiene que lograr, fase por fase.",
+  "fondo": {
+    "titulo": "Que cada delegación llegue a los Juegos con el tamaño correcto y con nombre propio",
+    "texto": "Primero se declara cuántos (numérica), luego quiénes pueden ir (lista larga) y al final quiénes van (nominal). Cada fase reduce la incertidumbre sin salirse del reglamento de cada deporte.",
+    "fuente": "PR-08 · Módulo de inscripción numérica"
+  },
+  "trabajos": [
+    {
+      "grupo": "Inscripción numérica",
+      "titulo": "Tener los cupos oficiales cargados y vigentes",
+      "cuando": "se prepara la fase",
+      "quiero": "cargar el cupo de atletas y suplentes por deporte, modalidad y género, uno a uno o desde Excel",
+      "para": "que toda declaración se valide contra el tope oficial",
+      "bien": "Ninguna delegación declara contra un cupo que no existe o que cambió sin aviso.",
+      "hu": [
+        "HU-IN-01",
+        "HU-IN-02",
+        "HU-IN-P06",
+        "HU-IN-P07"
+      ],
+      "vistas": [
+        "a1",
+        "a2",
+        "a3"
+      ],
+      "fuente": "HU-IN-01"
+    },
+    {
+      "grupo": "Inscripción numérica",
+      "titulo": "Abrir y cerrar la fase a tiempo, con margen",
+      "cuando": "se fijan las fechas",
+      "quiero": "definir apertura, cierre y el % de sobreestimación",
+      "para": "dar margen por las bajas entre fases sin cambiar el reglamento",
+      "bien": "El % queda bloqueado al abrir y el delegado solo ve el máximo ya elevado.",
+      "hu": [
+        "HU-IN-03"
+      ],
+      "vistas": [
+        "a5"
+      ],
+      "fuente": "HU-IN-03 · decisión del 27-nov-2026"
+    },
+    {
+      "grupo": "Inscripción numérica",
+      "titulo": "Declarar el tamaño de la delegación sin salirse de lo manifestado",
+      "cuando": "la ventana está abierta",
+      "quiero": "registrar atletas y suplentes en las modalidades que declaré en la intención",
+      "para": "dejar en firme cuántos lleva la delegación",
+      "bien": "Los errores de cupo, composición y topes se ven junto a la fila y no dejan confirmar.",
+      "hu": [
+        "HU-IN-04",
+        "HU-IN-06",
+        "HU-IN-07",
+        "HU-IN-08",
+        "HU-IN-09"
+      ],
+      "vistas": [
+        "n2",
+        "n3",
+        "n4",
+        "n5",
+        "n6"
+      ],
+      "fuente": "HU-IN-04"
+    },
+    {
+      "grupo": "Inscripción numérica",
+      "titulo": "Saber quién falta y cerrar con soporte",
+      "cuando": "avanza o termina la fase",
+      "quiero": "ver el consolidado, quién falta y descargar reportes y certificado",
+      "para": "hacer seguimiento y tener soporte formal del cierre",
+      "bien": "Toda descarga sale con el membrete oficial.",
+      "hu": [
+        "HU-IN-05",
+        "HU-IN-14",
+        "HU-IN-15",
+        "HU-IN-16",
+        "HU-IN-17"
+      ],
+      "vistas": [
+        "c1",
+        "c3",
+        "c5",
+        "n7"
+      ],
+      "fuente": "HU-IN-14"
+    },
+    {
+      "grupo": "Lista larga",
+      "titulo": "Poner nombre a lo declarado, sin pasarse",
+      "cuando": "abre la lista larga",
+      "quiero": "inscribir atletas y suplentes uno a uno o por plantilla",
+      "para": "que cada rol quede dentro de lo que declaré en la numérica",
+      "bien": "El sistema dice el motivo de cada rechazo: cupo lleno, sexo que no coincide, documento repetido o modalidad no declarada.",
+      "hu": [
+        "HU-LL-P01",
+        "HU-LL-P02",
+        "HU-LL-P04"
+      ],
+      "vistas": [
+        "ll-delegado"
+      ],
+      "fuente": "Decisión del 1-dic-2026"
+    },
+    {
+      "grupo": "Lista larga",
+      "titulo": "Registrar en qué pruebas compite cada uno",
+      "cuando": "se inscribe a alguien",
+      "quiero": "elegir sus pruebas de la matriz oficial",
+      "para": "que la nominal pueda validar los topes por prueba",
+      "bien": "Al menos una prueba cuando la modalidad las tiene; sin selector cuando no.",
+      "hu": [
+        "HU-LL-P03"
+      ],
+      "vistas": [
+        "ll-delegado"
+      ],
+      "fuente": "Decisión del 1-dic-2026"
+    },
+    {
+      "grupo": "Inscripción nominal",
+      "titulo": "Ajustar al cupo oficial con criterio y transparencia",
+      "cuando": "una delegación inscribió más de lo oficial",
+      "quiero": "que el comité decida quién se promueve y quién no",
+      "para": "que cada delegación quede dentro del cupo oficial",
+      "bien": "El delegado ve con nombre a promovidos y no promovidos; la excepción de sobreestimación la aprueba el admin.",
+      "hu": [
+        "HU-NO-P01",
+        "HU-NO-P02",
+        "HU-NO-P05",
+        "HU-NO-P07",
+        "HU-NO-P08"
+      ],
+      "vistas": [
+        "no-comite",
+        "no-delegado",
+        "no-admin"
+      ],
+      "fuente": "Decisión del 1-dic-2026"
+    },
+    {
+      "grupo": "Inscripción nominal",
+      "titulo": "Cerrar en firme la lista de quienes viajan",
+      "cuando": "las 34 delegaciones están finalizadas",
+      "quiero": "cerrar la inscripción nominal",
+      "para": "que la lista ya no cambie",
+      "bien": "Nadie puede reabrir ni cambiar decisiones después del cierre.",
+      "hu": [
+        "HU-NO-P03",
+        "HU-NO-P04"
+      ],
+      "vistas": [
+        "no-comite"
+      ],
+      "fuente": "HU-NO-P04"
+    }
+  ]
+}

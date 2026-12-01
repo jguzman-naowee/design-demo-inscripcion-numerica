@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../motor/schema/docs/responsive.schema.json",
+  "titulo": "Responsive",
+  "sub": "Cada vista en vivo a 375, 768 y 1280 px.",
+  "anchos": [
+    375,
+    768,
+    1280
+  ],
+  "hallazgos": [
+    {
+      "id": "R-01",
+      "grupo": "Inscripción numérica",
+      "tipo": "ajuste",
+      "titulo": "Hero de cinco fases en pantallas angostas",
+      "que": "Hasta 1000 px se oculta la fecha de las otras fases; hasta 840 px quedan cinco barras y el detalle debajo (DC-049).",
+      "estado": "resuelto"
+    },
+    {
+      "id": "R-02",
+      "grupo": "Inscripción numérica",
+      "tipo": "variante",
+      "titulo": "La grilla de captura a 375 px",
+      "que": "Sin medir todavía en celular: la grilla tiene cuatro columnas de cantidades por deporte.",
+      "estado": "por medir"
+    }
+  ],
+  "vistas": {
+    "n2": "La grilla con cuatro columnas por modalidad; revisar a 375 px.",
+    "a5": "Ventana y sobreestimación en una columna bajo ~480 px.",
+    "c1": "Tablas con desplazamiento horizontal.",
+    "ll-delegado": "Formulario progresivo en modal.",
+    "no-comite": "Lista de 34 delegaciones y detalle por modalidad."
+  }
+}

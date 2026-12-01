@@ -1,0 +1,106 @@
+{
+  "$schema": "../../../motor/schema/docs/tecnica.schema.json",
+  "titulo": "Base técnica",
+  "sub": "Cómo está hecha la demo y qué decisiones de negocio la gobiernan. La demo es estática: todo vive en el navegador.",
+  "alcance": {
+    "entra": [
+      "Tres apps por rol (admin, delegado, comité) montadas en el marco de demos.",
+      "Numérica completa: cupos, ventana, declaración, validaciones, consolidado, reportes y certificado.",
+      "Lista larga con atletas, suplentes, pruebas y carga por plantilla.",
+      "Nominal con decisión del comité, finalización por delegación, cierre global y solicitudes de sobreestimación."
+    ],
+    "no_entra": [
+      "Integración con el back de Naowee Suite: la demo usa datos de ejemplo y localStorage.",
+      "Validación de edad por deporte (sin regla de negocio).",
+      "Topes por prueba en la nominal (D14, aplazados).",
+      "Fases anteriores (intención de participación y deportes y modalidades): solo se muestran en el hero."
+    ]
+  },
+  "decisiones": [
+    {
+      "grupo": "Inscripción numérica",
+      "id": "Sobreestimación",
+      "titulo": "Un solo % global para atletas",
+      "texto": "Máximo declarable = ⌈cupo × (1 + %)⌉ para atletas y topes de atletas; suplentes, mínimos y composición no suben. Se bloquea al abrir la fase. Producto entero antes de dividir para evitar el error de coma flotante.",
+      "fuente": "Jorge, 27-nov y 1-dic-2026 · shared/sobreestimacion.js"
+    },
+    {
+      "grupo": "Inscripción numérica",
+      "id": "D14",
+      "titulo": "Las pruebas no entran en la numérica",
+      "texto": "Los topes por prueba (Patinaje, Tenis, Triatlón, Tiro, Tejo) salen de la fase y se validan en la nominal.",
+      "fuente": "Daniel, 16-oct-2026"
+    },
+    {
+      "grupo": "Inscripción numérica",
+      "id": "D17",
+      "titulo": "Vale la última versión guardada",
+      "texto": "El delegado modifica cuantas veces quiera mientras la ventana esté abierta; al cerrar queda en solo lectura.",
+      "fuente": "Daniel, 16-oct-2026"
+    },
+    {
+      "grupo": "Inscripción numérica",
+      "id": "D19",
+      "titulo": "Mixto pasa a Hombres y Mujeres",
+      "texto": "Solo Ecuestre conserva el cupo Mixto; el resto usa un límite conjunto H+M.",
+      "fuente": "Daniel, 19-oct-2026"
+    },
+    {
+      "grupo": "Inscripción numérica",
+      "id": "Ventana",
+      "titulo": "Cada fase tiene su ventana",
+      "texto": "Aún no abre · Abierta · Cerrada salen de las fechas de la fase y de un «hoy» simulado (shared/ciclo.js). El admin la simula en A5 con el mismo control que el delegado.",
+      "fuente": "Decisión del 1-dic-2026"
+    },
+    {
+      "grupo": "Lista larga",
+      "id": "Roles",
+      "titulo": "Atleta o suplente desde la lista larga",
+      "texto": "Cada inscrito se marca con su rol y cada rol se valida contra su máximo declarado; la nominal promueve contra los cupos oficiales de cada rol por separado.",
+      "fuente": "Jorge, 1-dic-2026"
+    },
+    {
+      "grupo": "Lista larga",
+      "id": "Pruebas",
+      "titulo": "Catálogo desde la matriz oficial",
+      "texto": "`scripts/gen-pruebas.py` genera `shared/pruebas-catalogo.js` desde la matriz; no se inventan pruebas.",
+      "fuente": "Jorge, 1-dic-2026"
+    },
+    {
+      "grupo": "Inscripción nominal",
+      "id": "Nominal",
+      "titulo": "Solo el comité edita",
+      "texto": "Vuelve el cupo oficial; el criterio de selección es libre por ahora. Estado por delegación (pendiente → borrador → finalizada, reabrible) y cierre global definitivo.",
+      "fuente": "Jorge, 1-dic-2026"
+    },
+    {
+      "grupo": "Inscripción nominal",
+      "id": "Excepción",
+      "titulo": "Sobreestimación por deporte, aprobada por el admin",
+      "texto": "El comité la pide para una delegación y un deporte completo; mientras esté pendiente no deja finalizar esa delegación.",
+      "fuente": "Jorge, 1-dic-2026 · HU-NO-P07/P08"
+    }
+  ],
+  "abiertos": [
+    {
+      "grupo": "Lista larga",
+      "titulo": "Edad",
+      "texto": "La nominal asume que la edad se validó en la lista larga, pero no hay regla por deporte."
+    },
+    {
+      "grupo": "Lista larga",
+      "titulo": "Marcha",
+      "texto": "¿«Marcha» es «Media Maratón Marcha» en la matriz? ¿Los deportes por peso se limitan a una sola categoría?"
+    },
+    {
+      "grupo": "Inscripción nominal",
+      "titulo": "Excepción de sobreestimación",
+      "texto": "Falta definir si se puede revocar, si el delegado ve la marca y si hay fecha tope."
+    },
+    {
+      "grupo": "Inscripción nominal",
+      "titulo": "Criterio de selección",
+      "texto": "No hay definición de negocio (ranking, marca); el comité escoge a mano."
+    }
+  ]
+}

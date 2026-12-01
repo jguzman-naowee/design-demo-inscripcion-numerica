@@ -74,117 +74,145 @@ window.PROYECTOS = [
       {
         "id": "cupos",
         "etiqueta": "Parametrizar cupos (uno a uno o desde Excel)",
-        "grupo": "Inscripción numérica"
+        "grupo": "Inscripción numérica",
+        "origen": "HU-IN-01 · HU-IN-P06",
+        "desc": "Atletas y suplentes por deporte, modalidad y género."
       },
       {
         "id": "limites",
         "etiqueta": "Definir límites conjuntos",
-        "grupo": "Inscripción numérica"
+        "grupo": "Inscripción numérica",
+        "origen": "HU-IN-02"
       },
       {
         "id": "ventana",
         "etiqueta": "Abrir y cerrar la ventana",
-        "grupo": "Inscripción numérica"
+        "grupo": "Inscripción numérica",
+        "origen": "HU-IN-03"
       },
       {
         "id": "sobreestimacion",
         "etiqueta": "Fijar el % de sobreestimación (hasta la apertura)",
-        "grupo": "Inscripción numérica"
+        "grupo": "Inscripción numérica",
+        "origen": "Decisión 27-nov-2026",
+        "desc": "Editable hasta la apertura; luego bloqueado."
       },
       {
         "id": "cambios-cupo",
         "etiqueta": "Cambiar cupos a mitad de fase",
-        "grupo": "Inscripción numérica"
+        "grupo": "Inscripción numérica",
+        "origen": "HU-IN-P07"
       },
       {
         "id": "declarar",
         "etiqueta": "Declarar atletas y suplentes",
-        "grupo": "Inscripción numérica"
+        "grupo": "Inscripción numérica",
+        "origen": "HU-IN-04 · HU-IN-06",
+        "desc": "Solo en modalidades declaradas en la intención; gestor o auxiliar."
       },
       {
         "id": "confirmar",
         "etiqueta": "Confirmar y modificar la declaración",
-        "grupo": "Inscripción numérica"
+        "grupo": "Inscripción numérica",
+        "origen": "HU-IN-06 · D17"
       },
       {
         "id": "avance",
         "etiqueta": "Descargar el avance de la declaración",
-        "grupo": "Inscripción numérica"
+        "grupo": "Inscripción numérica",
+        "origen": "HU-IN-P10"
       },
       {
         "id": "certificado",
         "etiqueta": "Descargar el certificado de cierre",
-        "grupo": "Inscripción numérica"
+        "grupo": "Inscripción numérica",
+        "origen": "HU-IN-16"
       },
       {
         "id": "consolidado",
         "etiqueta": "Ver el consolidado por deporte y por delegación",
-        "grupo": "Inscripción numérica"
+        "grupo": "Inscripción numérica",
+        "origen": "HU-IN-05 · HU-IN-P08"
       },
       {
         "id": "quien-falta",
         "etiqueta": "Seguir quién falta y enviar recordatorios",
-        "grupo": "Inscripción numérica"
+        "grupo": "Inscripción numérica",
+        "origen": "HU-IN-P09"
       },
       {
         "id": "reportes",
         "etiqueta": "Exportar y descargar reportes",
-        "grupo": "Inscripción numérica"
+        "grupo": "Inscripción numérica",
+        "origen": "HU-IN-14 · HU-IN-15 · HU-IN-17"
       },
       {
         "id": "ll-inscribir",
         "etiqueta": "Inscribir deportistas (uno a uno o por plantilla)",
-        "grupo": "Lista larga"
+        "grupo": "Lista larga",
+        "origen": "HU-LL-P01 · HU-LL-P02 · HU-LL-P04",
+        "desc": "Atleta o suplente, cada rol hasta su máximo declarado."
       },
       {
         "id": "ll-pruebas",
         "etiqueta": "Registrar las pruebas de cada deportista",
-        "grupo": "Lista larga"
+        "grupo": "Lista larga",
+        "origen": "HU-LL-P03"
       },
       {
         "id": "ll-consultar",
         "etiqueta": "Consultar la lista larga de todas las delegaciones",
-        "grupo": "Lista larga"
+        "grupo": "Lista larga",
+        "origen": "HU-LL-P06"
       },
       {
         "id": "ll-descargar",
         "etiqueta": "Descargar la lista larga",
-        "grupo": "Lista larga"
+        "grupo": "Lista larga",
+        "origen": "HU-LL-P07"
       },
       {
         "id": "no-promover",
         "etiqueta": "Decidir quién se promueve",
-        "grupo": "Inscripción nominal"
+        "grupo": "Inscripción nominal",
+        "origen": "HU-NO-P01 · HU-NO-P02",
+        "desc": "Promovido, promovido como suplente o no promovido, contra el cupo oficial."
       },
       {
         "id": "no-finalizar",
         "etiqueta": "Finalizar y reabrir delegaciones",
-        "grupo": "Inscripción nominal"
+        "grupo": "Inscripción nominal",
+        "origen": "HU-NO-P03"
       },
       {
         "id": "no-cerrar",
         "etiqueta": "Cerrar la inscripción nominal",
-        "grupo": "Inscripción nominal"
+        "grupo": "Inscripción nominal",
+        "origen": "HU-NO-P04"
       },
       {
         "id": "no-solicitar",
         "etiqueta": "Solicitar sobreestimación por deporte",
-        "grupo": "Inscripción nominal"
+        "grupo": "Inscripción nominal",
+        "origen": "HU-NO-P07"
       },
       {
         "id": "no-aprobar",
         "etiqueta": "Aprobar o rechazar solicitudes de sobreestimación",
-        "grupo": "Inscripción nominal"
+        "grupo": "Inscripción nominal",
+        "origen": "HU-NO-P08"
       },
       {
         "id": "no-avance",
         "etiqueta": "Seguir el avance de la fase nominal",
-        "grupo": "Inscripción nominal"
+        "grupo": "Inscripción nominal",
+        "origen": "HU-NO-P06"
       },
       {
         "id": "no-resultado",
         "etiqueta": "Consultar el resultado de su delegación",
-        "grupo": "Inscripción nominal"
+        "grupo": "Inscripción nominal",
+        "origen": "HU-NO-P05"
       }
     ],
     "apps": [
@@ -417,9 +445,46 @@ window.PROYECTOS = [
           "titulo": "Cupos y declaración",
           "pestanas": [
             {
+              "id": "para",
+              "etiqueta": "Para qué existe",
+              "seccion": "para",
+              "fuente": "docs/trabajos.json",
+              "grupos": [
+                "parametrizacion-de-cupos",
+                "captura-de-cantidades",
+                "validaciones",
+                "reportes",
+                "certificado-de-cierre",
+                "experiencia-del-delegado",
+                "seguimiento",
+                "delegado",
+                "admin",
+                "comite",
+                "Inscripción numérica"
+              ]
+            },
+            {
               "id": "historias",
               "etiqueta": "Historias",
               "seccion": "historias",
+              "grupos": [
+                "parametrizacion-de-cupos",
+                "captura-de-cantidades",
+                "validaciones",
+                "reportes",
+                "certificado-de-cierre",
+                "experiencia-del-delegado",
+                "seguimiento",
+                "delegado",
+                "admin",
+                "comite",
+                "Inscripción numérica"
+              ]
+            },
+            {
+              "id": "roles",
+              "etiqueta": "Roles",
+              "seccion": "roles",
               "grupos": [
                 "parametrizacion-de-cupos",
                 "captura-de-cantidades",
@@ -454,14 +519,59 @@ window.PROYECTOS = [
             },
             {
               "id": "flujos",
-              "etiqueta": "Mapa de flujos",
+              "etiqueta": "Flujos",
               "seccion": "flujos",
               "fuente": "docs/flujos-numerica.json"
             },
             {
-              "id": "roles-fase",
-              "etiqueta": "Qué puede cada rol",
-              "seccion": "roles",
+              "id": "datos",
+              "etiqueta": "Datos",
+              "seccion": "datos",
+              "fuente": "docs/datos.json",
+              "grupos": [
+                "parametrizacion-de-cupos",
+                "captura-de-cantidades",
+                "validaciones",
+                "reportes",
+                "certificado-de-cierre",
+                "experiencia-del-delegado",
+                "seguimiento",
+                "delegado",
+                "admin",
+                "comite",
+                "Inscripción numérica"
+              ]
+            },
+            {
+              "id": "tecnica",
+              "etiqueta": "Base técnica",
+              "seccion": "tecnica",
+              "fuente": "docs/tecnica.json",
+              "grupos": [
+                "parametrizacion-de-cupos",
+                "captura-de-cantidades",
+                "validaciones",
+                "reportes",
+                "certificado-de-cierre",
+                "experiencia-del-delegado",
+                "seguimiento",
+                "delegado",
+                "admin",
+                "comite",
+                "Inscripción numérica"
+              ]
+            },
+            {
+              "id": "anexos",
+              "etiqueta": "Anexos",
+              "seccion": "anexos",
+              "fuente": "docs/anexos.json"
+            },
+            {
+              "id": "responsive",
+              "etiqueta": "Responsive",
+              "seccion": "responsive",
+              "fuente": "docs/responsive.json",
               "grupos": [
                 "parametrizacion-de-cupos",
                 "captura-de-cantidades",
@@ -480,6 +590,11 @@ window.PROYECTOS = [
               "id": "descargas",
               "etiqueta": "Archivos generables",
               "url": "../../../comparativo-descargas.html"
+            },
+            {
+              "id": "cambios",
+              "etiqueta": "Cambios",
+              "seccion": "cambios"
             }
           ]
         },
@@ -489,9 +604,28 @@ window.PROYECTOS = [
           "titulo": "Deportistas hasta lo declarado",
           "pestanas": [
             {
+              "id": "para",
+              "etiqueta": "Para qué existe",
+              "seccion": "para",
+              "fuente": "docs/trabajos.json",
+              "grupos": [
+                "lista-larga",
+                "Lista larga"
+              ]
+            },
+            {
               "id": "historias",
               "etiqueta": "Historias",
               "seccion": "historias",
+              "grupos": [
+                "lista-larga",
+                "Lista larga"
+              ]
+            },
+            {
+              "id": "roles",
+              "etiqueta": "Roles",
+              "seccion": "roles",
               "grupos": [
                 "lista-larga",
                 "Lista larga"
@@ -508,18 +642,50 @@ window.PROYECTOS = [
             },
             {
               "id": "flujos",
-              "etiqueta": "Mapa de flujos",
+              "etiqueta": "Flujos",
               "seccion": "flujos",
               "fuente": "docs/flujos-lista-larga.json"
             },
             {
-              "id": "roles-fase",
-              "etiqueta": "Qué puede cada rol",
-              "seccion": "roles",
+              "id": "datos",
+              "etiqueta": "Datos",
+              "seccion": "datos",
+              "fuente": "docs/datos.json",
               "grupos": [
                 "lista-larga",
                 "Lista larga"
               ]
+            },
+            {
+              "id": "tecnica",
+              "etiqueta": "Base técnica",
+              "seccion": "tecnica",
+              "fuente": "docs/tecnica.json",
+              "grupos": [
+                "lista-larga",
+                "Lista larga"
+              ]
+            },
+            {
+              "id": "anexos",
+              "etiqueta": "Anexos",
+              "seccion": "anexos",
+              "fuente": "docs/anexos.json"
+            },
+            {
+              "id": "responsive",
+              "etiqueta": "Responsive",
+              "seccion": "responsive",
+              "fuente": "docs/responsive.json",
+              "grupos": [
+                "lista-larga",
+                "Lista larga"
+              ]
+            },
+            {
+              "id": "cambios",
+              "etiqueta": "Cambios",
+              "seccion": "cambios"
             }
           ]
         },
@@ -529,9 +695,28 @@ window.PROYECTOS = [
           "titulo": "El comité promueve contra el cupo oficial",
           "pestanas": [
             {
+              "id": "para",
+              "etiqueta": "Para qué existe",
+              "seccion": "para",
+              "fuente": "docs/trabajos.json",
+              "grupos": [
+                "nominal",
+                "Inscripción nominal"
+              ]
+            },
+            {
               "id": "historias",
               "etiqueta": "Historias",
               "seccion": "historias",
+              "grupos": [
+                "nominal",
+                "Inscripción nominal"
+              ]
+            },
+            {
+              "id": "roles",
+              "etiqueta": "Roles",
+              "seccion": "roles",
               "grupos": [
                 "nominal",
                 "Inscripción nominal"
@@ -548,18 +733,50 @@ window.PROYECTOS = [
             },
             {
               "id": "flujos",
-              "etiqueta": "Mapa de flujos",
+              "etiqueta": "Flujos",
               "seccion": "flujos",
               "fuente": "docs/flujos-nominal.json"
             },
             {
-              "id": "roles-fase",
-              "etiqueta": "Qué puede cada rol",
-              "seccion": "roles",
+              "id": "datos",
+              "etiqueta": "Datos",
+              "seccion": "datos",
+              "fuente": "docs/datos.json",
               "grupos": [
                 "nominal",
                 "Inscripción nominal"
               ]
+            },
+            {
+              "id": "tecnica",
+              "etiqueta": "Base técnica",
+              "seccion": "tecnica",
+              "fuente": "docs/tecnica.json",
+              "grupos": [
+                "nominal",
+                "Inscripción nominal"
+              ]
+            },
+            {
+              "id": "anexos",
+              "etiqueta": "Anexos",
+              "seccion": "anexos",
+              "fuente": "docs/anexos.json"
+            },
+            {
+              "id": "responsive",
+              "etiqueta": "Responsive",
+              "seccion": "responsive",
+              "fuente": "docs/responsive.json",
+              "grupos": [
+                "nominal",
+                "Inscripción nominal"
+              ]
+            },
+            {
+              "id": "cambios",
+              "etiqueta": "Cambios",
+              "seccion": "cambios"
             }
           ]
         }
@@ -567,22 +784,88 @@ window.PROYECTOS = [
       "vistas": "docs/vistas.json"
     },
     "cambios": {
-      "pendiente": [
-        {
-          "id": "CH-002",
-          "tipo": "ajuste",
-          "texto": "Sin panel de casos en la vista Demo hasta tener historias de usuario",
-          "fecha": "2026-11-30"
-        },
-        {
-          "id": "CH-003",
-          "tipo": "nuevo",
-          "texto": "Panel de la demo con pantallas, historias por rol y simulación",
-          "detalle": "Dentro del marco la app ya no muestra «Configuraciones Demo»; perfil Gestor/Auxiliar y controles de simulación pasan al panel.",
-          "fecha": "2026-11-30"
-        }
-      ],
+      "pendiente": [],
       "versiones": [
+        {
+          "version": "0.2.0",
+          "fecha": "2026-12-01",
+          "cambios": [
+            {
+              "id": "CH-002",
+              "tipo": "ajuste",
+              "texto": "Sin panel de casos en la vista Demo hasta tener historias de usuario"
+            },
+            {
+              "id": "CH-003",
+              "tipo": "nuevo",
+              "texto": "Panel de la demo con pantallas, historias por rol y simulación",
+              "detalle": "Dentro del marco la app ya no muestra «Configuraciones Demo»; perfil Gestor/Auxiliar y controles de simulación pasan al panel."
+            },
+            {
+              "id": "CH-004",
+              "tipo": "nuevo",
+              "texto": "Panel de Configuraciones en pestañas: Simular · Historias · Pantallas",
+              "detalle": "Contexto fijo arriba (rol con su perfil y la pantalla abierta); opciones de simulación con detalle; un velo cubre la app y tocarlo cierra el panel; Presentar reemplaza a Abrir solo.",
+              "ver": "../../proyecto/?p=inscripcion-numerica&app=delegado&rol=delegado&pant=n2",
+              "commits": [
+                "86dd09b"
+              ]
+            },
+            {
+              "id": "CH-005",
+              "tipo": "nuevo",
+              "texto": "Lista larga: atletas y suplentes contra su máximo declarado, con pruebas de la matriz",
+              "detalle": "Cada inscrito se marca atleta o suplente; al menos una prueba cuando la modalidad las trae; carga por plantilla con la columna rol.",
+              "app": "delegado",
+              "ver": "../../../delegado.html#lista-larga",
+              "commits": [
+                "c4a552b"
+              ]
+            },
+            {
+              "id": "CH-006",
+              "tipo": "nuevo",
+              "texto": "Nominal: el comité promueve contra el cupo oficial",
+              "detalle": "Promovido, promovido como suplente o no promovido; borrador y finalización por delegación, cierre global y solicitud de sobreestimación que aprueba el admin (HU-NO-P01 a P08).",
+              "app": "comite",
+              "ver": "../../../comite.html#nominal",
+              "commits": [
+                "35d1531"
+              ]
+            },
+            {
+              "id": "CH-007",
+              "tipo": "ajuste",
+              "texto": "La Ventana se simula igual en todos los roles",
+              "detalle": "Aún no abre · Abierta · Cerrada con detalle en admin (A5) y delegado (N2, EV); N7 siempre cerrada; sin el Reiniciar repetido en el panel. La raíz de la demo entra por el marco.",
+              "ver": "../../proyecto/?p=inscripcion-numerica&app=admin&rol=admin&pant=a5",
+              "commits": [
+                "9a4dea4",
+                "c9ebb98"
+              ]
+            },
+            {
+              "id": "CH-008",
+              "tipo": "nuevo",
+              "texto": "Ciclo de vida por fase y ajustes DC-083 a DC-101",
+              "detalle": "Numérica y lista larga con su propia ventana (shared/ciclo.js), sobreestimación como protagonista de A5 y fase cerrada en solo lectura.",
+              "commits": [
+                "afc904c"
+              ]
+            },
+            {
+              "id": "CH-009",
+              "tipo": "nuevo",
+              "texto": "Documentación en tres fases con las diez secciones del marco",
+              "detalle": "Numérica, lista larga y nominal, cada una con Para qué existe, Historias, Roles, Superficie, Flujos con vistas en vivo, Datos, Base técnica, Anexos, Responsive y Cambios (motor 1.3.0, modelo IVC SVN). Reglas de negocio vigentes en las HU y archivo de historias de la lista larga.",
+              "ver": "../../proyecto/?p=inscripcion-numerica&v=docs&f=f1&d=para",
+              "commits": [
+                "51a3065",
+                "05c0589"
+              ]
+            }
+          ]
+        },
         {
           "version": "0.1.0",
           "fecha": "2026-11-30",

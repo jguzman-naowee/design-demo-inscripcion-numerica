@@ -1,0 +1,64 @@
+{
+  "$schema": "../../../motor/schema/docs/anexos.schema.json",
+  "titulo": "Anexos",
+  "sub": "Las fuentes de todo lo demás.",
+  "grupos": [
+    {
+      "id": "hojas",
+      "titulo": "Historias de usuario",
+      "sub": "Hoja de Producto y propuestas de diseño, por fase.",
+      "items": [
+        {
+          "titulo": "PR-08 · Módulo de inscripción numérica (Google Sheet)",
+          "url": "https://docs.google.com/spreadsheets/d/1Qhh1jiNRdnF5628IZlsMCULt3c1aELsD2XuZrz7RNJM",
+          "desc": "Fuente original de HU-IN-01 a HU-IN-17."
+        },
+        {
+          "titulo": "Numérica · admin",
+          "url": "../../../inscripcion-numerica-rol-admin/inscripcion-numerica-historias-de-usuario.md"
+        },
+        {
+          "titulo": "Numérica · delegado",
+          "url": "../../../inscripcion-numerica-rol-delegado/inscripcion-numerica-historias-de-usuario.md"
+        },
+        {
+          "titulo": "Numérica · comité",
+          "url": "../../../inscripcion-numerica-rol-comite/inscripcion-numerica-historias-de-usuario.md"
+        },
+        {
+          "titulo": "Lista larga (HU-LL)",
+          "url": "../../../inscripcion-lista-larga-historias-de-usuario.md",
+          "fase": "Lista larga"
+        },
+        {
+          "titulo": "Nominal (HU-NO)",
+          "url": "../../../inscripcion-nominal-historias-de-usuario.md"
+        }
+      ]
+    },
+    {
+      "id": "insumos",
+      "titulo": "Insumos y preguntas",
+      "items": [
+        {
+          "titulo": "Levantamiento Inscripción Numérica.docx",
+          "desc": "Mockup a mano del levantamiento (adjunto de HU-IN-04)."
+        },
+        {
+          "titulo": "Inscripción_Numérica_V3.xlsx",
+          "desc": "Volumen de referencia: 3.467 combinaciones, 33 delegaciones, 40 deportes."
+        },
+        {
+          "titulo": "Preguntas para Daniel",
+          "url": "../../../PREGUNTAS-PARA-DANIEL.md",
+          "desc": "Decisiones de negocio pendientes y respondidas."
+        },
+        {
+          "titulo": "Comparativo de descargas",
+          "url": "../../../comparativo-descargas.html",
+          "desc": "Archivos que se pueden generar en cada rol."
+        }
+      ]
+    }
+  ]
+}

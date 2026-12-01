@@ -1,0 +1,222 @@
+{
+  "$schema": "../../../motor/schema/docs/datos.schema.json",
+  "titulo": "Datos",
+  "sub": "Lo que guarda cada fase. En la demo vive en el navegador (localStorage, prefijo `naowee-inscnum-`).",
+  "entidades": [
+    {
+      "grupo": "Inscripción numérica",
+      "titulo": "Cupo oficial",
+      "desc": "Uno por deporte × modalidad × género.",
+      "hu": [
+        "HU-IN-01",
+        "HU-IN-02"
+      ],
+      "campos": [
+        {
+          "nombre": "Deporte, modalidad, género",
+          "tipo": "Catálogo",
+          "obligatorio": "req",
+          "reglas": "Género Hombres, Mujeres o Mixto (solo Ecuestre conserva Mixto, D19)."
+        },
+        {
+          "nombre": "Cupo de atletas",
+          "tipo": "Entero ≥ 0",
+          "obligatorio": "req",
+          "reglas": "Tope oficial; la numérica lo eleva con la sobreestimación."
+        },
+        {
+          "nombre": "Cupo de suplentes",
+          "tipo": "Entero ≥ 0",
+          "obligatorio": "req",
+          "reglas": "Nunca se sobreestima (1-dic-2026)."
+        },
+        {
+          "nombre": "Mínimo de atletas",
+          "tipo": "Entero ≥ 0",
+          "obligatorio": "opc",
+          "reglas": "Aviso suave si supera el máximo; no impide guardar."
+        },
+        {
+          "nombre": "Límite conjunto",
+          "tipo": "Entero",
+          "obligatorio": "opc",
+          "reglas": "Hombres + Mujeres comparten un máximo."
+        },
+        {
+          "nombre": "Tope por delegación",
+          "tipo": "Entero",
+          "obligatorio": "opc",
+          "reglas": "Aplica a la suma del deporte, no a una fila."
+        }
+      ]
+    },
+    {
+      "grupo": "Inscripción numérica",
+      "titulo": "Ventana de la fase",
+      "desc": "Una por fase.",
+      "hu": [
+        "HU-IN-03"
+      ],
+      "campos": [
+        {
+          "nombre": "Apertura y cierre",
+          "tipo": "Fecha y hora",
+          "obligatorio": "req",
+          "reglas": "El estado sale de la fecha: Aún no abre, Abierta o Cerrada."
+        },
+        {
+          "nombre": "% de sobreestimación",
+          "tipo": "Entero 0 a 100",
+          "obligatorio": "req",
+          "reglas": "40 en la demo; se bloquea al abrir. Máximo declarable = ⌈cupo × (1 + %)⌉."
+        }
+      ]
+    },
+    {
+      "grupo": "Inscripción numérica",
+      "titulo": "Declaración de la delegación",
+      "desc": "Una por delegación.",
+      "hu": [
+        "HU-IN-04",
+        "HU-IN-06",
+        "HU-IN-16"
+      ],
+      "campos": [
+        {
+          "nombre": "Atletas y suplentes por combinación",
+          "tipo": "Entero ≥ 0",
+          "obligatorio": "req",
+          "reglas": "Atletas hasta el máximo declarable; suplentes hasta su cupo oficial."
+        },
+        {
+          "nombre": "Estado",
+          "tipo": "Borrador · Confirmada",
+          "obligatorio": "auto",
+          "reglas": "Se puede modificar mientras la ventana esté abierta; vale la última versión (D17)."
+        },
+        {
+          "nombre": "Quién y cuándo",
+          "tipo": "Registro",
+          "obligatorio": "auto",
+          "reglas": "Gestor o auxiliar, con fecha de cada guardado."
+        }
+      ]
+    },
+    {
+      "grupo": "Lista larga",
+      "titulo": "Inscrito de la lista larga",
+      "desc": "Uno por persona y delegación.",
+      "hu": [
+        "HU-LL-P01",
+        "HU-LL-P02",
+        "HU-LL-P03"
+      ],
+      "campos": [
+        {
+          "nombre": "Tipo y número de documento",
+          "tipo": "TI o CC · 6 a 11 dígitos",
+          "obligatorio": "req",
+          "reglas": "No se repite en la delegación."
+        },
+        {
+          "nombre": "Nombres y apellidos",
+          "tipo": "Texto",
+          "obligatorio": "req"
+        },
+        {
+          "nombre": "Fecha de nacimiento",
+          "tipo": "Fecha",
+          "obligatorio": "req",
+          "reglas": "Entre 1980 y 2015 en la demo; la edad por deporte está por definir."
+        },
+        {
+          "nombre": "Sexo",
+          "tipo": "Mujer · Hombre",
+          "obligatorio": "req",
+          "reglas": "Debe coincidir con la modalidad salvo en las mixtas."
+        },
+        {
+          "nombre": "Deporte y modalidad",
+          "tipo": "Catálogo declarado",
+          "obligatorio": "req",
+          "reglas": "Solo modalidades declaradas en la numérica."
+        },
+        {
+          "nombre": "Rol",
+          "tipo": "Atleta · Suplente",
+          "obligatorio": "req",
+          "reglas": "Cada rol contra su máximo declarado."
+        },
+        {
+          "nombre": "Pruebas",
+          "tipo": "Lista de la matriz",
+          "obligatorio": "req",
+          "reglas": "Al menos una si la modalidad tiene pruebas; si no, no aplica."
+        },
+        {
+          "nombre": "Fecha de inscripción",
+          "tipo": "Fecha",
+          "obligatorio": "auto"
+        }
+      ]
+    },
+    {
+      "grupo": "Inscripción nominal",
+      "titulo": "Decisión de la nominal",
+      "desc": "Una por inscrito; el estado, por delegación.",
+      "hu": [
+        "HU-NO-P01",
+        "HU-NO-P02",
+        "HU-NO-P03"
+      ],
+      "campos": [
+        {
+          "nombre": "Decisión",
+          "tipo": "Promovido · Promovido como suplente · No promovido",
+          "obligatorio": "req",
+          "reglas": "Dentro del cupo oficial; un atleta no promovido puede pasar a suplente si hay cupo."
+        },
+        {
+          "nombre": "Estado de la delegación",
+          "tipo": "Pendiente · Borrador · Finalizada",
+          "obligatorio": "auto",
+          "reglas": "Reabrible hasta el cierre global."
+        },
+        {
+          "nombre": "Cierre de la fase",
+          "tipo": "Sí · No",
+          "obligatorio": "auto",
+          "reglas": "Requiere las 34 delegaciones finalizadas; es definitivo."
+        }
+      ]
+    },
+    {
+      "grupo": "Inscripción nominal",
+      "titulo": "Solicitud de sobreestimación",
+      "desc": "Por delegación y deporte completo.",
+      "hu": [
+        "HU-NO-P07",
+        "HU-NO-P08"
+      ],
+      "campos": [
+        {
+          "nombre": "Delegación y deporte",
+          "tipo": "Catálogo",
+          "obligatorio": "req",
+          "reglas": "Solo deportes con atletas por fuera del cupo."
+        },
+        {
+          "nombre": "Justificación",
+          "tipo": "Texto",
+          "obligatorio": "req"
+        },
+        {
+          "nombre": "Estado",
+          "tipo": "Pendiente · Aprobada · Rechazada",
+          "obligatorio": "auto",
+          "reglas": "Pendiente bloquea finalizar esa delegación."
+        }
+      ]
+    }
+  ]
+}
