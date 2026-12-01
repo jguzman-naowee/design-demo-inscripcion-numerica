@@ -12,6 +12,33 @@
 
 > Las otras 14 HU son de los roles delegado y comité; ver ../inscripcion-numerica-fuente/
 
+## Reglas de negocio vigentes (al 1-dic-2026)
+
+> Cómo funciona hoy la fase. Cuando contradice el texto original de una HU, manda esto; el texto original
+> se conserva tal cual. Mismo bloque en los tres archivos de la numérica (admin, delegado, comité).
+
+**Sobreestimación (27-nov-2026)**
+
+- Un solo porcentaje para todos los juegos (40 % en el demo). Lo fija el admin en la ventana de la fase (A5)
+  y queda **bloqueado al abrir** la ventana.
+- **Máximo declarable de atletas** = cupo oficial × (1 + %), redondeado hacia arriba. También suben los topes
+  de atletas por delegación.
+- **Suplentes, mínimos y reglas de composición no se sobreestiman** (1-dic-2026), incluido el suplente por arma.
+- El delegado ve el máximo ya elevado como «máximo declarable», sin el cálculo.
+
+**Ventana**
+
+- Aún no abre: la grilla se ve, deshabilitada. Abierta: se declara y se modifica; vale la última versión
+  guardada (D17). Cerrada: solo lectura, reportes y certificado.
+- El admin y el delegado la simulan con el mismo control: **Ventana · Aún no abre · Abierta · Cerrada**.
+
+**Fases siguientes**
+
+- **Lista larga:** cada delegación inscribe hasta lo que declaró, atletas y suplentes cada uno contra su
+  máximo; las pruebas se registran solo ahí. Ver `inscripcion-lista-larga-historias-de-usuario.md`.
+- **Nominal:** vuelve el cupo oficial y el comité escoge a quién promueve. Ver
+  `inscripcion-nominal-historias-de-usuario.md`.
+
 ---
 
 ## HU-IN-01 — Cupos máximos por deporte, modalidad y género

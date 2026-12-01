@@ -375,7 +375,7 @@
       return p ? M.boton(esc(p.codigo || p.titulo), { variante: "quiet", attrs: { "data-ir": ap + ":" + ps, title: p.titulo } }) : ""; }).join("");
     return (cqp ? "<p>" + esc(cqp) + "</p>" : "") + (crit ? '<span class="lbl">Criterios</span><ul class="crit">' + crit + "</ul>" : "") +
       ((h.adjuntos || []).length ? '<p class="mu">Adjuntos: ' + h.adjuntos.map(esc).join(" · ") + "</p>" : "") + (jira ? "<p>" + jira + "</p>" : "") +
-      '<div class="acts">' + M.boton("Ver recorrido", { attrs: { "data-hu": h.id } }) + pant + "</div>";
+      '<div class="acts">' + (h.recorrido === false ? "" : M.boton("Ver recorrido", { attrs: { "data-hu": h.id } })) + pant + "</div>";
   }
   function seccHist() {
     if (!hayHist()) return "";

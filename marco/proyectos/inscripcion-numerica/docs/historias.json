@@ -2,8 +2,8 @@
   "$schema": "../../../motor/schema/docs/historias.schema.json",
   "origen": {
     "fuente": "documento",
-    "detalle": "PR-08 Módulo de inscripción numérica (hoja de Producto), vía shared/hu-data.js. Sin HU-IN-10 a 13: el Tablero está oculto en la demo.",
-    "sincronizado": "2026-11-30"
+    "detalle": "PR-08 (HU-IN-01 a 17, sin 10 a 13: el Tablero está oculto) y las propuestas de diseño de los .md: numérica por rol (HU-IN-P), lista larga (HU-LL-P) y nominal (HU-NO-P).",
+    "sincronizado": "2026-12-01"
   },
   "grupos": [
     {
@@ -25,6 +25,22 @@
     {
       "id": "certificado-de-cierre",
       "titulo": "Certificado de cierre"
+    },
+    {
+      "id": "experiencia-del-delegado",
+      "titulo": "Experiencia del delegado"
+    },
+    {
+      "id": "seguimiento",
+      "titulo": "Seguimiento del comité"
+    },
+    {
+      "id": "lista-larga",
+      "titulo": "Lista larga"
+    },
+    {
+      "id": "nominal",
+      "titulo": "Inscripción nominal"
     }
   ],
   "historias": [
@@ -267,6 +283,399 @@
       "pantallas": [
         "c5"
       ]
+    },
+    {
+      "id": "HU-IN-P01",
+      "grupo": "experiencia-del-delegado",
+      "rol": "delegado",
+      "titulo": "Hero con fases y estado de la delegación",
+      "texto": "Como Gestor de una Delegación, quiero ver en la parte superior en qué fase está la inscripción y cuál es el estado de mi delegación, para saber qué puedo hacer hoy y cuánto falta para el cierre.",
+      "criterios": [
+        "La línea de tiempo muestra las cinco etapas oficiales (D16): 1 Intención de participación (cerró 30-08-2025), 2 Intención de participación en deportes y modalidades (cerró 30-08-2026), 3 Inscripción numérica (activa; abre 01-03-2027, presunta, y cierra 30-03-2027), 4 Inscripción lista larga (hasta 30-05-2027) y 5 Inscripción nominal (hasta 30-09-2027). Las etapas 4 y 5 aparecen como «próximamente».",
+        "Muestra indicadores de avance (combinaciones con cantidades sobre las declaradas) y los días restantes al cierre.",
+        "Si la ventana aún no abre, muestra la fecha de apertura en lugar de los días al cierre."
+      ],
+      "pantallas": [
+        "n2"
+      ],
+      "recorrido": false
+    },
+    {
+      "id": "HU-IN-P02",
+      "grupo": "experiencia-del-delegado",
+      "rol": "delegado",
+      "titulo": "Estados de la ventana vistos por el delegado",
+      "texto": "Como Gestor de una Delegación, quiero saber de un vistazo si la ventana está cerrada, abierta o aún no abre, para no intentar registrar fuera de plazo.",
+      "criterios": [
+        "Antes de la apertura: la pantalla muestra la fecha y hora de apertura y no habilita la captura.",
+        "Abierta: muestra la fecha y hora de cierre y habilita la captura.",
+        "Abierta: la delegación puede modificar la declaración cuantas veces quiera; vale la última versión guardada (D17).",
+        "Cerrada: la delegación queda en solo lectura y se muestra la fecha de cierre; solo hay reportes y certificado, salvo un cambio extraordinario del comité (D17)."
+      ],
+      "pantallas": [
+        "estados"
+      ],
+      "recorrido": false
+    },
+    {
+      "id": "HU-IN-P03",
+      "grupo": "experiencia-del-delegado",
+      "rol": "delegado",
+      "titulo": "Ciclo de guardado de la grilla",
+      "texto": "Como Gestor de una Delegación, quiero saber cuándo tengo cambios sin guardar y confirmar antes de guardar, para no perder ni enviar cifras por error.",
+      "criterios": [
+        "Con cambios sin guardar, la pantalla lo indica de forma visible y el botón de guardar queda activo.",
+        "Antes de guardar, un resumen muestra qué filas cambian (atletas y suplentes) y pide confirmar.",
+        "Si el guardado falla, se conserva lo escrito y el error se muestra con opción de reintentar.",
+        "Tras confirmar, la declaración sigue modificable hasta el cierre con «Modificar declaración» (D17)."
+      ],
+      "pantallas": [
+        "n6"
+      ],
+      "recorrido": false
+    },
+    {
+      "id": "HU-IN-P04",
+      "grupo": "experiencia-del-delegado",
+      "rol": "delegado",
+      "titulo": "Resumen de la delegación",
+      "texto": "Como Gestor de una Delegación, quiero ver el total de mi delegación por género y el estado de cada deporte, para revisar mi declaración antes del cierre.",
+      "criterios": [
+        "Muestra totales de atletas y de suplentes por género (Hombre, Mujer; Mixto solo aparece cuando es mayor que cero, es decir, con Ecuestre, por D19).",
+        "Muestra el estado de cada deporte (sin cantidades, con cantidades, con error de validación).",
+        "Los totales coinciden con la suma de las filas de la grilla (HU-IN-04)."
+      ],
+      "pantallas": [
+        "n2"
+      ],
+      "recorrido": false
+    },
+    {
+      "id": "HU-IN-P05",
+      "grupo": "experiencia-del-delegado",
+      "rol": "delegado",
+      "titulo": "Rol auxiliar: mismos permisos que el gestor",
+      "texto": "Como auxiliar de una delegación, quiero registrar, guardar y confirmar la declaración igual que el gestor, para sacar adelante la inscripción sin depender de que él esté disponible.",
+      "criterios": [
+        "El auxiliar tiene los mismos permisos que el gestor: declarar, guardar, confirmar, modificar y descargar los reportes y el certificado (D15).",
+        "No hay bloqueos ni avisos del tipo «solo el gestor confirma».",
+        "Lo que se guarda queda marcado con el rol de quien registra («Gestor» o «Auxiliar») y la fecha, y ese rol sale en el reporte de avance."
+      ],
+      "pantallas": [
+        "n2"
+      ],
+      "recorrido": false
+    },
+    {
+      "id": "HU-IN-P10",
+      "grupo": "experiencia-del-delegado",
+      "rol": "delegado",
+      "titulo": "Descargar avance de la declaración",
+      "texto": "Como Gestor de una Delegación, quiero descargar un reporte ligero de mi avance mientras inscribo, para revisar cómo voy antes de confirmar.",
+      "criterios": [
+        "Mientras la declaración es un borrador (sin confirmar), la barra de la grilla y el inicio ofrecen «Descargar avance».",
+        "El reporte lista por deporte, modalidad y género los atletas y suplentes declarados frente al cupo, con los totales, la delegación, la fecha y hora de generación y el estado «Borrador, sin confirmar».",
+        "La vista previa en PDF (imprimir o guardar como PDF) conserva el membrete del certificado y la leyenda y marca de agua «BORRADOR — no es el certificado».",
+        "«Descargar Excel» genera un archivo .xlsx real (D18) con una hoja inicial «Membrete» (evento, título del reporte, leyenda de borrador, delegación, estado, fecha de generación y fecha de cierre) y una hoja «Avance» con una fila por combinación deporte + modalidad + sexo y estas columnas exactas, en este orden: Delegación, Deporte, Modalidad, Sexo, Cupos Masculinos, Suplentes Masculinos, Cupos Femeninos, Suplentes Femeninos, Cupos Mixtos, Fecha de registro, Rol registrador, Correo electrónico.",
+        "En «Sexo» va Masculino, Femenino o Mixto según la fila (Mixto solo en Ecuestre, D19); las columnas de los otros géneros y las celdas sin suplentes quedan vacías. «Fecha de registro», «Rol registrador» (Gestor o Auxiliar) y «Correo electrónico» se llenan solo en las filas que alguien registró.",
+        "Si la librería del Excel no carga, se descarga el CSV con las mismas filas y un aviso en pantalla.",
+        "No reemplaza al certificado de HU-IN-16, que solo se descarga al cierre."
+      ],
+      "pantallas": [
+        "n2"
+      ]
+    },
+    {
+      "id": "HU-IN-P06",
+      "grupo": "parametrizacion-de-cupos",
+      "rol": "admin",
+      "titulo": "Carga masiva de cupos desde Excel",
+      "texto": "Como administrador de la plataforma, quiero cargar los cupos de todas las modalidades desde un Excel con vista previa y errores por fila, para no capturar cientos de combinaciones a mano.",
+      "criterios": [
+        "Antes de confirmar, la vista previa muestra fila por fila qué se va a crear o cambiar.",
+        "Las filas con error se marcan con su motivo: nombre de modalidad sin equivalencia, cupo no numérico o género no habilitado para la modalidad.",
+        "Los nombres del Excel se resuelven con el mapa de equivalencias; un nombre sin equivalencia es un error de fila."
+      ],
+      "pantallas": [
+        "a2"
+      ],
+      "recorrido": false
+    },
+    {
+      "id": "HU-IN-P07",
+      "grupo": "parametrizacion-de-cupos",
+      "rol": "admin",
+      "titulo": "Cambios de cupo a mitad de fase",
+      "texto": "Como administrador de la plataforma, quiero cambiar un cupo mientras la ventana está abierta sabiendo qué delegaciones se afectan, para corregir un tope sin dejar a nadie fuera por sorpresa.",
+      "criterios": [
+        "Antes de guardar, lista las delegaciones que ya declararon por encima del nuevo cupo o que usan esa combinación.",
+        "Al guardar, avisa a esas delegaciones.",
+        "Cada cambio queda registrado con quién lo hizo, cuándo, el valor anterior y el nuevo."
+      ],
+      "pantallas": [
+        "a6"
+      ],
+      "recorrido": false
+    },
+    {
+      "id": "HU-IN-P08",
+      "grupo": "seguimiento",
+      "rol": "comite",
+      "titulo": "Declarado contra cupo en el consolidado",
+      "texto": "Como comité organizador, quiero ver en cada fila del consolidado cuánto declaró la delegación frente al cupo, para detectar de un vistazo quién se pasa y quién se queda corto.",
+      "criterios": [
+        "Cada chip de género (Hombre, Mujer y, solo en Ecuestre, Mixto) muestra «declarado / cupo» para atletas y para suplentes. En las modalidades con límite conjunto (D19) se compara la suma de hombres y mujeres contra ese límite.",
+        "Un valor por encima del cupo se marca con estado de alerta, y el filtro permite ver solo esos casos.",
+        "Las combinaciones sin cupo parametrizado muestran «sin cupo» en lugar de un número."
+      ],
+      "pantallas": [
+        "c1"
+      ],
+      "recorrido": false
+    },
+    {
+      "id": "HU-IN-P09",
+      "grupo": "seguimiento",
+      "rol": "comite",
+      "titulo": "Seguimiento «quién falta» por delegación",
+      "texto": "Como comité organizador, quiero ver qué delegaciones todavía no han declarado o tienen filas pendientes mientras la ventana está abierta, para contactarlas antes del cierre.",
+      "criterios": [
+        "Lista las delegaciones con filas sin cantidades y cuántas filas les faltan.",
+        "Permite ordenar por cantidad de filas pendientes.",
+        "Permite exportar la lista con el correo de contacto de la delegación."
+      ],
+      "pantallas": [
+        "c3"
+      ],
+      "recorrido": false
+    },
+    {
+      "id": "HU-LL-P01",
+      "grupo": "lista-larga",
+      "rol": "delegado",
+      "titulo": "Inscribir un deportista contra lo declarado",
+      "texto": "Como Gestor de una Delegación, quiero inscribir a cada deportista con sus datos en una modalidad que declaré, para armar la lista larga sin pasarme de lo que manifesté en la numérica.",
+      "criterios": [
+        "El formulario pide tipo y número de documento, nombres, apellidos, fecha de nacimiento, sexo, rol (atleta o suplente), deporte y modalidad, y las pruebas cuando la modalidad las tiene.",
+        "El documento lleva solo números, entre 6 y 11 dígitos, y no puede estar ya inscrito; el error dice en qué deporte y modalidad está.",
+        "Solo se ofrecen las modalidades declaradas en la numérica, con buscador.",
+        "Si el sexo no coincide con la modalidad, no deja guardar y lo explica.",
+        "Si la modalidad ya está completa, no deja guardar y dice cuántos van de cuántos."
+      ],
+      "pantallas": [
+        "delegado:lista-larga"
+      ],
+      "recorrido": false
+    },
+    {
+      "id": "HU-LL-P02",
+      "grupo": "lista-larga",
+      "rol": "delegado",
+      "titulo": "Atleta o suplente, cada uno contra su máximo",
+      "texto": "Como Gestor de una Delegación, quiero marcar a cada inscrito como atleta o suplente, para que cada rol respete lo que declaré y la nominal sepa con qué trabaja.",
+      "criterios": [
+        "El rol es obligatorio.",
+        "Atletas: hasta el máximo de atletas declarado (puede estar sobre el cupo oficial por la sobreestimación).",
+        "Suplentes: hasta los suplentes declarados; si no se declararon, el error lo dice («No declaraste suplentes en esta modalidad»).",
+        "El avance de cada modalidad se ve por rol: «2 de 4 atletas · 1 de 1 suplente»."
+      ],
+      "pantallas": [
+        "delegado:lista-larga"
+      ],
+      "recorrido": false
+    },
+    {
+      "id": "HU-LL-P03",
+      "grupo": "lista-larga",
+      "rol": "delegado",
+      "titulo": "Registrar las pruebas de cada deportista",
+      "texto": "Como Gestor de una Delegación, quiero indicar en qué pruebas participa cada deportista, para que la nominal pueda validar los topes por prueba.",
+      "criterios": [
+        "Las pruebas salen de la matriz oficial según deporte, modalidad y sexo; las mixtas aplican a los dos sexos.",
+        "Atletas y suplentes eligen al menos una cuando la modalidad tiene pruebas.",
+        "Las modalidades sin pruebas en la matriz no muestran el selector.",
+        "Al cambiar el sexo se sueltan las pruebas que ya no le aplican."
+      ],
+      "pantallas": [
+        "delegado:lista-larga"
+      ],
+      "recorrido": false
+    },
+    {
+      "id": "HU-LL-P04",
+      "grupo": "lista-larga",
+      "rol": "delegado",
+      "titulo": "Carga masiva desde plantilla",
+      "texto": "Como Gestor de una Delegación, quiero subir a muchos deportistas en un archivo, para no inscribirlos uno por uno.",
+      "criterios": [
+        "Se descarga una plantilla CSV con las columnas `tipo_documento`, `numero_documento`, `nombres`, `apellidos`, `sexo`, `fecha_nacimiento`, `deporte`, `modalidad`, `pruebas` y `rol`, y una fila de ejemplo.",
+        "Cada fila se valida con las mismas reglas del formulario, más: documento repetido dentro del archivo, fecha en dd/mm/aaaa, sexo «Mujer» u «Hombre», rol «Atleta» o «Suplente», modalidad no declarada y prueba que no es de la modalidad.",
+        "Se inscriben las filas correctas y las que tienen error se descargan en un CSV con la causa."
+      ],
+      "pantallas": [
+        "delegado:lista-larga"
+      ],
+      "recorrido": false
+    },
+    {
+      "id": "HU-LL-P05",
+      "grupo": "lista-larga",
+      "rol": "delegado",
+      "titulo": "Ver sus cupos y el avance",
+      "texto": "Como Gestor de una Delegación, quiero ver cuánto me queda por inscribir en cada modalidad, para saber qué me falta antes del cierre.",
+      "criterios": [
+        "La cabecera sigue el mismo formato que la de la numérica: estado e indicadores de avance.",
+        "El resumen muestra unas pocas modalidades y lleva a una vista con todas, con búsqueda y estado."
+      ],
+      "pantallas": [
+        "delegado:lista-larga"
+      ],
+      "recorrido": false
+    },
+    {
+      "id": "HU-LL-P06",
+      "grupo": "lista-larga",
+      "titulo": "Seguir la lista larga de todas las delegaciones",
+      "texto": "Como comité organizador (o admin de plataforma), quiero ver lo inscrito por cada delegación frente a lo que declaró, para hacer seguimiento sin poder editar.",
+      "criterios": [
+        "Lista de delegaciones con inscritos, atletas y suplentes frente a lo declarado.",
+        "El detalle de cada delegación es la misma vista del delegado, en solo lectura.",
+        "Si la delegación aún no inscribe a nadie, se dice así."
+      ],
+      "pantallas": [
+        "comite:lista-larga",
+        "admin:lista-larga"
+      ],
+      "recorrido": false
+    },
+    {
+      "id": "HU-LL-P07",
+      "grupo": "lista-larga",
+      "titulo": "Descargar la lista larga",
+      "texto": "Como usuario de la fase, quiero descargar la lista larga, para trabajarla o archivarla fuera de la plataforma.",
+      "criterios": [
+        "El delegado descarga su lista: nombre, documento, sexo, fecha de nacimiento, fecha de inscripción, deporte, modalidad, pruebas y rol.",
+        "El admin y el comité descargan el resumen por delegación: inscritos y declarados por rol."
+      ],
+      "recorrido": false
+    },
+    {
+      "id": "HU-NO-P01",
+      "grupo": "nominal",
+      "rol": "comite",
+      "titulo": "Decidir quién se promueve en cada delegación",
+      "texto": "Como comité organizador, quiero escoger qué deportistas de la lista larga de cada delegación se promueven a la nominal, para que cada delegación quede dentro del cupo oficial.",
+      "criterios": [
+        "Cada fila (deporte × modalidad × género) muestra el cupo oficial, cuántos inscribió la delegación en la lista larga y cuántos sobran.",
+        "Dentro del cupo: todos quedan «Promovido» de entrada. El comité puede cambiar a cualquiera.",
+        "Sobre el cupo de atletas: la fila queda «Por decidir» y ningún atleta está promovido de entrada. El comité marca a quién promueve hasta llenar el cupo; el resto queda «No promovido».",
+        "Suplentes: siempre llegan dentro de su cupo oficial, así que quedan «Promovido como suplente» de entrada (el comité puede cambiarlos).",
+        "Topes de delegación: si al sumar las filas la delegación pasa un tope de delegación (que también venía sobreestimado), se marca y no deja finalizar hasta ajustarlo.",
+        "No se puede promover más allá del cupo oficial: al llenarlo, el resto de la lista queda inactiva con el motivo a la vista.",
+        "Si una prueba tiene tope propio, se valida igual que el cupo y se dice qué tope se pasó.",
+        "Cada deportista tiene uno de tres estados: Promovido, Promovido como suplente o No promovido."
+      ],
+      "recorrido": false
+    },
+    {
+      "id": "HU-NO-P02",
+      "grupo": "nominal",
+      "rol": "comite",
+      "titulo": "Suplentes contra su propio cupo y paso de atleta a suplente",
+      "texto": "Como comité organizador, quiero manejar los suplentes contra su propio cupo y poder pasar a suplente a un atleta que se quedó por fuera, para no perder deportistas que ya estaban inscritos.",
+      "criterios": [
+        "Los suplentes se promueven contra el cupo oficial de suplentes, separado del de atletas, y respetan la composición (ej. 1 suplente por arma en Tiro Deportivo).",
+        "Un atleta no promovido puede pasar a «Promovido como suplente» si queda cupo de suplentes. Como la lista larga ya no deja inscribir suplentes por encima del oficial, solo hay espacio cuando la delegación inscribió menos suplentes que el cupo.",
+        "Si el cupo de suplentes está lleno, la acción no está disponible y se dice por qué.",
+        "El cambio es reversible mientras la delegación esté en borrador."
+      ],
+      "recorrido": false
+    },
+    {
+      "id": "HU-NO-P03",
+      "grupo": "nominal",
+      "rol": "comite",
+      "titulo": "Borrador y finalización por delegación",
+      "texto": "Como comité organizador, quiero guardar mis decisiones sin cerrarlas y finalizar cada delegación cuando esté lista, para avanzar por partes sin hacer esperar a las delegaciones ya revisadas.",
+      "criterios": [
+        "Estados por delegación: Pendiente (sin tocar) → En borrador (hay cambios guardados) → Finalizada.",
+        "En borrador todo es editable y se guarda sin validar que todas las filas estén decididas.",
+        "«Finalizar» solo se habilita si ninguna fila queda «Por decidir» y nada supera un cupo o tope.",
+        "Al finalizar, la delegación queda bloqueada y el delegado ve el resultado (HU-NO-P05).",
+        "Mientras la fase siga abierta, una delegación finalizada se puede reabrir; vuelve a borrador y queda registro de quién la reabrió y cuándo."
+      ],
+      "recorrido": false
+    },
+    {
+      "id": "HU-NO-P04",
+      "grupo": "nominal",
+      "rol": "comite",
+      "titulo": "Cerrar la inscripción nominal",
+      "texto": "Como comité organizador, quiero cerrar la inscripción nominal cuando todas las delegaciones estén finalizadas, para dejar en firme la lista oficial de quienes van a los Juegos.",
+      "criterios": [
+        "«Cerrar inscripción nominal» solo se habilita con las 34 delegaciones finalizadas; si no, dice cuántas faltan y cuáles.",
+        "Una delegación sin inscritos en la lista larga (ej. Vichada) cuenta como finalizada («Sin inscritos»).",
+        "Pide confirmación con un aviso explícito: el cierre es definitivo y nadie podrá cambiar nada.",
+        "Al cerrar, ninguna delegación se puede reabrir y todos los roles quedan en solo lectura.",
+        "(Por definir) Si el cierre genera un listado oficial o certificado descargable, como en la numérica."
+      ],
+      "recorrido": false
+    },
+    {
+      "id": "HU-NO-P05",
+      "grupo": "nominal",
+      "rol": "delegado",
+      "titulo": "Consultar el resultado de su delegación (delegado)",
+      "texto": "Como delegado, quiero ver qué deportistas de mi delegación promovió el comité y cuáles no, para saber quiénes viajan a los Juegos.",
+      "criterios": [
+        "Pendiente o en borrador: ve su lista larga tal cual, con el aviso «En revisión del comité». No ve decisiones a medias.",
+        "Finalizada: ve a todos con su estado (promovido, promovido como suplente, no promovido), con nombre, por deporte, modalidad y género.",
+        "Reabierta: sigue viendo la última versión finalizada, con un aviso de que el comité está revisando cambios.",
+        "No tiene ninguna acción de edición."
+      ],
+      "recorrido": false
+    },
+    {
+      "id": "HU-NO-P06",
+      "grupo": "nominal",
+      "rol": "admin",
+      "titulo": "Seguir el avance de la fase (admin)",
+      "texto": "Como administrador, quiero ver en qué estado está cada delegación en la nominal, para saber cuánto falta para cerrar la fase.",
+      "criterios": [
+        "Ve las 34 delegaciones con su estado (pendiente, en borrador, finalizada) y el conteo de cada uno.",
+        "Ve el detalle de cada delegación igual que el comité, sin poder editar.",
+        "Ve si la fase está abierta o cerrada."
+      ],
+      "recorrido": false
+    },
+    {
+      "id": "HU-NO-P07",
+      "grupo": "nominal",
+      "rol": "comite",
+      "titulo": "Solicitar la sobreestimación para un deporte de una delegación (comité)",
+      "texto": "Como comité organizador, quiero pedir que en un deporte de una delegación se promueva con la sobreestimación, para no dejar por fuera atletas cuando hay una razón justificada.",
+      "criterios": [
+        "Desde el detalle de la delegación, el comité elige un deporte (aplica a todas sus modalidades y géneros en esa delegación) y escribe una justificación obligatoria.",
+        "Solo se ofrecen deportes donde algún atleta quedó fuera por cupo; no hay más de una solicitud pendiente o aprobada por deporte y delegación.",
+        "Mientras esté pendiente, el comité sigue decidiendo en borrador pero no puede finalizar la delegación.",
+        "Si la delegación estaba finalizada, solicitar la reabre (queda registro).",
+        "Con la fase cerrada no se puede solicitar."
+      ],
+      "recorrido": false
+    },
+    {
+      "id": "HU-NO-P08",
+      "grupo": "nominal",
+      "rol": "admin",
+      "titulo": "Aprobar o rechazar la solicitud de sobreestimación (admin)",
+      "texto": "Como administrador de plataforma, quiero revisar las solicitudes de sobreestimación del comité, para autorizar excepciones puntuales sin cambiar la regla global.",
+      "criterios": [
+        "Bandeja «Solicitudes de sobreestimación»: delegación, deporte, justificación, fecha y estado (Pendiente, Aprobada, Rechazada).",
+        "Aprobar sube el cupo de atletas de cada fila de ese deporte a `ceil(oficial × (1 + %))`; los límites que cruzan modalidades (Esgrima, H+M) suben igual. Suplentes no cambian.",
+        "Rechazar pide un motivo, que el comité ve.",
+        "Las filas con la excepción aprobada muestran «Cupo ampliado por excepción» a los tres roles."
+      ],
+      "recorrido": false
     }
   ]
 }

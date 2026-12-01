@@ -7,6 +7,40 @@
 
 ## Índice
 
+- **HU-IN-04** · Captura de cantidades · Grilla de captura de la delegación
+- **HU-IN-06** · — · Registro de cantidad de atletas y suplentes
+- **HU-IN-07** · Validaciones · Validación contra el cupo parametrizado
+- **HU-IN-08** · — · Validación de reglas de composición de equipo
+- **HU-IN-09** · — · Validación de topes agregados de la delegación
+- **HU-IN-16** · Certificado de cierre · Certificado de inscripción numérica por delegación
+- **HU-IN-P01 a P05 y P10** · Propuestas de diseño (al final del archivo)
+
+## Reglas de negocio vigentes (al 1-dic-2026)
+
+> Cómo funciona hoy la fase. Cuando contradice el texto original de una HU, manda esto; el texto original
+> se conserva tal cual. Mismo bloque en los tres archivos de la numérica (admin, delegado, comité).
+
+**Sobreestimación (27-nov-2026)**
+
+- Un solo porcentaje para todos los juegos (40 % en el demo). Lo fija el admin en la ventana de la fase (A5)
+  y queda **bloqueado al abrir** la ventana.
+- **Máximo declarable de atletas** = cupo oficial × (1 + %), redondeado hacia arriba. También suben los topes
+  de atletas por delegación.
+- **Suplentes, mínimos y reglas de composición no se sobreestiman** (1-dic-2026), incluido el suplente por arma.
+- El delegado ve el máximo ya elevado como «máximo declarable», sin el cálculo.
+
+**Ventana**
+
+- Aún no abre: la grilla se ve, deshabilitada. Abierta: se declara y se modifica; vale la última versión
+  guardada (D17). Cerrada: solo lectura, reportes y certificado.
+- El admin y el delegado la simulan con el mismo control: **Ventana · Aún no abre · Abierta · Cerrada**.
+
+**Fases siguientes**
+
+- **Lista larga:** cada delegación inscribe hasta lo que declaró, atletas y suplentes cada uno contra su
+  máximo; las pruebas se registran solo ahí. Ver `inscripcion-lista-larga-historias-de-usuario.md`.
+- **Nominal:** vuelve el cupo oficial y el comité escoge a quién promueve. Ver
+  `inscripcion-nominal-historias-de-usuario.md`.
 
 ---
 
@@ -50,6 +84,8 @@
 - El mensaje de error indica el cupo máximo de esa fila, no solo que el valor es inválido.
 
 **Adjuntos/referencias:** Inscripción_Numérica_V3.xlsx
+
+**Nota (1-dic-2026):** con la sobreestimación, el tope de **atletas** es el máximo declarable (cupo oficial más el %, redondeado hacia arriba); los **suplentes** siguen contra su cupo oficial. Ver «Reglas de negocio vigentes».
 
 ## HU-IN-08 — Validación de reglas de composición de equipo
 
