@@ -1,0 +1,689 @@
+{
+  "$schema": "../../../motor/schema/docs/flujos.schema.json",
+  "previewQuery": {
+    "preview": "1"
+  },
+  "flujos": [
+    {
+      "id": "numerica",
+      "titulo": "Inscripción numérica",
+      "carriles": [
+        {
+          "id": "admin",
+          "titulo": "Admin de plataforma",
+          "rol": "admin"
+        },
+        {
+          "id": "delegado",
+          "titulo": "Delegado",
+          "rol": "delegado"
+        },
+        {
+          "id": "comite",
+          "titulo": "Comité organizador",
+          "rol": "comite"
+        }
+      ],
+      "nodos": [
+        {
+          "id": "a5",
+          "carril": "admin",
+          "camino": "principal",
+          "t": "Ventana de la fase",
+          "vista": "a5",
+          "d": "Define apertura, cierre y el % de sobreestimación. Hoy (simulado 15-03-2027) la fase está abierta.",
+          "tec": "Guarda naowee-inscnum-ventana {abre, cierra, hoy}; el delegado la lee al instante.",
+          "hu": [
+            "HU-IN-03"
+          ]
+        },
+        {
+          "id": "a5-antes",
+          "carril": "admin",
+          "de": "a5",
+          "t": "Aún no abre",
+          "vista": "a5",
+          "query": {
+            "v": "hoy:2027-02-15T12:00"
+          },
+          "d": "Antes de la apertura el % de sobreestimación todavía se puede editar.",
+          "tec": "Fecha de hoy simulada antes de abre."
+        },
+        {
+          "id": "a5-cerrada",
+          "carril": "admin",
+          "de": "a5",
+          "t": "Cerrada",
+          "vista": "a5",
+          "query": {
+            "v": "hoy:2027-04-05T12:00"
+          },
+          "d": "Pasado el cierre lo declarado queda congelado y se habilita el informe de cierre.",
+          "tec": "Fecha de hoy simulada después de cierra."
+        },
+        {
+          "id": "a1",
+          "carril": "admin",
+          "de": "a5",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Continuar",
+          "t": "Cupos",
+          "vista": "a1",
+          "d": "Cupo oficial de atletas y suplentes por deporte, modalidad y género, con mínimos y topes.",
+          "tec": "Reglas de datos-inscnum.js; los cambios de la sesión viven en memoria.",
+          "hu": [
+            "HU-IN-01"
+          ]
+        },
+        {
+          "id": "a2",
+          "carril": "admin",
+          "de": "a1",
+          "rel": "accion",
+          "et": "Importar",
+          "t": "Importar desde Excel",
+          "vista": "a2",
+          "d": "Carga masiva de combinaciones deporte + modalidad + género.",
+          "tec": "Estado del archivo: vacío.",
+          "hu": [
+            "HU-IN-01"
+          ]
+        },
+        {
+          "id": "a2-err",
+          "carril": "admin",
+          "de": "a2",
+          "t": "Archivo con errores",
+          "vista": "a2",
+          "query": {
+            "v": "archivo:errores"
+          },
+          "d": "Filas rechazadas con su motivo, antes de aplicar.",
+          "tec": "a2Set('errores')"
+        },
+        {
+          "id": "a2-ok",
+          "carril": "admin",
+          "de": "a2",
+          "t": "Importación exitosa",
+          "vista": "a2",
+          "query": {
+            "v": "archivo:exito"
+          },
+          "d": "Resumen de lo que entró.",
+          "tec": "a2Set('exito')"
+        },
+        {
+          "id": "a3",
+          "carril": "admin",
+          "de": "a1",
+          "camino": "aparte",
+          "rel": "accion",
+          "et": "Editar una modalidad",
+          "t": "Editar cupo · Baloncesto 5x5",
+          "vista": "a3",
+          "d": "Editor del cupo de una modalidad: máximo, mínimo, suplentes y tope por delegación.",
+          "tec": "a3Draw('bal')",
+          "hu": [
+            "HU-IN-01",
+            "HU-IN-02"
+          ]
+        },
+        {
+          "id": "a3-lc",
+          "carril": "admin",
+          "de": "a3",
+          "t": "Cheer Nivel 4 · límite conjunto",
+          "vista": "a3",
+          "query": {
+            "v": "ejemplo:lc"
+          },
+          "d": "El máximo entre ambos géneros reparte el cupo en vivo.",
+          "tec": "a3Draw('lc')",
+          "hu": [
+            "HU-IN-02"
+          ]
+        },
+        {
+          "id": "a3-box",
+          "carril": "admin",
+          "de": "a3",
+          "t": "Boxeo",
+          "vista": "a3",
+          "query": {
+            "v": "ejemplo:box"
+          },
+          "d": "Modalidad por categorías de peso.",
+          "tec": "a3Draw('box')"
+        },
+        {
+          "id": "a3-sub",
+          "carril": "admin",
+          "de": "a3",
+          "t": "Subacuáticas · total 4",
+          "vista": "a3",
+          "query": {
+            "v": "ejemplo:sub"
+          },
+          "d": "Cupo total compartido entre pruebas.",
+          "tec": "a3Draw('sub')"
+        },
+        {
+          "id": "a3-tiro",
+          "carril": "admin",
+          "de": "a3",
+          "t": "Tiro · Rifle",
+          "vista": "a3",
+          "query": {
+            "v": "ejemplo:tiro"
+          },
+          "d": "Aparece «Suplentes por arma».",
+          "tec": "a3Draw('tiro')"
+        },
+        {
+          "id": "a3-ecu",
+          "carril": "admin",
+          "de": "a3",
+          "t": "Ecuestre · Mixto",
+          "vista": "a3",
+          "query": {
+            "v": "ejemplo:ecu"
+          },
+          "d": "El cupo Mixto es un tercer campo junto a Hombres y Mujeres.",
+          "tec": "a3Draw('ecu')",
+          "hu": [
+            "HU-IN-02"
+          ]
+        },
+        {
+          "id": "a4",
+          "carril": "admin",
+          "de": "a1",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Pestaña Límites",
+          "t": "Límites conjuntos",
+          "vista": "a4",
+          "d": "Hombres + Mujeres comparten un límite general; solo Ecuestre conserva el cupo mixto.",
+          "tec": "limites-conjuntos.js",
+          "hu": [
+            "HU-IN-02"
+          ]
+        },
+        {
+          "id": "a6",
+          "carril": "admin",
+          "de": "a4",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Cambio a mitad de fase",
+          "t": "Bajar un cupo con declaraciones",
+          "vista": "a6",
+          "d": "Antes de aplicar se confirma: se recalcula, se avisa a las delegaciones afectadas y se registra.",
+          "tec": "a6Load(null) abre el modal de confirmación.",
+          "hu": [
+            "HU-IN-01"
+          ]
+        },
+        {
+          "id": "a6-ok",
+          "carril": "admin",
+          "de": "a6",
+          "t": "Cambio aplicado",
+          "vista": "a6",
+          "query": {
+            "v": "cambio:aplicado"
+          },
+          "d": "Queda en el registro de cambios: quién, cuándo y a cuántas delegaciones se avisó.",
+          "tec": "commit(true)"
+        },
+        {
+          "id": "n2",
+          "carril": "delegado",
+          "camino": "principal",
+          "t": "Inscripción numérica",
+          "vista": "n2",
+          "d": "Grilla por deporte y modalidad: la delegación declara atletas y suplentes contra el cupo.",
+          "tec": "Lee la ventana y el % de sobreestimación; guarda la declaración en localStorage.",
+          "hu": [
+            "HU-IN-04",
+            "HU-IN-06",
+            "HU-IN-16"
+          ]
+        },
+        {
+          "id": "n2-abre",
+          "carril": "delegado",
+          "de": "n2",
+          "t": "Ventana aún no abre",
+          "vista": "n2",
+          "query": {
+            "v": "ventana:abre"
+          },
+          "d": "La grilla se ve, pero deshabilitada hasta la apertura.",
+          "tec": "WIN=abre → x.dis"
+        },
+        {
+          "id": "n2-aux",
+          "carril": "delegado",
+          "de": "n2",
+          "t": "Como auxiliar",
+          "vista": "n2",
+          "query": {
+            "v": "rol:auxiliar"
+          },
+          "d": "Mismo formulario; queda registrado si cambió el gestor o el auxiliar.",
+          "tec": "naowee-inscnum-rol-ver=auxiliar"
+        },
+        {
+          "id": "n2-av",
+          "carril": "delegado",
+          "de": "n2",
+          "t": "Avance de la declaración",
+          "vista": "n2",
+          "query": {
+            "v": "accion:avance"
+          },
+          "d": "Resumen imprimible y en Excel de lo declarado.",
+          "tec": "data-act=avance"
+        },
+        {
+          "id": "n2-bor",
+          "carril": "delegado",
+          "de": "n2",
+          "t": "Guardar borrador",
+          "vista": "n2",
+          "query": {
+            "v": "accion:save"
+          },
+          "d": "Guarda sin confirmar; se puede seguir editando.",
+          "tec": "data-act=save"
+        },
+        {
+          "id": "n2-conf",
+          "carril": "delegado",
+          "de": "n2",
+          "t": "Declaración confirmada",
+          "vista": "n2",
+          "query": {
+            "v": "confirmada:1"
+          },
+          "d": "Queda confirmada y se puede modificar hasta el cierre.",
+          "tec": "x.confirmed",
+          "hu": [
+            "HU-IN-06"
+          ]
+        },
+        {
+          "id": "n2-mod",
+          "carril": "delegado",
+          "de": "n2-conf",
+          "t": "Modificar lo confirmado",
+          "vista": "n2",
+          "query": {
+            "v": "confirmada:1,accion:modify"
+          },
+          "d": "Reabre la edición dentro de la ventana.",
+          "tec": "data-act=modify"
+        },
+        {
+          "id": "n3",
+          "carril": "delegado",
+          "de": "n2",
+          "camino": "aparte",
+          "et": "Supera el cupo",
+          "t": "Error de cupo",
+          "vista": "n3",
+          "d": "Lo declarado pasa el cupo de la modalidad: se marca y no deja confirmar.",
+          "tec": "analyze(x) → errores de cupo",
+          "hu": [
+            "HU-IN-07"
+          ]
+        },
+        {
+          "id": "n4",
+          "carril": "delegado",
+          "de": "n2",
+          "camino": "aparte",
+          "et": "Equipo incompleto",
+          "t": "Composición de equipo",
+          "vista": "n4",
+          "d": "En deportes de conjunto se avisa el mínimo de atletas mientras se edita.",
+          "tec": "Vista «Al editar»",
+          "hu": [
+            "HU-IN-08"
+          ]
+        },
+        {
+          "id": "n4-conf",
+          "carril": "delegado",
+          "de": "n4",
+          "t": "Al confirmar",
+          "vista": "n4",
+          "query": {
+            "v": "vista:conf"
+          },
+          "d": "Al confirmar, el mínimo no cumplido bloquea.",
+          "tec": "x.tried=true",
+          "hu": [
+            "HU-IN-08"
+          ]
+        },
+        {
+          "id": "n5",
+          "carril": "delegado",
+          "de": "n2",
+          "camino": "aparte",
+          "et": "Supera el tope",
+          "t": "Tope de delegación",
+          "vista": "n5",
+          "d": "La suma del deporte pasa el tope por delegación.",
+          "tec": "topeDelegacion de la regla",
+          "hu": [
+            "HU-IN-09"
+          ]
+        },
+        {
+          "id": "n6",
+          "carril": "delegado",
+          "de": "n2",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Confirmar sin errores",
+          "t": "Guardar y confirmar",
+          "vista": "n6",
+          "d": "Confirmación final de la declaración.",
+          "tec": "Estado: sin guardar",
+          "hu": [
+            "HU-IN-06"
+          ]
+        },
+        {
+          "id": "n6-ok",
+          "carril": "delegado",
+          "de": "n6",
+          "t": "Guardado",
+          "vista": "n6",
+          "query": {
+            "v": "vista:ok"
+          },
+          "d": "Confirmación exitosa.",
+          "tec": "state=ok"
+        },
+        {
+          "id": "n6-err",
+          "carril": "delegado",
+          "de": "n6",
+          "t": "Error al guardar",
+          "vista": "n6",
+          "query": {
+            "v": "vista:err"
+          },
+          "d": "Falla al guardar: se puede reintentar.",
+          "tec": "state=err"
+        },
+        {
+          "id": "n7",
+          "carril": "delegado",
+          "de": "n6",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Al cierre de la ventana",
+          "t": "Cerrada",
+          "vista": "n7",
+          "query": {
+            "v": "ventana:cerrada"
+          },
+          "d": "Solo consulta lo declarado y descarga reportes y certificado.",
+          "tec": "WIN=cerrada → solo lectura",
+          "hu": [
+            "HU-IN-16"
+          ]
+        },
+        {
+          "id": "n7-cert",
+          "carril": "delegado",
+          "de": "n7",
+          "t": "Certificado de cierre",
+          "vista": "n7",
+          "query": {
+            "v": "ventana:cerrada,accion:cert"
+          },
+          "d": "Certificado de inscripción numérica de la delegación.",
+          "tec": "x.cert=true",
+          "hu": [
+            "HU-IN-16"
+          ]
+        },
+        {
+          "id": "ev",
+          "carril": "delegado",
+          "camino": "principal",
+          "t": "Estados de la ventana · abierta",
+          "vista": "estados",
+          "d": "Referencia: cómo se ve la cabecera en cada momento.",
+          "tec": "Tablero EV"
+        },
+        {
+          "id": "ev-abre",
+          "carril": "delegado",
+          "de": "ev",
+          "t": "Aún no abre",
+          "vista": "estados",
+          "query": {
+            "v": "vista:abre"
+          },
+          "d": "Cuenta los días para abrir.",
+          "tec": "EV state=abre"
+        },
+        {
+          "id": "ev-cerrada",
+          "carril": "delegado",
+          "de": "ev",
+          "t": "Cerrada",
+          "vista": "estados",
+          "query": {
+            "v": "vista:cerrada"
+          },
+          "d": "Muestra cuándo cerró.",
+          "tec": "EV state=cerrada"
+        },
+        {
+          "id": "c1",
+          "carril": "comite",
+          "camino": "principal",
+          "t": "Consolidado por deporte",
+          "vista": "c1",
+          "d": "Declarado contra cupo, por deporte y modalidad.",
+          "tec": "datos-consolidado.js (dato real)",
+          "hu": [
+            "HU-IN-05"
+          ]
+        },
+        {
+          "id": "c1-org",
+          "carril": "comite",
+          "de": "c1",
+          "t": "Por delegación",
+          "vista": "c1",
+          "query": {
+            "v": "vista:byOrg"
+          },
+          "d": "Dos paneles: delegaciones y su detalle.",
+          "tec": "S.f.view=byOrg",
+          "hu": [
+            "HU-IN-05"
+          ]
+        },
+        {
+          "id": "c1-flt",
+          "carril": "comite",
+          "de": "c1",
+          "t": "Filtros",
+          "vista": "c1",
+          "query": {
+            "v": "filtros:1"
+          },
+          "d": "Deporte, género y delegación.",
+          "tec": "S.c1.fm"
+        },
+        {
+          "id": "c3",
+          "carril": "comite",
+          "de": "c1",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Pestaña",
+          "t": "Quién falta",
+          "vista": "c3",
+          "d": "Avance de cada delegación mientras la fase está abierta.",
+          "tec": "c3Data()"
+        },
+        {
+          "id": "c3-sin",
+          "carril": "comite",
+          "de": "c3",
+          "t": "Sin declarar",
+          "vista": "c3",
+          "query": {
+            "v": "falta:Sin declarar"
+          },
+          "d": "Delegaciones que no han empezado.",
+          "tec": "S.c3.f"
+        },
+        {
+          "id": "c3-par",
+          "carril": "comite",
+          "de": "c3",
+          "t": "Parcial",
+          "vista": "c3",
+          "query": {
+            "v": "falta:Parcial"
+          },
+          "d": "Empezaron, no han confirmado todo.",
+          "tec": "S.c3.f"
+        },
+        {
+          "id": "c3-com",
+          "carril": "comite",
+          "de": "c3",
+          "t": "Completo",
+          "vista": "c3",
+          "query": {
+            "v": "falta:Completo"
+          },
+          "d": "Declaración completa.",
+          "tec": "S.c3.f"
+        },
+        {
+          "id": "c3-hab",
+          "carril": "comite",
+          "de": "c3",
+          "t": "Habilitada",
+          "vista": "c3",
+          "query": {
+            "v": "falta:Habilitada"
+          },
+          "d": "Vichada, habilitada de forma preventiva.",
+          "tec": "HAB"
+        },
+        {
+          "id": "c3-rec",
+          "carril": "comite",
+          "de": "c3",
+          "t": "Recordatorio enviado",
+          "vista": "c3",
+          "query": {
+            "v": "recordatorio:1"
+          },
+          "d": "Se le recordó a una delegación pendiente.",
+          "tec": "S.c3.sent"
+        },
+        {
+          "id": "c4",
+          "carril": "comite",
+          "de": "c3",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Pestaña",
+          "t": "Exportar",
+          "vista": "c4",
+          "d": "Descarga del consolidado con la vista actual.",
+          "tec": "S.c4.mode=vista",
+          "hu": [
+            "HU-IN-15"
+          ]
+        },
+        {
+          "id": "c4-full",
+          "carril": "comite",
+          "de": "c4",
+          "t": "Exportación completa",
+          "vista": "c4",
+          "query": {
+            "v": "exportar:completo"
+          },
+          "d": "Todo el consolidado, sin filtros.",
+          "tec": "S.c4.mode=completo",
+          "hu": [
+            "HU-IN-15"
+          ]
+        },
+        {
+          "id": "c5",
+          "carril": "comite",
+          "de": "c4",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Pestaña",
+          "t": "Reporte consolidado",
+          "vista": "c5",
+          "d": "Reporte de toda la fase con membrete oficial.",
+          "tec": "exportar(ALL, …)",
+          "hu": [
+            "HU-IN-14",
+            "HU-IN-17"
+          ]
+        }
+      ],
+      "cruces": [
+        {
+          "de": "admin:a5",
+          "a": "delegado:n2",
+          "et": "Abre la ventana"
+        },
+        {
+          "de": "admin:a1",
+          "a": "delegado:n3",
+          "et": "El cupo valida lo declarado"
+        },
+        {
+          "de": "admin:a6-ok",
+          "a": "delegado:n3",
+          "et": "Lo que supere el nuevo cupo queda excedido"
+        },
+        {
+          "de": "admin:a5-cerrada",
+          "a": "delegado:n7",
+          "et": "Cierra la ventana"
+        },
+        {
+          "de": "delegado:n2",
+          "a": "comite:c3",
+          "et": "El avance se ve en Quién falta"
+        },
+        {
+          "de": "delegado:n6",
+          "a": "comite:c1",
+          "et": "Lo confirmado entra al consolidado"
+        },
+        {
+          "de": "delegado:n7-cert",
+          "a": "comite:c5",
+          "et": "Cierre: reporte de la fase"
+        }
+      ]
+    }
+  ]
+}

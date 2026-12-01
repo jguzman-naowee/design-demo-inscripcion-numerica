@@ -63,6 +63,10 @@
         "a2",
         "a3",
         "a6"
+      ],
+      "vistas": [
+        "a1",
+        "a3"
       ]
     },
     {
@@ -83,6 +87,10 @@
       "pantallas": [
         "a3",
         "a4"
+      ],
+      "vistas": [
+        "a3",
+        "a4"
       ]
     },
     {
@@ -100,6 +108,9 @@
         "Intención de participación.pdf (certificado fase anterior)"
       ],
       "pantallas": [
+        "a5"
+      ],
+      "vistas": [
         "a5"
       ]
     },
@@ -120,6 +131,9 @@
       ],
       "pantallas": [
         "n2"
+      ],
+      "vistas": [
+        "n2"
       ]
     },
     {
@@ -138,6 +152,9 @@
         "Inscripción_Numérica_V3.xlsx"
       ],
       "pantallas": [
+        "c1"
+      ],
+      "vistas": [
         "c1"
       ]
     },
@@ -158,6 +175,10 @@
       "pantallas": [
         "n2",
         "n6"
+      ],
+      "vistas": [
+        "n2",
+        "n6"
       ]
     },
     {
@@ -176,6 +197,9 @@
       ],
       "pantallas": [
         "n3"
+      ],
+      "vistas": [
+        "n3"
       ]
     },
     {
@@ -192,6 +216,9 @@
       ],
       "pantallas": [
         "n4"
+      ],
+      "vistas": [
+        "n4"
       ]
     },
     {
@@ -207,6 +234,9 @@
         "DEPORTES MODALIDADES JN 2027.xlsx"
       ],
       "pantallas": [
+        "n5"
+      ],
+      "vistas": [
         "n5"
       ]
     },
@@ -226,6 +256,9 @@
       ],
       "pantallas": [
         "c5"
+      ],
+      "vistas": [
+        "c5"
       ]
     },
     {
@@ -243,6 +276,9 @@
         "Levantamiento Inscripción Numérica.docx — imagen 1"
       ],
       "pantallas": [
+        "c4"
+      ],
+      "vistas": [
         "c4"
       ]
     },
@@ -264,6 +300,10 @@
       "pantallas": [
         "n2",
         "n7"
+      ],
+      "vistas": [
+        "n2",
+        "n7"
       ]
     },
     {
@@ -282,6 +322,9 @@
       ],
       "pantallas": [
         "c5"
+      ],
+      "vistas": [
+        "c5"
       ]
     },
     {
@@ -298,7 +341,10 @@
       "pantallas": [
         "n2"
       ],
-      "recorrido": false
+      "recorrido": false,
+      "vistas": [
+        "n2"
+      ]
     },
     {
       "id": "HU-IN-P02",
@@ -315,7 +361,10 @@
       "pantallas": [
         "estados"
       ],
-      "recorrido": false
+      "recorrido": false,
+      "vistas": [
+        "estados"
+      ]
     },
     {
       "id": "HU-IN-P03",
@@ -332,7 +381,10 @@
       "pantallas": [
         "n6"
       ],
-      "recorrido": false
+      "recorrido": false,
+      "vistas": [
+        "n6"
+      ]
     },
     {
       "id": "HU-IN-P04",
@@ -348,7 +400,10 @@
       "pantallas": [
         "n2"
       ],
-      "recorrido": false
+      "recorrido": false,
+      "vistas": [
+        "n2"
+      ]
     },
     {
       "id": "HU-IN-P05",
@@ -364,7 +419,10 @@
       "pantallas": [
         "n2"
       ],
-      "recorrido": false
+      "recorrido": false,
+      "vistas": [
+        "n2"
+      ]
     },
     {
       "id": "HU-IN-P10",
@@ -383,6 +441,9 @@
       ],
       "pantallas": [
         "n2"
+      ],
+      "vistas": [
+        "n2"
       ]
     },
     {
@@ -399,7 +460,10 @@
       "pantallas": [
         "a2"
       ],
-      "recorrido": false
+      "recorrido": false,
+      "vistas": [
+        "a2"
+      ]
     },
     {
       "id": "HU-IN-P07",
@@ -415,7 +479,10 @@
       "pantallas": [
         "a6"
       ],
-      "recorrido": false
+      "recorrido": false,
+      "vistas": [
+        "a6"
+      ]
     },
     {
       "id": "HU-IN-P08",
@@ -431,7 +498,10 @@
       "pantallas": [
         "c1"
       ],
-      "recorrido": false
+      "recorrido": false,
+      "vistas": [
+        "c1"
+      ]
     },
     {
       "id": "HU-IN-P09",
@@ -447,7 +517,10 @@
       "pantallas": [
         "c3"
       ],
-      "recorrido": false
+      "recorrido": false,
+      "vistas": [
+        "c3"
+      ]
     },
     {
       "id": "HU-LL-P01",
@@ -465,7 +538,10 @@
       "pantallas": [
         "delegado:lista-larga"
       ],
-      "recorrido": false
+      "recorrido": false,
+      "vistas": [
+        "ll-delegado"
+      ]
     },
     {
       "id": "HU-LL-P02",
@@ -482,7 +558,10 @@
       "pantallas": [
         "delegado:lista-larga"
       ],
-      "recorrido": false
+      "recorrido": false,
+      "vistas": [
+        "ll-delegado"
+      ]
     },
     {
       "id": "HU-LL-P03",
@@ -499,7 +578,10 @@
       "pantallas": [
         "delegado:lista-larga"
       ],
-      "recorrido": false
+      "recorrido": false,
+      "vistas": [
+        "ll-delegado"
+      ]
     },
     {
       "id": "HU-LL-P04",
@@ -515,7 +597,10 @@
       "pantallas": [
         "delegado:lista-larga"
       ],
-      "recorrido": false
+      "recorrido": false,
+      "vistas": [
+        "ll-delegado"
+      ]
     },
     {
       "id": "HU-LL-P05",
@@ -530,7 +615,10 @@
       "pantallas": [
         "delegado:lista-larga"
       ],
-      "recorrido": false
+      "recorrido": false,
+      "vistas": [
+        "ll-delegado"
+      ]
     },
     {
       "id": "HU-LL-P06",
@@ -546,7 +634,10 @@
         "comite:lista-larga",
         "admin:lista-larga"
       ],
-      "recorrido": false
+      "recorrido": false,
+      "vistas": [
+        "ll-comite"
+      ]
     },
     {
       "id": "HU-LL-P07",
@@ -557,7 +648,11 @@
         "El delegado descarga su lista: nombre, documento, sexo, fecha de nacimiento, fecha de inscripción, deporte, modalidad, pruebas y rol.",
         "El admin y el comité descargan el resumen por delegación: inscritos y declarados por rol."
       ],
-      "recorrido": false
+      "recorrido": false,
+      "vistas": [
+        "ll-delegado",
+        "ll-comite"
+      ]
     },
     {
       "id": "HU-NO-P01",
@@ -575,7 +670,10 @@
         "Si una prueba tiene tope propio, se valida igual que el cupo y se dice qué tope se pasó.",
         "Cada deportista tiene uno de tres estados: Promovido, Promovido como suplente o No promovido."
       ],
-      "recorrido": false
+      "recorrido": false,
+      "vistas": [
+        "no-comite"
+      ]
     },
     {
       "id": "HU-NO-P02",
@@ -589,7 +687,10 @@
         "Si el cupo de suplentes está lleno, la acción no está disponible y se dice por qué.",
         "El cambio es reversible mientras la delegación esté en borrador."
       ],
-      "recorrido": false
+      "recorrido": false,
+      "vistas": [
+        "no-comite"
+      ]
     },
     {
       "id": "HU-NO-P03",
@@ -604,7 +705,10 @@
         "Al finalizar, la delegación queda bloqueada y el delegado ve el resultado (HU-NO-P05).",
         "Mientras la fase siga abierta, una delegación finalizada se puede reabrir; vuelve a borrador y queda registro de quién la reabrió y cuándo."
       ],
-      "recorrido": false
+      "recorrido": false,
+      "vistas": [
+        "no-comite"
+      ]
     },
     {
       "id": "HU-NO-P04",
@@ -619,7 +723,10 @@
         "Al cerrar, ninguna delegación se puede reabrir y todos los roles quedan en solo lectura.",
         "(Por definir) Si el cierre genera un listado oficial o certificado descargable, como en la numérica."
       ],
-      "recorrido": false
+      "recorrido": false,
+      "vistas": [
+        "no-comite"
+      ]
     },
     {
       "id": "HU-NO-P05",
@@ -633,7 +740,10 @@
         "Reabierta: sigue viendo la última versión finalizada, con un aviso de que el comité está revisando cambios.",
         "No tiene ninguna acción de edición."
       ],
-      "recorrido": false
+      "recorrido": false,
+      "vistas": [
+        "no-delegado"
+      ]
     },
     {
       "id": "HU-NO-P06",
@@ -646,7 +756,10 @@
         "Ve el detalle de cada delegación igual que el comité, sin poder editar.",
         "Ve si la fase está abierta o cerrada."
       ],
-      "recorrido": false
+      "recorrido": false,
+      "vistas": [
+        "no-admin"
+      ]
     },
     {
       "id": "HU-NO-P07",
@@ -661,7 +774,10 @@
         "Si la delegación estaba finalizada, solicitar la reabre (queda registro).",
         "Con la fase cerrada no se puede solicitar."
       ],
-      "recorrido": false
+      "recorrido": false,
+      "vistas": [
+        "no-comite"
+      ]
     },
     {
       "id": "HU-NO-P08",
@@ -675,7 +791,10 @@
         "Rechazar pide un motivo, que el comité ve.",
         "Las filas con la excepción aprobada muestran «Cupo ampliado por excepción» a los tres roles."
       ],
-      "recorrido": false
+      "recorrido": false,
+      "vistas": [
+        "no-admin"
+      ]
     }
   ]
 }

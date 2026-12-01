@@ -1,0 +1,392 @@
+{
+  "$schema": "../../../motor/schema/docs/vistas.schema.json",
+  "grupos": [
+    {
+      "id": "delegado",
+      "titulo": "Numérica · Delegado"
+    },
+    {
+      "id": "admin",
+      "titulo": "Numérica · Admin de plataforma"
+    },
+    {
+      "id": "comite",
+      "titulo": "Numérica · Comité organizador"
+    },
+    {
+      "id": "lista-larga",
+      "titulo": "Lista larga"
+    },
+    {
+      "id": "nominal",
+      "titulo": "Nominal"
+    }
+  ],
+  "vistas": {
+    "n2": {
+      "grupo": "delegado",
+      "titulo": "Inscripción numérica",
+      "app": "delegado",
+      "plataforma": "web",
+      "rol": "delegado",
+      "pantalla": "n2",
+      "para": "Grilla por deporte y modalidad donde la delegación declara atletas y suplentes contra su máximo declarable.",
+      "contiene": [
+        "Hero con las cinco etapas y el estado de la delegación",
+        "Indicadores: avance por deporte, personas declaradas y cierre de la etapa",
+        "Grilla por deporte con atletas y suplentes por género"
+      ],
+      "acciones": [
+        "Declarar",
+        "Guardar",
+        "Confirmar",
+        "Descargar avance"
+      ],
+      "estados": [
+        "Aún no abre",
+        "Abierta",
+        "Cerrada (solo lectura)"
+      ],
+      "hu": [
+        "HU-IN-04",
+        "HU-IN-06",
+        "HU-IN-16",
+        "HU-IN-P01",
+        "HU-IN-P04",
+        "HU-IN-P05",
+        "HU-IN-P10"
+      ]
+    },
+    "n3": {
+      "grupo": "delegado",
+      "titulo": "Error de cupo",
+      "app": "delegado",
+      "plataforma": "web",
+      "rol": "delegado",
+      "pantalla": "n3",
+      "para": "Validación contra el máximo declarable de cada combinación.",
+      "estados": [
+        "Atletas sobre el máximo",
+        "Suplentes sobre el cupo oficial"
+      ],
+      "hu": [
+        "HU-IN-07"
+      ]
+    },
+    "n4": {
+      "grupo": "delegado",
+      "titulo": "Composición de equipo",
+      "app": "delegado",
+      "plataforma": "web",
+      "rol": "delegado",
+      "pantalla": "n4",
+      "para": "Reglas de composición propias de cada modalidad.",
+      "estados": [
+        "Al editar",
+        "Al confirmar"
+      ],
+      "hu": [
+        "HU-IN-08"
+      ]
+    },
+    "n5": {
+      "grupo": "delegado",
+      "titulo": "Tope de delegación",
+      "app": "delegado",
+      "plataforma": "web",
+      "rol": "delegado",
+      "pantalla": "n5",
+      "para": "Topes que aplican al conjunto de la delegación y no a una fila.",
+      "hu": [
+        "HU-IN-09"
+      ]
+    },
+    "n6": {
+      "grupo": "delegado",
+      "titulo": "Guardar y confirmar",
+      "app": "delegado",
+      "plataforma": "web",
+      "rol": "delegado",
+      "pantalla": "n6",
+      "para": "Ciclo de guardado de la grilla y confirmación de la declaración.",
+      "estados": [
+        "Sin guardar",
+        "Guardado",
+        "Error"
+      ],
+      "hu": [
+        "HU-IN-06",
+        "HU-IN-P03"
+      ]
+    },
+    "n7": {
+      "grupo": "delegado",
+      "titulo": "Cerrada y certificado",
+      "app": "delegado",
+      "plataforma": "web",
+      "rol": "delegado",
+      "pantalla": "n7",
+      "para": "La declaración en solo lectura al cierre de la ventana, con el certificado de la delegación.",
+      "acciones": [
+        "Descargar certificado"
+      ],
+      "estados": [
+        "Cerrada"
+      ],
+      "hu": [
+        "HU-IN-16"
+      ]
+    },
+    "estados": {
+      "grupo": "delegado",
+      "titulo": "Estados de la ventana",
+      "app": "delegado",
+      "plataforma": "web",
+      "rol": "delegado",
+      "pantalla": "estados",
+      "para": "Referencia de cómo se ve la cabecera en cada momento de la ventana.",
+      "estados": [
+        "Aún no abre",
+        "Abierta",
+        "Cerrada"
+      ],
+      "hu": [
+        "HU-IN-P02"
+      ]
+    },
+    "a5": {
+      "grupo": "admin",
+      "titulo": "Ventana de la fase",
+      "app": "admin",
+      "plataforma": "web",
+      "rol": "admin",
+      "pantalla": "a5",
+      "para": "Fechas de apertura y cierre de la fase y el porcentaje de sobreestimación.",
+      "contiene": [
+        "Ventana de registro",
+        "Sobreestimación (editable hasta la apertura)",
+        "Estado de la fase"
+      ],
+      "estados": [
+        "Aún no abre",
+        "Abierta",
+        "Cerrada"
+      ],
+      "hu": [
+        "HU-IN-03"
+      ]
+    },
+    "a1": {
+      "grupo": "admin",
+      "titulo": "Cupos",
+      "app": "admin",
+      "plataforma": "web",
+      "rol": "admin",
+      "pantalla": "a1",
+      "para": "Cupos oficiales por deporte, modalidad y género.",
+      "hu": [
+        "HU-IN-01"
+      ]
+    },
+    "a2": {
+      "grupo": "admin",
+      "titulo": "Importar desde Excel",
+      "app": "admin",
+      "plataforma": "web",
+      "rol": "admin",
+      "pantalla": "a2",
+      "para": "Carga masiva de cupos desde un archivo.",
+      "estados": [
+        "Vacío",
+        "Con errores",
+        "Éxito"
+      ],
+      "hu": [
+        "HU-IN-P06"
+      ]
+    },
+    "a3": {
+      "grupo": "admin",
+      "titulo": "Editar el cupo de una modalidad",
+      "app": "admin",
+      "plataforma": "web",
+      "rol": "admin",
+      "pantalla": "a3",
+      "para": "Cupo de atletas y suplentes de una modalidad, con su mínimo y el límite conjunto.",
+      "hu": [
+        "HU-IN-01",
+        "HU-IN-02"
+      ]
+    },
+    "a4": {
+      "grupo": "admin",
+      "titulo": "Límites conjuntos",
+      "app": "admin",
+      "plataforma": "web",
+      "rol": "admin",
+      "pantalla": "a4",
+      "para": "Límites que se reparten entre géneros o modalidades.",
+      "hu": [
+        "HU-IN-02"
+      ]
+    },
+    "a6": {
+      "grupo": "admin",
+      "titulo": "Cambios a mitad de fase",
+      "app": "admin",
+      "plataforma": "web",
+      "rol": "admin",
+      "pantalla": "a6",
+      "para": "Bajar un cupo con la fase abierta: se recalcula, se avisa y se registra.",
+      "hu": [
+        "HU-IN-P07"
+      ]
+    },
+    "c1": {
+      "grupo": "comite",
+      "titulo": "Consolidado",
+      "app": "comite",
+      "plataforma": "web",
+      "rol": "comite",
+      "pantalla": "c1",
+      "para": "Lo declarado por deporte y por delegación frente al cupo.",
+      "hu": [
+        "HU-IN-05",
+        "HU-IN-P08"
+      ]
+    },
+    "c3": {
+      "grupo": "comite",
+      "titulo": "Quién falta",
+      "app": "comite",
+      "plataforma": "web",
+      "rol": "comite",
+      "pantalla": "c3",
+      "para": "Seguimiento de las delegaciones que no han declarado o confirmado.",
+      "hu": [
+        "HU-IN-P09"
+      ]
+    },
+    "c4": {
+      "grupo": "comite",
+      "titulo": "Exportar",
+      "app": "comite",
+      "plataforma": "web",
+      "rol": "comite",
+      "pantalla": "c4",
+      "para": "Exportación del consolidado con los filtros aplicados.",
+      "hu": [
+        "HU-IN-15"
+      ]
+    },
+    "c5": {
+      "grupo": "comite",
+      "titulo": "Reporte consolidado",
+      "app": "comite",
+      "plataforma": "web",
+      "rol": "comite",
+      "pantalla": "c5",
+      "para": "Reporte de lo declarado por todas las delegaciones, con membrete oficial.",
+      "hu": [
+        "HU-IN-14",
+        "HU-IN-17"
+      ]
+    },
+    "ll-delegado": {
+      "grupo": "lista-larga",
+      "titulo": "Lista larga del delegado",
+      "app": "delegado",
+      "plataforma": "web",
+      "rol": "delegado",
+      "pantalla": "lista-larga",
+      "para": "La delegación inscribe atletas y suplentes hasta lo que declaró, con sus pruebas.",
+      "acciones": [
+        "Inscribir deportista",
+        "Importar lista",
+        "Ver cupos",
+        "Descargar"
+      ],
+      "hu": [
+        "HU-LL-P01",
+        "HU-LL-P02",
+        "HU-LL-P03",
+        "HU-LL-P04",
+        "HU-LL-P05",
+        "HU-LL-P07"
+      ]
+    },
+    "ll-comite": {
+      "grupo": "lista-larga",
+      "titulo": "Lista larga · seguimiento",
+      "app": "comite",
+      "plataforma": "web",
+      "rol": "comite",
+      "pantalla": "lista-larga",
+      "para": "Lo inscrito por cada delegación frente a lo declarado, en solo lectura.",
+      "hu": [
+        "HU-LL-P06",
+        "HU-LL-P07"
+      ]
+    },
+    "no-comite": {
+      "grupo": "nominal",
+      "titulo": "Nominal · decisión del comité",
+      "app": "comite",
+      "plataforma": "web",
+      "rol": "comite",
+      "pantalla": "nominal",
+      "para": "El comité promueve contra el cupo oficial: Promovido, Promovido como suplente o No promovido.",
+      "estados": [
+        "Pendiente",
+        "Borrador",
+        "Finalizada",
+        "Fase cerrada"
+      ],
+      "hu": [
+        "HU-NO-P01",
+        "HU-NO-P02",
+        "HU-NO-P03",
+        "HU-NO-P04",
+        "HU-NO-P07"
+      ]
+    },
+    "no-delegado": {
+      "grupo": "nominal",
+      "titulo": "Nominal · resultado de la delegación",
+      "app": "delegado",
+      "plataforma": "web",
+      "rol": "delegado",
+      "pantalla": "nominal",
+      "para": "El delegado consulta quién quedó promovido y quién no, al finalizar.",
+      "hu": [
+        "HU-NO-P05"
+      ]
+    },
+    "no-admin": {
+      "grupo": "nominal",
+      "titulo": "Nominal · avance de la fase",
+      "app": "admin",
+      "plataforma": "web",
+      "rol": "admin",
+      "pantalla": "nominal",
+      "para": "Seguimiento del avance y aprobación de las solicitudes de sobreestimación.",
+      "hu": [
+        "HU-NO-P06",
+        "HU-NO-P08"
+      ]
+    },
+    "ll-admin": {
+      "grupo": "lista-larga",
+      "titulo": "Lista larga · consulta del admin",
+      "app": "admin",
+      "plataforma": "web",
+      "rol": "admin",
+      "pantalla": "lista-larga",
+      "para": "El admin consulta lo inscrito por cada delegación, sin editar.",
+      "hu": [
+        "HU-LL-P06",
+        "HU-LL-P07"
+      ]
+    }
+  }
+}

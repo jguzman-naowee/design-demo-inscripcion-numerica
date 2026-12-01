@@ -1,0 +1,195 @@
+{
+  "$schema": "../../../motor/schema/docs/flujos.schema.json",
+  "previewQuery": {
+    "preview": "1"
+  },
+  "flujos": [
+    {
+      "id": "nominal",
+      "titulo": "Inscripción nominal",
+      "carriles": [
+        {
+          "id": "admin",
+          "titulo": "Admin de plataforma",
+          "rol": "admin"
+        },
+        {
+          "id": "delegado",
+          "titulo": "Delegado",
+          "rol": "delegado"
+        },
+        {
+          "id": "comite",
+          "titulo": "Comité organizador",
+          "rol": "comite"
+        }
+      ],
+      "nodos": [
+        {
+          "id": "no",
+          "carril": "comite",
+          "camino": "principal",
+          "t": "Las 34 delegaciones",
+          "vista": "no-comite",
+          "d": "Estado de cada delegación (pendiente, en borrador, finalizada) y cuántos van promovidos.",
+          "tec": "vistaLista()",
+          "hu": [
+            "HU-NO-P03",
+            "HU-NO-P04"
+          ]
+        },
+        {
+          "id": "no-pend",
+          "carril": "comite",
+          "de": "no",
+          "t": "Solo pendientes",
+          "vista": "no-comite",
+          "query": {
+            "v": "est:pend"
+          },
+          "d": "Las delegaciones que todavía no se revisan.",
+          "tec": "S.est=pend"
+        },
+        {
+          "id": "no-det",
+          "carril": "comite",
+          "de": "no",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Revisar una delegación",
+          "t": "Decidir quién se promueve · Atlántico",
+          "vista": "no-comite",
+          "query": {
+            "v": "nom:detalle"
+          },
+          "d": "Fila por modalidad con el cupo oficial: Promovido, Promovido como suplente o No promovido; la decisión se toma en un modal.",
+          "tec": "vistaDetalle(); decisión en dialog dec",
+          "hu": [
+            "HU-NO-P01",
+            "HU-NO-P02"
+          ]
+        },
+        {
+          "id": "no-sol",
+          "carril": "comite",
+          "de": "no-det",
+          "camino": "aparte",
+          "et": "Pide excepción",
+          "t": "Solicitar sobreestimación",
+          "vista": "no-comite",
+          "query": {
+            "v": "dlg:sol"
+          },
+          "d": "Para un deporte completo de la delegación, con el % global de la fase y una justificación. Mientras esté pendiente no deja finalizar.",
+          "tec": "S.dlg=sol",
+          "hu": [
+            "HU-NO-P07"
+          ]
+        },
+        {
+          "id": "no-fin",
+          "carril": "comite",
+          "de": "no-det",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Sin excesos",
+          "t": "Finalizar la delegación",
+          "vista": "no-comite",
+          "query": {
+            "v": "dlg:fin"
+          },
+          "d": "La delegación ve quiénes fueron promovidos y quiénes no; se puede reabrir mientras la fase siga abierta.",
+          "tec": "S.dlg=fin",
+          "hu": [
+            "HU-NO-P03"
+          ]
+        },
+        {
+          "id": "no-cerrar",
+          "carril": "comite",
+          "de": "no-fin",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Las 34 finalizadas",
+          "t": "Cerrar la inscripción nominal",
+          "vista": "no-comite",
+          "query": {
+            "v": "dlg:cerrar"
+          },
+          "d": "La lista queda en firme: nadie puede reabrir ni cambiar decisiones.",
+          "tec": "S.dlg=cerrar (requiere todas finalizadas)",
+          "hu": [
+            "HU-NO-P04"
+          ]
+        },
+        {
+          "id": "no",
+          "carril": "admin",
+          "camino": "principal",
+          "t": "Avance de la fase",
+          "vista": "no-admin",
+          "d": "Las 34 delegaciones en solo lectura: decide el comité organizador.",
+          "tec": "vistaLista() con S.code=admin",
+          "hu": [
+            "HU-NO-P06"
+          ]
+        },
+        {
+          "id": "no-det",
+          "carril": "admin",
+          "de": "no",
+          "rel": "accion",
+          "et": "Ver una delegación",
+          "t": "Detalle · Atlántico",
+          "vista": "no-admin",
+          "query": {
+            "v": "nom:detalle"
+          },
+          "d": "El mismo detalle que ve el comité, sin poder decidir.",
+          "tec": "vistaDetalle() solo lectura",
+          "hu": [
+            "HU-NO-P06"
+          ]
+        },
+        {
+          "id": "no-apr",
+          "carril": "admin",
+          "de": "no",
+          "camino": "aparte",
+          "et": "Solicitud del comité",
+          "t": "Aprobar o rechazar sobreestimación",
+          "vista": "no-admin",
+          "d": "Bandeja de solicitudes por delegación y deporte; al aprobar, quien seguía por decidir y ahora cabe queda promovido.",
+          "tec": "data-apr / data-rech",
+          "hu": [
+            "HU-NO-P08"
+          ]
+        },
+        {
+          "id": "no",
+          "carril": "delegado",
+          "camino": "principal",
+          "t": "Resultado de la delegación",
+          "vista": "no-delegado",
+          "d": "Al finalizar, ve con nombre quiénes fueron promovidos y quiénes no; antes ve «En revisión».",
+          "tec": "vistaDelegado(): última versión finalizada",
+          "hu": [
+            "HU-NO-P05"
+          ]
+        }
+      ],
+      "cruces": [
+        {
+          "de": "comite:no-sol",
+          "a": "admin:no-apr",
+          "et": "Solicitud de sobreestimación"
+        },
+        {
+          "de": "comite:no-fin",
+          "a": "delegado:no",
+          "et": "El delegado ve el resultado"
+        }
+      ]
+    }
+  ]
+}

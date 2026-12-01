@@ -1,0 +1,140 @@
+{
+  "$schema": "../../../motor/schema/docs/flujos.schema.json",
+  "previewQuery": {
+    "preview": "1"
+  },
+  "flujos": [
+    {
+      "id": "lista-larga",
+      "titulo": "Lista larga",
+      "carriles": [
+        {
+          "id": "admin",
+          "titulo": "Admin de plataforma",
+          "rol": "admin"
+        },
+        {
+          "id": "delegado",
+          "titulo": "Delegado",
+          "rol": "delegado"
+        },
+        {
+          "id": "comite",
+          "titulo": "Comité organizador",
+          "rol": "comite"
+        }
+      ],
+      "nodos": [
+        {
+          "id": "ll",
+          "carril": "admin",
+          "camino": "principal",
+          "t": "Lista larga (consulta)",
+          "vista": "ll-admin",
+          "d": "El admin solo consulta lo inscrito por las delegaciones.",
+          "tec": "shared/lista-larga.js montado por sidebar.js",
+          "hu": [
+            "HU-LL-P06"
+          ]
+        },
+        {
+          "id": "ll",
+          "carril": "delegado",
+          "camino": "principal",
+          "t": "Lista larga",
+          "vista": "ll-delegado",
+          "d": "Inscribe atletas y suplentes, cada rol hasta su máximo declarado en la numérica.",
+          "tec": "naowee-inscnum-lista-larga",
+          "hu": [
+            "HU-LL-P01",
+            "HU-LL-P02",
+            "HU-LL-P05"
+          ]
+        },
+        {
+          "id": "ll-ins",
+          "carril": "delegado",
+          "de": "ll",
+          "t": "Inscribir deportista",
+          "vista": "ll-delegado",
+          "query": {
+            "v": "ll:inscribir"
+          },
+          "d": "Alta individual como atleta o suplente, contra el máximo declarado de ese rol.",
+          "tec": "data-act=inscribir",
+          "hu": [
+            "HU-LL-P01",
+            "HU-LL-P02",
+            "HU-LL-P03"
+          ]
+        },
+        {
+          "id": "ll-imp",
+          "carril": "delegado",
+          "de": "ll",
+          "t": "Importar lista",
+          "vista": "ll-delegado",
+          "query": {
+            "v": "ll:importar"
+          },
+          "d": "Carga por plantilla, con la columna rol (atleta o suplente).",
+          "tec": "data-act=importar",
+          "hu": [
+            "HU-LL-P04"
+          ]
+        },
+        {
+          "id": "ll-cup",
+          "carril": "delegado",
+          "de": "ll",
+          "t": "Ver cupos",
+          "vista": "ll-delegado",
+          "query": {
+            "v": "ll:ver-cupos"
+          },
+          "d": "Atletas y suplentes declarados y cuánto queda de cada uno.",
+          "tec": "data-act=ver-cupos",
+          "hu": [
+            "HU-LL-P05"
+          ]
+        },
+        {
+          "id": "ll",
+          "carril": "comite",
+          "camino": "principal",
+          "t": "Lista larga (consulta)",
+          "vista": "ll-comite",
+          "d": "El comité consulta lo inscrito.",
+          "tec": "shared/lista-larga.js",
+          "hu": [
+            "HU-LL-P06"
+          ]
+        },
+        {
+          "id": "ll-desc",
+          "carril": "delegado",
+          "de": "ll",
+          "t": "Descargar la lista",
+          "vista": "ll-delegado",
+          "d": "CSV con nombre, documento, sexo, fechas, deporte, modalidad, pruebas y rol.",
+          "tec": "lista-larga-<delegación>.csv",
+          "hu": [
+            "HU-LL-P07"
+          ]
+        }
+      ],
+      "cruces": [
+        {
+          "de": "delegado:ll",
+          "a": "comite:ll",
+          "et": "Lo inscrito se consulta"
+        },
+        {
+          "de": "delegado:ll",
+          "a": "admin:ll",
+          "et": "Lo inscrito se consulta"
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,19 @@
 
 Versión en `motor/motor.json`. Patch: arreglo · minor: función nueva · major: cambia el contrato de `proyecto.json` (con migración en `registrar`).
 
+## 1.2.0 · sin publicar
+
+- **Documentación desde JSON** (fase 2 de `PLAN-DOCUMENTACION.md`): una pestaña puede ser `seccion` en vez de `url`. Secciones: **Historias** (agrupadas, filtro por rol, criterios, adjuntos, Jira y enlaces a vistas o pantallas), **Superficie** (catálogo `docs/vistas.json` con miniatura en vivo de cada vista y «Abrir en la demo») y **Roles**.
+- **Flujos** (fase 1 del plan, modo Vistas): lienzo con un carril por rol y cada nodo como vista en vivo del catálogo, con variantes por `query`, flechas de acción y de rama, cruces entre carriles, lentes Producto y Técnica, zoom y arrastre. Clic abre la vista con su variante en la Demo. Schema `motor/schema/docs/flujos.schema.json`.
+- `pestanas[].grupos`: una pestaña muestra solo esos grupos de la fuente, para partir la documentación por fase sin partir los archivos.
+- `capacidades[].grupo`: la matriz de Roles agrupa las filas, y la sección `roles` de una fase muestra solo las de sus grupos. Los encabezados de tabla dejan de ir en mayúsculas.
+- Contrato aditivo (sigue `motor: 1`): `docs.vistas`, `pestanas[].seccion`, `pestanas[].fuente` y `pestanas[].grupos` (`url` deja de ser obligatoria si hay `seccion`); schema nuevo `motor/schema/docs/vistas.schema.json`; las historias suman `vistas[]` y `recorrido` (`false` oculta «Ver recorrido» en el panel).
+- `registrar` avisa de pestañas sin `url` ni `seccion`, fuentes inexistentes, vistas con app, pantalla, rol o historia desconocidas, y nodos de flujo con carril, vista o padre desconocidos.
+- **Panel en pestañas**: contexto fijo arriba (rol con su perfil y la pantalla abierta) y Simular · Historias · Pantallas abajo. En Simular el orden es fijo (estado de la fase, Ver como, escenario, mapa); las opciones de simulación pueden traer `detalle` y se pintan como tarjetas. Con el panel abierto, un velo cubre la app y tocarlo lo cierra en cualquier modo.
+- **Presentar** reemplaza a «Abrir solo»: la app llena la ventana en la misma página (`&modo=presentar`); «Abrir en pestaña nueva ↗» queda al pie del panel.
+- Del trabajo en la copia de inscripción numérica (DC-083 a DC-100): título del panel en dos líneas, «Ver como» pegado al rol, vista previa en vivo y entrada por rol en la tarjeta de la portada, Documentación antes que Demo, barras sin radio. Los archivos del motor se piden con `?v=<versión del motor>` para no servir caché vieja tras `update-motor`.
+- Qué hace una copia: `npm run update-motor`; para aprovecharlo, declarar `docs.vistas` y las pestañas con `seccion`.
+
 ## 1.1.0 · sin publicar
 
 - **Panel de la demo**: «Configuraciones» pasa a ser el único centralizador de configuración y contenido. Secciones, cada una solo si hay datos: Ver como · Pantallas · Historias · Simulación · Escenario · Casos · Datos.
