@@ -204,7 +204,7 @@ a:hover { text-decoration: none; }
 /* Fase o sección sin pantallas en la demo */
 .nsb-stub { max-width: 640px; padding: 48px 8px; display: flex; flex-direction: column; gap: 10px; }
 .nsb-stub__eyebrow { font-size: 13px; font-weight: 600; color: var(--text-secondary); }
-.nsb-stub h1 { margin: 0; font-size: 32px; line-height: 1.15; color: var(--text-primary); }
+.nsb-stub h1 { margin: 0; font-size: 24px; font-weight: 600; line-height: 1.15; color: var(--text-primary); }
 .nsb-stub__estado { margin: 0; font-size: 15px; color: var(--text-secondary); }
 .nsb-stub__estado b { color: var(--text-primary); }
 .nsb-stub__txt { margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: var(--text-secondary); }
@@ -221,12 +221,30 @@ a:hover { text-decoration: none; }
 .ph-card { background: #fff; border: 1px solid #e7e9f3; border-radius: 12px; box-shadow: 0 0 2px rgba(145,158,171,.2), 0 12px 24px -4px rgba(145,158,171,.12); }
 /* Alto fijo en todas las vistas (par de .np-et en fase.html): una línea por texto, sin saltos. */
 .ph-et { padding: 20px 32px; height: 90px; box-sizing: border-box; }
-/* Si no caben las cinco con su texto, solo la que se ve lo conserva; las demás quedan como barra. */
-@container (max-width: 900px) {
+/* DC-049: hasta 1000 px la fecha de las demás se oculta; hasta 840 quedan 5 barras y el detalle debajo. */
+/* Lo oculto sigue en el árbol de accesibilidad (recorte, no display:none). */
+@container (max-width: 1000px) {
   .ph-et .ph-rail { display: flex; }
   .ph-et .ph-rail li { flex: 1 1 0; }
-  .ph-et .ph-rail li.is-view { flex: 4 1 0; }
-  .ph-et .ph-rail li:not(.is-view) .ph-x { display: none; }
+  .ph-et .ph-rail li.is-view, .ph-et .ph-rail li.cur { flex: 2 1 0; }
+  .ph-et .ph-rail li:not(.is-view):not(.cur) .ph-t > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@container (max-width: 840px) {
+  .ph-card.ph-et { padding: 16px 20px; height: auto; }
+  .ph-et .ph-rail { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px 6px; }
+  .ph-et .ph-rail li { display: contents; }
+  .ph-et .ph-bar { grid-row: 1; height: 6px; }
+  .ph-et .ph-rail li.is-view .ph-bar { height: 8px; margin: -1px 0; }
+  .ph-et .ph-rail li.after .ph-bar { opacity: .42; }
+  .ph-et .ph-rail li:not(.is-view):not(.cur) .ph-x { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .ph-et .ph-rail li.is-view .ph-x, .ph-et .ph-rail li.cur .ph-x { grid-column: 1 / -1; }
+  .ph-et .ph-rail li.is-view .ph-x { grid-row: 2; }
+  .ph-et .ph-rail li.cur:not(.is-view) .ph-x { grid-row: 3; }
+  .ph-et .ph-t { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+  .ph-et .ph-t b, .ph-et .ph-t > span { white-space: normal; overflow: visible; }
+  .ph-et .ph-t > span { position: static; width: auto; height: auto; clip: auto; }
+  .ph-et .ph-t > span::before { content: '\00b7'; content: '\00b7' / ''; margin-right: 8px; }
+  .ph-et .ph-t .ph-sr { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; font-weight: 600; }
 }
 .ph-rail { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .ph-rail li { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
@@ -260,7 +278,7 @@ a:hover { text-decoration: none; }
 .ph-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .ph-dc { padding: 28px 32px; display: flex; flex-direction: column; gap: 8px; }
 .ph-tt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-.ph-tt h1 { margin: 0; font-size: 32px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; }
+.ph-tt h1 { margin: 0; font-size: 24px; line-height: 1.15; font-weight: 600; letter-spacing: -.02em; }
 .ph-dc > p { margin: 0; font-size: 15px; line-height: 1.5; color: #646587; }
 .ph-st { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 99px; font-size: 13px; font-weight: 700; }
 .ph-st::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
@@ -275,7 +293,7 @@ a:hover { text-decoration: none; }
 .ph-n { flex: 1 1 280px; margin: 0; padding: 4px 0 4px 24px; border-left: 1px solid #e7e9f3; font-size: 13px; line-height: 1.5; color: #646587; }
 @media (max-width: 760px) {
   .ph-et, .ph-dc { padding: 20px; }
-  .ph-tt h1 { font-size: 26px; }
+  .ph-tt h1 { font-size: 22px; }
 }
 
 @media (max-width: 1024px) {
@@ -284,6 +302,9 @@ a:hover { text-decoration: none; }
   .nsb-logo, .nsb-label, .nsb-arrow, .nsb-section, .nsb-children { display: none; }
   .nsb-item { padding: 0 10px; }
   .nsb-link { justify-content: center; padding: 10px 0; }
+  /* Las fases siguen visibles en el menú angosto: centradas como íconos, sin la sangría de 44 px (DC-078). */
+  .nsb-children .nsb-link { justify-content: center; padding: 10px 0; }
+  .nsb-children .nsb-ind { left: 0; }
 }
 
 /* ═══ Reduced motion ═══ */
@@ -299,3 +320,6 @@ a:hover { text-decoration: none; }
 .page--embed .page-inner { display: flex; flex-direction: column; }
 .ph-m.ph-m--top { padding-bottom: 4px; }
 .page--embed .stage-frame { flex: 1 1 auto; min-height: 0; height: auto; }
+
+/* Ítems del menú que solo dan contexto (DC-076): sin cursor, hover ni foco. */
+.nsb-item--muda .nsb-link { cursor: default; pointer-events: none; }

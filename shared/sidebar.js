@@ -76,8 +76,8 @@
   var BELL = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg>';
   var CHEV = '<svg viewBox="0 0 12 12" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l4 4 4-4"/></svg>';
   function headerHtml(role) {
-    /* SUID va en el menú lateral; la cabecera conserva el logo del tenant. */
-    return '<div class="header-brand"><img src="shared/logos/ministerio.svg" alt="Ministerio del Deporte" class="sb-logo-img"/></div>' +
+    /* SUID va en el menú lateral; la cabecera no repite logo (DC-041). El div vacío mantiene al usuario a la derecha. */
+    return '<div class="header-brand"></div>' +
       (role.usuario ? '<div class="hdr-user">' + BELL + '<span class="hdr-me"><span class="hdr-av">' + esc(role.usuario) + '</span>' + CHEV + '</span></div>' : '');
   }
 
@@ -143,7 +143,8 @@
     var inFase = FASES.some(function (f) { return f.id === cur; });
     var nav = MENUS[code].map(function (sec) {
       return '<li class="nsb-section"><span>' + sec[0] + '</span></li>' + sec[1].map(function (it) {
-        if (it !== 'insc') return itemHtml(it[0], it[1], IC[it[2]], cur === it[0]);
+        // Fuera de Inscripciones el menú es solo contexto de SUID: sin clic ni ruta (DC-076).
+        if (it !== 'insc') return '<li class="nsb-item nsb-item--muda"><span class="nsb-link" aria-disabled="true" title="' + esc(it[1]) + '">' + IC[it[2]] + '<span class="nsb-label">' + esc(it[1]) + '</span></span></li>';
         return '<li class="nsb-item nsb-item--parent nsb-item--expanded' + (inFase ? ' nsb-item--has-active' : '') + '">' +
           '<button type="button" class="nsb-link" data-toggle="insc" aria-expanded="true" title="Inscripciones">' + IC.insc + '<span class="nsb-label">Inscripciones</span>' + IC.chev + '</button>' +
           '<ul class="nsb-children">' + FASES.map(function (f) { return itemHtml(f.id, f.label, f.done ? IC.check : IC.dot, cur === f.id); }).join('') + '</ul></li>';
@@ -160,7 +161,7 @@
     'intencion': 'La delegación declaró su intención de participar en los Juegos.',
     'intencion-dm': 'La delegación declaró en qué deportes y modalidades participará.',
     'lista-larga': 'Inscriba atletas y suplentes hasta el máximo declarado.',
-    'nominal': 'Inscriba con nombre propio a quienes viajan a los Juegos.'
+    'nominal': 'El comité organizador define, dentro del cupo oficial, quiénes viajan a los Juegos.'
   };
   var RAIL_LBL = { 'intencion-dm': 'Deportes y modalidades', 'numerica': 'Inscripción numérica' };
   var P2 = function (n) { return (n < 10 ? '0' : '') + n; };
@@ -271,6 +272,11 @@
       /* ?v=ll:<acción> abre la lista larga con esa acción ya hecha (mapa de flujos). */
       var llv = INI.v && /(?:^|,)ll:([\w-]+)/.exec(INI.v); INI.v = null;
       var llb = llv && stage.querySelector('[data-act="' + llv[1] + '"]'); if (llb) llb.click();
+    } else if (view === 'nominal' && window.InscNumNom) {
+      frame = null;
+      page.classList.remove('page--embed');
+      stage.innerHTML = '<div class="ph-wrap"><div class="ph-m ph-m--top">' + railHtml(view) + '</div><div class="ph-m"><div class="nm-root"></div></div></div>';
+      window.InscNumNom.mount(stage.querySelector('.nm-root'), code);
     } else {
       frame = null;
       page.classList.remove('page--embed');
@@ -316,7 +322,7 @@
     document.getElementById('topHeader').innerHTML = headerHtml(role);
     bootSidebar();
     var start = location.hash.replace('#', '');
-    var valid = FASES.some(function (f) { return f.id === start; }) || MENUS[code].some(function (s) { return s[1].some(function (it) { return it !== 'insc' && it[0] === start; }); });
+    var valid = FASES.some(function (f) { return f.id === start; });
     render(valid ? start : 'numerica');
   }
 

@@ -227,7 +227,7 @@ body{background:#fff;color:var(--fg);font-family:var(--font);margin:0;line-heigh
 .np-h{display:flex;flex-direction:column;gap:8px;min-width:0}
 .np-h .back{min-height:32px;margin-top:-8px}
 .np-tt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
-.np-tt h1{margin:0;font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.02em;color:#282834}
+.np-tt h1{margin:0;font-size:24px;line-height:1.15;font-weight:600;letter-spacing:-.02em;color:#282834}
 .np-acts{margin-left:auto;display:flex;flex-wrap:wrap;gap:10px}
 .np-h p{margin:0;font-size:15px;line-height:1.5;color:#646587}
 .np-k{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px 0}
@@ -248,7 +248,7 @@ body{background:#fff;color:var(--fg);font-family:var(--font);margin:0;line-heigh
 .np-d svg{width:16px;height:16px;flex:none;stroke:#646587;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media (min-width:901px){.np-k--w{grid-template-columns:1fr 1.5fr 1fr}}
 @media (max-width:900px){.np-k{grid-template-columns:minmax(0,1fr)}.np-k>div{padding:4px 0}.np-k>div+div{border-left:0;border-top:1px solid #e7e9f3;padding-top:14px}}
-@media (max-width:640px){.np-dc{padding:20px}.np-tt h1{font-size:26px}}
+@media (max-width:640px){.np-dc{padding:20px}.np-tt h1{font-size:22px}}
 .ini-k{margin:0;font-size:18px;line-height:1.2;font-weight:600;color:#282834;letter-spacing:-.02em}
 .cd-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 20px;flex-wrap:wrap}
 .th-rec,.td-rec{width:210px;min-width:210px}.btn-rec{width:190px;justify-content:center}
@@ -661,7 +661,7 @@ function newMod(i,c,sx){
  m.cj=!!cj;m.cja=cj?capOf(cj.a):null;m.cjs=cj&&capOf(cj.s)?capOf(cj.s):null;m.jA=m.cja!=null;m.jS=m.cjs!=null;
  m.cha=capOf(cp.mc);m.chs=capOf(cp.ms);m.cma=capOf(cp.fc);m.cms=capOf(cp.fs);
  var e=cp.mx&&/^([\d–]+)(?: \+ ([\d–]+) suplentes)?$/.exec(cp.mx);m.ecu=!!sx.Mixto&&!!e;m.cea=e?num(e[1]):null;m.ces=e&&e[2]?num(e[2]):null;
- m.o={};['cja','cjs','cha','chs','cma','cms','cea','ces'].forEach(function(k){m.o[k]=m[k];m[k]=SOB(m[k])});
+ m.o={};['cja','cjs','cha','chs','cma','cms','cea','ces'].forEach(function(k){m.o[k]=m[k];if(!/s$/.test(k))m[k]=SOB(m[k])});
  return m}
 function genMod(i,m,mode,f){
  var k=i+'|'+m.d+'|'+m.m,fc=function(s){return Math.max(.1,Math.min(.95,f+(hr(k+s)-.5)*.3))},p;
@@ -1067,7 +1067,7 @@ function show(id,o){
   window.scrollTo(0,0);
   try{if(location.hash!=='#'+id)location.hash=id}catch(_){}
   try{if(window.parent!==window)parent.postMessage({type:'inscnum-screen',id:id},'*')}catch(_){}
-  simEstado();
+  simEstado();simPost();
  }
  if(o&&o.notice)toast(o.notice);
 }
@@ -1076,6 +1076,9 @@ function simEstado(){
  var b=document.getElementById('pbar');if(!b)return;
  try{if(window.parent!==window)parent.postMessage({type:'inscnum-simular-estado',disponible:true,abierto:!b.hidden},'*')}catch(_){}
 }
+/* Las acciones de «Simular» viajan al panel del shell/marco como botones. */
+function simPost(){var gs=Array.prototype.filter.call(document.querySelectorAll('#pbar .sim-slot'),function(s){return !s.hidden}).map(function(s){var b=s.querySelector('button');return {attr:b.getAttribute('data-sim'),label:s.getAttribute('data-for')==='*'?'Datos de la sesión':'Recordatorios',opts:[['go',b.textContent]],cur:'',accion:true}});
+ try{if(window.parent!==window)parent.postMessage({type:'inscnum-sim',grupos:gs},'*')}catch(_){}}
 function simSet(a){var b=document.getElementById('pbar');b.hidden=a==='alternar'?!b.hidden:a!=='abrir';simEstado()}
 function buildBar(){
  var bar=document.createElement('div');bar.id='pbar';bar.hidden=true;bar.setAttribute('role','region');bar.setAttribute('aria-label','Simular');
@@ -1087,7 +1090,8 @@ function buildBar(){
  bar.addEventListener('click',function(e){var k=e.target.getAttribute('data-sim');
   if(k==='rec'){S.c3.sent={};draw('c3')}
   else if(k==='all'){S=newS();drawAll();go('c1',{notice:'Demo reiniciada.'})}});
- window.addEventListener('message',function(e){var d=e.data;if(d&&d.type==='inscnum-simular')simSet(d.accion)});
+ window.addEventListener('message',function(e){var d=e.data;if(!d)return;if(d.type==='inscnum-simular')simSet(d.accion);if(d.type==='inscnum-sim-get')simPost();
+  if(d.type==='inscnum-sim-set'){var b=bar.querySelector('[data-sim="'+String(d.attr).replace(/"/g,'')+'"]');if(b)b.click();simPost()}});
 }
 window.InscNumShowScreen=function(id){show(id)};
 drawAll();
@@ -1118,7 +1122,7 @@ var TOURS_COM={
    {board:'c1',sel:'#c1 .toolbar',body:'Lo de antes sigue igual: <b>Por deporte / Por delegación</b>, filtros, selector de delegación, conteo por fila y Exportar.'},
    {board:'c1',sel:'#c1 [data-t="po-list"]',open:'#c1 [data-a="fv:byOrg"]',body:'En <b>Por delegación</b> ves las 34 delegaciones con su avance y su estado (Completo, Parcial, Sin declarar o Habilitada). Busca por nombre, filtra por estado y elige una para ver su detalle al lado.'},
    {board:'c1',sel:'#c1 .po-hd',open:'#c1 [data-a="fv:byOrg"]',body:'El encabezado dice de qué delegación se trata: nombre, departamento, región, última modificación y estado (Completo, Parcial, Sin declarar o Habilitada).'},
-   {board:'c1',sel:'#c1 [data-t="po-chips"]',open:'#c1 [data-a="fv:byOrg"]',body:'Junto al cupo ves lo <b>declarado</b> en cada modalidad y si falta por declarar o ya está completo. Lo declarado se compara con el <b>máximo declarable</b> (cupo oficial + '+(window.InscNumSobre?InscNumSobre.pct():40)+' % de sobreestimación) y debajo se lee el cupo oficial: en la nominal vuelve ese cupo y el comité escoge quiénes quedan. Los chips filtran por estado y cada deporte se abre o se cierra.'},
+   {board:'c1',sel:'#c1 [data-t="po-chips"]',open:'#c1 [data-a="fv:byOrg"]',body:'Junto al cupo ves lo <b>declarado</b> en cada modalidad y si falta por declarar o ya está completo. Lo declarado se compara con el <b>máximo declarable</b> (cupo oficial + '+(window.InscNumSobre?InscNumSobre.pct():40)+' % de sobreestimación en atletas; los suplentes van contra el oficial) y debajo se lee el cupo oficial: en la nominal vuelve ese cupo y el comité escoge quiénes quedan. Los chips filtran por estado y cada deporte se abre o se cierra.'},
    {board:'c1',sel:'#c1 .po-sp th.j',open:'#c1 [data-a="fv:byOrg"]',body:'Si la modalidad tiene límite conjunto, el estado compara la <b>suma de hombres y mujeres</b> con ese límite. Las columnas de cada género solo muestran lo declarado.'}
   ]},
  'HU-IN-10':{rol:'Comité organizador',title:'Renombrar y ajustar los indicadores del tablero',

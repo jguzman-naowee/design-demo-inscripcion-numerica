@@ -39,7 +39,7 @@ body{margin:0;background:#f5f6fa;color:var(--fg);font-family:var(--font);line-he
 .ph-back:hover{text-decoration:underline}
 .ph-card{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid #e7e9f3;border-radius:12px;box-shadow:0 0 2px rgba(145,158,171,.2),0 12px 24px -4px rgba(145,158,171,.12);padding:28px 32px}
 .ph-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-width:0}
-.ph h1{flex:0 1 auto;min-width:0;margin:0;font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.02em;color:#282834}
+.ph h1{flex:0 1 auto;min-width:0;margin:0;font-size:24px;line-height:1.15;font-weight:600;letter-spacing:-.02em;color:#282834}
 .ph-st{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:99px;font-size:13px;font-weight:700}
 .ph-st::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
 .ph-st.wa{background:#ffedc7;color:#942700}.ph-st.ok{background:#defade;color:#17641a}.ph-st.gr{background:#f4f5f9;color:#282834}.ph-st.inf{background:#cef4ff;color:#002b5b}
@@ -55,7 +55,7 @@ body{margin:0;background:#f5f6fa;color:var(--fg);font-family:var(--font);line-he
 .ph-k dd{margin:0;display:flex;flex-direction:column;gap:4px;min-width:0}
 .ph-v{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;font-size:15px;font-weight:600;color:#646587}
 .ph-v b{font-size:24px;line-height:1;font-weight:700;color:#282834}
-.ph-v b.t{font-size:17px;line-height:1.3;font-weight:600}.ph-v .nw{white-space:nowrap}
+.ph-v b.t{font-size:16px;line-height:1.3;font-weight:600}.ph-v .nw{white-space:nowrap}
 .ph-v .lk{font-size:15px;text-align:left}
 .ph-n{font-size:13px;color:#646587}
 /* Las pestañas y el texto de cada vista van sueltos, debajo de la card del hero. */
@@ -68,7 +68,7 @@ body{margin:0;background:#f5f6fa;color:var(--fg);font-family:var(--font);line-he
 .sec-row{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;margin-bottom:-8px}
 /* El texto de la vista a la izquierda y su acción a la derecha, bajo las pestañas. */
 .ph-leadrow{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin:8px 0}
-@media (max-width:640px){.ph h1{font-size:24px;flex-basis:100%}.ph-act{width:100%;margin-left:0}.ph-act .btn{flex:1;justify-content:center}}
+@media (max-width:640px){.ph h1{font-size:22px;flex-basis:100%}.ph-act{width:100%;margin-left:0}.ph-act .btn{flex:1;justify-content:center}}
 .seg button.on{border-color:var(--n-700);color:var(--g-900);background:#fff}
 .seg.sm button{padding:9px 20px;font-size:15px}
 .toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -421,7 +421,7 @@ var PER=15,A1={p:1,q:'',s:'',g:'',e:''};
 function a1View(){
  return '<div class="page">'+a1Head(true)+
  '<div class="pre-n" id="a1-imp" role="status" hidden></div>'+
- '<section class="card" id="a1-card"><div class="card-h"><h2 class="ini-k">Cupos por modalidad</h2><span class="badge inf" id="a1-sob" title="Las delegaciones declaran hasta el cupo oficial más la sobreestimación; se configura en Ventana"></span></div>'+
+ '<section class="card" id="a1-card"><div class="card-h"><h2 class="ini-k">Cupos por modalidad</h2><span class="badge inf" id="a1-sob" title="Las delegaciones declaran atletas hasta el cupo oficial más la sobreestimación; los suplentes, hasta el oficial. Se configura en Ventana"></span></div>'+
  '<div class="toolbar a1-tb"><div class="search" style="flex:1 1 280px;width:auto;min-width:200px">'+SEARCH+'<input id="a1-q" placeholder="Buscar deporte o modalidad" style="border:0;outline:0;font:inherit;flex:1;min-width:0;background:none" aria-label="Buscar"></div>'+
  '<select class="sel" id="a1-s" aria-label="Deporte"><option value="">Deportes</option></select>'+
  '<select class="sel" id="a1-g" aria-label="Género"><option value="">Géneros</option><option value="H">Hombres</option><option value="M">Mujeres</option><option value="X">Mixto</option></select>'+
@@ -724,12 +724,12 @@ function wiz(){
  var h='<div class="page">'+header({title:'Ventana de la fase de inscripción numérica',tab:'a5'});
   h+='<div class="ini-row"><section class="card wiz" style="flex:999 1 560px"><div class="card-h"><h2 class="ini-k">Ventana de registro</h2></div>'+
 '<div class="win new"><h4>Inscripción numérica <span class="badge inf">Nuevo</span> <span class="badge">Fechas de ejemplo</span></h4><div class="g2">'+fld('Apertura (fecha)',VDEF.ao,'date','w-ao')+fld('Apertura (hora)',VDEF.ho,'time','w-ho')+fld('Cierre (fecha)',VDEF.ac,'date','w-ac')+fld('Cierre (hora)',VDEF.hc,'time','w-hc')+'</div><div class="fl" style="margin:0"><small class="e" id="w-err" hidden>El cierre debe ser posterior a la apertura.</small></div><p class="mini" style="margin:10px 0 0">La apertura del 01-03-2027 es presunta, sin confirmación oficial; el cierre del 30-03-2027 es el oficial.</p></div>'+
-'<div class="win" id="w-sob"><span class="w-tip"><button type="button" aria-label="Cómo funciona la sobreestimación" aria-describedby="w-sob-tip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button><span role="tooltip" id="w-sob-tip">Un solo porcentaje para todos los juegos: aplica a atletas, suplentes y topes de delegación, y se redondea hacia arriba; los mínimos no cambian. La delegación ve el máximo ya elevado. Lo que declare es el máximo de su lista larga; en la nominal vuelve el cupo oficial y el comité organizador escoge quiénes quedan.</span></span><h4>Sobreestimación del cupo <span class="badge" id="w-sob-st"></span></h4><div class="g2">'+fld('Sobreestimación (%)',SOBR.pct(),'text','w-sp','inputmode="numeric" maxlength="3" aria-describedby="w-se w-sn"')+'<div class="fl"><label>Así queda</label><p class="mini" id="w-sx" style="margin:10px 0 0"></p></div></div><small class="e" id="w-se" hidden>Ingresa un número entero entre 0 y 100.</small>'+
+'<div class="win" id="w-sob"><span class="w-tip"><button type="button" aria-label="Cómo funciona la sobreestimación" aria-describedby="w-sob-tip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button><span role="tooltip" id="w-sob-tip">Un solo porcentaje para todos los juegos: aplica a atletas y topes de delegación, y se redondea hacia arriba; suplentes y mínimos no cambian. La delegación ve el máximo ya elevado. Lo que declare es el máximo de su lista larga; en la nominal vuelve el cupo oficial y el comité organizador escoge quiénes quedan.</span></span><h4>Sobreestimación del cupo <span class="badge" id="w-sob-st"></span></h4><div class="g2">'+fld('Sobreestimación (%)',SOBR.pct(),'text','w-sp','inputmode="numeric" maxlength="3" aria-describedby="w-se w-sn"')+'<div class="fl"><label>Así queda</label><p class="mini" id="w-sx" style="margin:10px 0 0"></p></div></div><small class="e" id="w-se" hidden>Ingresa un número entero entre 0 y 100.</small>'+
 '<p class="mini" id="w-sn" style="margin:8px 0 0"></p></div>';
  h+=
  '</section>';
  h+='<div class="ini-col" style="flex:1 1 300px">'+
-'<div class="card prev"><div class="card-h"><h2 class="ini-k">Estado de la fase</h2></div><div class="bar"><label class="mini">Hoy <select class="sel" id="w-now" style="height:34px"><option value="real">Hoy real ('+fd(nowLocal())+')</option><option value="2027-02-15T12:00">15-02-2027 (simulado)</option><option value="2027-03-15T12:00">15-03-2027 (simulado)</option><option value="2027-04-05T12:00">05-04-2027 (simulado)</option></select></label></div><small class="mini" id="w-sim" role="status" hidden style="margin-top:6px">Se aplica al delegado al instante.</small><div style="margin-top:10px"><span class="badge" id="w-st"></span></div><div class="tl"><i id="w-fill"></i><u id="w-mk"></u></div><div class="lg"><span id="w-l1"></span><span id="w-l2"></span></div><p style="margin:10px 0 0;font-size:14px" id="w-tx"></p>'+
+'<div class="card prev"><div class="card-h"><h2 class="ini-k">Estado de la fase</h2></div><div class="bar"><label class="mini">Momento <select class="sel" id="w-now" style="height:34px"><option value="antes">Cerrada</option><option value="abierta">Abierta</option><option value="fin">Finalizada</option></select></label></div><small class="mini" id="w-sim" role="status" hidden style="margin-top:6px">Se aplica al delegado al instante.</small><div style="margin-top:10px"><span class="badge" id="w-st"></span></div><div class="tl"><i id="w-fill"></i><u id="w-mk"></u></div><div class="lg"><span id="w-l1"></span><span id="w-l2"></span></div><p style="margin:10px 0 0;font-size:14px" id="w-tx"></p>'+
   '<div id="w-cl" hidden style="margin-top:12px"><div class="closed-n" role="status"><b>Registros congelados</b><span>Ninguna delegación puede modificar lo declarado.</span></div><button class="btn sec sm" id="w-vc" style="margin-top:12px">Ver certificado de cierre</button></div></div>'+
 '<div class="warnb">Al cerrar la ventana se congela lo registrado y se habilita el certificado de cierre.</div>'+
 '</div></div>'+
@@ -744,12 +744,15 @@ function nowLocal(){var d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+
 /* Mismos valores de ejemplo que el delegado (abre, cierra y hoy en formato AAAA-MM-DDTHH:MM). */
 var SOBR=window.InscNumSobre||{pct:function(){return 0},set:function(){},reset:function(){},max:function(c){return c}};
 var pend=false,VKEY='naowee-inscnum-ventana',simOn=false,VDEF={ao:'2027-03-01',ho:'08:00',ac:'2027-03-30',hc:'23:59',hoy:'2027-03-15T12:00'};
-function nowVal(){var v=$('#w-now').value;return v==='real'?nowLocal():v}
+/* DC-065: se simula por momento de la fase y la fecha sale de su propia ventana (antes, a mitad, después). */
+function dLoc(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+'T'+p2(d.getHours())+':'+p2(d.getMinutes())}
+function vOC(){return [$('#w-ao').value+'T'+$('#w-ho').value,$('#w-ac').value+'T'+$('#w-hc').value]}
+function momDe(h){var w=vOC();return h<w[0]?'antes':h<=w[1]?'abierta':'fin'}
+function nowVal(){var k=$('#w-now').value,w=vOC(),a=new Date(w[0]),c=new Date(w[1]);
+ if(k==='antes')return dLoc(new Date(a.getTime()-864e5));if(k==='fin')return dLoc(new Date(c.getTime()+864e5));return dLoc(new Date((a.getTime()+c.getTime())/2))}
 function a5Wire(){
  function setV(v){$('#w-ao').value=v.ao;$('#w-ho').value=v.ho;$('#w-ac').value=v.ac;$('#w-hc').value=v.hc;
-  var sel=$('#w-now'),val=v.hoy?v.hoy:'real';simOn=!!v.hoy;
-  if(![].some.call(sel.options,function(o){return o.value===val})){var o=document.createElement('option');o.value=val;o.textContent=fd(val)+' (simulado)';sel.appendChild(o)}
-  sel.value=val}
+  simOn=true;$('#w-now').value=momDe(v.hoy||nowLocal())}
  function readV(){try{var v=JSON.parse(localStorage.getItem(VKEY)),T=/^\d{4}-\d\d-\d\dT\d\d:\d\d$/;
   if(v&&T.test(v.abre)&&T.test(v.cierra)&&v.cierra>v.abre&&(v.hoy==null||/^\d{4}-\d\d-\d\d(T\d\d:\d\d)?$/.test(v.hoy))){if(v.hoy&&v.hoy.length===10)v.hoy+='T12:00';return v}}catch(_){}return null}
  var sv=readV();setV(sv?{ao:sv.abre.slice(0,10),ho:sv.abre.slice(11),ac:sv.cierra.slice(0,10),hc:sv.cierra.slice(11),hoy:sv.hoy}:VDEF);
@@ -757,12 +760,12 @@ function a5Wire(){
  /* El % solo se edita antes de la apertura: con la fase abierta o cerrada queda bloqueado. */
  function sobUpd(st){var lock=st!=='Aún no abre'&&st!=='Revisar fechas',i=$('#w-sp'),p=SOBR.pct();i.disabled=lock;
   var b=$('#w-sob-st');b.textContent=lock?'Bloqueada':'Editable hasta la apertura';b.className=lock?'badge':'badge inf';
-  $('#w-sx').innerHTML='Cupo 10 → <b>'+SOBR.max(10)+'</b> · cupo 1 → <b>'+SOBR.max(1)+'</b>';
+  $('#w-sx').innerHTML='Atletas: cupo 10 → <b>'+SOBR.max(10)+'</b> · suplentes: sin cambio';
   $('#w-sn').textContent=lock?'La fase ya abrió: el '+p+' % quedó fijo.':'Se guarda al instante y la delegación lo toma de inmediato.'}
  $('#w-sp').oninput=function(){var t=this.value.trim(),ok=/^\d{1,3}$/.test(t)&&+t<=100;$('#w-se').hidden=ok;if(ok){SOBR.set(+t);sobUpd($('#w-st').textContent)}};
  function saveV(){var o=$('#w-ao').value+'T'+$('#w-ho').value,c=$('#w-ac').value+'T'+$('#w-hc').value;
   if(!$('#w-ao').value||!$('#w-ac').value||!$('#w-ho').value||!$('#w-hc').value||c<=o)return false;
-  try{localStorage.setItem(VKEY,JSON.stringify({abre:o,cierra:c,hoy:simOn&&$('#w-now').value!=='real'?$('#w-now').value:null}));return true}catch(_){return false}}
+  try{localStorage.setItem(VKEY,JSON.stringify({abre:o,cierra:c,hoy:nowVal()}));return true}catch(_){return false}}
  function upd(){
   var o=$('#w-ao').value+'T'+$('#w-ho').value,c=$('#w-ac').value+'T'+$('#w-hc').value,n=nowVal();
   var bad=c<=o||!$('#w-ao').value||!$('#w-ac').value;$('#w-err').hidden=!bad;
@@ -784,7 +787,7 @@ function a5Wire(){
  }
  /* Sin pie de «Guardar»: cada cambio válido se guarda al instante y el delegado lo toma de inmediato. */
  function chg(){upd();if(saveV())pend=false;$('#w-sim').hidden=!pend}
- ['w-ao','w-ho','w-ac','w-hc'].forEach(function(i){$('#'+i).oninput=chg;$('#'+i).onchange=chg});$('#w-now').onchange=function(){simOn=this.value!=='real';chg()};upd();
+ ['w-ao','w-ho','w-ac','w-hc'].forEach(function(i){$('#'+i).oninput=chg;$('#'+i).onchange=chg});$('#w-now').onchange=chg;upd();
  if(!sv)saveV();
  $('#w-vc').onclick=function(){var d=new Date();$('#w-ge').textContent='Informe generado el '+p2(d.getDate())+'-'+p2(d.getMonth()+1)+'-'+d.getFullYear()+' a las '+p2(d.getHours())+':'+p2(d.getMinutes());$('#w-cert').hidden=false};$('#w-cc').onclick=function(){$('#w-cert').hidden=true};
 }
@@ -879,8 +882,20 @@ function show(id,o){
 /* El botón «Simular» vive en el flotante del shell: este lado solo escucha y reporta su estado. */
 function simDisp(){return $$('#pbar .sim-slot').some(function(s){return !s.hidden})}
 function simEstado(){try{if(window.parent!==window)parent.postMessage({type:'inscnum-simular-estado',disponible:simDisp(),abierto:!$('#pbar .sim-panel').hidden},'*')}catch(_){}}
-function simOpen(o){var p=$('#pbar .sim-panel');if(!p)return;p.hidden=!(o&&simDisp());simEstado()}
-window.addEventListener('message',function(e){var d=e.data;if(!d||d.type!=='inscnum-simular'||(e.source!==window.parent&&e.source!==window))return;
+function simOpen(o){var p=$('#pbar .sim-panel');if(!p)return;p.hidden=!(o&&simDisp());simEstado();simPost()}
+/* Los controles de las ranuras visibles viajan al panel del shell/marco como grupos de «Simular». */
+function simGrupos(){return $$('#pbar .sim-slot').filter(function(s){return !s.hidden}).map(function(s){
+ var cap=$('.sim-cap',s).textContent,el=s.children[1],sel=el.tagName==='SELECT'?el:$('select',el);
+ if(sel)return {attr:sel.id,label:cap,opts:[].map.call(sel.options,function(o){return [o.value,o.textContent]}),cur:sel.value};
+ if(el.tagName==='BUTTON')return {attr:el.id,label:cap,opts:[['go',el.textContent]],cur:'',accion:true};
+ var bs=$$('button',el);return {attr:el.id,label:cap,opts:bs.map(function(b,i){return [String(i),b.textContent.replace(/^Ejemplo: /,'')]}),cur:String(bs.findIndex(function(b){return b.className==='on'}))}})}
+function simPost(){try{if(window.parent!==window)parent.postMessage({type:'inscnum-sim',grupos:simGrupos()},'*')}catch(_){}}
+window.addEventListener('message',function(e){var d=e.data;if(!d||(e.source!==window.parent&&e.source!==window))return;
+ if(d.type==='inscnum-sim-get')return simPost();
+ if(d.type==='inscnum-sim-set'){var el=document.getElementById(d.attr);if(!el)return;
+  if(el.tagName==='SELECT'){el.value=d.val;el.onchange&&el.onchange()}else if(el.tagName==='BUTTON')el.click();else{var b=$$('button',el)[+d.val];if(b)b.click()}
+  return simPost()}
+ if(d.type!=='inscnum-simular')return;
  var p=$('#pbar .sim-panel'),on=!p.hidden;simOpen(d.accion==='abrir'?true:d.accion==='cerrar'?false:d.accion==='alternar'?!on:on)});
 function buildBar(){
  var bar=document.createElement('div');bar.id='pbar';
@@ -889,16 +904,17 @@ function buildBar(){
  var panel=$('.sim-panel',bar),rst=document.createElement('button');
  rst.type='button';rst.className='btn sec sm';rst.id='sim-reset';rst.textContent='Reiniciar cambios de la sesión';
  rst.onclick=function(){resetState();if(window.a5Reset)window.a5Reset();A1.p=1;a1Draw();a2Set(A2.st);a3Draw('bal');a4Mount();a6Load(null);toast('Sesión reiniciada: vuelven los cupos iniciales.')};
- [['a2','Estado del archivo',$('#a2-st')],['a3','Ejemplo',$('#a3-ex')],['a5','Fecha de hoy',$('#w-now').closest('label')],['a6','Ejemplo',$('#g-r')],['*','Datos de la sesión',rst]].forEach(function(x){
+ [['a2','Estado del archivo',$('#a2-st')],['a3','Ejemplo',$('#a3-ex')],['a5','Momento',$('#w-now').closest('label')],['a6','Ejemplo',$('#g-r')],['*','Datos de la sesión',rst]].forEach(function(x){
   var s=document.createElement('div');s.className='sim-slot';s.setAttribute('data-for',x[0]);s.hidden=true;
   s.innerHTML='<div class="sim-cap">'+x[1]+'</div>';s.appendChild(x[2]);panel.appendChild(s)});
  $('.sim-x',bar).onclick=function(){simOpen(false)};
+ panel.addEventListener('click',function(){setTimeout(simPost)});panel.addEventListener('change',function(){setTimeout(simPost)});
 }
 window.InscNumShowScreen=show;
 buildBar();show(location.hash.slice(1)||'a5');
 /* Variante pedida por ?v= (mapa de flujos); va después de show(), que reinicia la pantalla al entrar. */
 (function(v){
- if(v.hoy){var s=$('#w-now');if(![].some.call(s.options,function(o){return o.value===v.hoy})){var o=document.createElement('option');o.value=o.textContent=v.hoy;s.appendChild(o)}s.value=v.hoy;s.onchange()}
+ if(v.hoy){var s=$('#w-now');s.value=momDe(v.hoy);s.onchange()}
  if(v.archivo)a2Set(v.archivo);
  if(v.ejemplo)a3Draw(v.ejemplo);
  if(v.editar==='fila'){var b=$('#a1 tr[data-k] [data-go="a3"]');if(b)b.click()}
@@ -936,7 +952,7 @@ mountTour({
   purpose:'Como administrador de la plataforma, quiero definir la fecha y hora de apertura y de cierre de la fase de inscripción numérica, para que las delegaciones solo registren dentro del plazo oficial y el cierre dispare la emisión de certificados.',
   steps:[
    {board:'a5',sel:'#a5-app .win.new',body:'La fase tiene su <b>propia ventana</b>, con fecha y hora de apertura y de cierre.'},
-   {board:'a5',sel:'#w-sob',body:'La <b>sobreestimación</b> es un solo porcentaje para todos los juegos: con '+(window.InscNumSobre?InscNumSobre.pct():40)+' %, un cupo de 10 deja declarar hasta '+(window.InscNumSobre?InscNumSobre.max(10):14)+' (redondeo hacia arriba). La delegación ve el máximo ya elevado. Se edita solo antes de la apertura; con la fase abierta queda bloqueada. Lo declarado es el máximo de la lista larga, y en la nominal vuelve el cupo oficial: el comité organizador escoge quiénes quedan.'},
+   {board:'a5',sel:'#w-sob',body:'La <b>sobreestimación</b> es un solo porcentaje para todos los juegos: con '+(window.InscNumSobre?InscNumSobre.pct():40)+' %, un cupo de 10 atletas deja declarar hasta '+(window.InscNumSobre?InscNumSobre.max(10):14)+' (redondeo hacia arriba); los suplentes se quedan en su cupo oficial. La delegación ve el máximo ya elevado. Se edita solo antes de la apertura; con la fase abierta queda bloqueada. Lo declarado es el máximo de la lista larga, y en la nominal vuelve el cupo oficial: el comité organizador escoge quiénes quedan.'},
    {board:'a5',sel:'#a5-app .prev',body:'El sistema acepta registros <b>únicamente dentro de la ventana</b>: el estado cambia entre Aún no abre, Abierta y Cerrada según la fecha.'},
    {board:'a5',sel:'#a5-app .warnb',body:'Al cerrar, <b>se congela lo registrado</b> y se habilita el certificado de cierre.'}
   ]}
