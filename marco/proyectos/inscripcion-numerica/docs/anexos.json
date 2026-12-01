@@ -1,62 +1,77 @@
 {
   "$schema": "../../../motor/schema/docs/anexos.schema.json",
   "titulo": "Anexos",
-  "sub": "Las fuentes de todo lo demás.",
+  "sub": "Los documentos de entrega de la demo y los insumos de los que salen. Todos los anexos se generan de la misma fuente que esta Documentación.",
   "grupos": [
     {
-      "id": "hojas",
-      "titulo": "Historias de usuario",
-      "sub": "Hoja de Producto y propuestas de diseño, por fase.",
+      "id": "entrega",
+      "titulo": "Documentos de entrega",
+      "sub": "Versión limpia para revisar con Producto y desarrollo: sin notas de trabajo. Se imprimen o se guardan como PDF desde el navegador.",
       "items": [
         {
-          "titulo": "PR-08 · Módulo de inscripción numérica (Google Sheet)",
-          "url": "https://docs.google.com/spreadsheets/d/1Qhh1jiNRdnF5628IZlsMCULt3c1aELsD2XuZrz7RNJM",
-          "desc": "Fuente original de HU-IN-01 a HU-IN-17."
+          "titulo": "A-01 · Historias de usuario · Inscripción numérica",
+          "url": "anexos/A-01_Historias-de-usuario_Inscripcion-numerica.html",
+          "desc": "23 historias con sus criterios de aceptación, por submódulo."
         },
         {
-          "titulo": "Numérica · admin",
-          "url": "../../../inscripcion-numerica-rol-admin/inscripcion-numerica-historias-de-usuario.md"
+          "titulo": "A-02 · Historias de usuario · Lista larga",
+          "url": "anexos/A-02_Historias-de-usuario_Lista-larga.html",
+          "desc": "7 historias: inscribir, atleta o suplente, pruebas, plantilla, cupos y seguimiento."
         },
         {
-          "titulo": "Numérica · delegado",
-          "url": "../../../inscripcion-numerica-rol-delegado/inscripcion-numerica-historias-de-usuario.md"
+          "titulo": "A-03 · Historias de usuario · Inscripción nominal",
+          "url": "anexos/A-03_Historias-de-usuario_Inscripcion-nominal.html",
+          "desc": "8 historias: promover, suplentes, finalizar, cerrar, consultar y sobreestimación por deporte."
         },
         {
-          "titulo": "Numérica · comité",
-          "url": "../../../inscripcion-numerica-rol-comite/inscripcion-numerica-historias-de-usuario.md"
+          "titulo": "A-04 · Reglas de negocio y decisiones",
+          "url": "anexos/A-04_Reglas-de-negocio-y-decisiones.html",
+          "desc": "Decisiones por fase, cálculos y validaciones de la numérica, carga por plantilla y reglas de promoción."
         },
         {
-          "titulo": "Lista larga (HU-LL)",
-          "url": "../../../inscripcion-lista-larga-historias-de-usuario.md",
-          "fase": "Lista larga"
+          "titulo": "A-05 · Modelo de datos",
+          "url": "anexos/A-05_Modelo-de-datos.html",
+          "desc": "16 entidades con sus campos, reglas y relaciones entre fases."
         },
         {
-          "titulo": "Nominal (HU-NO)",
-          "url": "../../../inscripcion-nominal-historias-de-usuario.md"
+          "titulo": "A-06 · Pendientes por confirmar",
+          "url": "anexos/A-06_Pendientes-por-confirmar.html",
+          "desc": "Lo que la demo deja abierto, por fase, con lo que hoy asume."
         }
       ]
     },
     {
       "id": "insumos",
-      "titulo": "Insumos y preguntas",
+      "titulo": "Insumos recibidos",
+      "sub": "Lo que entregó Producto. Las historias de la numérica salen de aquí; las de lista larga y nominal son propuesta de diseño.",
       "items": [
         {
-          "titulo": "Levantamiento Inscripción Numérica.docx",
-          "desc": "Mockup a mano del levantamiento (adjunto de HU-IN-04)."
+          "titulo": "PR-08 · Módulo de inscripción numérica",
+          "url": "https://docs.google.com/spreadsheets/d/1Qhh1jiNRdnF5628IZlsMCULt3c1aELsD2XuZrz7RNJM",
+          "desc": "Hoja de Producto con HU-IN-01 a HU-IN-17 (Google Sheets)."
         },
         {
           "titulo": "Inscripción_Numérica_V3.xlsx",
-          "desc": "Volumen de referencia: 3.467 combinaciones, 33 delegaciones, 40 deportes."
+          "desc": "Reglas por deporte y volumen de referencia: 3.467 combinaciones, 33 delegaciones, 40 deportes."
         },
         {
-          "titulo": "Preguntas para Daniel",
-          "url": "../../../PREGUNTAS-PARA-DANIEL.md",
-          "desc": "Decisiones de negocio pendientes y respondidas."
+          "titulo": "DEPORTES MODALIDADES JN 2027.xlsx",
+          "desc": "Matriz oficial de deportes, modalidades y pruebas."
         },
         {
-          "titulo": "Comparativo de descargas",
+          "titulo": "Levantamiento Inscripción Numérica.docx",
+          "desc": "Boceto a mano del levantamiento; adjunto de HU-IN-04."
+        }
+      ]
+    },
+    {
+      "id": "apoyo",
+      "titulo": "Material de apoyo",
+      "items": [
+        {
+          "titulo": "Comparativo de descargas por rol",
           "url": "../../../comparativo-descargas.html",
-          "desc": "Archivos que se pueden generar en cada rol."
+          "desc": "Qué archivo puede generar cada rol en la numérica y con qué contenido."
         }
       ]
     }

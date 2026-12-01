@@ -2,11 +2,15 @@
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
 
-## Sin publicar
+## v0.6.0 · 2026-12-01
 
 ### Documentación
 
 - `CH-019` **Nuevo**: Cambios separados en Demo y Documentación, con dónde y dónde quedó documentado — Cada cambio dice qué cambió en pantallas, lógica o reglas, dónde se ve en la demo y en qué historias quedó documentado. Las entradas anteriores se reescribieron así y lo que era solo del marco de demos salió a su propio changelog. · **Dónde:** Documentación › Cambios · 2026-12-01 · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&v=docs&d=cambios)
+- `CH-020` **Nuevo**: Anexos de entrega A-01 a A-06 — Historias de cada fase, reglas y decisiones, modelo de datos y pendientes como documentos limpios y versionados, generados de la misma fuente que la Documentación. Los .md de trabajo dejan de enlazarse. · **Dónde:** Documentación › Anexos · 2026-12-01 · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&v=docs&d=anexos)
+- `CH-021` **Ajuste**: Datos: 16 entidades con relaciones entre fases — Delegación, catálogo, cupos, reglas y límites, ventana, sobreestimación, declaración y sus líneas, cambios a mitad de fase, reportes, inscritos, plantilla, decisiones, estado y cierre de la nominal, y solicitudes. · **Dónde:** Documentación › Datos · **Documentado en:** HU-IN-01, HU-IN-04, HU-LL-P01, HU-NO-P01, HU-NO-P07 · 2026-12-01
+- `CH-022` **Ajuste**: Base técnica: arquitectura, almacenamiento, cálculos, plantilla, promoción y contrato propuesto — Además, las siete preguntas abiertas de la numérica pasan a «Por confirmar» con lo que la demo asume hoy. · **Dónde:** Documentación › Base técnica · 2026-12-01
+- `CH-023` **Ajuste**: Responsive: las 23 vistas medidas a 375, 768 y 1280 px — Antes solo se veían 5. Ocho hallazgos: la grilla de captura, el modal de confirmar y las tablas de lista larga y nominal no sirven en celular; las tablas del admin y del comité se desplazan. · **Dónde:** Documentación › Responsive · 2026-12-01 · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&v=docs&d=responsive)
 
 ## v0.5.1 · 2026-12-01 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/compare/16a86fd...76ecf34)
 

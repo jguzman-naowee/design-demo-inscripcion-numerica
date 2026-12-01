@@ -823,19 +823,69 @@ window.PROYECTOS = [
       "vistas": "docs/vistas.json"
     },
     "cambios": {
-      "pendiente": [
-        {
-          "id": "CH-019",
-          "tipo": "nuevo",
-          "texto": "Cambios separados en Demo y Documentación, con dónde y dónde quedó documentado",
-          "ambito": "documentacion",
-          "detalle": "Cada cambio dice qué cambió en pantallas, lógica o reglas, dónde se ve en la demo y en qué historias quedó documentado. Las entradas anteriores se reescribieron así y lo que era solo del marco de demos salió a su propio changelog.",
-          "donde": "Documentación › Cambios",
-          "fecha": "2026-12-01",
-          "ver": "../../proyecto/?p=inscripcion-numerica&v=docs&d=cambios"
-        }
-      ],
+      "pendiente": [],
       "versiones": [
+        {
+          "version": "0.6.0",
+          "fecha": "2026-12-01",
+          "cambios": [
+            {
+              "id": "CH-019",
+              "tipo": "nuevo",
+              "texto": "Cambios separados en Demo y Documentación, con dónde y dónde quedó documentado",
+              "ambito": "documentacion",
+              "detalle": "Cada cambio dice qué cambió en pantallas, lógica o reglas, dónde se ve en la demo y en qué historias quedó documentado. Las entradas anteriores se reescribieron así y lo que era solo del marco de demos salió a su propio changelog.",
+              "donde": "Documentación › Cambios",
+              "fecha": "2026-12-01",
+              "ver": "../../proyecto/?p=inscripcion-numerica&v=docs&d=cambios"
+            },
+            {
+              "id": "CH-020",
+              "tipo": "nuevo",
+              "texto": "Anexos de entrega A-01 a A-06",
+              "ambito": "documentacion",
+              "detalle": "Historias de cada fase, reglas y decisiones, modelo de datos y pendientes como documentos limpios y versionados, generados de la misma fuente que la Documentación. Los .md de trabajo dejan de enlazarse.",
+              "donde": "Documentación › Anexos",
+              "fecha": "2026-12-01",
+              "ver": "../../proyecto/?p=inscripcion-numerica&v=docs&d=anexos"
+            },
+            {
+              "id": "CH-021",
+              "tipo": "ajuste",
+              "texto": "Datos: 16 entidades con relaciones entre fases",
+              "ambito": "documentacion",
+              "detalle": "Delegación, catálogo, cupos, reglas y límites, ventana, sobreestimación, declaración y sus líneas, cambios a mitad de fase, reportes, inscritos, plantilla, decisiones, estado y cierre de la nominal, y solicitudes.",
+              "donde": "Documentación › Datos",
+              "hu": [
+                "HU-IN-01",
+                "HU-IN-04",
+                "HU-LL-P01",
+                "HU-NO-P01",
+                "HU-NO-P07"
+              ],
+              "fecha": "2026-12-01"
+            },
+            {
+              "id": "CH-022",
+              "tipo": "ajuste",
+              "texto": "Base técnica: arquitectura, almacenamiento, cálculos, plantilla, promoción y contrato propuesto",
+              "ambito": "documentacion",
+              "detalle": "Además, las siete preguntas abiertas de la numérica pasan a «Por confirmar» con lo que la demo asume hoy.",
+              "donde": "Documentación › Base técnica",
+              "fecha": "2026-12-01"
+            },
+            {
+              "id": "CH-023",
+              "tipo": "ajuste",
+              "texto": "Responsive: las 23 vistas medidas a 375, 768 y 1280 px",
+              "ambito": "documentacion",
+              "detalle": "Antes solo se veían 5. Ocho hallazgos: la grilla de captura, el modal de confirmar y las tablas de lista larga y nominal no sirven en celular; las tablas del admin y del comité se desplazan.",
+              "donde": "Documentación › Responsive",
+              "fecha": "2026-12-01",
+              "ver": "../../proyecto/?p=inscripcion-numerica&v=docs&d=responsive"
+            }
+          ]
+        },
         {
           "version": "0.5.1",
           "fecha": "2026-12-01",

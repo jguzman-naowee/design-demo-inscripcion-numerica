@@ -1,7 +1,7 @@
 {
   "$schema": "../../../motor/schema/docs/tecnica.schema.json",
   "titulo": "Base técnica",
-  "sub": "Cómo está hecha la demo y qué decisiones de negocio la gobiernan. La demo es estática: todo vive en el navegador.",
+  "sub": "Cómo está hecha la demo, qué reglas calcula, dónde guarda y qué contrato necesitaría el back. La demo es estática: todo vive en el navegador.",
   "alcance": {
     "entra": [
       "Tres apps por rol (admin, delegado, comité) montadas en el marco de demos.",
@@ -90,6 +90,46 @@
   ],
   "abiertos": [
     {
+      "grupo": "Inscripción numérica",
+      "titulo": "Fecha de apertura",
+      "texto": "Presuntamente el 01-03-2027, sin confirmación oficial. La demo la muestra como presunta en A5 y en la barra de etapas."
+    },
+    {
+      "grupo": "Inscripción numérica",
+      "titulo": "Cupos que no coinciden entre archivos",
+      "texto": "En 312 de 756 filas comparables, la hoja de declaraciones de la intención trae un cupo menor que la hoja de reglas (ej. Actividades Subacuáticas hombres 9 + 1 contra 18 + 2). La demo usa el máximo del instructivo; falta saber si el menor es un cupo por delegación, un cálculo previo o un error."
+    },
+    {
+      "grupo": "Inscripción numérica",
+      "titulo": "Intenciones registradas después del cierre",
+      "texto": "Hay intenciones con fecha hasta el 01-09-2026 y el cierre era el 30-08-2026. La demo las toma como válidas."
+    },
+    {
+      "grupo": "Inscripción numérica",
+      "titulo": "Choques entre la hoja de reglas y las historias",
+      "texto": "Boxeo 13 + 3 masculino y 12 + 3 femenino; Esgrima 12 + 3 sumado entre Espada, Florete y Sable; Ajedrez masculino Blitz y Clásico en blanco en la hoja (la historia dice 5 + 1); tope de 2 en Patinaje solo para Velocidad. La demo aplica la hoja de reglas y, si está en blanco, la historia."
+    },
+    {
+      "grupo": "Inscripción numérica",
+      "titulo": "Edad",
+      "texto": "Se asume que las reglas de edad aplican desde la lista larga, cuando se pide la fecha de nacimiento, y no en la numérica."
+    },
+    {
+      "grupo": "Inscripción numérica",
+      "titulo": "Géneros que el instructivo no habilita",
+      "texto": "Nueve combinaciones declaradas por Atlántico (Ajedrez con Hombres; Ecuestre, Gimnasia Trampolín, Natación Carreras y Squash con Mixto). La demo las muestra apagadas; falta decidir si se corrige la intención o se habilita el género."
+    },
+    {
+      "grupo": "Inscripción numérica",
+      "titulo": "Límite conjunto menor que el cupo de un género",
+      "texto": "En 8 modalidades (ej. Actividades Subacuáticas Cortas: 18 + 2 por género y un mixto de 4) la demo aplica el 4 y marca «Por revisar». En 12 modalidades sin cifra mixta no se valida límite conjunto. En Vela Bote y Porrismo se declara hasta el mayor y el comité ve el rango."
+    },
+    {
+      "grupo": "Inscripción numérica",
+      "titulo": "Archivos que faltan",
+      "texto": "Las demás pestañas de Inscripción_Numérica_V3.xlsx y DEPORTES MODALIDADES JN 2027.xlsx; los instructivos de Tenis, Atletismo, Natación artística, Patinaje, Triatlón/Duatlón, Boxeo, Surf, Esgrima y Vela; un certificado de varias páginas de la fase anterior; el acta del 25-08-2026 y la Resolución 001258 de 2024, artículo 69."
+    },
+    {
       "grupo": "Lista larga",
       "titulo": "Edad",
       "texto": "La nominal asume que la edad se validó en la lista larga, pero no hay regla por deporte."
@@ -108,6 +148,287 @@
       "grupo": "Inscripción nominal",
       "titulo": "Criterio de selección",
       "texto": "No hay definición de negocio (ranking, marca); el comité escoge a mano."
+    },
+    {
+      "grupo": "Inscripción nominal",
+      "titulo": "Topes por prueba",
+      "texto": "Aplazados desde la numérica (D14): la lista larga ya registra las pruebas de cada persona, pero la nominal todavía no valida, por ejemplo, el máximo de 4 por prueba del Triatlón."
+    },
+    {
+      "grupo": "Inscripción nominal",
+      "titulo": "Listado oficial al cerrar",
+      "texto": "Falta definir si el cierre genera un listado oficial o un certificado descargable, como en la numérica."
+    }
+  ],
+  "secciones": [
+    {
+      "titulo": "Arquitectura de la demo",
+      "texto": "Tres apps por rol montadas en el marco de demos. La numérica corre como maqueta dentro de un iframe; la lista larga y la nominal se pintan directo en la app.",
+      "tabla": {
+        "cols": [
+          "Pieza",
+          "Qué hace",
+          "Archivos"
+        ],
+        "filas": [
+          [
+            "Marco de demos",
+            "Documentación, panel de simulación, recorridos y cambios.",
+            "`marco/` (motor 1.8.0)"
+          ],
+          [
+            "Apps por rol",
+            "Menú, barra de etapas y montaje de cada vista para Admin, Delegado y Comité.",
+            "`admin.html`, `delegado.html`, `comite.html`, `shared/sidebar.js`"
+          ],
+          [
+            "Maqueta de la numérica",
+            "Pantallas A1–A6, N2–N7 y C1–C5.",
+            "`inscripcion-numerica-rol-*/fase.html`"
+          ],
+          [
+            "Lista larga",
+            "Inscripción, plantilla y seguimiento.",
+            "`shared/lista-larga.js`"
+          ],
+          [
+            "Nominal",
+            "Decisión del comité, finalización, cierre y solicitudes.",
+            "`shared/nominal.js`"
+          ],
+          [
+            "Ciclo de vida",
+            "Fechas y «hoy» simulado de cada fase.",
+            "`shared/ciclo.js`"
+          ],
+          [
+            "Sobreestimación",
+            "Porcentaje y máximo declarable.",
+            "`shared/sobreestimacion.js`"
+          ],
+          [
+            "Datos de referencia",
+            "Reglas, cupos, delegaciones, pruebas y límites conjuntos.",
+            "`shared/datos-inscnum.js`, `datos-consolidado.js`, `pruebas-catalogo.js`, `limites-conjuntos.js`"
+          ]
+        ]
+      }
+    },
+    {
+      "titulo": "Dónde se guarda en la demo",
+      "texto": "Todo en `localStorage` del navegador, con prefijo `naowee-inscnum-`. «Reiniciar la demo» en el panel lo borra.",
+      "tabla": {
+        "cols": [
+          "Clave",
+          "Guarda",
+          "La escribe"
+        ],
+        "filas": [
+          [
+            "`ventana`",
+            "Apertura, cierre y «hoy» de la numérica.",
+            "Admin (A5) y Simular"
+          ],
+          [
+            "`ll-ventana` · `nom-ventana`",
+            "Lo mismo para la lista larga y la nominal.",
+            "Simular"
+          ],
+          [
+            "`sobreestimacion`",
+            "Porcentaje de la fase.",
+            "Admin (A5)"
+          ],
+          [
+            "`admin-st-v3`",
+            "Cupos, límites y cambios a mitad de fase.",
+            "Admin"
+          ],
+          [
+            "`declaracion` · `avance`",
+            "Declaración de la delegación y su avance.",
+            "Delegado (N2)"
+          ],
+          [
+            "`decl-resumen`",
+            "Lo declarado por modalidad: tope de la lista larga.",
+            "Delegado (N2)"
+          ],
+          [
+            "`lista-larga`",
+            "Inscritos de la delegación.",
+            "Delegado"
+          ],
+          [
+            "`nominal`",
+            "Decisiones, estado por delegación, cierre y solicitudes.",
+            "Comité y Admin"
+          ],
+          [
+            "`rol-ver`",
+            "Gestor o auxiliar.",
+            "Panel"
+          ]
+        ]
+      }
+    },
+    {
+      "grupo": "Inscripción numérica",
+      "titulo": "Cálculos y validaciones de la numérica",
+      "tabla": {
+        "cols": [
+          "Regla",
+          "Cálculo",
+          "Qué pasa si no se cumple"
+        ],
+        "filas": [
+          [
+            "Máximo declarable de atletas",
+            "⌈cupo oficial × (1 + %)⌉",
+            "Error junto a la fila; no deja confirmar."
+          ],
+          [
+            "Suplentes",
+            "Hasta el cupo oficial, sin sobreestimar",
+            "Error junto a la fila."
+          ],
+          [
+            "Límite conjunto H+M",
+            "Hombres + Mujeres ≤ límite",
+            "Error en las dos filas del par."
+          ],
+          [
+            "Regla repartida",
+            "Suma de las modalidades de la regla ≤ máximo",
+            "Aviso en el panel de topes."
+          ],
+          [
+            "Tope por delegación",
+            "Suma del deporte ≤ tope (sube con el %)",
+            "Aviso en el panel de topes; no deja confirmar."
+          ],
+          [
+            "Composición",
+            "Ej. un suplente por arma",
+            "Aviso de composición."
+          ],
+          [
+            "Ventana",
+            "Solo con la ventana abierta",
+            "Grilla deshabilitada o en solo lectura."
+          ]
+        ]
+      }
+    },
+    {
+      "grupo": "Lista larga",
+      "titulo": "Carga por plantilla",
+      "texto": "CSV con una fila por deportista. Las filas válidas se inscriben; las demás se descargan con su motivo.",
+      "tabla": {
+        "cols": [
+          "Columna",
+          "Formato",
+          "Error que devuelve"
+        ],
+        "filas": [
+          [
+            "`tipo_documento` · `numero_documento`",
+            "TI o CC · 6 a 11 dígitos",
+            "«El número de documento no es válido (solo números, 6 a 11 dígitos).»"
+          ],
+          [
+            "`nombres` · `apellidos`",
+            "Texto",
+            "«Falta: nombres»."
+          ],
+          [
+            "`sexo`",
+            "Mujer u Hombre",
+            "«El sexo debe ser Mujer u Hombre.»"
+          ],
+          [
+            "`fecha_nacimiento`",
+            "dd/mm/aaaa",
+            "«La fecha de nacimiento debe ir como dd/mm/aaaa.»"
+          ],
+          [
+            "`deporte` · `modalidad`",
+            "Declarada en la numérica",
+            "«No declaraste esta modalidad en la inscripción numérica.»"
+          ],
+          [
+            "`pruebas`",
+            "Separadas por coma, de la matriz",
+            "«Falta: pruebas. Esta modalidad pide al menos una.»"
+          ],
+          [
+            "`rol`",
+            "Atleta o Suplente",
+            "«El rol debe ser Atleta o Suplente.» · «No declaraste suplentes en esta modalidad.»"
+          ]
+        ]
+      }
+    },
+    {
+      "grupo": "Inscripción nominal",
+      "titulo": "Reglas de promoción",
+      "lista": [
+        "Lo que cabe en el cupo oficial queda **promovido por defecto**; lo que no, queda **por decidir**.",
+        "Se valida cada fila y todos los límites que la cubren (D-04) con el cupo oficial, no el sobreestimado.",
+        "Con el cupo lleno, el comité puede **intercambiar** con quien ocupa ese rol en la misma fila: los totales no cambian.",
+        "Un atleta no promovido puede pasar a **suplente** si hay cupo de suplentes.",
+        "Quien no tiene decisión y ya no cabe en ningún rol queda **No promovido** sin que el comité lo marque.",
+        "Finalizar exige: nadie por decidir, ningún límite superado y ninguna solicitud pendiente.",
+        "Una delegación finalizada guardada antes de un cambio en la lista larga se completa al leerla con la misma regla."
+      ]
+    },
+    {
+      "titulo": "Contrato propuesto para el back",
+      "texto": "**Propuesta de diseño**, no un contrato acordado: lo que la demo necesitaría de Naowee Suite para dejar de guardar en el navegador.",
+      "tabla": {
+        "cols": [
+          "Recurso",
+          "Operaciones",
+          "Quién"
+        ],
+        "filas": [
+          [
+            "Ventana de una fase",
+            "Leer · fijar fechas y % · prorrogar · cerrar (nominal)",
+            "Admin; cerrar la nominal, el comité"
+          ],
+          [
+            "Cupos y límites",
+            "Leer · crear · editar · importar Excel",
+            "Admin"
+          ],
+          [
+            "Declaración",
+            "Leer · guardar borrador · confirmar · descargar certificado",
+            "Delegado"
+          ],
+          [
+            "Consolidado",
+            "Leer con filtros · exportar",
+            "Comité y Admin"
+          ],
+          [
+            "Inscritos de la lista larga",
+            "Leer · inscribir · importar · quitar",
+            "Delegado; consulta, Admin y Comité"
+          ],
+          [
+            "Decisiones de la nominal",
+            "Leer · guardar borrador · finalizar · reabrir",
+            "Comité"
+          ],
+          [
+            "Solicitudes de sobreestimación",
+            "Crear · aprobar · rechazar",
+            "Comité las crea; el Admin responde"
+          ]
+        ]
+      }
     }
   ]
 }

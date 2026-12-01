@@ -2,6 +2,10 @@
 
 Versión en `motor/motor.json`. Patch: arreglo · minor: función nueva · major: cambia el contrato de `proyecto.json` (con migración en `registrar`).
 
+## 1.8.0 · sin publicar
+
+- Base técnica: bloque opcional `secciones` (texto, tabla y lista) entre el alcance y las decisiones, filtrado por fase como lo demás. Datos: cada entidad muestra su `id` y una línea «Se relaciona con» desde `relaciones`.
+
 ## 1.7.0 · sin publicar
 
 - Cambios al modelo de IVC SVN: cada cambio lleva `ambito` (demo · documentación), `donde` (dónde se ve) y `hu` (dónde quedó documentado), y la pestaña los agrupa así, con un resumen arriba y la fecha de cada uno. `npm run cambio` suma `--ambito`, `--donde`, `--hu` y el comando `regenerar`; al cerrar ya no se borra la fecha. Campos opcionales: los proyectos viejos se ven igual.

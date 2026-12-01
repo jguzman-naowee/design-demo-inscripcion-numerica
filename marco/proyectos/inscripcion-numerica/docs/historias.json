@@ -52,7 +52,7 @@
       "texto": "Como administrador de la plataforma, quiero que el sistema tenga cargado el cupo máximo de atletas y de suplentes de cada deporte, modalidad y género según las reglas oficiales de cada deporte, para que toda cantidad que registre una delegación se valide contra el tope oficial.",
       "criterios": [
         "El sistema almacena, por cada combinación deporte + modalidad + género, el cupo máximo de atletas y el de suplentes.",
-        "El cupo NO es una constante: «las reglas de competencia tienen parámetros diferentes entre ellos. Es un dato parametrizable por modalidad."
+        "El cupo NO es una constante: las reglas de competencia tienen parámetros diferentes entre ellos: es un dato parametrizable por modalidad."
       ],
       "adjuntos": [
         "Inscripción_Numérica_V3.xlsx",
@@ -722,8 +722,7 @@
         "Antes de que la fase abra no hay botón de cerrar: en su lugar se ve «Abre el <fecha>».",
         "Una delegación sin inscritos en la lista larga (ej. Vichada) cuenta como finalizada («Sin inscritos»).",
         "Pide confirmación con un aviso explícito: el cierre es definitivo y nadie podrá cambiar nada.",
-        "Al cerrar, ninguna delegación se puede reabrir y todos los roles quedan en solo lectura.",
-        "(Por definir) Si el cierre genera un listado oficial o certificado descargable, como en la numérica."
+        "Al cerrar, ninguna delegación se puede reabrir y todos los roles quedan en solo lectura."
       ],
       "recorrido": false,
       "vistas": [

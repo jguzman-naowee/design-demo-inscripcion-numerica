@@ -915,7 +915,7 @@
     if (d.grupos) o.grupos = d.grupos.filter((g) => ok(g.id));
     if (d.historias) o.historias = d.historias.filter((h) => ok(h.grupo));
     if (d.vistas && Object.values(d.vistas).every((v) => v && typeof v === "object")) o.vistas = Object.fromEntries(Object.entries(d.vistas).filter(([, v]) => ok(v.grupo)));
-    ["trabajos", "entidades", "hallazgos", "decisiones", "abiertos"].forEach((k) => { if (Array.isArray(d[k])) o[k] = d[k].filter((x) => !x.grupo || ok(x.grupo)); });
+    ["trabajos", "entidades", "hallazgos", "decisiones", "abiertos", "secciones"].forEach((k) => { if (Array.isArray(d[k])) o[k] = d[k].filter((x) => !x.grupo || ok(x.grupo)); });
     if (d.grupos && d.grupos.some((g) => g.items)) o.grupos = d.grupos.filter((g) => !g.fase || ok(g.fase));
     return o;
   }
@@ -1229,16 +1229,23 @@
       '<div class="tw"><table><thead><tr><th scope="col">Campo</th><th scope="col">Tipo</th><th scope="col">Obligatoriedad</th><th scope="col">Reglas y catálogo</th></tr></thead><tbody>' +
       (x.campos || []).map((c) => { const o = OB[c.obligatorio] || [c.obligatorio || "—", "neutral"];
         return '<tr><th scope="row">' + esc(c.nombre) + "</th><td>" + esc(c.tipo || "—") + "</td><td>" + M.insignia(esc(o[0]), o[1], { size: "small" }) + "</td><td>" + md(c.reglas || c.desc || "—") + "</td></tr>"; }).join("") +
-      "</tbody></table></div>" + chipsHU(x.hu), { tag: "section", cabeza: "<h2>" + esc(x.titulo) + "</h2>" })).join("") + "</div>";
+      "</tbody></table></div>" + ((x.relaciones || []).length ? '<p class="rel"><b>Se relaciona con</b> ' + x.relaciones.map(md).join(" · ") + "</p>" : "") + chipsHU(x.hu),
+      { tag: "section", cabeza: "<h2>" + (x.id ? "<code>" + esc(x.id) + "</code> " : "") + esc(x.titulo) + "</h2>" })).join("") + "</div>";
     M.indicadores(dst);
   }
 
   /* Base técnica: alcance, decisiones con su porqué y lo que sigue abierto. */
   function secTecnica(d, dst) {
-    const a = d.alcance || {}, ds = d.decisiones || [], ab = d.abiertos || [];
+    const a = d.alcance || {}, ds = d.decisiones || [], ab = d.abiertos || [], ss = d.secciones || [];
     const lista = (xs) => '<ul class="crit">' + xs.map((x) => "<li>" + md(x) + "</li>").join("") + "</ul>";
+    /* Secciones libres (arquitectura, almacenamiento, reglas, API…): texto, tabla y lista, en ese orden. */
+    const tabla = (t) => '<div class="tw"><table><thead><tr>' + t.cols.map((c) => '<th scope="col">' + esc(c) + "</th>").join("") + "</tr></thead><tbody>" +
+      t.filas.map((f) => "<tr>" + f.map((c, i) => (i ? "<td>" + md(String(c)) + "</td>" : '<th scope="row">' + md(String(c)) + "</th>")).join("") + "</tr>").join("") + "</tbody></table></div>";
+    const seccion = (x) => M.tarjeta((x.texto ? "<p>" + md(x.texto) + "</p>" : "") + (x.tabla ? tabla(x.tabla) : "") + (x.lista ? lista(x.lista) : "") + (x.fuente ? '<p class="mu">De: ' + esc(x.fuente) + "</p>" : ""),
+      { tag: "section", cabeza: "<h2>" + esc(x.titulo) + "</h2>" });
     dst.innerHTML = '<div class="wrap sec-doc">' + cab(d.titulo || "Base técnica", d.sub) +
       ((a.entra || a.no_entra) ? '<div class="dos">' + (a.entra ? M.tarjeta(lista(a.entra), { tag: "section", cabeza: "<h2>Entra</h2>" }) : "") + (a.no_entra ? M.tarjeta(lista(a.no_entra), { tag: "section", cabeza: "<h2>No entra</h2>" }) : "") + "</div>" : "") +
+      ss.map(seccion).join("") +
       (ds.length ? M.tarjeta('<ol class="dec">' + ds.map((x) => "<li><h3>" + (x.id ? "<code>" + esc(x.id) + "</code> " : "") + esc(x.titulo) + "</h3><p>" + md(x.texto || "") + "</p>" + (x.fuente ? '<p class="mu">De: ' + esc(x.fuente) + "</p>" : "") + "</li>").join("") + "</ol>", { tag: "section", cabeza: "<h2>Decisiones</h2>" }) : "") +
       (ab.length ? M.tarjeta('<ul class="crit">' + ab.map((x) => "<li><b>" + esc(x.titulo) + ".</b> " + md(x.texto || "") + "</li>").join("") + "</ul>", { tag: "section", cabeza: "<h2>Por confirmar</h2>" }) : "") + "</div>";
     M.indicadores(dst);

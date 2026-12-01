@@ -1,7 +1,8 @@
 {
   "$schema": "../../../motor/schema/docs/responsive.schema.json",
   "titulo": "Responsive",
-  "sub": "Cada vista en vivo a 375, 768 y 1280 px.",
+  "sub": "Cada vista de la fase en vivo a 375, 768 y 1280 px, con lo que se midió en cada ancho.",
+  "fecha": "01-12-2026",
   "anchos": [
     375,
     768,
@@ -12,24 +13,130 @@
       "id": "R-01",
       "grupo": "Inscripción numérica",
       "tipo": "ajuste",
-      "titulo": "Hero de cinco fases en pantallas angostas",
-      "que": "Hasta 1000 px se oculta la fecha de las otras fases; hasta 840 px quedan cinco barras y el detalle debajo (DC-049).",
-      "estado": "resuelto"
+      "titulo": "Barra de cinco etapas en pantallas angostas",
+      "que": "Hasta 1000 px se oculta la fecha de las otras etapas; hasta 840 px quedan cinco barras y el detalle de la etapa actual debajo.",
+      "estado": "resuelto",
+      "vistas": [
+        "n2",
+        "a5",
+        "c1"
+      ]
     },
     {
       "id": "R-02",
       "grupo": "Inscripción numérica",
-      "tipo": "variante",
+      "tipo": "rompe",
       "titulo": "La grilla de captura a 375 px",
-      "que": "Sin medir todavía en celular: la grilla tiene cuatro columnas de cantidades por deporte.",
-      "estado": "por medir"
+      "que": "Cada modalidad tiene cuatro columnas de cantidades: la tabla mide 844 px en un espacio de 341, se desplaza en horizontal y el control de cantidad queda cortado. Propuesta: a menos de 600 px, una tarjeta por modalidad con atletas y suplentes de cada género apilados.",
+      "estado": "abierto",
+      "vistas": [
+        "n2",
+        "n3",
+        "n4",
+        "n5",
+        "n7"
+      ]
+    },
+    {
+      "id": "R-03",
+      "grupo": "Inscripción numérica",
+      "tipo": "ajuste",
+      "titulo": "«Revisa tu progreso» tapa contenido en celular",
+      "que": "El botón flotante y su globo quedan sobre la tarjeta «Cierre de la etapa» a 375 px. Propuesta: bajo 600 px, solo el botón redondo, sin el globo.",
+      "estado": "abierto",
+      "vistas": [
+        "n2",
+        "n4",
+        "n5"
+      ]
+    },
+    {
+      "id": "R-04",
+      "grupo": "Inscripción numérica",
+      "tipo": "rompe",
+      "titulo": "Confirmar la declaración a 375 px",
+      "que": "El modal de confirmación es más ancho que la pantalla: «Seguir editando» queda cortado a la izquierda y el resumen por género se sale. Propuesta: modal a pantalla completa con el resumen en lista.",
+      "estado": "abierto",
+      "vistas": [
+        "n6"
+      ]
+    },
+    {
+      "id": "R-05",
+      "grupo": "Inscripción numérica",
+      "tipo": "variante",
+      "titulo": "Tablas del admin y del comité con desplazamiento horizontal",
+      "que": "Cupos (1072 px), Límites conjuntos (940 px), Consolidado (1212 px), Quién falta (845 px) y el reporte (1318 px) se desplazan dentro de su tarjeta a 375 y 768 px. Las pestañas Ventana · Cupos · Límites tampoco caben a 375 px. Es aceptable para roles de escritorio; queda anotado.",
+      "estado": "aceptado",
+      "vistas": [
+        "a1",
+        "a4",
+        "c1",
+        "c3",
+        "c5"
+      ]
+    },
+    {
+      "id": "R-06",
+      "grupo": "Lista larga",
+      "tipo": "rompe",
+      "titulo": "Lista larga en celular: la tabla queda en 229 px",
+      "que": "Entre el menú lateral y los márgenes, la tabla de inscritos (893 px) se ve por una ventana de 229 px a 375. A 768 px sigue desplazándose (622 de 893). Propuesta: bajo 600 px, una tarjeta por deportista.",
+      "estado": "abierto",
+      "vistas": [
+        "ll-delegado",
+        "ll-comite",
+        "ll-admin"
+      ]
+    },
+    {
+      "id": "R-07",
+      "grupo": "Inscripción nominal",
+      "tipo": "rompe",
+      "titulo": "Nominal en celular: tablas en 229 px",
+      "que": "La lista de 34 delegaciones (801 px) y la tabla del delegado (860 px) se ven por una ventana de 229 px a 375. Propuesta: tarjeta por delegación y por deportista bajo 600 px.",
+      "estado": "abierto",
+      "vistas": [
+        "no-comite",
+        "no-delegado",
+        "no-admin"
+      ]
+    },
+    {
+      "id": "R-08",
+      "tipo": "ajuste",
+      "titulo": "Nombres largos recortados con puntos suspensivos",
+      "que": "Los nombres de las etapas en la barra y los nombres oficiales de las delegaciones se recortan a propósito; el nombre completo queda en el título al pasar el cursor.",
+      "estado": "aceptado",
+      "vistas": [
+        "ll-comite",
+        "no-comite"
+      ]
     }
   ],
   "vistas": {
-    "n2": "La grilla con cuatro columnas por modalidad; revisar a 375 px.",
-    "a5": "Ventana y sobreestimación en una columna bajo ~480 px.",
-    "c1": "Tablas con desplazamiento horizontal.",
-    "ll-delegado": "Formulario progresivo en modal.",
-    "no-comite": "Lista de 34 delegaciones y detalle por modalidad."
+    "n2": "375: grilla con desplazamiento horizontal y control de cantidad cortado (R-02); el botón de progreso tapa el cierre (R-03). 768: la tabla de pruebas aún se desplaza. 1280: sin desborde.",
+    "n3": "375: el panel de topes y validaciones ocupa toda la pantalla y se lee bien. Debajo, la misma grilla de N2 (R-02).",
+    "n4": "Igual que N2: el aviso de composición se lee bien; la grilla se desplaza a 375 (R-02).",
+    "n5": "Igual que N2: el tope de delegación se ve en el panel; la grilla se desplaza a 375 (R-02).",
+    "n6": "375: el modal de confirmación se sale de la pantalla (R-04). 768 y 1280: sin desborde.",
+    "n7": "375: aviso de cierre y certificado en una columna, se leen bien; la grilla en solo lectura se desplaza (R-02). 1280: sin desborde.",
+    "estados": "375: el aviso de la ventana y la tarjeta de inicio se apilan bien. Sin desborde en ningún ancho.",
+    "a5": "375: fechas y % de sobreestimación en una columna. Sin desborde en ningún ancho.",
+    "a1": "375 y 768: la tabla de cupos se desplaza dentro de su tarjeta y las pestañas no caben a 375 (R-05). 1280: sin desborde.",
+    "a2": "375: los tres pasos de la importación y la zona de arrastre se apilan bien. Sin desborde.",
+    "a3": "375: el formulario de cupo ocupa la pantalla, con Hombres y Mujeres lado a lado. Sin desborde.",
+    "a4": "375 y 768: las tablas de límites se desplazan (R-05). 1280: sin desborde.",
+    "a6": "375: el modal de cambios a mitad de fase se lee en una columna. Sin desborde.",
+    "c1": "375: el consolidado se desplaza en horizontal y las cifras quedan fuera de vista (R-05). 768 y 1280: sin desborde.",
+    "c3": "375 y 768: «Quién falta» se desplaza y el selector de vista no cabe a 375 (R-05). 1280: sin desborde.",
+    "c4": "375: el menú de exportar se abre dentro de la pantalla. Sin desborde.",
+    "c5": "El reporte de 1318 px se desplaza en todos los anchos, también en 1280 (R-05).",
+    "ll-delegado": "375: tabla de inscritos en una ventana de 229 px (R-06). 768: se desplaza. 1280: sin desborde.",
+    "ll-comite": "375 y 768: la lista de delegaciones se desplaza (R-06); los nombres largos se recortan (R-08). 1280: se desplaza poco (892 de 937).",
+    "ll-admin": "Igual que la lista del comité, en solo lectura (R-06).",
+    "no-comite": "375: lista de 34 delegaciones en una ventana de 229 px (R-07). 768: se desplaza. 1280: sin desborde.",
+    "no-delegado": "375: tabla de deportistas en una ventana de 229 px (R-07). 768: se desplaza. 1280: sin desborde.",
+    "no-admin": "375 y 768: la bandeja de solicitudes y la lista se desplazan (R-07). 1280: sin desborde."
   }
 }

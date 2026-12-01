@@ -180,6 +180,8 @@ tr.clic { cursor: pointer; }
 .cambios .donde { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 13px; color: var(--ink); }
 .cambios .donde b { font-weight: var(--w-semi); }
 .cl-sub { margin: 0 0 12px; max-width: 760px; }
+.sec-doc .rel { margin: 10px 0 0; font-size: 13px; color: var(--mut); }
+.sec-doc .rel b { color: var(--ink); font-weight: var(--w-semi); margin-right: 4px; }
 .cl-g { margin: 4px 0 10px; font-size: 13px; font-weight: var(--w-bold); color: var(--ink); }
 .cl-g ~ .cl-g { margin-top: 20px; }
 .cl-rs { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; }
