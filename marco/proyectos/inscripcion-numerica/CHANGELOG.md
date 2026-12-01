@@ -2,10 +2,11 @@
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
 
-## Sin publicar
+## v0.3.0 · 2026-12-01
 
 - `CH-010` **Nuevo**: Casos guiados de la lista larga y la nominal para los tres roles — Diez casos que corre el marco desde el panel: inscribir, importar y ver cupos (delegado); decidir, pedir sobreestimación y cerrar la nominal (comité); solicitudes y consulta (admin). Los recorridos de la numérica siguen en «Ver recorrido» de cada historia. · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&app=comite&rol=comite&caso=NO-1)
 - `CH-011` **Nuevo**: Casos de la numérica: los 14 recorridos por historia corren en el marco — Los recorridos de HU-IN-01 a HU-IN-17 y HU-IN-P10 pasan a casos del panel: entran a la maqueta con «>>» y abren paneles solo si hace falta (motor 1.4.1). Con la lista larga y la nominal son 24 casos. · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&app=delegado&rol=delegado&caso=HU-IN-04)
+- `CH-012` **Arreglo**: Sin velo sobre la app mientras corre un caso — El velo del panel oscurecía la app y cortaba el caso con cualquier clic (motor 1.4.2).
 
 ## v0.2.0 · 2026-12-01 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commits/58f2ea3)
 
