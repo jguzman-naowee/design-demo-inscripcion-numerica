@@ -2,6 +2,10 @@
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
 
+## Sin publicar
+
+- `CH-010` **Nuevo**: Casos guiados de la lista larga y la nominal para los tres roles — Diez casos que corre el marco desde el panel: inscribir, importar y ver cupos (delegado); decidir, pedir sobreestimación y cerrar la nominal (comité); solicitudes y consulta (admin). Los recorridos de la numérica siguen en «Ver recorrido» de cada historia. · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&app=comite&rol=comite&caso=NO-1)
+
 ## v0.2.0 · 2026-12-01 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commits/58f2ea3)
 
 - `CH-002` **Ajuste**: Sin panel de casos en la vista Demo hasta tener historias de usuario

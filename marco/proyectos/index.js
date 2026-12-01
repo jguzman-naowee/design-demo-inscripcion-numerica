@@ -289,7 +289,8 @@ window.PROYECTOS = [
           "roles": [
             "admin"
           ]
-        }
+        },
+        "casos": "casos/admin.js"
       },
       {
         "id": "delegado",
@@ -373,7 +374,8 @@ window.PROYECTOS = [
           "roles": [
             "delegado"
           ]
-        }
+        },
+        "casos": "casos/delegado.js"
       },
       {
         "id": "comite",
@@ -432,7 +434,8 @@ window.PROYECTOS = [
           "roles": [
             "comite"
           ]
-        }
+        },
+        "casos": "casos/comite.js"
       }
     ],
     "docs": {
@@ -784,7 +787,16 @@ window.PROYECTOS = [
       "vistas": "docs/vistas.json"
     },
     "cambios": {
-      "pendiente": [],
+      "pendiente": [
+        {
+          "id": "CH-010",
+          "tipo": "nuevo",
+          "texto": "Casos guiados de la lista larga y la nominal para los tres roles",
+          "detalle": "Diez casos que corre el marco desde el panel: inscribir, importar y ver cupos (delegado); decidir, pedir sobreestimación y cerrar la nominal (comité); solicitudes y consulta (admin). Los recorridos de la numérica siguen en «Ver recorrido» de cada historia.",
+          "fecha": "2026-12-01",
+          "ver": "../../proyecto/?p=inscripcion-numerica&app=comite&rol=comite&caso=NO-1"
+        }
+      ],
       "versiones": [
         {
           "version": "0.2.0",
