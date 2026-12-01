@@ -813,7 +813,8 @@ window.PROYECTOS = [
               "texto": "Sin velo sobre la app mientras corre un caso",
               "detalle": "El velo del panel oscurecía la app y cortaba el caso con cualquier clic (motor 1.4.2)."
             }
-          ]
+          ],
+          "hasta": "388ad77"
         },
         {
           "version": "0.2.0",
