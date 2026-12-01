@@ -3,7 +3,12 @@
 window.InscNumNom = (function () {
   'use strict';
 
-  var KEY = 'naowee-inscnum-nominal', HOY = '15/09/2027', CIERRE = '30-09-2027', N_DEL = 34;
+  var KEY = 'naowee-inscnum-nominal', N_DEL = 34;
+  /* Fechas y «hoy» de la etapa salen de su ciclo de vida (shared/ciclo.js); el cierre lo hace el comité a mano. */
+  var CI = window.InscNumCiclo;
+  function ciclo() { return CI ? CI.cfg('nominal') : { st: 'abierta', abre: '2027-09-01T08:00', cierra: '2027-09-30T23:59', hoy: '2027-09-15T12:00' }; }
+  function dmy(x) { return x.slice(8, 10) + '-' + x.slice(5, 7) + '-' + x.slice(0, 4); }
+  function antes() { return ciclo().st === 'antes' && !leer().cerrada; }
   var LL = function () { return window.InscNumLL; };
   var CON = window.INSCNUM_CONSOLIDADO || { delegaciones: [], filas: [] };
   var DATA = window.INSCNUM_DATA || { reglas: [], mapaNombres: [] };
@@ -16,7 +21,7 @@ window.InscNumNom = (function () {
   function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
   function lsGet(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (_) { } }
-  function ahora() { var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }; return HOY + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+  function ahora() { var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }; var h = ciclo().hoy; return h.slice(8, 10) + '/' + h.slice(5, 7) + '/' + h.slice(0, 4) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
   function ICO(d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
   var I = {
     search: ICO('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'), prev: ICO('<path d="m15 6-6 6 6 6"/>'), next: ICO('<path d="m9 6 6 6-6 6"/>'),
@@ -110,7 +115,16 @@ window.InscNumNom = (function () {
     if (h < 4) { var parcial = {}; Object.keys(d).forEach(function (id, i) { parcial[id] = i % 3 ? d[id] : null; }); return { est: 'borr', dec: parcial, fin: null }; }
     return { est: 'fin', dec: d, fin: { dec: d, fecha: '0' + (1 + h) + '/09/2027 1' + h + ':30' } };
   }
-  function reg(st, m) { return st.d[m.idx] || semilla(m); }
+  // Antes de abrir nadie ha revisado: la semilla de finalizadas solo aplica con la etapa abierta.
+  function reg(st, m) { if (m.total && !st.cerrada && ciclo().st === 'antes') return { est: 'pend', dec: null, fin: null }; return sana(m, st.d[m.idx]) || semilla(m); }
+  /* Una finalizada guardada antes de que cambiara la lista larga puede no traer a todos: se completa al leer. */
+  function sana(m, r) {
+    if (!r || r.est !== 'fin' || !r.dec || !r.fin) return r;
+    var ids = Object.keys(m.porId), d = r.dec; if (ids.every(function (id) { return d[id]; })) return r;
+    d = JSON.parse(JSON.stringify(d));
+    ids.forEach(function (id) { if (!d[id]) d[id] = puede(m, d, id, 'A') ? 'A' : puede(m, d, id, 'S') ? 'S' : 'N'; });
+    return { est: r.est, dec: d, fin: { dec: d, fecha: r.fin.fecha, exc: r.fin.exc }, reab: r.reab, sim: r.sim };
+  }
   function decActual(st, m) { var r = reg(st, m); return r.dec || porDefecto(m); }
 
   /* ¿Cabe una persona más con ese rol? Revisa la fila y todos los grupos que la cubren. */
@@ -137,7 +151,53 @@ window.InscNumNom = (function () {
 
   /* ─── Vista ─── */
   var S = { el: null, code: null, deleg: null, fila: null, q: '', est: '', sest: '', soloDec: false, dlg: null, F: {}, toast: '', back: null };
-  function ro() { return S.code !== 'comite' || !!leer().cerrada; }
+  function ro() { return S.code !== 'comite' || !!leer().cerrada || antes(); }
+
+  /* ─── Ciclo de vida en «Simular»: «Lista para cerrar» es abierta con las 34 finalizadas ─── */
+  function estado() {
+    if (leer().cerrada) return 'cerrada';
+    if (ciclo().st === 'antes') return 'antes';
+    return todas().every(function (x) { return x.r.est === 'fin'; }) ? 'lista' : 'abierta';
+  }
+  function simGrupo() {
+    return { attr: 'ciclo', label: 'Ciclo de vida de la fase', cur: estado(), opts: [
+      ['antes', 'Aún no abre', 'Nadie promueve todavía; se ve la fecha de apertura.'],
+      ['abierta', 'Abierta', 'El comité promueve y finaliza delegación por delegación.'],
+      ['lista', 'Lista para cerrar', 'Las 34 delegaciones finalizadas: el comité ya puede cerrar.'],
+      ['cerrada', 'Cerrada', 'La lista de quienes viajan quedó en firme.']] };
+  }
+  // Las finalizadas por la simulación llevan `sim`: «Abierta» las quita y vuelve la mezcla sembrada.
+  function finalizarTodas(st) {
+    for (var i = 0; i < N_DEL; i++) {
+      var m = modelo(i), r = reg(st, m); if (r.est === 'fin' && r.dec && !resumen(m, r.dec).dec) continue;
+      // Se recorre todo el modelo, no las llaves guardadas: un borrador viejo puede no traer a todos.
+      var d = JSON.parse(JSON.stringify(r.dec || porDefecto(m))), f = {}, ex = [];
+      Object.keys(m.porId).forEach(function (id) { if (!d[id]) d[id] = puede(m, d, id, 'A') ? 'A' : puede(m, d, id, 'S') ? 'S' : 'N'; });
+      Object.keys(m.porId).forEach(function (k) { f[k] = d[k]; });
+      m.filas.forEach(function (x) { if (x.exc && ex.indexOf(x.dep) < 0) ex.push(x.dep); });
+      st.d[i] = { est: 'fin', dec: f, fin: { dec: f, fecha: ahora(), exc: ex }, sim: 1 };
+    }
+  }
+  function simular(v) {
+    if (CI) CI.simular('nominal', v === 'antes' ? 'antes' : 'abierta');
+    var st = leer(); st.cerrada = null;
+    if (v === 'abierta') {
+      Object.keys(st.d).forEach(function (k) { if (st.d[k].sim) delete st.d[k]; });
+      guardar(st);
+      if (estado() === 'lista' && LL()) { delete st.d[LL().ATL]; }
+    }
+    if (v === 'lista' || v === 'cerrada') finalizarTodas(st);
+    if (v === 'cerrada') st.cerrada = { fecha: ahora() };
+    guardar(st); S.dlg = null; S.F = {};
+    if (S.code !== 'delegado') S.deleg = null;
+    render();
+    try { window.dispatchEvent(new CustomEvent('inscnum-ciclo')); } catch (_) { }
+  }
+  function simLocal() {
+    if (!CI) return;
+    window.__inscnumLocalSim = { grupos: function () { return [simGrupo()]; }, set: function (a, v) { if (a === 'ciclo') simular(v); } };
+    try { window.dispatchEvent(new CustomEvent('inscnum-local-sim')); } catch (_) { }
+  }
 
   function mount(el, code) {
     S.el = el; S.code = code; S.deleg = code === 'delegado' ? (LL() ? LL().ATL : 0) : null; S.fila = null; S.q = ''; S.est = ''; S.dlg = null;
@@ -147,7 +207,7 @@ window.InscNumNom = (function () {
     if (code === 'comite' && /^(fin|sol|cerrar)$/.test(V.dlg || '')) { if (V.dlg !== 'cerrar' && LL()) S.deleg = LL().ATL; S.dlg = V.dlg; }
     if (/^(pend|borr|fin)$/.test(V.est || '')) S.est = V.est;
     el.addEventListener('click', onClick); el.addEventListener('input', onInput); el.addEventListener('change', onCampo);
-    render();
+    render(); simLocal();
   }
   function render() {
     if (!S.el) return;
@@ -171,14 +231,18 @@ window.InscNumNom = (function () {
   function barra(seg, tot) { return '<span class="ll-sg" aria-hidden="true">' + seg.map(function (g) { return '<i style="background:' + g[1] + ';width:' + (tot ? (g[0] / tot * 100).toFixed(2) : 0) + '%"></i>'; }).join('') + '</span>'; }
   function leyenda(l) { return '<span class="ll-lg">' + l.map(function (g) { return '<span><i style="background:' + g[1] + '"></i>' + g[0] + '</span>'; }).join('') + '</span>'; }
   function indCierre() {
-    var p = HOY.split('/'), c = CIERRE.split('-'), d = Math.round((new Date(+c[2], c[1] - 1, +c[0]) - new Date(+p[2], p[1] - 1, +p[0])) / 864e5);
-    return ind('Cierre de la etapa', Math.max(d, 0), d === 1 ? 'día restante' : 'días restantes', '<span class="ll-d">' + I.cal + CIERRE + ' · 23:59</span>', 'cz');
+    var c = ciclo(), cer = leer().cerrada, dd = function (a, b) { return Math.round((new Date(b.slice(0, 10)) - new Date(a.slice(0, 10))) / 864e5); };
+    if (cer) return ind('Cierre de la etapa', esc(cer.fecha.slice(0, 10)), '', '<span class="ll-d">' + I.lock + 'Cerrada por el comité</span>', 'cz');
+    if (c.st === 'antes') { var a = dd(c.hoy, c.abre); return ind('Apertura de la etapa', Math.max(a, 0), a === 1 ? 'día restante' : 'días restantes', '<span class="ll-d">' + I.cal + dmy(c.abre) + ' · ' + c.abre.slice(11) + '</span>', 'cz'); }
+    var d = dd(c.hoy, c.cierra);
+    return ind('Cierre de la etapa', Math.max(d, 0), d === 1 ? 'día restante' : 'días restantes', '<span class="ll-d">' + I.cal + dmy(c.cierra) + ' · ' + c.cierra.slice(11) + '</span>', 'cz');
   }
   function search(name, ph, val) {
     return '<label class="naowee-searchbox ll-search"><span class="ll-sr">' + ph + '</span><span class="naowee-searchbox__input-wrap"><span class="naowee-searchbox__icon">' + I.search + '</span>' +
       '<input class="naowee-searchbox__input" type="search" data-q="' + name + '" placeholder="' + ph + '" value="' + esc(val) + '"></span></label>';
   }
-  function faseBadge() { var c = leer().cerrada; return c ? '<span class="ll-st nm-st--cerrada">Cerrada</span>' : '<span class="ll-st">Abierta</span>'; }
+  function faseBadge() { return leer().cerrada ? '<span class="ll-st nm-st--cerrada">Cerrada</span>' : antes() ? '<span class="ll-st ll-st--antes">Aún no abre</span>' : '<span class="ll-st">Abierta</span>'; }
+  function abreTxt() { var c = ciclo(); return 'La inscripción nominal abre el ' + dmy(c.abre) + ' a las ' + c.abre.slice(11) + '.'; }
   var EST_TXT = { pend: 'Pendiente', borr: 'En borrador', fin: 'Finalizada' };
   function estBadge(r) {
     if (r.auto) return '<span class="nt-badge nt-badge--off">Sin inscritos</span>';
@@ -237,7 +301,8 @@ window.InscNumNom = (function () {
     var st = leer(), l = todas(), fin = l.filter(function (x) { return x.r.est === 'fin'; }).length, borr = l.filter(function (x) { return x.r.est === 'borr'; }).length;
     var prom = l.reduce(function (s, x) { return s + x.rs.A + x.rs.S; }, 0), tot = l.reduce(function (s, x) { return s + x.m.total; }, 0);
     var faltan = l.filter(function (x) { return x.r.est !== 'fin'; });
-    var acts = S.code === 'comite' && !st.cerrada
+    var acts = antes() ? '<span class="ll-lock">' + I.lock + 'Abre el ' + dmy(ciclo().abre) + '</span>'
+      : S.code === 'comite' && !st.cerrada
       ? '<button type="button" class="naowee-btn naowee-btn--loud" data-act="cerrar-fase"' + (faltan.length ? ' aria-disabled="true"' : '') + '>' + I.lock + 'Cerrar inscripción nominal</button>'
       : S.code === 'admin' ? '<span class="ll-lock">' + I.lock + 'Solo lectura: decide el comité organizador</span>' : '';
     var q = norm(S.q), vis = l.filter(function (x) {
@@ -245,6 +310,8 @@ window.InscNumNom = (function () {
       return !q || norm(x.nom + ' ' + x.full).indexOf(q) >= 0;
     });
     var aviso = st.cerrada ? '<div class="ll-note nm-note--ok">' + I.ok + '<div><b>Inscripción nominal cerrada</b><span>Se cerró el ' + esc(st.cerrada.fecha) + '. La lista de quienes van a los Juegos quedó en firme y nadie puede cambiarla.</span></div></div>'
+      : antes() ? '<div class="ll-note">' + I.cal + '<div><b>' + abreTxt() + '</b><span>Desde ese día el comité organizador promueve, dentro del cupo oficial, a quienes cada delegación inscribió en la lista larga.</span></div></div>'
+      : !faltan.length ? '<div class="ll-note nm-note--ok">' + I.ok + '<div><b>Las ' + l.length + ' delegaciones están finalizadas</b><span>' + (S.code === 'comite' ? 'Ya puede cerrar la inscripción nominal. Al cerrarla, la lista de quienes van a los Juegos queda en firme.' : 'Falta que el comité organizador cierre la inscripción nominal.') + '</span></div></div>'
       : S.code === 'comite' && faltan.length ? '<div class="ll-note">' + I.info + '<div><b>Para cerrar la inscripción nominal faltan ' + faltan.length + ' delegaciones por finalizar</b><span>' + esc(faltan.slice(0, 6).map(function (x) { return x.nom; }).join(', ') + (faltan.length > 6 ? ' y ' + (faltan.length - 6) + ' más' : '')) + '.</span></div></div>' : '';
     var EST = [['', 'Todas'], ['pend', 'Pendientes'], ['borr', 'En borrador'], ['fin', 'Finalizadas']];
     return cabecera({ title: 'Inscripción nominal por delegación', pill: faseBadge(), acts: acts,
@@ -258,7 +325,7 @@ window.InscNumNom = (function () {
       (vis.length ? vis.map(function (x) {
         return '<tr><th scope="row"><span class="ll-del">' + esc(x.nom) + '</span></th><td>' + estBadge(x.r) + (pendiente(st, x.i) ? ' <span class="nt-badge nm-b--dec">Sobreestimación pendiente</span>' : '') + '</td><td class="num">' + fmt(x.m.total) + '</td><td class="num">' + fmt(x.rs.A + x.rs.S) + '</td>' +
           '<td class="num' + (x.rs.dec ? ' nm-dec' : ' muted') + '">' + (x.rs.dec || '—') + '</td><td class="muted">' + (x.r.est === 'fin' && x.r.fin ? esc(x.r.fin.fecha) : '—') + '</td>' +
-          '<td class="ll-go">' + (x.m.total ? '<button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small" data-deleg="' + x.i + '">' + (S.code === 'comite' && !st.cerrada && x.r.est !== 'fin' ? 'Revisar' : 'Ver detalle') + I.next + '</button>' : '') + '</td></tr>';
+          '<td class="ll-go">' + (x.m.total ? '<button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small" data-deleg="' + x.i + '">' + (S.code === 'comite' && !ro() && x.r.est !== 'fin' ? 'Revisar' : 'Ver detalle') + I.next + '</button>' : '') + '</td></tr>';
       }).join('') : '<tr><td colspan="7" class="ll-empty">Ninguna delegación coincide con la búsqueda.</td></tr>') + '</tbody></table></div></section>';
   }
 
@@ -270,6 +337,7 @@ window.InscNumNom = (function () {
     var pedir = S.code === 'comite' && !st.cerrada && elegibles(st, m).length ? '<button type="button" class="naowee-btn naowee-btn--mute" data-act="solicitar">Solicitar sobreestimación</button>' : '';
     var acts = S.code === 'admin' ? '<span class="ll-lock">' + I.lock + 'Solo lectura: decide el comité organizador</span>'
       : st.cerrada ? '<span class="ll-lock">' + I.lock + 'Inscripción nominal cerrada</span>'
+      : antes() ? '<span class="ll-lock">' + I.lock + 'Abre el ' + dmy(ciclo().abre) + '</span>'
       : pedir + (r.est === 'fin' ? '<button type="button" class="naowee-btn naowee-btn--mute" data-act="reabrir">Reabrir</button>'
       : '<button type="button" class="naowee-btn naowee-btn--loud" data-act="finalizar"' + (listo ? '' : ' aria-disabled="true"') + '>' + I.ok + 'Finalizar delegación</button>');
     var avSol = ps ? '<div class="ll-note">' + I.info + '<div><b>Solicitud de sobreestimación pendiente para ' + esc(ps.dep) + '</b><span>' +
@@ -359,19 +427,27 @@ window.InscNumNom = (function () {
   function vistaDelegado() {
     var st = leer(), m = modelo(S.deleg), r = reg(st, m), fin = r.fin, d = fin ? fin.dec : null;
     var pill = st.cerrada ? '<span class="ll-st nm-st--cerrada">Cerrada</span>' : fin ? '<span class="ll-st">Finalizada</span>' : '<span class="ll-st nm-st--rev">En revisión del comité</span>';
+    if (antes()) {
+      return cabecera({ title: 'Inscripción nominal', pill: faseBadge(), p: 'El comité organizador definirá, dentro del cupo oficial, quiénes de su lista larga viajan a los Juegos.', dl: ind('Deportistas en su lista larga', fmt(m.total), 'por revisar') + indCierre() }) +
+        '<div class="ll-note">' + I.cal + '<div><b>' + abreTxt() + '</b><span>Desde ese día el comité organizador revisa su lista larga. Usted no tiene que hacer nada: aquí verá el resultado.</span></div></div>' +
+        tablaDelegado(m, null);
+    }
     if (!fin) {
       return cabecera({ title: 'Inscripción nominal', pill: pill, p: 'El comité organizador define, dentro del cupo oficial, quiénes de su lista larga viajan a los Juegos.', dl: ind('Deportistas en revisión', fmt(m.total), 'de su lista larga') + indCierre() }) +
         '<div class="ll-note">' + I.info + '<div><b>El comité organizador está revisando su lista larga</b><span>Cuando termine verá aquí quiénes fueron promovidos y quiénes no. Mientras tanto no tiene que hacer nada.</span></div></div>' +
         tablaDelegado(m, null);
     }
     var rs = resumen(m, d);
-    var aviso = r.est === 'borr' ? '<div class="ll-note">' + I.info + '<div><b>El comité está revisando cambios</b><span>Esta es la versión finalizada el ' + esc(fin.fecha) + '. Si el comité cambia algo, lo verá aquí cuando vuelva a finalizar.</span></div></div>' : '';
+    var lista = !st.cerrada && estado() === 'lista';
+    var aviso = st.cerrada ? '<div class="ll-note nm-note--ok">' + I.ok + '<div><b>Inscripción nominal cerrada</b><span>Se cerró el ' + esc(st.cerrada.fecha) + '. Este es el resultado definitivo: quienes aparecen como promovidos viajan a los Juegos.</span></div></div>'
+      : lista ? '<div class="ll-note">' + I.info + '<div><b>Todas las delegaciones están finalizadas</b><span>Falta que el comité organizador cierre la inscripción nominal. Hasta entonces todavía puede reabrir su delegación y hacer cambios.</span></div></div>'
+      : r.est === 'borr' ? '<div class="ll-note">' + I.info + '<div><b>El comité está revisando cambios</b><span>Esta es la versión finalizada el ' + esc(fin.fecha) + '. Si el comité cambia algo, lo verá aquí cuando vuelva a finalizar.</span></div></div>' : '';
     return cabecera({ title: 'Inscripción nominal', pill: pill, p: 'Resultado de la revisión del comité organizador (finalizada el ' + esc(fin.fecha) + ').',
       dl: ind('Promovidos', fmt(rs.A + rs.S), 'de ' + fmt(m.total) + ' inscritos', barra([[rs.A, '#1f8923'], [rs.S, '#1f6fbf']], m.total) + leyenda([[rs.A + ' atletas', '#1f8923'], [rs.S + ' suplentes', '#1f6fbf'], [rs.N + ' no promovidos', '#c9ccdb']])) + indCierre() }) +
       aviso + tablaDelegado(m, d, fin.exc || []);
   }
   function tablaDelegado(m, d, exc) {
-    var q = norm(S.q), l = [];
+    var q = norm(S.q), l = [], pRev = antes() ? 'Por revisar' : 'En revisión';
     m.filas.forEach(function (f) { f.todos.forEach(function (p) { l.push({ p: p, f: f, v: d ? efectiva(m, d, p.id) : null }); }); });
     var EST = [['', 'Todos'], ['si', 'Promovidos'], ['no', 'No promovidos']];
     var vis = l.filter(function (x) {
@@ -385,7 +461,7 @@ window.InscNumNom = (function () {
       '<div class="ll-scroll"><table class="nt ll-table"><thead><tr><th scope="col">Nombre completo</th><th scope="col" class="nt-doc">Documento</th><th scope="col">Información deportiva</th><th scope="col">Inscrito como</th><th scope="col">Estado</th></tr></thead><tbody>' +
       (vis.length ? vis.map(function (x) {
         return '<tr><td>' + esc(x.p.nombres + ' ' + x.p.apellidos) + '</td><td class="tab">' + esc(x.p.doc) + '</td><td>' + esc(x.f.dep + ' / ' + x.f.mod + ' · ' + GL[x.f.g]) + (exc && exc.indexOf(x.f.dep) >= 0 ? ' <span class="nt-badge nm-b--exc">Cupo ampliado por excepción</span>' : '') + '</td><td>' + rolTxt(x.p) + '</td>' +
-          '<td>' + (d ? decBadge(x.v) : '<span class="nt-badge nt-badge--off">En revisión</span>') + '</td></tr>';
+          '<td>' + (d ? decBadge(x.v) : '<span class="nt-badge nt-badge--off">' + pRev + '</span>') + '</td></tr>';
       }).join('') : '<tr><td colspan="5" class="ll-empty">' + (l.length ? 'Nadie coincide con la búsqueda.' : 'Su delegación no inscribió deportistas en la lista larga.') + '</td></tr>') + '</tbody></table></div></section>';
   }
 

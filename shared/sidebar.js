@@ -198,6 +198,12 @@
         k = ll.st === 'cerrada' ? 'done' : (ll.st === 'antes' ? 'soon' : 'cur');
         sub = ll.st === 'cerrada' ? 'Cerró el ' + dmy(ll.cierra) : (ll.st === 'antes' ? 'Abre el ' + dmy(ll.abre) : 'En curso');
       }
+      // La nominal se cierra a mano (comité): «Cerrada» es el cierre guardado, no la fecha.
+      if (f.id === 'nominal' && view === 'nominal' && window.InscNumCiclo) {
+        var nm = window.InscNumCiclo.cfg('nominal'), nc = null; try { nc = (JSON.parse(localStorage.getItem('naowee-inscnum-nominal') || 'null') || {}).cerrada; } catch (_) { }
+        k = nc ? 'done' : (nm.st === 'antes' ? 'soon' : 'cur');
+        sub = nc ? 'Cerró el ' + nc.fecha.slice(0, 10).replace(/\//g, '-') : (nm.st === 'antes' ? 'Abre el ' + dmy(nm.abre) : 'En curso');
+      }
       if (f.id === view) { vi = i; back = k === 'done'; }
       return { f: f, i: i, k: k, sub: sub, pct: f.id === 'numerica' && k === 'cur' ? avance() : null };
     });
@@ -325,7 +331,7 @@
   window.addEventListener('inscnum-ciclo', function () {
     var r = document.querySelector('#stage .ph-m--top:not(.ll-demo-top)'); if (r && current.view) r.innerHTML = railHtml(current.view);
   });
-  window.addEventListener('storage', function (e) { if ((e.key === 'naowee-inscnum-avance' || e.key === 'naowee-inscnum-ventana' || e.key === 'naowee-inscnum-ll-ventana') && current.code) render(current.view); });
+  window.addEventListener('storage', function (e) { if ((e.key === 'naowee-inscnum-avance' || e.key === 'naowee-inscnum-ventana' || e.key === 'naowee-inscnum-ll-ventana' || e.key === 'naowee-inscnum-nom-ventana' || e.key === 'naowee-inscnum-nominal') && current.code) render(current.view); });
 
   function bootRole(code) {
     var role = ROLES[code];
