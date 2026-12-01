@@ -598,6 +598,24 @@ window.PROYECTOS = [
               "id": "cambios",
               "etiqueta": "Cambios",
               "seccion": "cambios"
+            },
+            {
+              "id": "casos",
+              "etiqueta": "Casos",
+              "seccion": "casos",
+              "grupos": [
+                "parametrizacion-de-cupos",
+                "captura-de-cantidades",
+                "validaciones",
+                "reportes",
+                "certificado-de-cierre",
+                "experiencia-del-delegado",
+                "seguimiento",
+                "delegado",
+                "admin",
+                "comite",
+                "Inscripción numérica"
+              ]
             }
           ]
         },
@@ -689,6 +707,15 @@ window.PROYECTOS = [
               "id": "cambios",
               "etiqueta": "Cambios",
               "seccion": "cambios"
+            },
+            {
+              "id": "casos",
+              "etiqueta": "Casos",
+              "seccion": "casos",
+              "grupos": [
+                "lista-larga",
+                "Lista larga"
+              ]
             }
           ]
         },
@@ -780,6 +807,15 @@ window.PROYECTOS = [
               "id": "cambios",
               "etiqueta": "Cambios",
               "seccion": "cambios"
+            },
+            {
+              "id": "casos",
+              "etiqueta": "Casos",
+              "seccion": "casos",
+              "grupos": [
+                "nominal",
+                "Inscripción nominal"
+              ]
             }
           ]
         }
@@ -789,6 +825,18 @@ window.PROYECTOS = [
     "cambios": {
       "pendiente": [],
       "versiones": [
+        {
+          "version": "0.3.2",
+          "fecha": "2026-12-01",
+          "cambios": [
+            {
+              "id": "CH-014",
+              "tipo": "ajuste",
+              "texto": "Casos por fase en la Documentación",
+              "detalle": "Cada fase muestra solo sus casos: 14 en la numérica, 5 en la lista larga y 5 en la nominal (motor 1.4.4)."
+            }
+          ]
+        },
         {
           "version": "0.3.1",
           "fecha": "2026-12-01",

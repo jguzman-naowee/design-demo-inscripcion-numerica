@@ -2,6 +2,10 @@
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
 
+## v0.3.2 · 2026-12-01
+
+- `CH-014` **Ajuste**: Casos por fase en la Documentación — Cada fase muestra solo sus casos: 14 en la numérica, 5 en la lista larga y 5 en la nominal (motor 1.4.4).
+
 ## v0.3.1 · 2026-12-01
 
 - `CH-013` **Arreglo**: Roles: las historias de varios roles cuentan en cada uno — En la lista larga el admin y el comité mostraban 0 historias (motor 1.4.3). · código en GitHub: [1f774a5](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/1f774a5)

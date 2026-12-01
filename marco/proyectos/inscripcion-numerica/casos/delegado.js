@@ -25,7 +25,8 @@ window.CASOS = [
         "sel": "iframe[name=\"maqueta\"] >> #n2 .np-dc",
         "body": "La delegación solo ve y edita lo suyo. La declaración nunca muestra datos de otras delegaciones. La barra inferior, con el nombre de la delegación, aparece al hacer cambios."
       }
-    ]
+    ],
+    "grupo": "Inscripción numérica"
   },
   {
     "id": "HU-IN-06",
@@ -62,7 +63,8 @@ window.CASOS = [
         "sel": "iframe[name=\"maqueta\"] >> #n6 .modal p",
         "body": "Tras confirmar, la declaración sigue modificable hasta el cierre con «Modificar declaración», las veces que sea necesario; vale la última versión guardada. El Auxiliar tiene los mismos permisos que el Gestor y el rol de quien registra queda guardado para el reporte."
       }
-    ]
+    ],
+    "grupo": "Inscripción numérica"
   },
   {
     "id": "HU-IN-07",
@@ -95,7 +97,8 @@ window.CASOS = [
         "body": "Como nada se puede exceder, Confirmar no se bloquea por topes; solo los mínimos de equipo impiden confirmar.",
         "abrir": "iframe[name=\"maqueta\"] >> #n3 [data-act=\"caps\"]"
       }
-    ]
+    ],
+    "grupo": "Inscripción numérica"
   },
   {
     "id": "HU-IN-08",
@@ -129,7 +132,8 @@ window.CASOS = [
         "sel": "iframe[name=\"maqueta\"] >> #n4 .sport:last-child .cell.lim",
         "body": "Los máximos de composición no se pueden superar: en Tiro Deportivo el reglamento dice 1 suplente por arma y la sobreestimación no lo eleva: el campo limita el valor, sin mensaje de error. Los mínimos no se elevan."
       }
-    ]
+    ],
+    "grupo": "Inscripción numérica"
   },
   {
     "id": "HU-IN-09",
@@ -158,7 +162,8 @@ window.CASOS = [
         "body": "El tope de la delegación también es duro: la suma no se puede superar. Al llegar a «17 de 17» el resumen dice Tope alcanzado y cada campo restante limita su máximo a lo que queda.",
         "abrir": "iframe[name=\"maqueta\"] >> #n5 [data-act=\"caps\"]"
       }
-    ]
+    ],
+    "grupo": "Inscripción numérica"
   },
   {
     "id": "HU-IN-16",
@@ -192,7 +197,8 @@ window.CASOS = [
         "body": "Se añaden las columnas nuevas: Cupos MASC, Suplentes MASC, Cupos FEM, Suplentes FEM y Cupos mixtos (este último solo se llena en Ecuestre), con lo que capturaste en la grilla.",
         "abrir": "iframe[name=\"maqueta\"] >> #n7 [data-act=\"cert\"]"
       }
-    ]
+    ],
+    "grupo": "Inscripción numérica"
   },
   {
     "id": "HU-IN-P10",
@@ -234,7 +240,8 @@ window.CASOS = [
         "body": "Descargar Excel genera un .xlsx con una hoja «Membrete» y otra con las columnas Delegación, Deporte, Modalidad, Sexo, cupos y suplentes masculinos y femeninos, cupos mixtos (solo Ecuestre), fecha de registro, rol registrador y correo. La vista previa PDF sigue disponible con «Imprimir / Guardar como PDF».",
         "abrir": "iframe[name=\"maqueta\"] >> #n2 .sidep [data-act=\"avance\"] || iframe[name=\"maqueta\"] >> #n2 [data-act=\"avance\"] || iframe[name=\"maqueta\"] >> #n2 [data-act=\"caps\"]"
       }
-    ]
+    ],
+    "grupo": "Inscripción numérica"
   },
   {
     "id": "LL-1",
@@ -266,7 +273,8 @@ window.CASOS = [
         "sel": "dialog legend",
         "body": "Luego el sexo, el rol (atleta o suplente), la modalidad y sus pruebas. Cada rol se valida contra lo que declaraste."
       }
-    ]
+    ],
+    "grupo": "Lista larga"
   },
   {
     "id": "LL-2",
@@ -288,7 +296,8 @@ window.CASOS = [
         "sel": "dialog",
         "body": "Las filas con error se descargan con su motivo; las correctas se inscriben."
       }
-    ]
+    ],
+    "grupo": "Lista larga"
   },
   {
     "id": "LL-3",
@@ -310,7 +319,8 @@ window.CASOS = [
         "sel": ".ll-search",
         "body": "Con búsqueda y filtro por estado: completa, parcial o sin inscribir."
       }
-    ]
+    ],
+    "grupo": "Lista larga"
   },
   {
     "id": "NO-1",
@@ -322,6 +332,7 @@ window.CASOS = [
         "url": "../../../delegado.html#nominal",
         "body": "El delegado solo ve la última versión finalizada por el comité: promovidos y no promovidos, con nombre."
       }
-    ]
+    ],
+    "grupo": "Inscripción nominal"
   }
 ];

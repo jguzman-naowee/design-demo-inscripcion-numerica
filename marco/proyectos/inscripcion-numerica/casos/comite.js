@@ -57,7 +57,8 @@ window.CASOS = [
         "body": "Si la modalidad tiene límite conjunto, el estado compara la suma de hombres y mujeres con ese límite. Las columnas de cada género solo muestran lo declarado.",
         "abrir": "iframe[name=\"maqueta\"] >> #c1 [data-a=\"fv:byOrg\"]"
       }
-    ]
+    ],
+    "grupo": "Inscripción numérica"
   },
   {
     "id": "HU-IN-14",
@@ -89,7 +90,8 @@ window.CASOS = [
         "sel": "iframe[name=\"maqueta\"] >> #c5 .hdr-a .btn.pri",
         "body": "Se descarga en Excel: un archivo .xlsx con las pestañas «Membrete» y «Consolidado» (doce columnas). Si no se puede preparar, se baja un CSV y te avisamos."
       }
-    ]
+    ],
+    "grupo": "Inscripción numérica"
   },
   {
     "id": "HU-IN-15",
@@ -118,7 +120,8 @@ window.CASOS = [
         "sel": "iframe[name=\"maqueta\"] >> #c4 .toolbar",
         "body": "Cambia la pestaña o el deporte y la vista previa te dice qué se exportaría. Esta opción es una propuesta por validar con Negocio."
       }
-    ]
+    ],
+    "grupo": "Inscripción numérica"
   },
   {
     "id": "HU-IN-17",
@@ -135,7 +138,8 @@ window.CASOS = [
         "sel": "iframe[name=\"maqueta\"] >> #c5 .hdr-a .btn.pri",
         "body": "Cada descarga, como este reporte, sale con ese membrete oficial. Así sirve como documento formal ante las delegaciones y el Ministerio."
       }
-    ]
+    ],
+    "grupo": "Inscripción numérica"
   },
   {
     "id": "NO-1",
@@ -167,7 +171,8 @@ window.CASOS = [
         "sel": "[data-act=\"finalizar\"]",
         "body": "Cuando no quedan excesos, «Finalizar delegación» le muestra el resultado al delegado."
       }
-    ]
+    ],
+    "grupo": "Inscripción nominal"
   },
   {
     "id": "NO-2",
@@ -194,7 +199,8 @@ window.CASOS = [
         "sel": "dialog",
         "body": "Deporte completo, con el % global y una justificación. La aprueba el admin; mientras tanto no se puede finalizar."
       }
-    ]
+    ],
+    "grupo": "Inscripción nominal"
   },
   {
     "id": "NO-3",
@@ -211,7 +217,8 @@ window.CASOS = [
         "sel": "[data-act=\"cerrar-fase\"]",
         "body": "Se habilita cuando las 34 delegaciones están finalizadas; después nadie puede reabrir."
       }
-    ]
+    ],
+    "grupo": "Inscripción nominal"
   },
   {
     "id": "LL-1",
@@ -223,6 +230,7 @@ window.CASOS = [
         "url": "../../../comite.html#lista-larga",
         "body": "Lo inscrito por cada delegación frente a lo que declaró, en solo lectura."
       }
-    ]
+    ],
+    "grupo": "Lista larga"
   }
 ];

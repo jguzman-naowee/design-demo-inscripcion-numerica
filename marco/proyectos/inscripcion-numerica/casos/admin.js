@@ -66,7 +66,8 @@ window.CASOS = [
         "body": "«Suplentes por arma» aparece solo en las modalidades cuya regla lo trae (hoy Tiro Deportivo, donde cada modalidad es un arma): máximo por arma, sin pasar el cupo de suplentes, y las armas del deporte a la vista.",
         "abrir": "iframe[name=\"maqueta\"] >> #a3-ex button[data-e=\"tiro\"]"
       }
-    ]
+    ],
+    "grupo": "Inscripción numérica"
   },
   {
     "id": "HU-IN-02",
@@ -120,7 +121,8 @@ window.CASOS = [
         "body": "El cupo Mixto de Ecuestre es un tercer campo del mismo formulario, junto a Hombres y Mujeres.",
         "abrir": "iframe[name=\"maqueta\"] >> #a3-ex button[data-e=\"ecu\"]"
       }
-    ]
+    ],
+    "grupo": "Inscripción numérica"
   },
   {
     "id": "HU-IN-03",
@@ -152,7 +154,8 @@ window.CASOS = [
         "sel": "iframe[name=\"maqueta\"] >> #a5-app .warnb",
         "body": "Al cerrar, se congela lo registrado y se habilita el certificado de cierre."
       }
-    ]
+    ],
+    "grupo": "Inscripción numérica"
   },
   {
     "id": "NO-1",
@@ -169,7 +172,8 @@ window.CASOS = [
         "sel": "[data-sest=\"\"]",
         "body": "Las solicitudes del comité se aprueban o rechazan aquí; mientras estén pendientes, esa delegación no se puede finalizar."
       }
-    ]
+    ],
+    "grupo": "Inscripción nominal"
   },
   {
     "id": "LL-1",
@@ -181,6 +185,7 @@ window.CASOS = [
         "url": "../../../admin.html#lista-larga",
         "body": "Lo inscrito por cada delegación, sin editar."
       }
-    ]
+    ],
+    "grupo": "Lista larga"
   }
 ];
