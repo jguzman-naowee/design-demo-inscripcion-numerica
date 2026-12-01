@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inscripción numérica — Selector de perfil</title>
+<script>
+/* La entrada de la demo es el marco; el selector viejo sigue en ?selector y dentro de un iframe. */
+if (window.top === window && !/[?&]selector\b/.test(location.search)) location.replace('marco/index.html?todos');
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

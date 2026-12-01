@@ -729,7 +729,7 @@ function wiz(){
  h+=
  '</section>';
  h+='<div class="ini-col" style="flex:1 1 300px">'+
-'<div class="card prev"><div class="card-h"><h2 class="ini-k">Estado de la fase</h2></div><div class="bar"><label class="mini">Momento <select class="sel" id="w-now" style="height:34px"><option value="antes">Cerrada</option><option value="abierta">Abierta</option><option value="fin">Finalizada</option></select></label></div><small class="mini" id="w-sim" role="status" hidden style="margin-top:6px">Se aplica al delegado al instante.</small><div style="margin-top:10px"><span class="badge" id="w-st"></span></div><div class="tl"><i id="w-fill"></i><u id="w-mk"></u></div><div class="lg"><span id="w-l1"></span><span id="w-l2"></span></div><p style="margin:10px 0 0;font-size:14px" id="w-tx"></p>'+
+'<div class="card prev"><div class="card-h"><h2 class="ini-k">Estado de la fase</h2></div><div class="bar"><label class="mini">Ventana <select class="sel" id="w-now" style="height:34px"><option value="antes" data-detalle="Las fechas y el % de sobreestimación se pueden editar.">Aún no abre</option><option value="abierta" data-detalle="El % queda bloqueado y las delegaciones declaran.">Abierta</option><option value="fin" data-detalle="Se congela lo registrado y se habilita el certificado de cierre.">Cerrada</option></select></label></div><small class="mini" id="w-sim" role="status" hidden style="margin-top:6px">Se aplica al delegado al instante.</small><div style="margin-top:10px"><span class="badge" id="w-st"></span></div><div class="tl"><i id="w-fill"></i><u id="w-mk"></u></div><div class="lg"><span id="w-l1"></span><span id="w-l2"></span></div><p style="margin:10px 0 0;font-size:14px" id="w-tx"></p>'+
   '<div id="w-cl" hidden style="margin-top:12px"><div class="closed-n" role="status"><b>Registros congelados</b><span>Ninguna delegación puede modificar lo declarado.</span></div><button class="btn sec sm" id="w-vc" style="margin-top:12px">Ver certificado de cierre</button></div></div>'+
 '<div class="warnb">Al cerrar la ventana se congela lo registrado y se habilita el certificado de cierre.</div>'+
 '</div></div>'+
@@ -886,7 +886,7 @@ function simOpen(o){var p=$('#pbar .sim-panel');if(!p)return;p.hidden=!(o&&simDi
 /* Los controles de las ranuras visibles viajan al panel del shell/marco como grupos de «Simular». */
 function simGrupos(){return $$('#pbar .sim-slot').filter(function(s){return !s.hidden}).map(function(s){
  var cap=$('.sim-cap',s).textContent,el=s.children[1],sel=el.tagName==='SELECT'?el:$('select',el);
- if(sel)return {attr:sel.id,label:cap,opts:[].map.call(sel.options,function(o){return [o.value,o.textContent]}),cur:sel.value};
+ if(sel)return {attr:sel.id,label:cap,opts:[].map.call(sel.options,function(o){return [o.value,o.textContent,o.getAttribute('data-detalle')||'']}),cur:sel.value};
  if(el.tagName==='BUTTON')return {attr:el.id,label:cap,opts:[['go',el.textContent]],cur:'',accion:true};
  var bs=$$('button',el);return {attr:el.id,label:cap,opts:bs.map(function(b,i){return [String(i),b.textContent.replace(/^Ejemplo: /,'')]}),cur:String(bs.findIndex(function(b){return b.className==='on'}))}})}
 function simPost(){try{if(window.parent!==window)parent.postMessage({type:'inscnum-sim',grupos:simGrupos()},'*')}catch(_){}}
@@ -904,7 +904,7 @@ function buildBar(){
  var panel=$('.sim-panel',bar),rst=document.createElement('button');
  rst.type='button';rst.className='btn sec sm';rst.id='sim-reset';rst.textContent='Reiniciar cambios de la sesión';
  rst.onclick=function(){resetState();if(window.a5Reset)window.a5Reset();A1.p=1;a1Draw();a2Set(A2.st);a3Draw('bal');a4Mount();a6Load(null);toast('Sesión reiniciada: vuelven los cupos iniciales.')};
- [['a2','Estado del archivo',$('#a2-st')],['a3','Ejemplo',$('#a3-ex')],['a5','Momento',$('#w-now').closest('label')],['a6','Ejemplo',$('#g-r')],['*','Datos de la sesión',rst]].forEach(function(x){
+ [['a2','Estado del archivo',$('#a2-st')],['a3','Ejemplo',$('#a3-ex')],['a5','Ventana',$('#w-now').closest('label')],['a6','Ejemplo',$('#g-r')],['*','Datos de la sesión',rst]].forEach(function(x){
   var s=document.createElement('div');s.className='sim-slot';s.setAttribute('data-for',x[0]);s.hidden=true;
   s.innerHTML='<div class="sim-cap">'+x[1]+'</div>';s.appendChild(x[2]);panel.appendChild(s)});
  $('.sim-x',bar).onclick=function(){simOpen(false)};

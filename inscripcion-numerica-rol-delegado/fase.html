@@ -1280,8 +1280,9 @@ var BOARDS=[
   ctl:{label:'Vista',opts:[['edit','Al editar'],['conf','Al confirmar']]}},
  {id:'n5',mk:function(){return mkInst({sports:['Esgrima','Atletismo'],open:['Esgrima','Atletismo'],caps:true,capsOpen:true,conf:true,v:pv([['Esgrima','Espada','Hombres','ah',SOB(12)-7],['Esgrima','Florete','Hombres','ah',4],['Esgrima','Sable','Hombres','ah',3],['Esgrima','Espada','Mujeres','am',4],['Atletismo','Pista','Hombres','ah',40],['Atletismo','Campo','Hombres','ah',30],['Atletismo','Marcha','Mujeres','am',10]])})}},
  {id:'n6',ahora:n6Ahora,state:'sin',ctl:{label:'Estado',opts:[['sin','Sin guardar'],['ok','Guardado'],['err','Error']]}},
- {id:'n7',mk:function(){return mkInst({sports:SPN,open:['Actividades Subacuáticas'],ro:true,v:BN.n2.x.v,meta:BN.n2.x.meta})},ahora:n7Ahora},
- {id:'estados',ahora:estAhora,state:'abierta',ctl:{label:'Ventana',opts:[['abre','Aún no abre'],['abierta','Abierta'],['cerrada','Cerrada']]}}
+ /* Cerrada también publica «Ventana»: si no, el panel pierde cómo volver a Abierta (DC-087). */
+ {id:'n7',win:true,mk:function(){return mkInst({sports:SPN,open:['Actividades Subacuáticas'],ro:true,v:BN.n2.x.v,meta:BN.n2.x.meta})},ahora:n7Ahora},
+ {id:'estados',ahora:estAhora,state:'abierta',ctl:{label:'Ventana',opts:[['abre','Aún no abre','La grilla se ve, pero deshabilitada hasta la apertura.'],['abierta','Abierta','La delegación declara atletas y suplentes contra el cupo.'],['cerrada','Cerrada','Solo lectura; lleva al certificado de cierre.']]}}
 ];
 
 function setCtl(b,v){

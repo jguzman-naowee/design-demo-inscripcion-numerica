@@ -268,7 +268,8 @@
   let hist = null;
   /* Un solo panel: lo del marco más lo que traía el panel propio de la demo (DC-055). */
   /* Variante B: contexto fijo arriba y el resto en pestañas Simular · Historias · Pantallas. */
-  const SECC = ["perfil", "ctx", "tabs", "vercomo", "sim", "esc", "mapa", "pant", "hist", "casos"];
+  /* Orden fijo en todos los roles: estado de la fase (Ventana) → perfil (Ver como) → escenario → mapa. */
+  const SECC = ["perfil", "ctx", "tabs", "sim", "vercomo", "esc", "mapa", "pant", "hist", "casos"];
   const TAB_DE = { vercomo: "sim", sim: "sim", esc: "sim", mapa: "sim", casos: "sim", pant: "pant", hist: "hist" };
   const grupo = (id, titulo, cuerpo) => '<section class="g" id="p-' + id + '" aria-label="' + esc(titulo) + '"><span class="lbl">' + esc(titulo) + "</span>" + cuerpo + "</section>";
 

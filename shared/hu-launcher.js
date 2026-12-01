@@ -32,7 +32,8 @@
     var aMaqueta = function (m) { try { mq().contentWindow.postMessage(m, '*'); } catch (_) { } };
     var opc = function (os) { return os.map(function (o) { return o[2] ? { valor: o[0], etiqueta: o[1], detalle: o[2] } : { valor: o[0], etiqueta: o[1] }; }); };
     function publicar() {
-      var gs = simG.map(function (g) { return { id: g.attr, etiqueta: g.label, valor: g.cur, opciones: opc(g.opts), accion: !!g.accion }; });
+      // «Reiniciar» ya está en el encabezado del panel del marco: no se repite como grupo.
+      var gs = simG.filter(function (g) { return g.label !== 'Datos de la sesión'; }).map(function (g) { return { id: g.attr, etiqueta: g.label, valor: g.cur, opciones: opc(g.opts), accion: !!g.accion }; });
       if (simDisp && !simG.length) gs.unshift({ id: 'barra', etiqueta: 'Controles en pantalla', valor: simAbierto ? 'si' : 'no', opciones: opc([['no', 'Ocultos'], ['si', 'Visibles']]) });
       if (esDelegado) gs.unshift({ id: 'perfil', etiqueta: 'Ver como', valor: rolVer, opciones: opc([['gestor', 'Gestor'], ['auxiliar', 'Auxiliar']]) });
       try { parent.postMessage({ type: 'demo-sim', grupos: gs }, '*'); } catch (_) { }
