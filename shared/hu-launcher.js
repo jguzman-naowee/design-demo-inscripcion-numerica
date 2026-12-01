@@ -30,11 +30,11 @@
   function puente() {
     var mq = function () { return document.querySelector('iframe[name="maqueta"]'); };
     var aMaqueta = function (m) { try { mq().contentWindow.postMessage(m, '*'); } catch (_) { } };
-    var opc = function (os) { return os.map(function (o) { return { valor: o[0], etiqueta: o[1] }; }); };
+    var opc = function (os) { return os.map(function (o) { return o[2] ? { valor: o[0], etiqueta: o[1], detalle: o[2] } : { valor: o[0], etiqueta: o[1] }; }); };
     function publicar() {
-      var gs = simG.map(function (g) { return { id: g.attr, etiqueta: g.label, valor: g.cur, opciones: opc(g.opts) }; });
-      if (simDisp) gs.unshift({ id: 'barra', etiqueta: 'Controles en pantalla', valor: simAbierto ? 'si' : 'no', opciones: opc([['no', 'Ocultos'], ['si', 'Visibles']]) });
-      if (esDelegado) gs.push({ id: 'perfil', etiqueta: 'Perfil del delegado', valor: rolVer, opciones: opc([['gestor', 'Gestor'], ['auxiliar', 'Auxiliar']]) });
+      var gs = simG.map(function (g) { return { id: g.attr, etiqueta: g.label, valor: g.cur, opciones: opc(g.opts), accion: !!g.accion }; });
+      if (simDisp && !simG.length) gs.unshift({ id: 'barra', etiqueta: 'Controles en pantalla', valor: simAbierto ? 'si' : 'no', opciones: opc([['no', 'Ocultos'], ['si', 'Visibles']]) });
+      if (esDelegado) gs.unshift({ id: 'perfil', etiqueta: 'Ver como', valor: rolVer, opciones: opc([['gestor', 'Gestor'], ['auxiliar', 'Auxiliar']]) });
       try { parent.postMessage({ type: 'demo-sim', grupos: gs }, '*'); } catch (_) { }
     }
     window.addEventListener('message', function (e) {
@@ -45,6 +45,8 @@
         return;
       }
       if (d.type === 'demo-sim-get') { publicar(); aMaqueta({ type: 'inscnum-sim-get' }); }
+      // «Ver recorrido» del panel del marco: abre la historia con su recorrido guiado.
+      if (d.type === 'demo-hu' && d.id) { N.go(role, 'hu', String(d.id).replace(/^HU-IN-/, '')); return; }
       if (d.type !== 'demo-sim-set') return;
       if (d.id === 'barra') aMaqueta({ type: 'inscnum-simular', accion: d.valor === 'si' ? 'abrir' : 'cerrar' });
       else if (d.id === 'perfil') { rolVer = d.valor === 'auxiliar' ? 'auxiliar' : 'gestor'; lsS(K_ROL, rolVer); enviarRol(); publicar(); }
@@ -53,7 +55,8 @@
     /* La maqueta se recrea al cambiar de vista: su load se escucha en captura. */
     document.addEventListener('load', function (e) {
       if (e.target !== mq()) return;
-      simG = []; simDisp = simAbierto = false; publicar(); aMaqueta({ type: 'inscnum-sim-get' }); if (esDelegado) enviarRol();
+      // La maqueta ya avisó su estado antes de su load: solo se vuelve a pedir, sin borrarlo.
+      aMaqueta({ type: 'inscnum-sim-get' }); if (esDelegado) enviarRol();
     }, true);
     publicar();
   }

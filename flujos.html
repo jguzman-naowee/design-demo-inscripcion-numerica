@@ -64,6 +64,11 @@ button{font:inherit;color:inherit}
 .nd-tag{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:#fff4d6;color:#7a5400;margin-right:4px}
 .fx-legend{position:fixed;left:16px;bottom:16px;z-index:4;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:8px;font-size:13px;box-shadow:0 6px 20px -12px rgba(15,36,64,.35)}
 .fx-legend div{display:flex;align-items:center;gap:10px}
+/* Dentro del marco, Rol y Lente viven en su panel de Configuraciones; aquí solo queda el zoom (DC-045, DC-046). */
+.en-marco{--top:0px}
+.en-marco .fx-top{inset:auto 16px 16px auto;height:auto;padding:0;background:none;border:0}
+.en-marco .fx-top>:not(.fx-zoom){display:none}
+.en-marco .fx-zoom{background:#fff;box-shadow:0 6px 20px -12px rgba(15,36,64,.35)}
 .fx-legend svg{flex:none}
 .fx-legend .n{width:20px;height:20px;border-radius:50%;background:var(--acc);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;margin:0 10px 0 4px}
 .fx-st{position:fixed;right:16px;bottom:16px;z-index:4;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px;color:var(--mut)}
@@ -99,7 +104,7 @@ button{font:inherit;color:inherit}
 <script src="shared/config-demo.js?v=0.2.0"></script>
 <script src="shared/sidebar.js?v=0.5.2"></script>
 <script src="shared/hu-data.js?v=0.1.0"></script>
-<script src="shared/flujos.js?v=0.1.0"></script>
+<script src="shared/flujos.js?v=0.1.1"></script>
 <script>
 (function () {
   'use strict';
@@ -327,6 +332,19 @@ button{font:inherit;color:inherit}
   window.addEventListener('resize', function () { clearTimeout(vt); vt = setTimeout(visibles, 160); });
 
   /* ─── Rol y lente ─── */
+  var EN_MARCO = window.parent !== window;
+  if (EN_MARCO) document.documentElement.classList.add('en-marco');
+  function avisarMarco() {
+    if (!EN_MARCO) return;
+    try { parent.postMessage({ type: 'demo-sim', grupos: [
+      { id: 'rol', etiqueta: 'Rol', valor: vista, opciones: ORDEN.concat(['todos']).map(function (c) { return { valor: c, etiqueta: c === 'todos' ? 'Todos' : CORTO[c] }; }) },
+      { id: 'lente', etiqueta: 'Lente', valor: lente, opciones: [{ valor: 'producto', etiqueta: 'Producto' }, { valor: 'tecnica', etiqueta: 'Técnica' }] }] }, '*'); } catch (_) { }
+  }
+  window.addEventListener('message', function (e) {
+    if (e.source !== parent || !e.data) return;
+    if (e.data.type === 'demo-sim-get') avisarMarco();
+    if (e.data.type === 'demo-sim-set') { if (e.data.id === 'rol' && e.data.valor !== vista) ir(e.data.valor); if (e.data.id === 'lente') ponerLente(e.data.valor); }
+  });
   var rolesEl = document.getElementById('roles');
   rolesEl.innerHTML = ORDEN.concat(['todos']).map(function (c) {
     return '<button type="button" data-v="' + c + '">' + (c === 'todos' ? 'Todos' : CORTO[c]) + '</button>';
@@ -338,14 +356,17 @@ button{font:inherit;color:inherit}
   }
   function ir(v) {
     vista = F.roles[v] || v === 'todos' ? v : (N.lastRole() || 'admin');
-    pintarBotones(); construir();
+    pintarBotones(); construir(); avisarMarco();
     try { if (location.hash !== '#' + vista) history.replaceState(null, '', '#' + vista); } catch (_) { }
   }
   rolesEl.addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (b && b.dataset.v !== vista) ir(b.dataset.v); });
-  document.getElementById('lente').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-lente]'); if (!b || b.dataset.lente === lente) return;
-    lente = b.dataset.lente; lsS(K_LENTE, lente); pintarBotones();
+  function ponerLente(v) {
+    if ((v !== 'producto' && v !== 'tecnica') || v === lente) return;
+    lente = v; lsS(K_LENTE, lente); pintarBotones(); avisarMarco();
     nodos.forEach(function (d) { var i = d.el.querySelector('.nd-info'); i.outerHTML = infoHtml(d); });
+  }
+  document.getElementById('lente').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-lente]'); if (b) ponerLente(b.dataset.lente);
   });
   window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (h !== vista) ir(h); });
   ir(location.hash.slice(1));

@@ -2,5 +2,6 @@
   "nombre": "Inscripción numérica",
   "cliente": "Ministerio del Deporte",
   "iniciales": "IN",
-  "sdk": "original"
+  "sdk": "original",
+  "logo": "demo-logo.png"
 }

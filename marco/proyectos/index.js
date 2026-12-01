@@ -3,7 +3,8 @@ window.DEMO = {
   "nombre": "Inscripción numérica",
   "cliente": "Ministerio del Deporte",
   "iniciales": "IN",
-  "sdk": "original"
+  "sdk": "original",
+  "logo": "demo-logo.png"
 };
 window.PROYECTOS = [
   {
@@ -17,6 +18,7 @@ window.PROYECTOS = [
       {
         "id": "admin",
         "etiqueta": "Admin de plataforma",
+        "quien": "Naowee",
         "ini": "AP",
         "desc": "Carga los cupos oficiales y la ventana de la fase.",
         "puede": [
@@ -27,6 +29,7 @@ window.PROYECTOS = [
       {
         "id": "delegado",
         "etiqueta": "Delegado",
+        "quien": "Representante encargado",
         "ini": "DE",
         "desc": "Declara atletas y suplentes de su delegación y descarga el certificado.",
         "puede": [
@@ -37,6 +40,7 @@ window.PROYECTOS = [
       {
         "id": "comite",
         "etiqueta": "Comité organizador",
+        "quien": "Ministerio",
         "ini": "CO",
         "desc": "Sigue el avance: consolidado, quién falta y reportes.",
         "puede": [

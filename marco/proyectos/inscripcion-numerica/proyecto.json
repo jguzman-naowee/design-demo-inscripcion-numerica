@@ -9,6 +9,7 @@
     {
       "id": "admin",
       "etiqueta": "Admin de plataforma",
+      "quien": "Naowee",
       "ini": "AP",
       "desc": "Carga los cupos oficiales y la ventana de la fase.",
       "puede": [
@@ -19,6 +20,7 @@
     {
       "id": "delegado",
       "etiqueta": "Delegado",
+      "quien": "Representante encargado",
       "ini": "DE",
       "desc": "Declara atletas y suplentes de su delegación y descarga el certificado.",
       "puede": [
@@ -29,6 +31,7 @@
     {
       "id": "comite",
       "etiqueta": "Comité organizador",
+      "quien": "Ministerio",
       "ini": "CO",
       "desc": "Sigue el avance: consolidado, quién falta y reportes.",
       "puede": [
