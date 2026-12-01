@@ -861,10 +861,12 @@ window.PROYECTOS = [
               "ver": "../../proyecto/?p=inscripcion-numerica&v=docs&f=f1&d=para",
               "commits": [
                 "51a3065",
-                "05c0589"
+                "05c0589",
+                "58f2ea3"
               ]
             }
-          ]
+          ],
+          "hasta": "58f2ea3"
         },
         {
           "version": "0.1.0",

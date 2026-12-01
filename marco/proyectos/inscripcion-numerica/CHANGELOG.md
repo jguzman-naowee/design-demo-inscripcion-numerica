@@ -2,7 +2,7 @@
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
 
-## v0.2.0 · 2026-12-01
+## v0.2.0 · 2026-12-01 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commits/58f2ea3)
 
 - `CH-002` **Ajuste**: Sin panel de casos en la vista Demo hasta tener historias de usuario
 - `CH-003` **Nuevo**: Panel de la demo con pantallas, historias por rol y simulación — Dentro del marco la app ya no muestra «Configuraciones Demo»; perfil Gestor/Auxiliar y controles de simulación pasan al panel.
@@ -11,7 +11,7 @@ Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a m
 - `CH-006` **Nuevo**: Nominal: el comité promueve contra el cupo oficial — Promovido, promovido como suplente o no promovido; borrador y finalización por delegación, cierre global y solicitud de sobreestimación que aprueba el admin (HU-NO-P01 a P08). _(comite)_ · [abrir en la demo](../../../comite.html#nominal) · código en GitHub: [35d1531](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/35d1531)
 - `CH-007` **Ajuste**: La Ventana se simula igual en todos los roles — Aún no abre · Abierta · Cerrada con detalle en admin (A5) y delegado (N2, EV); N7 siempre cerrada; sin el Reiniciar repetido en el panel. La raíz de la demo entra por el marco. · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&app=admin&rol=admin&pant=a5) · código en GitHub: [9a4dea4](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/9a4dea4), [c9ebb98](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/c9ebb98)
 - `CH-008` **Nuevo**: Ciclo de vida por fase y ajustes DC-083 a DC-101 — Numérica y lista larga con su propia ventana (shared/ciclo.js), sobreestimación como protagonista de A5 y fase cerrada en solo lectura. · código en GitHub: [afc904c](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/afc904c)
-- `CH-009` **Nuevo**: Documentación en tres fases con las diez secciones del marco — Numérica, lista larga y nominal, cada una con Para qué existe, Historias, Roles, Superficie, Flujos con vistas en vivo, Datos, Base técnica, Anexos, Responsive y Cambios (motor 1.3.0, modelo IVC SVN). Reglas de negocio vigentes en las HU y archivo de historias de la lista larga. · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&v=docs&f=f1&d=para) · código en GitHub: [51a3065](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/51a3065), [05c0589](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/05c0589)
+- `CH-009` **Nuevo**: Documentación en tres fases con las diez secciones del marco — Numérica, lista larga y nominal, cada una con Para qué existe, Historias, Roles, Superficie, Flujos con vistas en vivo, Datos, Base técnica, Anexos, Responsive y Cambios (motor 1.3.0, modelo IVC SVN). Reglas de negocio vigentes en las HU y archivo de historias de la lista larga. · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&v=docs&f=f1&d=para) · código en GitHub: [51a3065](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/51a3065), [05c0589](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/05c0589), [58f2ea3](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/58f2ea3)
 
 ## v0.1.0 · 2026-11-30
 
