@@ -1,5 +1,142 @@
-/* Casos guiados del rol: lista larga y nominal (la numérica tiene sus recorridos por historia). */
+/* Casos guiados del rol: la numérica (recorridos por historia, dentro de la maqueta con «>>») y la lista larga y la nominal. */
 window.CASOS = [
+  {
+    "id": "HU-IN-05",
+    "titulo": "Visualización del cupo máximo en el consolidado",
+    "plataforma": "web",
+    "steps": [
+      {
+        "t": "goto",
+        "url": "../../../comite.html?p=c1",
+        "body": "Como comité organizador, quiero ver el cupo máximo de atletas y suplentes de cada deporte y modalidad en el consolidado de intenciones, para comparar de un vistazo lo declarado con el tope del reglamento."
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #c1 .cq-h",
+        "body": "Hay cuatro columnas nuevas después de Modalidad: «Cupos» y «Suplentes» de hombres y de mujeres.",
+        "abrir": "iframe[name=\"maqueta\"] >> #c1 [data-a=\"fv:bySport\"]"
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #c1 .rw",
+        "body": "Mira estos casos: Subacuáticas tiene 18 y 2 en ambos géneros; Ajedrez, 5 y 1; Arquería, 4 y 1.",
+        "abrir": "iframe[name=\"maqueta\"] >> #c1 [data-a=\"fv:bySport\"]"
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #c1 .cq-h .sh.j",
+        "body": "Una columna más, «Límite conjunto H+M», para las modalidades con pruebas mixtas. Se declaran Hombres y Mujeres, y el límite es la suma de los dos. «Mixto» queda solo para Ecuestre.",
+        "abrir": "iframe[name=\"maqueta\"] >> #c1 [data-a=\"fv:bySport\"]"
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #c1 .toolbar",
+        "body": "Lo de antes sigue igual: Por deporte / Por delegación, filtros, selector de delegación, conteo por fila y Exportar."
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #c1 [data-t=\"po-list\"]",
+        "body": "En Por delegación ves las 34 delegaciones con su avance y su estado (Completo, Parcial, Sin declarar o Habilitada). Busca por nombre, filtra por estado y elige una para ver su detalle al lado.",
+        "abrir": "iframe[name=\"maqueta\"] >> #c1 [data-a=\"fv:byOrg\"]"
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #c1 .po-hd",
+        "body": "El encabezado dice de qué delegación se trata: nombre, departamento, región, última modificación y estado (Completo, Parcial, Sin declarar o Habilitada).",
+        "abrir": "iframe[name=\"maqueta\"] >> #c1 [data-a=\"fv:byOrg\"]"
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #c1 [data-t=\"po-chips\"]",
+        "body": "Junto al cupo ves lo declarado en cada modalidad y si falta por declarar o ya está completo. Lo declarado se compara con el máximo declarable (cupo oficial + 40 % de sobreestimación en atletas; los suplentes van contra el oficial) y debajo se lee el cupo oficial: en la nominal vuelve ese cupo y el comité escoge quiénes quedan. Los chips filtran por estado y cada deporte se abre o se cierra.",
+        "abrir": "iframe[name=\"maqueta\"] >> #c1 [data-a=\"fv:byOrg\"]"
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #c1 .po-sp th.j",
+        "body": "Si la modalidad tiene límite conjunto, el estado compara la suma de hombres y mujeres con ese límite. Las columnas de cada género solo muestran lo declarado.",
+        "abrir": "iframe[name=\"maqueta\"] >> #c1 [data-a=\"fv:byOrg\"]"
+      }
+    ]
+  },
+  {
+    "id": "HU-IN-14",
+    "titulo": "Reporte consolidado de inscripción numérica",
+    "plataforma": "web",
+    "steps": [
+      {
+        "t": "goto",
+        "url": "../../../comite.html?p=c5",
+        "body": "Como comité organizador, quiero descargar un reporte consolidado de lo declarado por todas las delegaciones, para hacer seguimiento y apoyar la planeación del evento."
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #c5 .xl thead",
+        "body": "El reporte tiene doce columnas, de Delegación a Correo electrónico: Delegación, Deporte, Modalidad, Género, atletas y suplentes de Hombres y de Mujeres, Mixtos (vacía salvo Ecuestre), Fecha de registro, Rol registrador y Correo electrónico. El archivo descargado conserva los encabezados oficiales (Sexo, Cupos Masculinos…)."
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #c5 .nota-conj",
+        "body": "Al pie está la nota «Límite conjunto Hombres + Mujeres». Esas modalidades salen con atletas y suplentes de Hombres y de Mujeres (el género va en cada fila) y «Mixtos» queda vacía; solo Ecuestre la usa."
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #c5 .pager-note:not(.nota-conj)",
+        "body": "Cada fila es una combinación de delegación × deporte × modalidad × sexo. Hoy el reporte tiene 3.467 filas."
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #c5 .hdr-a .btn.pri",
+        "body": "Se descarga en Excel: un archivo .xlsx con las pestañas «Membrete» y «Consolidado» (doce columnas). Si no se puede preparar, se baja un CSV y te avisamos."
+      }
+    ]
+  },
+  {
+    "id": "HU-IN-15",
+    "titulo": "Exportación desde el consolidado",
+    "plataforma": "web",
+    "steps": [
+      {
+        "t": "goto",
+        "url": "../../../comite.html?p=c4",
+        "body": "Como comité organizador, quiero exportar lo que estoy viendo en el consolidado con los filtros aplicados, para trabajar sobre el corte que me interesa."
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #c4 .menu",
+        "body": "El botón Exportar ahora ofrece dos opciones: lo que estás viendo o el reporte completo del evento.",
+        "abrir": "iframe[name=\"maqueta\"] >> #c4 [data-a=\"c4m\"]"
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #c4 .menu .it:first-child",
+        "body": "«Lo que estoy viendo» trae las columnas nuevas de cupos y cantidades, y usa tus filtros y la pestaña activa.",
+        "abrir": "iframe[name=\"maqueta\"] >> #c4 [data-a=\"c4m\"]"
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #c4 .toolbar",
+        "body": "Cambia la pestaña o el deporte y la vista previa te dice qué se exportaría. Esta opción es una propuesta por validar con Negocio."
+      }
+    ]
+  },
+  {
+    "id": "HU-IN-17",
+    "titulo": "Membrete oficial en las descargas",
+    "plataforma": "web",
+    "steps": [
+      {
+        "t": "goto",
+        "url": "../../../comite.html?p=c5",
+        "body": "Como comité organizador, quiero que todas las descargas de la plataforma salgan con el membrete oficial del evento, para que sirvan como documento formal ante las delegaciones y el Ministerio."
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #c5 .hdr-a .btn.pri",
+        "body": "Cada descarga, como este reporte, sale con ese membrete oficial. Así sirve como documento formal ante las delegaciones y el Ministerio."
+      }
+    ]
+  },
   {
     "id": "NO-1",
     "titulo": "Decidir quién se promueve en una delegación",

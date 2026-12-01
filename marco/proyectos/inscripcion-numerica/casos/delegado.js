@@ -1,5 +1,241 @@
-/* Casos guiados del rol: lista larga y nominal (la numérica tiene sus recorridos por historia). */
+/* Casos guiados del rol: la numérica (recorridos por historia, dentro de la maqueta con «>>») y la lista larga y la nominal. */
 window.CASOS = [
+  {
+    "id": "HU-IN-04",
+    "titulo": "Grilla de captura de la delegación",
+    "plataforma": "web",
+    "steps": [
+      {
+        "t": "goto",
+        "url": "../../../delegado.html?p=n2",
+        "body": "Como Gestor de una Delegación, quiero ver los deportes y modalidades en los que mi delegación declaró intención de participación y registrar allí las cantidades, para declarar el tamaño de mi delegación sin salirme de lo"
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #n2 .ini-flt",
+        "body": "La grilla lista únicamente los deportes, modalidades y géneros que la delegación declaró en la intención de participación (163 filas de captura; donde hay cupo mixto, Mixto se captura como hombres + mujeres). Ningún otro aparece para capturar."
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #n2 .sport-r",
+        "body": "Cada deporte se abre en una fila por declaración (modalidad + género) y dice cuántas lleva declaradas («N de M») y en qué estado está: Sin declarar, Parcial o Completo."
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #n2 .np-dc",
+        "body": "La delegación solo ve y edita lo suyo. La declaración nunca muestra datos de otras delegaciones. La barra inferior, con el nombre de la delegación, aparece al hacer cambios."
+      }
+    ]
+  },
+  {
+    "id": "HU-IN-06",
+    "titulo": "Registro de cantidad de atletas y suplentes",
+    "plataforma": "web",
+    "steps": [
+      {
+        "t": "goto",
+        "url": "../../../delegado.html?p=n2",
+        "body": "Como Gestor de una Delegación, quiero ingresar la cantidad de atletas y de suplentes por deporte, modalidad y género, para declarar formalmente cuántas personas llevará mi delegación."
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #n2 .gr.gh",
+        "body": "Por cada fila habilitada se capturan atletas y suplentes de hombres y de mujeres. Donde hay cupo mixto, no hay columna mixta: el límite es la suma hombres + mujeres."
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #n2 .stp",
+        "body": "Escriba la cantidad o use − / +. Los totales de la barra inferior se recalculan al instante."
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #n2 .cell small",
+        "body": "Debajo de cada celda se ve el máximo declarable de esa combinación («máx. 26»): el cupo oficial (18) más la sobreestimación del 40 %, redondeada hacia arriba. Al delegado no se le explica el cálculo: ve el máximo ya elevado. Cada valor se limita a ese máximo y lo declarado aquí es el tope de su lista larga."
+      },
+      {
+        "t": "goto",
+        "url": "../../../delegado.html?p=n6",
+        "body": "Pasamos a N6."
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #n6 .modal p",
+        "body": "Tras confirmar, la declaración sigue modificable hasta el cierre con «Modificar declaración», las veces que sea necesario; vale la última versión guardada. El Auxiliar tiene los mismos permisos que el Gestor y el rol de quien registra queda guardado para el reporte."
+      }
+    ]
+  },
+  {
+    "id": "HU-IN-07",
+    "titulo": "Validación contra el cupo parametrizado",
+    "plataforma": "web",
+    "steps": [
+      {
+        "t": "goto",
+        "url": "../../../delegado.html?p=n3",
+        "body": "Como sistema, quiero validar que la cantidad de atletas no exceda el máximo declarable (cupo oficial más la sobreestimación) y la de suplentes no exceda el cupo oficial para esa combinación de deporte, modalidad y género"
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #n3 .cell.lim",
+        "body": "El tope es duro: no se puede superar. Si escribes o pegas más del cupo de la combinación exacta (o de la suma hombres + mujeres del cupo mixto), el sistema limita el valor al máximo; no hay error ni bloqueo."
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #n3 .cell.lim small",
+        "body": "Junto a cada campo se lee el máximo que le queda («máx. 2»). Al llegar a él el botón + se deshabilita."
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #n3 input[aria-label^=\"Suplentes hombres\"]",
+        "body": "Atletas y suplentes se limitan por separado, cada uno a su propio máximo: aquí los suplentes llegan a 2, su cupo oficial (la sobreestimación no aplica a suplentes), y los atletas, en cambio, comparten la suma de 6 entre hombres y mujeres."
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #n3 .sidep",
+        "body": "Como nada se puede exceder, Confirmar no se bloquea por topes; solo los mínimos de equipo impiden confirmar.",
+        "abrir": "iframe[name=\"maqueta\"] >> #n3 [data-act=\"caps\"]"
+      }
+    ]
+  },
+  {
+    "id": "HU-IN-08",
+    "titulo": "Validación de reglas de composición de equipo",
+    "plataforma": "web",
+    "steps": [
+      {
+        "t": "goto",
+        "url": "../../../delegado.html?p=n4",
+        "body": "Como sistema, quiero aplicar las reglas de composición propias de cada modalidad, para que lo declarado sea inscribible según el reglamento y no solo un número dentro del tope."
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #n4 .mlab",
+        "body": "Algunas modalidades traen reglas que no son un simple máximo: aquí Baloncesto exige un mínimo de 3 atletas por equipo en 3x3 y de 10 en 5x5; el máximo es el cupo de la modalidad. Si no se alcanza el mínimo, el aviso aparece bajo la fila."
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #n4 .msg.warn",
+        "body": "Al editar, quedar por debajo del mínimo es un aviso ámbar que dice cuántos faltan.",
+        "abrir": "iframe[name=\"maqueta\"] >> #n4 [data-ctl=\"edit\"]"
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #n4 .msg.err",
+        "body": "Al pulsar Confirmar el mismo mínimo se vuelve un bloqueo rojo: la declaración no es inscribible. Los mínimos siguen siendo la única regla que bloquea.",
+        "abrir": "iframe[name=\"maqueta\"] >> #n4 [data-ctl=\"conf\"]"
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #n4 .sport:last-child .cell.lim",
+        "body": "Los máximos de composición no se pueden superar: en Tiro Deportivo el reglamento dice 1 suplente por arma y la sobreestimación no lo eleva: el campo limita el valor, sin mensaje de error. Los mínimos no se elevan."
+      }
+    ]
+  },
+  {
+    "id": "HU-IN-09",
+    "titulo": "Validación de topes agregados de la delegación",
+    "plataforma": "web",
+    "steps": [
+      {
+        "t": "goto",
+        "url": "../../../delegado.html?p=n5",
+        "body": "Como sistema, quiero validar los topes que aplican al conjunto de la delegación y no a una fila individual, para que el total declarado respete los límites del evento."
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #n5 .sidep",
+        "body": "Algunos topes cuentan a toda la delegación, no a una fila: este resumen fijo los muestra mientras capturas."
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #n5 .cp",
+        "body": "Esgrima: máx. 17 atletas por delegación y género (12 del reglamento + 40 %), sumando Espada, Florete y Sable. Atletismo: hasta 126 atletas (90 + 40 %) entre todas sus modalidades. Cada fila puede estar dentro de su cupo y aun así la suma llega al tope. Las pruebas no entran en esta fase: se declara solo por deporte, modalidad y género.",
+        "abrir": "iframe[name=\"maqueta\"] >> #n5 [data-act=\"caps\"]"
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #n5 .cp.lim",
+        "body": "El tope de la delegación también es duro: la suma no se puede superar. Al llegar a «17 de 17» el resumen dice Tope alcanzado y cada campo restante limita su máximo a lo que queda.",
+        "abrir": "iframe[name=\"maqueta\"] >> #n5 [data-act=\"caps\"]"
+      }
+    ]
+  },
+  {
+    "id": "HU-IN-16",
+    "titulo": "Certificado de inscripción numérica por delegación",
+    "plataforma": "web",
+    "steps": [
+      {
+        "t": "goto",
+        "url": "../../../delegado.html?p=n7",
+        "body": "Como Gestor de una Delegación, quiero descargar el certificado oficial de mi inscripción numérica al cierre de la fase, para tener el soporte formal de lo que declaró mi delegación."
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #n7 .closed-n",
+        "body": "Al cerrar la ventana la declaración queda en solo lectura: se consulta y se descargan los reportes y el certificado; solo un cambio extraordinario del comité la reabre."
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #n7 .tbar .btn.pri",
+        "body": "Aparece Descargar certificado (PDF) al terminar la fase: un documento por delegación, descargable las veces que se quiera y siempre el mismo."
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #n7 .doc .dh",
+        "body": "Mismo formato del certificado de la fase anterior: banner, «XXIII Juegos deportivos nacionales · Córdoba – Sucre 2027», fecha de última actualización y delegación.",
+        "abrir": "iframe[name=\"maqueta\"] >> #n7 [data-act=\"cert\"]"
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #n7 .doc thead",
+        "body": "Se añaden las columnas nuevas: Cupos MASC, Suplentes MASC, Cupos FEM, Suplentes FEM y Cupos mixtos (este último solo se llena en Ecuestre), con lo que capturaste en la grilla.",
+        "abrir": "iframe[name=\"maqueta\"] >> #n7 [data-act=\"cert\"]"
+      }
+    ]
+  },
+  {
+    "id": "HU-IN-P10",
+    "titulo": "Descargar avance de la declaración",
+    "plataforma": "web",
+    "steps": [
+      {
+        "t": "goto",
+        "url": "../../../delegado.html?p=n2",
+        "body": "Como Gestor de una Delegación, quiero descargar un reporte ligero de mi avance mientras inscribo, para revisar cómo voy antes de confirmar."
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #n2 .sidep [data-act=\"avance\"]",
+        "body": "Mientras la declaración es un borrador, Descargar avance está en el panel «Revisión» de la barra inferior. También aparece en el inicio, junto al botón principal de la tarjeta «Inscripción numérica».",
+        "abrir": "iframe[name=\"maqueta\"] >> #n2 [data-act=\"caps\"]"
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #n2 .doc.av .dh",
+        "body": "Mismo membrete del certificado, pero rotulado como borrador sin confirmar, con la delegación y la fecha y hora de generación.",
+        "abrir": "iframe[name=\"maqueta\"] >> #n2 .sidep [data-act=\"avance\"] || iframe[name=\"maqueta\"] >> #n2 [data-act=\"avance\"] || iframe[name=\"maqueta\"] >> #n2 [data-act=\"caps\"]"
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #n2 .doc.av .wm",
+        "body": "La marca de agua y la leyenda «BORRADOR — no es el certificado» evitan confundirlo con el certificado oficial del cierre.",
+        "abrir": "iframe[name=\"maqueta\"] >> #n2 .sidep [data-act=\"avance\"] || iframe[name=\"maqueta\"] >> #n2 [data-act=\"avance\"] || iframe[name=\"maqueta\"] >> #n2 [data-act=\"caps\"]"
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #n2 .doc.av .avs",
+        "body": "Resume los totales declarados frente al cupo; debajo, cada deporte, modalidad y género con sus atletas y suplentes declarados contra el cupo. Es la vista previa del borrador.",
+        "abrir": "iframe[name=\"maqueta\"] >> #n2 .sidep [data-act=\"avance\"] || iframe[name=\"maqueta\"] >> #n2 [data-act=\"avance\"] || iframe[name=\"maqueta\"] >> #n2 [data-act=\"caps\"]"
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #n2 [data-act=\"avxlsx\"]",
+        "body": "Descargar Excel genera un .xlsx con una hoja «Membrete» y otra con las columnas Delegación, Deporte, Modalidad, Sexo, cupos y suplentes masculinos y femeninos, cupos mixtos (solo Ecuestre), fecha de registro, rol registrador y correo. La vista previa PDF sigue disponible con «Imprimir / Guardar como PDF».",
+        "abrir": "iframe[name=\"maqueta\"] >> #n2 .sidep [data-act=\"avance\"] || iframe[name=\"maqueta\"] >> #n2 [data-act=\"avance\"] || iframe[name=\"maqueta\"] >> #n2 [data-act=\"caps\"]"
+      }
+    ]
+  },
   {
     "id": "LL-1",
     "titulo": "Inscribir un deportista en la lista larga",

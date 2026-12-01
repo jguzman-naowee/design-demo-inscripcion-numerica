@@ -795,6 +795,14 @@ window.PROYECTOS = [
           "detalle": "Diez casos que corre el marco desde el panel: inscribir, importar y ver cupos (delegado); decidir, pedir sobreestimación y cerrar la nominal (comité); solicitudes y consulta (admin). Los recorridos de la numérica siguen en «Ver recorrido» de cada historia.",
           "fecha": "2026-12-01",
           "ver": "../../proyecto/?p=inscripcion-numerica&app=comite&rol=comite&caso=NO-1"
+        },
+        {
+          "id": "CH-011",
+          "tipo": "nuevo",
+          "texto": "Casos de la numérica: los 14 recorridos por historia corren en el marco",
+          "detalle": "Los recorridos de HU-IN-01 a HU-IN-17 y HU-IN-P10 pasan a casos del panel: entran a la maqueta con «>>» y abren paneles solo si hace falta (motor 1.4.1). Con la lista larga y la nominal son 24 casos.",
+          "fecha": "2026-12-01",
+          "ver": "../../proyecto/?p=inscripcion-numerica&app=delegado&rol=delegado&caso=HU-IN-04"
         }
       ],
       "versiones": [
