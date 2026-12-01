@@ -962,14 +962,18 @@
 
   /* Superficie: el catálogo de vistas, agrupado, con miniatura en vivo de cada una. */
   const MINI = { ancho: 1280, alto: 800, max: 3 };
+  /* Un color de insignia por rol para que se distinga de quién es cada vista (DC-155). */
+  const TEMAS_ROL = ["informative", "positive", "secondary", "caution", "primary", "warning"];
   function secSuperficie(d, dst) {
     const vs = d.vistas || {}, ids = Object.keys(vs), gs = d.grupos || [];
     if (!ids.length) { dst.innerHTML = M.vacio("Sin vistas", "Se declaran en <code>docs/vistas.json</code>"); return; }
     const lista = (t, xs) => ((xs || []).length ? "<h4>" + t + "</h4><ul>" + xs.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "");
     const card = (id) => { const v = vs[id], a = apps.find((x) => x.id === v.app), p = v.pantalla && a && (a.pantallas || []).find((x) => x.id === v.pantalla);
-      return '<article class="sup-v" id="v-' + esc(id) + '"><div class="sup-mini" data-src="' + esc(urlVista(v)) + '"></div><div class="sup-tx"><header>' +
+      const ri = roles.findIndex((r) => r.id === v.rol), rb = v.rol ? '<span class="sup-rol">' + M.insignia(esc(nomRol(v.rol)), TEMAS_ROL[ri % TEMAS_ROL.length] || "neutral", { variante: "loud" }) + "</span>" : "";
+      const meta = [nomApp(v.app) !== (v.rol && nomRol(v.rol)) ? nomApp(v.app) : "", v.plataforma].filter(Boolean);
+      return '<article class="sup-v" id="v-' + esc(id) + '"><div class="sup-mini" data-src="' + esc(urlVista(v)) + '">' + rb + '</div><div class="sup-tx"><header>' +
         (p && p.codigo ? M.insignia(esc(p.codigo), "neutral", { variante: "loud", clase: "num" }) : "") + "<h3>" + esc(v.titulo || id) + "</h3></header>" +
-        '<p class="mu">' + [nomApp(v.app), v.plataforma, v.rol && nomRol(v.rol)].filter(Boolean).map(esc).join(" · ") + "</p>" +
+        (meta.length ? '<p class="mu">' + meta.map(esc).join(" · ") + "</p>" : "") +
         (v.para ? "<p>" + esc(v.para) + "</p>" : "") + lista("Contiene", v.contiene) + lista("Acciones", v.acciones) + lista("Estados", v.estados) +
         ((v.hu || []).length ? '<p class="hus">' + v.hu.map((h) => M.insignia(esc(h), "primary", { variante: "quiet", clase: "num" })).join("") + "</p>" : "") +
         '<div class="acts">' + M.boton("Abrir en la demo →", { variante: "quiet", attrs: { "data-vista": id, "nwt-size": "small" } }) + "</div></div></article>"; };
@@ -1160,11 +1164,33 @@
   const irVistas = (dst, vs) => { dst.onclick = (e) => { const b = e.target.closest("button[data-vista]"); if (b && vs[b.dataset.vista]) abrirEnDemo(vs[b.dataset.vista]); }; };
 
   /* Para qué existe: el trabajo de fondo y los trabajos (JTBD), cada uno con cuándo, quiero, para y cómo sabremos que está bien. */
-  function secPara(d, dst, cat) {
+  /* Mapa: roles × etapas con su ciclo de vida; la etapa cuyo «grupo» filtra la pestaña sale como «Estás aquí». */
+  function mapaHtml(m, t) {
+    const rs = m.roles || [], es = m.etapas || [], gs = (t && t.grupos) || [];
+    if (!rs.length || !es.length) return "";
+    const aqui = es.findIndex((e) => e.grupo && gs.includes(e.grupo)), cur = es[aqui];
+    const pos = (i) => (es[i].fuera ? " is-fuera" : aqui < 0 ? "" : i === aqui ? " is-aqui" : i < aqui ? " is-antes" : " is-despues");
+    const chips = (e) => ((e.ciclo || []).length ? '<span class="mapa-ciclo">' + e.ciclo.map((c) => "<span>" + esc(c.etiqueta) + "</span>").join('<i aria-hidden="true">→</i>') + "</span>" : "");
+    const cab = es.map((e, i) => '<th scope="col" class="mapa-e' + pos(i) + '"' + (i === aqui ? ' aria-current="step"' : "") + ">" +
+      (i === aqui ? '<span class="mapa-pin">Estás aquí</span>' : e.fuera ? '<span class="mapa-pin mapa-pin--off">Fuera de la demo</span>' : "") +
+      '<b><span class="mapa-n">' + (i + 1) + "</span>" + esc(e.etiqueta) + "</b>" + (e.cuando ? '<small>' + esc(e.cuando) + "</small>" : "") + chips(e) + "</th>").join("");
+    const filas = rs.map((r) => '<tr><th scope="row">' + esc(r.etiqueta) + "</th>" + es.map((e, i) => '<td class="mapa-e' + pos(i) + '">' + md(((e.hace || {})[r.id]) || "—") + "</td>").join("") + "</tr>").join("");
+    let det = "";
+    if (cur && (cur.ciclo || []).length && cur.detalle) {
+      det = '<h3 class="mapa-h3">Ciclo de vida de ' + esc(cur.etiqueta) + ": qué ve y qué puede cada rol</h3>" +
+        '<div class="tw"><table class="mapa-det"><thead><tr><th scope="col">Rol</th>' + cur.ciclo.map((c) => '<th scope="col">' + esc(c.etiqueta) + (c.nota ? "<small>" + esc(c.nota) + "</small>" : "") + "</th>").join("") + "</tr></thead><tbody>" +
+        rs.map((r) => '<tr><th scope="row">' + esc(r.etiqueta) + "</th>" + cur.ciclo.map((c) => "<td>" + md(((cur.detalle[r.id] || {})[c.id]) || "—") + "</td>").join("") + "</tr>").join("") + "</tbody></table></div>";
+    }
+    const donde = cur ? '<p class="mapa-donde">Estás viendo <b>' + esc(cur.etiqueta) + "</b>" + (cur.cuando ? " · " + esc(cur.cuando) : "") + " · etapa " + (aqui + 1) + " de " + es.length + "." + "</p>" : "";
+    return M.tarjeta(donde + '<div class="tw"><table class="mapa"><thead><tr><th scope="col"><span class="sr">Rol</span></th>' + cab + "</tr></thead><tbody>" + filas + "</tbody></table></div>" + det,
+      { tag: "section", cabeza: "<h2>" + esc(m.titulo || "Mapa del proyecto") + "</h2>" + (m.sub ? '<p class="mu">' + esc(m.sub) + "</p>" : "") });
+  }
+  function secPara(d, dst, cat, t) {
     const vs = (cat && cat.vistas) || {}, f = d.fondo, ts = d.trabajos || [];
-    if (!f && !ts.length) { dst.innerHTML = M.vacio("Sin trabajos"); return; }
+    if (!f && !ts.length && !d.mapa) { dst.innerHTML = M.vacio("Sin trabajos"); return; }
     dst.innerHTML = '<div class="wrap sec-doc">' + cab(d.titulo || "Para qué existe", d.sub) +
       (f ? M.tarjeta("<p>" + md(f.texto || "") + "</p>" + (f.fuente ? '<p class="mu">De: ' + esc(f.fuente) + "</p>" : ""), { tag: "section", cabeza: "<h2>" + esc(f.titulo || "El trabajo de fondo") + "</h2>" }) : "") +
+      (d.mapa ? mapaHtml(d.mapa, t) : "") +
       (ts.length ? '<h2 class="sec-h2">' + ts.length + (ts.length === 1 ? " trabajo" : " trabajos") + ' que debe hacer bien</h2><ol class="jtbd">' + ts.map((x) => '<li class="jtbd-t"><h3>' + esc(x.titulo) + "</h3><dl>" +
         (x.cuando ? "<dt>Cuando</dt><dd>" + md(x.cuando) + "</dd>" : "") + (x.quiero ? "<dt>Quiero</dt><dd>" + md(x.quiero) + "</dd>" : "") + (x.para ? "<dt>Para</dt><dd>" + md(x.para) + "</dd>" : "") +
         (x.bien ? "<dt>Lo hacemos bien si</dt><dd>" + md(x.bien) + "</dd>" : "") + "</dl>" + chipsHU(x.hu) +
@@ -1255,6 +1281,31 @@
     $$(".rsp-mini", dst).forEach((m) => io.observe(m));
   }
 
+  /* Fase como popover NwtDropdown y no select nativo (DC-152): título compacto con su lista. */
+  function faseDD(fs, f) {
+    return '<div class="nwt-dropdown fase-dd"><button type="button" class="fase-btn" id="faseBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="faseLista" data-foco="fase">' +
+      "<span>" + esc(f.nombre || f.id) + '</span><span class="fase-chev" aria-hidden="true">' + M.ICON.chev + "</span></button>" +
+      '<div class="nwt-dropdown__list nwt-dropdown__list--bottom" id="faseLista" hidden><ul class="nwt-dropdown__options" role="listbox" aria-label="Fase">' +
+      fs.map((x) => '<li class="nwt-dropdown__option" role="option" tabindex="-1" data-fasev="' + esc(x.id) + '" aria-selected="' + (x === f) + '"><span class="fase-op"><b>' + esc(x.nombre || x.id) + "</b>" + (x.titulo ? '<span class="mu">' + esc(x.titulo) + "</span>" : "") + "</span></li>").join("") + "</ul></div></div>";
+  }
+  function faseEventos() {
+    const b = $("#faseBtn"), l = $("#faseLista");
+    if (!b || !l) return;
+    const ops = () => Array.from(l.querySelectorAll("[data-fasev]"));
+    const abrirL = (on) => { l.hidden = !on; b.setAttribute("aria-expanded", String(on)); b.classList.toggle("abierto", on); if (on) (l.querySelector('[aria-selected="true"]') || ops()[0]).focus(); };
+    const elegir = (v) => { abrirL(false); if (v && v !== S.f) { S.f = v; S.d = ""; conFoco(pintarDocs); sync(); } b.isConnected && b.focus(); };
+    b.addEventListener("click", () => abrirL(l.hidden));
+    b.addEventListener("keydown", (e) => { if (e.key === "ArrowDown") { e.preventDefault(); abrirL(true); } });
+    l.addEventListener("click", (e) => { const o = e.target.closest("[data-fasev]"); if (o) elegir(o.dataset.fasev); });
+    l.addEventListener("keydown", (e) => {
+      const os = ops(), i = os.indexOf(document.activeElement);
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); os[(i + (e.key === "ArrowDown" ? 1 : -1) + os.length) % os.length].focus(); }
+      else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (i > -1) elegir(os[i].dataset.fasev); }
+      else if (e.key === "Escape" || e.key === "Tab") { abrirL(false); if (e.key === "Escape") b.focus(); }
+    });
+    document.addEventListener("click", function fuera(e) { if (!b.isConnected) return document.removeEventListener("click", fuera); if (!e.target.closest(".fase-dd")) abrirL(false); });
+  }
+
   /* ── Vista Documentación ── */
   function pintarDocs() {
     const fs = (P.docs && P.docs.fases) || [];
@@ -1274,14 +1325,14 @@
     }
     const num = (x, i) => M.insignia(String(i + 1).padStart(2, "0"), x === t ? "primary" : "neutral", { size: "small", variante: x === t ? "loud" : "quiet", clase: "num" });
     vista.innerHTML = '<div class="doc nwt-subheader"><div class="fase">' +
-      (fs.length > 1 ? M.selector("selFase", "Fase", fs.map((x) => [x.id, x.nombre || x.id]), f.id, "fase") : "<b>" + esc(f.nombre || f.id) + "</b>") +
+      (fs.length > 1 ? faseDD(fs, f) : "<b>" + esc(f.nombre || f.id) + "</b>") +
       (f.titulo ? '<span class="fase__s">' + esc(f.titulo) + "</span>" : "") + "</div>" + M.divisor(true) + '<div class="dt">' +
       M.pestanas("Documentación", ts.map((x, i) => [x.id, x.etiqueta || x.id, num(x, i)]), t ? t.id : "", "d") + "</div></div>" +
       (t && (t.fija || sec) ? '<div class="docfija" id="docFija"></div>' : dest ? '<iframe class="docframe" title="' + esc((t && t.etiqueta) || "Documentación") + '" src="' + esc(dest) + '"></iframe>' : M.vacio("Sin pestañas"));
     if (t && t.fija) { S.d = t.id; ({ casos: pintarCasos, roles: pintarRoles, cambios: pintarCambios })[t.id]($("#docFija")); }
     else if (sec) { S.d = t.id; pintarSeccion(t, $("#docFija")); }
     M.indicadores(vista);
-    $("#selFase") && $("#selFase").addEventListener("change", (e) => { S.f = e.target.value; S.d = ""; conFoco(pintarDocs); sync(); });
+    faseEventos();
     $(".dt", vista).addEventListener("click", (e) => { const b = e.target.closest("button[data-d]"); if (b) { S.d = b.dataset.d; conFoco(pintarDocs); sync(); } });
     sim.grupos = []; sim.visto = false;
     if (t && !t.fija && !sec) pintarPanelDoc(); else abrir(false);

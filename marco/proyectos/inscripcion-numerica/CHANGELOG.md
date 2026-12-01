@@ -2,6 +2,10 @@
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
 
+## v0.5.0 · 2026-12-01
+
+- `CH-016` **Nuevo**: Mapa de la inscripción en Para qué existe — Roles × las cinco etapas con su ciclo de vida; marca «Estás aquí» en la fase que se está viendo y detalla qué ve y qué puede cada rol en cada momento (motor 1.5.0). · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&v=docs&f=f3&d=para)
+
 ## v0.4.0 · 2026-12-01
 
 - `CH-015` **Nuevo**: Nominal: ciclo de vida de la fase en Simular — Aún no abre · Abierta · Lista para cerrar · Cerrada en los tres roles; cerrar sigue siendo del comité. Historias, vistas, base técnica y flujos de la nominal al día. _(comite)_ · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&app=delegado&rol=delegado) · código en GitHub: [2c0670c](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/2c0670c)

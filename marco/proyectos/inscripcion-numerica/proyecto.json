@@ -817,6 +817,19 @@
     "pendiente": [],
     "versiones": [
       {
+        "version": "0.5.0",
+        "fecha": "2026-12-01",
+        "cambios": [
+          {
+            "id": "CH-016",
+            "tipo": "nuevo",
+            "texto": "Mapa de la inscripción en Para qué existe",
+            "detalle": "Roles × las cinco etapas con su ciclo de vida; marca «Estás aquí» en la fase que se está viendo y detalla qué ve y qué puede cada rol en cada momento (motor 1.5.0).",
+            "ver": "../../proyecto/?p=inscripcion-numerica&v=docs&f=f3&d=para"
+          }
+        ]
+      },
+      {
         "version": "0.4.0",
         "fecha": "2026-12-01",
         "cambios": [

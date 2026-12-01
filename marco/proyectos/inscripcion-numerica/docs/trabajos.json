@@ -7,6 +7,183 @@
     "texto": "Primero se declara cuántos (numérica), luego quiénes pueden ir (lista larga) y al final quiénes van (nominal). Cada fase reduce la incertidumbre sin salirse del reglamento de cada deporte.",
     "fuente": "PR-08 · Módulo de inscripción numérica"
   },
+  "mapa": {
+    "titulo": "Mapa de la inscripción",
+    "sub": "Las cinco etapas por las que pasa cada delegación, qué hace cada rol en cada una y por qué momentos pasa cada fase.",
+    "roles": [
+      {
+        "id": "admin",
+        "etiqueta": "Admin de plataforma"
+      },
+      {
+        "id": "delegado",
+        "etiqueta": "Delegado"
+      },
+      {
+        "id": "comite",
+        "etiqueta": "Comité organizador"
+      }
+    ],
+    "etapas": [
+      {
+        "id": "intencion",
+        "etiqueta": "Intención de participación",
+        "cuando": "Cerró el 30-08-2025",
+        "fuera": true,
+        "hace": {
+          "admin": "Abre la convocatoria.",
+          "delegado": "Manifiesta que su delegación va a los Juegos.",
+          "comite": "Consulta quién manifestó."
+        }
+      },
+      {
+        "id": "deportes",
+        "etiqueta": "Deportes y modalidades",
+        "cuando": "Cerró el 30-08-2026",
+        "fuera": true,
+        "hace": {
+          "admin": "Publica la oferta de deportes.",
+          "delegado": "Elige los deportes y modalidades en que participa.",
+          "comite": "Consulta la intención por deporte."
+        }
+      },
+      {
+        "id": "numerica",
+        "etiqueta": "Inscripción numérica",
+        "grupo": "Inscripción numérica",
+        "cuando": "01-03-2027 al 30-03-2027",
+        "ciclo": [
+          {
+            "id": "antes",
+            "etiqueta": "Aún no abre"
+          },
+          {
+            "id": "abierta",
+            "etiqueta": "Abierta"
+          },
+          {
+            "id": "cerrada",
+            "etiqueta": "Cerrada"
+          }
+        ],
+        "hace": {
+          "admin": "Carga los cupos oficiales, fija fechas y el % de sobreestimación.",
+          "delegado": "Declara **cuántos** atletas y suplentes lleva y confirma.",
+          "comite": "Sigue el consolidado y quién falta."
+        },
+        "detalle": {
+          "admin": {
+            "antes": "Carga y edita cupos; fija fechas y el % de sobreestimación.",
+            "abierta": "El % queda fijo; el cierre se puede prorrogar. Bajar un cupo ya declarado pasa por A6.",
+            "cerrada": "Cupos y límites congelados: importar, editar y A6 bloqueados."
+          },
+          "delegado": {
+            "antes": "Ve sus cupos y la fecha de apertura; todavía no declara.",
+            "abierta": "Declara atletas y suplentes hasta su máximo y confirma.",
+            "cerrada": "Solo lectura; descarga el certificado de cierre."
+          },
+          "comite": {
+            "antes": "Estado vacío con la fecha de apertura.",
+            "abierta": "Consolidado en vivo, quién falta y «Recordar».",
+            "cerrada": "Cifras finales y «Quién no completó», sin «Recordar»."
+          }
+        }
+      },
+      {
+        "id": "lista-larga",
+        "etiqueta": "Lista larga",
+        "grupo": "Lista larga",
+        "cuando": "01-04-2027 al 30-05-2027",
+        "ciclo": [
+          {
+            "id": "antes",
+            "etiqueta": "Aún no abre"
+          },
+          {
+            "id": "abierta",
+            "etiqueta": "Abierta"
+          },
+          {
+            "id": "cerrada",
+            "etiqueta": "Cerrada"
+          }
+        ],
+        "hace": {
+          "admin": "Consulta lo inscrito frente a lo declarado.",
+          "delegado": "Inscribe **quiénes** pueden ir, hasta lo declarado, como atleta o suplente.",
+          "comite": "Consulta lo inscrito por delegación."
+        },
+        "detalle": {
+          "admin": {
+            "antes": "Solo lectura: todavía no hay inscritos.",
+            "abierta": "Solo lectura del avance por delegación.",
+            "cerrada": "Solo lectura: la lista pasa a la nominal."
+          },
+          "delegado": {
+            "antes": "Ve sus cupos; inscribir e importar abren con la etapa.",
+            "abierta": "Inscribe, importa y quita deportistas.",
+            "cerrada": "Solo lectura: la lista pasa a la nominal."
+          },
+          "comite": {
+            "antes": "Solo lectura: todavía no hay inscritos.",
+            "abierta": "Solo lectura del avance por delegación.",
+            "cerrada": "Solo lectura: la lista pasa a la nominal."
+          }
+        }
+      },
+      {
+        "id": "nominal",
+        "etiqueta": "Inscripción nominal",
+        "grupo": "Inscripción nominal",
+        "cuando": "01-09-2027 al 30-09-2027",
+        "ciclo": [
+          {
+            "id": "antes",
+            "etiqueta": "Aún no abre"
+          },
+          {
+            "id": "abierta",
+            "etiqueta": "Abierta"
+          },
+          {
+            "id": "lista",
+            "etiqueta": "Lista para cerrar",
+            "nota": "Abierta con las 34 finalizadas"
+          },
+          {
+            "id": "cerrada",
+            "etiqueta": "Cerrada",
+            "nota": "La cierra el comité"
+          }
+        ],
+        "hace": {
+          "admin": "Sigue el avance y responde las solicitudes de sobreestimación.",
+          "delegado": "Consulta quiénes fueron promovidos y quiénes no.",
+          "comite": "Decide **quiénes van** contra el cupo oficial, finaliza cada delegación y cierra."
+        },
+        "detalle": {
+          "admin": {
+            "antes": "Ve las 34 delegaciones pendientes.",
+            "abierta": "Sigue el avance y aprueba o rechaza solicitudes.",
+            "lista": "Ve que solo falta el cierre del comité.",
+            "cerrada": "Solo lectura: la lista quedó en firme."
+          },
+          "delegado": {
+            "antes": "Ve la fecha de apertura y su lista larga «Por revisar».",
+            "abierta": "«En revisión del comité» o su resultado finalizado.",
+            "lista": "Ve su resultado; todavía se puede reabrir.",
+            "cerrada": "Resultado definitivo con la fecha del cierre."
+          },
+          "comite": {
+            "antes": "Nada editable; ve «Abre el 01-09-2027».",
+            "abierta": "Promueve y finaliza delegación por delegación.",
+            "lista": "Ya puede cerrar, o reabrir una delegación.",
+            "cerrada": "Todo en firme: nadie cambia nada."
+          }
+        }
+      }
+    ]
+  },
   "trabajos": [
     {
       "grupo": "Inscripción numérica",

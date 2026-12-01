@@ -176,13 +176,25 @@ ol.pasos { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
 .vista.docs { display: flex; flex-direction: column; overflow: hidden; }
 /* Barra de Documentación con los mismos estilos que la barra de la demo (DC-062). */
 .doc { display: flex; align-items: center; gap: 0 16px; padding: 2px 24px; min-height: 0; flex: none; }
-.doc .fase { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 0; min-width: 0; }
+.doc .fase { display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding: 8px 0; min-width: 0; }
 /* La fase se lee como título y su descripción como subtítulo, no como un campo de formulario (DC-105). */
-.doc .fase .nwt-select { min-width: 0; }
-.doc .fase .nwt-input-box { border-color: transparent; background: transparent; box-shadow: none; padding: 0; min-height: 0; height: auto; }
-.doc .fase .nwt-input-box__content, .doc .fase .nwt-input-box__control { padding: 0; min-height: 0; height: auto; border-color: transparent; background: transparent; }
-.doc .fase .nwt-select__input { font-size: 16px; font-weight: var(--w-semi); color: var(--ink); padding: 0 4px 0 0; height: auto; }
 .doc .fase > b { font-size: 16px; font-weight: var(--w-semi); color: var(--ink); }
+.fase-dd { position: relative; }
+.fase-btn { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; font: inherit; font-size: 16px; font-weight: var(--w-semi); line-height: 1.25; color: var(--ink); cursor: pointer; border-radius: var(--r-sm); }
+.fase-btn:hover .fase-chev, .fase-btn.abierto .fase-chev { color: var(--v); }
+.fase-btn:focus-visible { outline: 2px solid var(--v); outline-offset: 2px; }
+.fase-chev { display: inline-flex; color: var(--mut); }
+.fase-chev svg { width: 18px; height: 18px; transition: transform .15s ease; }
+.fase-btn.abierto .fase-chev svg { transform: rotate(180deg); }
+.fase-dd .nwt-dropdown__list { position: absolute; top: calc(100% + 6px); left: 0; z-index: var(--naotech-z-drawer); min-width: 280px; padding: 4px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--sombra-3); }
+.fase-dd .nwt-dropdown__list[hidden] { display: none; }
+.fase-dd .nwt-dropdown__options { max-height: none; overflow: visible; padding: 0; margin: 0; }
+.fase-dd .nwt-dropdown__option { height: auto; min-height: 0; padding: 8px 10px; line-height: 1.3; cursor: pointer; }
+.fase-dd .fase-op { display: flex; flex-direction: column; gap: 2px; white-space: normal; }
+.fase-dd .fase-op b { font-weight: var(--w-semi); color: var(--ink); }
+.fase-dd .fase-op .mu { font-size: 12px; }
+.fase-dd .nwt-dropdown__option:hover, .fase-dd .nwt-dropdown__option:focus { background: var(--bg); outline: none; }
+.fase-dd .nwt-dropdown__option[aria-selected="true"] { background: var(--tint); }
 .doc .fase__s { font-size: 12px; line-height: 1.3; color: var(--mut); white-space: nowrap; }
 .doc > .nwt-divider { height: 32px; }
 .dt { flex: 1; min-width: 0; overflow-x: auto; align-self: flex-end; }
@@ -349,9 +361,11 @@ body.con-pnl .pnl-velo { opacity: .32; visibility: visible; pointer-events: auto
 .sup-mini { --k: .25; position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg); border-bottom: 1px solid var(--line); }
 .sup-mini iframe { position: absolute; top: 0; left: 0; border: 0; transform: scale(var(--k)); transform-origin: 0 0; pointer-events: none; }
 .sup-mini.sin::after { content: "Sin vista previa"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--mut); }
-.sup-tx { display: flex; flex-direction: column; gap: 8px; padding: 12px 16px 16px; }
-.sup-tx header { display: flex; align-items: center; gap: 8px; }
-.sup-tx h3 { margin: 0; font-size: 15px; font-weight: var(--w-semi); color: var(--ink); }
+.sup-tx { display: flex; flex-direction: column; gap: 6px; padding: 12px 16px 16px; }
+.sup-tx header { display: flex; align-items: flex-start; gap: 8px; }
+.sup-tx h3 { margin: 0; font-size: 15px; line-height: 1.35; font-weight: var(--w-semi); color: var(--ink); }
+.sup-tx header .nwt-badge { flex: none; }
+.sup-rol { position: absolute; top: 8px; left: 8px; z-index: 1; box-shadow: var(--sombra-2); border-radius: var(--r-pill); }
 .sup-tx h4 { margin: 4px 0 0; font-size: 12px; font-weight: var(--w-bold); color: var(--mut); }
 .sup-tx p, .sup-tx ul { margin: 0; font-size: 13px; line-height: 1.45; }
 .sup-tx ul { padding-left: 18px; }
@@ -409,6 +423,29 @@ body.con-pnl .pnl-velo { opacity: .32; visibility: visible; pointer-events: auto
 
 /* Secciones de la fase 4 del plan (modelo IVC SVN): Para qué existe, Roles, Datos, Base técnica, Anexos, Responsive. */
 .sec-doc .sec-h2 { margin: 8px 0 0; font-size: 18px; color: var(--ink); }
+/* Mapa del proyecto: la etapa que se está viendo resalta; las demás se apagan sin desaparecer. */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.mapa-donde { margin: 0 0 12px; font-size: 14px; color: var(--ink); }
+table.mapa { table-layout: fixed; min-width: 860px; }
+table.mapa thead th:first-child, table.mapa tbody th { width: 140px; }
+table.mapa th.mapa-e { vertical-align: bottom; color: var(--ink); }
+table.mapa th.mapa-e b { display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 1.3; }
+table.mapa th.mapa-e small { display: block; margin-top: 2px; font-weight: var(--w-reg); color: var(--mut); }
+.mapa-n { display: inline-grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: var(--r-circulo); background: var(--line); color: var(--ink); font-size: 11px; }
+.mapa-ciclo { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; margin-top: 6px; font-size: 11px; font-weight: var(--w-reg); color: var(--mut); }
+.mapa-ciclo i { font-style: normal; opacity: .6; }
+.mapa-pin { display: inline-block; margin-bottom: 6px; padding: 2px 8px; border-radius: var(--r-pill); background: var(--v); color: var(--sobre-v); font-size: 11px; font-weight: var(--w-bold); }
+.mapa-pin--off { background: var(--line); color: var(--mut); }
+table.mapa td { padding: 10px 12px; vertical-align: top; font-size: 13px; line-height: 1.4; border-bottom: 1px solid var(--line); }
+/* Borde y no fondo: en tablas no va resaltado de color de fondo. */
+table.mapa .is-aqui { box-shadow: inset 2px 0 0 var(--v), inset -2px 0 0 var(--v); color: var(--ink); }
+table.mapa th.is-aqui { box-shadow: inset 2px 0 0 var(--v), inset -2px 0 0 var(--v), inset 0 2px 0 var(--v); }
+table.mapa tbody tr:last-child td.is-aqui { box-shadow: inset 2px 0 0 var(--v), inset -2px 0 0 var(--v), inset 0 -2px 0 var(--v); }
+table.mapa th.is-aqui .mapa-n { background: var(--v); color: var(--sobre-v); }
+table.mapa .is-fuera, table.mapa .is-antes, table.mapa .is-despues { color: var(--mut); }
+.mapa-h3 { margin: 20px 0 8px; font-size: 15px; color: var(--ink); }
+table.mapa-det th small { display: block; font-weight: var(--w-reg); color: var(--mut); }
+table.mapa-det td { padding: 10px 12px; vertical-align: top; font-size: 13px; line-height: 1.4; border-bottom: 1px solid var(--line); }
 .jtbd { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; counter-reset: jt; }
 .jtbd-t { counter-increment: jt; display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card); }
 .jtbd-t h3 { margin: 0; font-size: 16px; line-height: 1.35; color: var(--ink); display: flex; align-items: center; gap: 8px; }
