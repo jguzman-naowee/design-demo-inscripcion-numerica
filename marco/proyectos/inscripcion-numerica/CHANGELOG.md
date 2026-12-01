@@ -2,6 +2,10 @@
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
 
+## Sin publicar
+
+- `CH-013` **Arreglo**: Roles: las historias de varios roles cuentan en cada uno — En la lista larga el admin y el comité mostraban 0 historias (motor 1.4.3).
+
 ## v0.3.0 · 2026-12-01 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/compare/58f2ea3...388ad77)
 
 - `CH-010` **Nuevo**: Casos guiados de la lista larga y la nominal para los tres roles — Diez casos que corre el marco desde el panel: inscribir, importar y ver cupos (delegado); decidir, pedir sobreestimación y cerrar la nominal (comité); solicitudes y consulta (admin). Los recorridos de la numérica siguen en «Ver recorrido» de cada historia. · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&app=comite&rol=comite&caso=NO-1)
