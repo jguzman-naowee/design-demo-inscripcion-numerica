@@ -2,6 +2,10 @@
 
 Versión en `motor/motor.json`. Patch: arreglo · minor: función nueva · major: cambia el contrato de `proyecto.json` (con migración en `registrar`).
 
+## 1.7.0 · sin publicar
+
+- Cambios al modelo de IVC SVN: cada cambio lleva `ambito` (demo · documentación), `donde` (dónde se ve) y `hu` (dónde quedó documentado), y la pestaña los agrupa así, con un resumen arriba y la fecha de cada uno. `npm run cambio` suma `--ambito`, `--donde`, `--hu` y el comando `regenerar`; al cerrar ya no se borra la fecha. Campos opcionales: los proyectos viejos se ven igual.
+
 ## 1.6.0 · sin publicar
 
 - Panel: una sola forma de animar. Sin sección «Casos» en Simular ni «Ver recorrido»: en Historias cada historia es una tarjeta y al abrirla muestra solo «▶ Reproducir», «Paso a paso» y sus pasos, con el actual marcado. Un caso se une a su historia por id o por `hu` en el caso; los que no tienen historia salen en «Otros recorridos».

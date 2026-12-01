@@ -2,43 +2,69 @@
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
 
-## v0.5.1 · 2026-12-01
+## Sin publicar
 
-- `CH-017` **Ajuste**: Panel: una sola forma de animar, desde Historias — Sin sección Casos en Simular ni «Ver recorrido»: cada historia es una tarjeta y al abrirla muestra solo Reproducir, Paso a paso y sus pasos con el actual marcado; los casos de lista larga y nominal se enlazan a su historia (motor 1.6.0). · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&app=comite&rol=comite)
+### Documentación
 
-## v0.5.0 · 2026-12-01
+- `CH-019` **Nuevo**: Cambios separados en Demo y Documentación, con dónde y dónde quedó documentado — Cada cambio dice qué cambió en pantallas, lógica o reglas, dónde se ve en la demo y en qué historias quedó documentado. Las entradas anteriores se reescribieron así y lo que era solo del marco de demos salió a su propio changelog. · **Dónde:** Documentación › Cambios · 2026-12-01 · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&v=docs&d=cambios)
 
-- `CH-016` **Nuevo**: Mapa de la inscripción en Para qué existe — Roles × las cinco etapas con su ciclo de vida; marca «Estás aquí» en la fase que se está viendo y detalla qué ve y qué puede cada rol en cada momento (motor 1.5.0). · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&v=docs&f=f3&d=para)
+## v0.5.1 · 2026-12-01 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/compare/16a86fd...76ecf34)
 
-## v0.4.0 · 2026-12-01
+### Demo
 
-- `CH-015` **Nuevo**: Nominal: ciclo de vida de la fase en Simular — Aún no abre · Abierta · Lista para cerrar · Cerrada en los tres roles; cerrar sigue siendo del comité. Historias, vistas, base técnica y flujos de la nominal al día. _(comite)_ · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&app=delegado&rol=delegado) · código en GitHub: [2c0670c](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/2c0670c)
+- `CH-017` **Ajuste**: Las historias del panel se reproducen paso a paso — Cada historia muestra «▶ Reproducir», «Paso a paso» y la lista de sus pasos con el actual marcado. Los recorridos de la lista larga y la nominal cuelgan de su historia (por ejemplo, cerrar la nominal está en HU-NO-P04). · **Dónde:** Configuraciones Demo › Historias · **Documentado en:** HU-NO-P01, HU-NO-P04, HU-NO-P05, HU-NO-P07, HU-NO-P08, HU-LL-P01, HU-LL-P04, HU-LL-P05, HU-LL-P06 · 2026-12-01 · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&app=comite&rol=comite) · código en GitHub: [76ecf34](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/76ecf34)
 
-## v0.3.2 · 2026-12-01
+## v0.5.0 · 2026-12-01 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/compare/7dbd986...16a86fd)
 
-- `CH-014` **Ajuste**: Casos por fase en la Documentación — Cada fase muestra solo sus casos: 14 en la numérica, 5 en la lista larga y 5 en la nominal (motor 1.4.4).
+### Documentación
 
-## v0.3.1 · 2026-12-01
+- `CH-016` **Nuevo**: Mapa de la inscripción — Los tres roles frente a las cinco etapas, con el ciclo de vida de cada fase. Marca «Estás aquí» en la fase que se está leyendo y detalla qué ve y qué puede hacer cada rol en cada momento. · **Dónde:** Documentación › Para qué existe › Mapa de la inscripción · 2026-12-01 · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&v=docs&f=f3&d=para) · código en GitHub: [16a86fd](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/16a86fd)
 
-- `CH-013` **Arreglo**: Roles: las historias de varios roles cuentan en cada uno — En la lista larga el admin y el comité mostraban 0 historias (motor 1.4.3). · código en GitHub: [1f774a5](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/1f774a5)
+## v0.4.0 · 2026-12-01 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/compare/f322adc...7dbd986)
+
+### Demo
+
+- `CH-015` **Nuevo**: Nominal: ciclo de vida de la fase — Cuatro momentos: Aún no abre · Abierta · Lista para cerrar · Cerrada. Antes de abrir nadie edita y las 34 delegaciones quedan pendientes; con las 34 finalizadas el comité ya puede cerrar; «Cerrada» es el cierre del comité, no la fecha. Una delegación finalizada no puede quedar con nadie por decidir. _(comite)_ · **Dónde:** Comité, Delegado y Admin › Inscripciones › Nominal · Configuraciones Demo › Simular › Ciclo de vida de la fase · **Documentado en:** HU-NO-P04, HU-NO-P05, HU-NO-P06 · 2026-12-01 · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&app=delegado&rol=delegado) · código en GitHub: [2c0670c](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/2c0670c)
+
+### Documentación
+
+- `CH-018` **Ajuste**: La nominal documentada con sus cuatro momentos — Reglas de la fase y criterios de HU-NO-P04, P05 y P06; estados de las tres vistas de la nominal; nota en Base técnica; flujos con una vista en vivo por momento. · **Dónde:** Documentación › Inscripción nominal › Historias, Superficie, Flujos y Base técnica · **Documentado en:** HU-NO-P04, HU-NO-P05, HU-NO-P06 · 2026-12-01 · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&v=docs&f=f3&d=flujos) · código en GitHub: [7dbd986](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/7dbd986)
+
+## v0.3.2 · 2026-12-01 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/compare/1f774a5...f322adc)
+
+### Documentación
+
+- `CH-014` **Ajuste**: Cada fase muestra solo sus recorridos — 14 en la numérica, 5 en la lista larga y 5 en la nominal. · **Dónde:** Documentación › Casos de cada fase · 2026-12-01 · código en GitHub: [f322adc](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/f322adc)
+
+## v0.3.1 · 2026-12-01 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/compare/388ad77...1f774a5)
+
+### Documentación
+
+- `CH-013` **Arreglo**: Roles: cada rol ve todas sus historias — En la lista larga el admin y el comité mostraban 0 historias porque las historias compartidas no contaban para ninguno. · **Dónde:** Documentación › Lista larga › Roles · **Documentado en:** HU-LL-P06, HU-LL-P07 · 2026-12-01 · código en GitHub: [1f774a5](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/1f774a5)
 
 ## v0.3.0 · 2026-12-01 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/compare/58f2ea3...388ad77)
 
-- `CH-010` **Nuevo**: Casos guiados de la lista larga y la nominal para los tres roles — Diez casos que corre el marco desde el panel: inscribir, importar y ver cupos (delegado); decidir, pedir sobreestimación y cerrar la nominal (comité); solicitudes y consulta (admin). Los recorridos de la numérica siguen en «Ver recorrido» de cada historia. · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&app=comite&rol=comite&caso=NO-1)
-- `CH-011` **Nuevo**: Casos de la numérica: los 14 recorridos por historia corren en el marco — Los recorridos de HU-IN-01 a HU-IN-17 y HU-IN-P10 pasan a casos del panel: entran a la maqueta con «>>» y abren paneles solo si hace falta (motor 1.4.1). Con la lista larga y la nominal son 24 casos. · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&app=delegado&rol=delegado&caso=HU-IN-04)
-- `CH-012` **Arreglo**: Sin velo sobre la app mientras corre un caso — El velo del panel oscurecía la app y cortaba el caso con cualquier clic (motor 1.4.2).
+### Demo
+
+- `CH-010` **Nuevo**: Recorridos guiados de la lista larga y la nominal — Diez recorridos: inscribir, importar y ver cupos (delegado); decidir, pedir sobreestimación y cerrar la nominal (comité); solicitudes y consulta (admin). · **Dónde:** Configuraciones Demo › Historias · **Documentado en:** HU-LL-P01, HU-LL-P04, HU-LL-P05, HU-LL-P06, HU-NO-P01, HU-NO-P04, HU-NO-P05, HU-NO-P07, HU-NO-P08 · 2026-12-01 · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&app=comite&rol=comite&caso=NO-1)
+- `CH-011` **Nuevo**: Recorridos guiados de la numérica — Los 14 recorridos por historia se reproducen dentro de la demo y abren paneles solo cuando hace falta. · **Dónde:** Configuraciones Demo › Historias · **Documentado en:** HU-IN-01, HU-IN-02, HU-IN-03, HU-IN-04, HU-IN-05, HU-IN-06, HU-IN-07, HU-IN-08, HU-IN-09, HU-IN-14, HU-IN-15, HU-IN-16, HU-IN-17, HU-IN-P10 · 2026-12-01 · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&app=delegado&rol=delegado&caso=HU-IN-04)
 
 ## v0.2.0 · 2026-12-01 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commits/58f2ea3)
 
-- `CH-002` **Ajuste**: Sin panel de casos en la vista Demo hasta tener historias de usuario
-- `CH-003` **Nuevo**: Panel de la demo con pantallas, historias por rol y simulación — Dentro del marco la app ya no muestra «Configuraciones Demo»; perfil Gestor/Auxiliar y controles de simulación pasan al panel.
-- `CH-004` **Nuevo**: Panel de Configuraciones en pestañas: Simular · Historias · Pantallas — Contexto fijo arriba (rol con su perfil y la pantalla abierta); opciones de simulación con detalle; un velo cubre la app y tocarlo cierra el panel; Presentar reemplaza a Abrir solo. · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&app=delegado&rol=delegado&pant=n2) · código en GitHub: [86dd09b](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/86dd09b)
-- `CH-005` **Nuevo**: Lista larga: atletas y suplentes contra su máximo declarado, con pruebas de la matriz — Cada inscrito se marca atleta o suplente; al menos una prueba cuando la modalidad las trae; carga por plantilla con la columna rol. _(delegado)_ · [abrir en la demo](../../../delegado.html#lista-larga) · código en GitHub: [c4a552b](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/c4a552b)
-- `CH-006` **Nuevo**: Nominal: el comité promueve contra el cupo oficial — Promovido, promovido como suplente o no promovido; borrador y finalización por delegación, cierre global y solicitud de sobreestimación que aprueba el admin (HU-NO-P01 a P08). _(comite)_ · [abrir en la demo](../../../comite.html#nominal) · código en GitHub: [35d1531](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/35d1531)
-- `CH-007` **Ajuste**: La Ventana se simula igual en todos los roles — Aún no abre · Abierta · Cerrada con detalle en admin (A5) y delegado (N2, EV); N7 siempre cerrada; sin el Reiniciar repetido en el panel. La raíz de la demo entra por el marco. · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&app=admin&rol=admin&pant=a5) · código en GitHub: [9a4dea4](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/9a4dea4), [c9ebb98](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/c9ebb98)
-- `CH-008` **Nuevo**: Ciclo de vida por fase y ajustes DC-083 a DC-101 — Numérica y lista larga con su propia ventana (shared/ciclo.js), sobreestimación como protagonista de A5 y fase cerrada en solo lectura. · código en GitHub: [afc904c](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/afc904c)
-- `CH-009` **Nuevo**: Documentación en tres fases con las diez secciones del marco — Numérica, lista larga y nominal, cada una con Para qué existe, Historias, Roles, Superficie, Flujos con vistas en vivo, Datos, Base técnica, Anexos, Responsive y Cambios (motor 1.3.0, modelo IVC SVN). Reglas de negocio vigentes en las HU y archivo de historias de la lista larga. · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&v=docs&f=f1&d=para) · código en GitHub: [51a3065](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/51a3065), [05c0589](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/05c0589), [58f2ea3](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/58f2ea3)
+### Demo
+
+- `CH-003` **Nuevo**: Panel Configuraciones Demo: simular, historias y pantallas — El rol, el perfil Gestor/Auxiliar y los controles de simulación salen de la app y pasan al panel, en tres pestañas: Simular, Historias y Pantallas. · **Dónde:** Configuraciones Demo · 2026-12-01 · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&app=delegado&rol=delegado&pant=n2) · código en GitHub: [86dd09b](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/86dd09b)
+- `CH-005` **Nuevo**: Lista larga: atletas y suplentes contra su máximo, con pruebas — Cada inscrito es atleta o suplente y cuenta contra su propio máximo declarado. Si la modalidad trae pruebas en la matriz oficial, se elige al menos una. La carga por plantilla trae la columna rol. _(delegado)_ · **Dónde:** Delegado › Inscripciones › Lista larga · **Documentado en:** HU-LL-P01, HU-LL-P02, HU-LL-P03, HU-LL-P04 · 2026-12-01 · [abrir en la demo](../../../delegado.html#lista-larga) · código en GitHub: [c4a552b](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/c4a552b)
+- `CH-006` **Nuevo**: Nominal: el comité promueve contra el cupo oficial — Cada deportista queda Promovido, Promovido como suplente o No promovido. Borrador y finalización por delegación, cierre global y solicitud de sobreestimación por deporte que aprueba el admin. _(comite)_ · **Dónde:** Comité › Inscripciones › Nominal · **Documentado en:** HU-NO-P01, HU-NO-P02, HU-NO-P03, HU-NO-P04, HU-NO-P05, HU-NO-P06, HU-NO-P07, HU-NO-P08 · 2026-12-01 · [abrir en la demo](../../../comite.html#nominal) · código en GitHub: [35d1531](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/35d1531)
+- `CH-007` **Ajuste**: Ventana de la numérica: tres momentos en los tres roles — Aún no abre · Abierta · Cerrada con lo que bloquea cada uno: el admin fija fechas y % en A5; el delegado declara solo con la ventana abierta; N7 siempre está cerrada. · **Dónde:** Admin › A5 Ventana · Delegado › N2 · Configuraciones Demo › Simular · **Documentado en:** HU-IN-03 · 2026-12-01 · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&app=admin&rol=admin&pant=a5) · código en GitHub: [9a4dea4](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/9a4dea4), [c9ebb98](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/c9ebb98)
+- `CH-008` **Nuevo**: Lista larga con su propio ciclo de vida — Antes de abrir y con la etapa cerrada no se puede inscribir, importar ni quitar. El % de sobreestimación queda fijo al abrir la numérica y la numérica cerrada pasa a solo lectura. · **Dónde:** Delegado › Lista larga · Admin › A5 · Configuraciones Demo › Simular › Ciclo de vida de la fase · **Documentado en:** HU-IN-03, HU-LL-P01, HU-LL-P05 · 2026-12-01 · código en GitHub: [afc904c](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/afc904c)
+
+### Documentación
+
+- `CH-009` **Nuevo**: Documentación en tres fases — Numérica, lista larga y nominal, cada una con Para qué existe, Historias, Roles, Superficie, Flujos con vistas en vivo, Datos, Base técnica, Anexos, Responsive y Cambios. · **Dónde:** Documentación › selector de fase · 2026-12-01 · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&v=docs&f=f1&d=para) · código en GitHub: [51a3065](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/51a3065), [05c0589](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/05c0589), [58f2ea3](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/58f2ea3)
 
 ## v0.1.0 · 2026-11-30
 
-- `CH-001` **Nuevo**: Demo montada en el marco: tres apps por rol, casos de entrada y documentación de la fase — Admin, Delegado y Comité como apps web; mapa de flujos y comparativo de descargas como pestañas.
+### Demo
+
+- `CH-001` **Nuevo**: Tres apps por rol: Admin, Delegado y Comité — Cada rol entra a su app con la inscripción numérica completa. El mapa de flujos y el comparativo de descargas quedan como pestañas. · **Dónde:** Inicio de la demo › selector de rol · **Documentado en:** HU-IN-01, HU-IN-02, HU-IN-03, HU-IN-04, HU-IN-05, HU-IN-06, HU-IN-07, HU-IN-08, HU-IN-09, HU-IN-14, HU-IN-15, HU-IN-16, HU-IN-17, HU-IN-P10 · 2026-11-30

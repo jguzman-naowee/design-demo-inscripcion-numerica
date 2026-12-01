@@ -823,186 +823,322 @@ window.PROYECTOS = [
       "vistas": "docs/vistas.json"
     },
     "cambios": {
-      "pendiente": [],
+      "pendiente": [
+        {
+          "id": "CH-019",
+          "tipo": "nuevo",
+          "texto": "Cambios separados en Demo y Documentación, con dónde y dónde quedó documentado",
+          "ambito": "documentacion",
+          "detalle": "Cada cambio dice qué cambió en pantallas, lógica o reglas, dónde se ve en la demo y en qué historias quedó documentado. Las entradas anteriores se reescribieron así y lo que era solo del marco de demos salió a su propio changelog.",
+          "donde": "Documentación › Cambios",
+          "fecha": "2026-12-01",
+          "ver": "../../proyecto/?p=inscripcion-numerica&v=docs&d=cambios"
+        }
+      ],
       "versiones": [
         {
           "version": "0.5.1",
           "fecha": "2026-12-01",
+          "hasta": "76ecf34",
           "cambios": [
             {
               "id": "CH-017",
               "tipo": "ajuste",
-              "texto": "Panel: una sola forma de animar, desde Historias",
-              "detalle": "Sin sección Casos en Simular ni «Ver recorrido»: cada historia es una tarjeta y al abrirla muestra solo Reproducir, Paso a paso y sus pasos con el actual marcado; los casos de lista larga y nominal se enlazan a su historia (motor 1.6.0).",
-              "ver": "../../proyecto/?p=inscripcion-numerica&app=comite&rol=comite"
+              "ambito": "demo",
+              "texto": "Las historias del panel se reproducen paso a paso",
+              "detalle": "Cada historia muestra «▶ Reproducir», «Paso a paso» y la lista de sus pasos con el actual marcado. Los recorridos de la lista larga y la nominal cuelgan de su historia (por ejemplo, cerrar la nominal está en HU-NO-P04).",
+              "donde": "Configuraciones Demo › Historias",
+              "hu": [
+                "HU-NO-P01",
+                "HU-NO-P04",
+                "HU-NO-P05",
+                "HU-NO-P07",
+                "HU-NO-P08",
+                "HU-LL-P01",
+                "HU-LL-P04",
+                "HU-LL-P05",
+                "HU-LL-P06"
+              ],
+              "ver": "../../proyecto/?p=inscripcion-numerica&app=comite&rol=comite",
+              "commits": [
+                "76ecf34"
+              ],
+              "fecha": "2026-12-01"
             }
           ]
         },
         {
           "version": "0.5.0",
           "fecha": "2026-12-01",
+          "hasta": "16a86fd",
           "cambios": [
             {
               "id": "CH-016",
               "tipo": "nuevo",
-              "texto": "Mapa de la inscripción en Para qué existe",
-              "detalle": "Roles × las cinco etapas con su ciclo de vida; marca «Estás aquí» en la fase que se está viendo y detalla qué ve y qué puede cada rol en cada momento (motor 1.5.0).",
-              "ver": "../../proyecto/?p=inscripcion-numerica&v=docs&f=f3&d=para"
+              "ambito": "documentacion",
+              "texto": "Mapa de la inscripción",
+              "detalle": "Los tres roles frente a las cinco etapas, con el ciclo de vida de cada fase. Marca «Estás aquí» en la fase que se está leyendo y detalla qué ve y qué puede hacer cada rol en cada momento.",
+              "donde": "Documentación › Para qué existe › Mapa de la inscripción",
+              "ver": "../../proyecto/?p=inscripcion-numerica&v=docs&f=f3&d=para",
+              "commits": [
+                "16a86fd"
+              ],
+              "fecha": "2026-12-01"
             }
           ]
         },
         {
           "version": "0.4.0",
           "fecha": "2026-12-01",
+          "hasta": "7dbd986",
           "cambios": [
             {
               "id": "CH-015",
               "tipo": "nuevo",
-              "texto": "Nominal: ciclo de vida de la fase en Simular",
-              "detalle": "Aún no abre · Abierta · Lista para cerrar · Cerrada en los tres roles; cerrar sigue siendo del comité. Historias, vistas, base técnica y flujos de la nominal al día.",
+              "ambito": "demo",
+              "texto": "Nominal: ciclo de vida de la fase",
+              "detalle": "Cuatro momentos: Aún no abre · Abierta · Lista para cerrar · Cerrada. Antes de abrir nadie edita y las 34 delegaciones quedan pendientes; con las 34 finalizadas el comité ya puede cerrar; «Cerrada» es el cierre del comité, no la fecha. Una delegación finalizada no puede quedar con nadie por decidir.",
+              "donde": "Comité, Delegado y Admin › Inscripciones › Nominal · Configuraciones Demo › Simular › Ciclo de vida de la fase",
+              "hu": [
+                "HU-NO-P04",
+                "HU-NO-P05",
+                "HU-NO-P06"
+              ],
               "app": "comite",
               "ver": "../../proyecto/?p=inscripcion-numerica&app=delegado&rol=delegado",
               "commits": [
                 "2c0670c"
-              ]
+              ],
+              "fecha": "2026-12-01"
+            },
+            {
+              "id": "CH-018",
+              "tipo": "ajuste",
+              "ambito": "documentacion",
+              "texto": "La nominal documentada con sus cuatro momentos",
+              "detalle": "Reglas de la fase y criterios de HU-NO-P04, P05 y P06; estados de las tres vistas de la nominal; nota en Base técnica; flujos con una vista en vivo por momento.",
+              "donde": "Documentación › Inscripción nominal › Historias, Superficie, Flujos y Base técnica",
+              "hu": [
+                "HU-NO-P04",
+                "HU-NO-P05",
+                "HU-NO-P06"
+              ],
+              "ver": "../../proyecto/?p=inscripcion-numerica&v=docs&f=f3&d=flujos",
+              "commits": [
+                "7dbd986"
+              ],
+              "fecha": "2026-12-01"
             }
           ]
         },
         {
           "version": "0.3.2",
           "fecha": "2026-12-01",
+          "hasta": "f322adc",
           "cambios": [
             {
               "id": "CH-014",
               "tipo": "ajuste",
-              "texto": "Casos por fase en la Documentación",
-              "detalle": "Cada fase muestra solo sus casos: 14 en la numérica, 5 en la lista larga y 5 en la nominal (motor 1.4.4)."
+              "ambito": "documentacion",
+              "texto": "Cada fase muestra solo sus recorridos",
+              "detalle": "14 en la numérica, 5 en la lista larga y 5 en la nominal.",
+              "donde": "Documentación › Casos de cada fase",
+              "commits": [
+                "f322adc"
+              ],
+              "fecha": "2026-12-01"
             }
           ]
         },
         {
           "version": "0.3.1",
           "fecha": "2026-12-01",
+          "hasta": "1f774a5",
           "cambios": [
             {
               "id": "CH-013",
               "tipo": "arreglo",
-              "texto": "Roles: las historias de varios roles cuentan en cada uno",
-              "detalle": "En la lista larga el admin y el comité mostraban 0 historias (motor 1.4.3).",
+              "ambito": "documentacion",
+              "texto": "Roles: cada rol ve todas sus historias",
+              "detalle": "En la lista larga el admin y el comité mostraban 0 historias porque las historias compartidas no contaban para ninguno.",
+              "donde": "Documentación › Lista larga › Roles",
+              "hu": [
+                "HU-LL-P06",
+                "HU-LL-P07"
+              ],
               "commits": [
                 "1f774a5"
-              ]
+              ],
+              "fecha": "2026-12-01"
             }
           ]
         },
         {
           "version": "0.3.0",
           "fecha": "2026-12-01",
+          "hasta": "388ad77",
           "cambios": [
             {
               "id": "CH-010",
               "tipo": "nuevo",
-              "texto": "Casos guiados de la lista larga y la nominal para los tres roles",
-              "detalle": "Diez casos que corre el marco desde el panel: inscribir, importar y ver cupos (delegado); decidir, pedir sobreestimación y cerrar la nominal (comité); solicitudes y consulta (admin). Los recorridos de la numérica siguen en «Ver recorrido» de cada historia.",
-              "ver": "../../proyecto/?p=inscripcion-numerica&app=comite&rol=comite&caso=NO-1"
+              "ambito": "demo",
+              "texto": "Recorridos guiados de la lista larga y la nominal",
+              "detalle": "Diez recorridos: inscribir, importar y ver cupos (delegado); decidir, pedir sobreestimación y cerrar la nominal (comité); solicitudes y consulta (admin).",
+              "donde": "Configuraciones Demo › Historias",
+              "hu": [
+                "HU-LL-P01",
+                "HU-LL-P04",
+                "HU-LL-P05",
+                "HU-LL-P06",
+                "HU-NO-P01",
+                "HU-NO-P04",
+                "HU-NO-P05",
+                "HU-NO-P07",
+                "HU-NO-P08"
+              ],
+              "ver": "../../proyecto/?p=inscripcion-numerica&app=comite&rol=comite&caso=NO-1",
+              "fecha": "2026-12-01"
             },
             {
               "id": "CH-011",
               "tipo": "nuevo",
-              "texto": "Casos de la numérica: los 14 recorridos por historia corren en el marco",
-              "detalle": "Los recorridos de HU-IN-01 a HU-IN-17 y HU-IN-P10 pasan a casos del panel: entran a la maqueta con «>>» y abren paneles solo si hace falta (motor 1.4.1). Con la lista larga y la nominal son 24 casos.",
-              "ver": "../../proyecto/?p=inscripcion-numerica&app=delegado&rol=delegado&caso=HU-IN-04"
-            },
-            {
-              "id": "CH-012",
-              "tipo": "arreglo",
-              "texto": "Sin velo sobre la app mientras corre un caso",
-              "detalle": "El velo del panel oscurecía la app y cortaba el caso con cualquier clic (motor 1.4.2)."
+              "ambito": "demo",
+              "texto": "Recorridos guiados de la numérica",
+              "detalle": "Los 14 recorridos por historia se reproducen dentro de la demo y abren paneles solo cuando hace falta.",
+              "donde": "Configuraciones Demo › Historias",
+              "hu": [
+                "HU-IN-01",
+                "HU-IN-02",
+                "HU-IN-03",
+                "HU-IN-04",
+                "HU-IN-05",
+                "HU-IN-06",
+                "HU-IN-07",
+                "HU-IN-08",
+                "HU-IN-09",
+                "HU-IN-14",
+                "HU-IN-15",
+                "HU-IN-16",
+                "HU-IN-17",
+                "HU-IN-P10"
+              ],
+              "ver": "../../proyecto/?p=inscripcion-numerica&app=delegado&rol=delegado&caso=HU-IN-04",
+              "fecha": "2026-12-01"
             }
-          ],
-          "hasta": "388ad77"
+          ]
         },
         {
           "version": "0.2.0",
           "fecha": "2026-12-01",
+          "hasta": "58f2ea3",
           "cambios": [
-            {
-              "id": "CH-002",
-              "tipo": "ajuste",
-              "texto": "Sin panel de casos en la vista Demo hasta tener historias de usuario"
-            },
             {
               "id": "CH-003",
               "tipo": "nuevo",
-              "texto": "Panel de la demo con pantallas, historias por rol y simulación",
-              "detalle": "Dentro del marco la app ya no muestra «Configuraciones Demo»; perfil Gestor/Auxiliar y controles de simulación pasan al panel."
-            },
-            {
-              "id": "CH-004",
-              "tipo": "nuevo",
-              "texto": "Panel de Configuraciones en pestañas: Simular · Historias · Pantallas",
-              "detalle": "Contexto fijo arriba (rol con su perfil y la pantalla abierta); opciones de simulación con detalle; un velo cubre la app y tocarlo cierra el panel; Presentar reemplaza a Abrir solo.",
+              "ambito": "demo",
+              "texto": "Panel Configuraciones Demo: simular, historias y pantallas",
+              "detalle": "El rol, el perfil Gestor/Auxiliar y los controles de simulación salen de la app y pasan al panel, en tres pestañas: Simular, Historias y Pantallas.",
+              "donde": "Configuraciones Demo",
               "ver": "../../proyecto/?p=inscripcion-numerica&app=delegado&rol=delegado&pant=n2",
               "commits": [
                 "86dd09b"
-              ]
+              ],
+              "fecha": "2026-12-01"
             },
             {
               "id": "CH-005",
               "tipo": "nuevo",
-              "texto": "Lista larga: atletas y suplentes contra su máximo declarado, con pruebas de la matriz",
-              "detalle": "Cada inscrito se marca atleta o suplente; al menos una prueba cuando la modalidad las trae; carga por plantilla con la columna rol.",
+              "ambito": "demo",
+              "texto": "Lista larga: atletas y suplentes contra su máximo, con pruebas",
+              "detalle": "Cada inscrito es atleta o suplente y cuenta contra su propio máximo declarado. Si la modalidad trae pruebas en la matriz oficial, se elige al menos una. La carga por plantilla trae la columna rol.",
+              "donde": "Delegado › Inscripciones › Lista larga",
+              "hu": [
+                "HU-LL-P01",
+                "HU-LL-P02",
+                "HU-LL-P03",
+                "HU-LL-P04"
+              ],
               "app": "delegado",
               "ver": "../../../delegado.html#lista-larga",
               "commits": [
                 "c4a552b"
-              ]
+              ],
+              "fecha": "2026-12-01"
             },
             {
               "id": "CH-006",
               "tipo": "nuevo",
+              "ambito": "demo",
               "texto": "Nominal: el comité promueve contra el cupo oficial",
-              "detalle": "Promovido, promovido como suplente o no promovido; borrador y finalización por delegación, cierre global y solicitud de sobreestimación que aprueba el admin (HU-NO-P01 a P08).",
+              "detalle": "Cada deportista queda Promovido, Promovido como suplente o No promovido. Borrador y finalización por delegación, cierre global y solicitud de sobreestimación por deporte que aprueba el admin.",
+              "donde": "Comité › Inscripciones › Nominal",
+              "hu": [
+                "HU-NO-P01",
+                "HU-NO-P02",
+                "HU-NO-P03",
+                "HU-NO-P04",
+                "HU-NO-P05",
+                "HU-NO-P06",
+                "HU-NO-P07",
+                "HU-NO-P08"
+              ],
               "app": "comite",
               "ver": "../../../comite.html#nominal",
               "commits": [
                 "35d1531"
-              ]
+              ],
+              "fecha": "2026-12-01"
             },
             {
               "id": "CH-007",
               "tipo": "ajuste",
-              "texto": "La Ventana se simula igual en todos los roles",
-              "detalle": "Aún no abre · Abierta · Cerrada con detalle en admin (A5) y delegado (N2, EV); N7 siempre cerrada; sin el Reiniciar repetido en el panel. La raíz de la demo entra por el marco.",
+              "ambito": "demo",
+              "texto": "Ventana de la numérica: tres momentos en los tres roles",
+              "detalle": "Aún no abre · Abierta · Cerrada con lo que bloquea cada uno: el admin fija fechas y % en A5; el delegado declara solo con la ventana abierta; N7 siempre está cerrada.",
+              "donde": "Admin › A5 Ventana · Delegado › N2 · Configuraciones Demo › Simular",
+              "hu": [
+                "HU-IN-03"
+              ],
               "ver": "../../proyecto/?p=inscripcion-numerica&app=admin&rol=admin&pant=a5",
               "commits": [
                 "9a4dea4",
                 "c9ebb98"
-              ]
+              ],
+              "fecha": "2026-12-01"
             },
             {
               "id": "CH-008",
               "tipo": "nuevo",
-              "texto": "Ciclo de vida por fase y ajustes DC-083 a DC-101",
-              "detalle": "Numérica y lista larga con su propia ventana (shared/ciclo.js), sobreestimación como protagonista de A5 y fase cerrada en solo lectura.",
+              "ambito": "demo",
+              "texto": "Lista larga con su propio ciclo de vida",
+              "detalle": "Antes de abrir y con la etapa cerrada no se puede inscribir, importar ni quitar. El % de sobreestimación queda fijo al abrir la numérica y la numérica cerrada pasa a solo lectura.",
+              "donde": "Delegado › Lista larga · Admin › A5 · Configuraciones Demo › Simular › Ciclo de vida de la fase",
+              "hu": [
+                "HU-IN-03",
+                "HU-LL-P01",
+                "HU-LL-P05"
+              ],
               "commits": [
                 "afc904c"
-              ]
+              ],
+              "fecha": "2026-12-01"
             },
             {
               "id": "CH-009",
               "tipo": "nuevo",
-              "texto": "Documentación en tres fases con las diez secciones del marco",
-              "detalle": "Numérica, lista larga y nominal, cada una con Para qué existe, Historias, Roles, Superficie, Flujos con vistas en vivo, Datos, Base técnica, Anexos, Responsive y Cambios (motor 1.3.0, modelo IVC SVN). Reglas de negocio vigentes en las HU y archivo de historias de la lista larga.",
+              "ambito": "documentacion",
+              "texto": "Documentación en tres fases",
+              "detalle": "Numérica, lista larga y nominal, cada una con Para qué existe, Historias, Roles, Superficie, Flujos con vistas en vivo, Datos, Base técnica, Anexos, Responsive y Cambios.",
+              "donde": "Documentación › selector de fase",
               "ver": "../../proyecto/?p=inscripcion-numerica&v=docs&f=f1&d=para",
               "commits": [
                 "51a3065",
                 "05c0589",
                 "58f2ea3"
-              ]
+              ],
+              "fecha": "2026-12-01"
             }
-          ],
-          "hasta": "58f2ea3"
+          ]
         },
         {
           "version": "0.1.0",
@@ -1011,13 +1147,34 @@ window.PROYECTOS = [
             {
               "id": "CH-001",
               "tipo": "nuevo",
-              "texto": "Demo montada en el marco: tres apps por rol, casos de entrada y documentación de la fase",
-              "detalle": "Admin, Delegado y Comité como apps web; mapa de flujos y comparativo de descargas como pestañas."
+              "ambito": "demo",
+              "texto": "Tres apps por rol: Admin, Delegado y Comité",
+              "detalle": "Cada rol entra a su app con la inscripción numérica completa. El mapa de flujos y el comparativo de descargas quedan como pestañas.",
+              "donde": "Inicio de la demo › selector de rol",
+              "hu": [
+                "HU-IN-01",
+                "HU-IN-02",
+                "HU-IN-03",
+                "HU-IN-04",
+                "HU-IN-05",
+                "HU-IN-06",
+                "HU-IN-07",
+                "HU-IN-08",
+                "HU-IN-09",
+                "HU-IN-14",
+                "HU-IN-15",
+                "HU-IN-16",
+                "HU-IN-17",
+                "HU-IN-P10"
+              ],
+              "fecha": "2026-11-30"
             }
           ]
         }
       ],
-      "repo": "https://github.com/jguzman-naowee/design-demo-inscripcion-numerica"
+      "repo": "https://github.com/jguzman-naowee/design-demo-inscripcion-numerica",
+      "sub": "Qué cambió en la demo y en qué versión: pantallas, lógica y reglas, dónde se ve y dónde quedó documentado. Solo lo que quedó; lo probado y descartado no se anota.",
+      "nota": "Los cambios del marco de demos (panel, motor, Documentación como herramienta) se anotan aparte, en `marco/motor/CHANGELOG.md`."
     }
   }
 ];
