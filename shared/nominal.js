@@ -343,7 +343,7 @@ window.InscNumNom = (function () {
     var EST = [['', 'Todas'], ['pend', 'Pendientes'], ['borr', 'Promoción en curso'], ['fin', 'Finalizadas']];
     return cabecera({ title: 'Inscripción nominal por delegación', pill: faseBadge(), acts: acts,
       p: 'El comité organizador define, dentro del cupo oficial, quiénes de la lista larga viajan a los Juegos.',
-      dl: ind('Delegaciones finalizadas', fin, 'de ' + l.length, barra([[fin, '#1f8923'], [borr, '#d74009']], l.length) + leyenda([[borr + ' en borrador', '#d74009'], [(l.length - fin - borr) + ' pendientes', '#c9ccdb']])) +
+      dl: ind('Delegaciones finalizadas', fin, 'de ' + l.length, barra([[fin, '#1f8923'], [borr, '#d74009']], l.length) + leyenda([[borr + ' con promoción en curso', '#d74009'], [(l.length - fin - borr) + ' pendientes', '#c9ccdb']])) +
         ind('Deportistas promovidos', fmt(prom), 'de ' + fmt(tot) + ' inscritos', barra([[prom, '#1f8923']], tot)) + indCierre() }) + aviso + (S.code === 'admin' ? bandeja(st) : '') +
       '<section class="ll-card" aria-labelledby="nm-tdel"><div class="ll-bar"><h2 id="nm-tdel">Delegaciones <span class="ll-count">' + vis.length + '</span></h2><div class="ll-acts">' +
       '<div class="ll-seg" role="group" aria-label="Estado de la delegación">' + EST.map(function (o) { return '<button type="button" data-est="' + o[0] + '" aria-pressed="' + (S.est === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>' +
@@ -368,10 +368,10 @@ window.InscNumNom = (function () {
       : pedir + (r.est === 'fin' ? '<button type="button" class="naowee-btn naowee-btn--mute" data-act="reabrir">Reabrir</button>'
       : '<button type="button" class="naowee-btn naowee-btn--loud" data-act="finalizar"' + (listo ? '' : ' aria-disabled="true"') + '>' + I.ok + 'Finalizar delegación</button>');
     var avSol = ps ? '<div class="ll-note">' + I.info + '<div><b>Solicitud de sobreestimación pendiente para ' + esc(ps.dep) + '</b><span>' +
-      (S.code === 'admin' ? 'El comité no puede finalizar esta delegación hasta que usted responda la solicitud.' : 'Puede seguir decidiendo en borrador, pero no podrá finalizar la delegación hasta que el administrador responda.') + '</span></div></div>' : '';
+      (S.code === 'admin' ? 'El comité no puede finalizar esta delegación hasta que usted responda la solicitud.' : 'Puede seguir decidiendo, pero no podrá finalizar la delegación hasta que el administrador responda.') + '</span></div></div>' : '';
     var tSol = sols.length ? '<section class="ll-card" aria-labelledby="nm-tsold"><div class="ll-bar"><h2 id="nm-tsold">Solicitudes de sobreestimación <span class="ll-count">' + sols.length + '</span></h2></div>' + solTabla(sols.slice().reverse(), S.code === 'admin' && !st.cerrada, false) + '</section>' : '';
     var sub = r.est === 'fin' ? 'Finalizada el ' + esc(r.fin.fecha) + '. La delegación ya ve el resultado.'
-      : r.est === 'borr' ? (r.fin ? (r.reab ? 'Reabierta el ' + esc(r.reab.fecha) + ' por ' + r.reab.por + '. ' : '') + 'La delegación sigue viendo la versión finalizada el ' + esc(r.fin.fecha) + '.' : 'Los cambios se guardan como borrador; la delegación todavía no los ve.')
+      : r.est === 'borr' ? (r.fin ? (r.reab ? 'Reabierta el ' + esc(r.reab.fecha) + ' por ' + r.reab.por + '. ' : '') + 'La delegación sigue viendo la versión finalizada el ' + esc(r.fin.fecha) + '.' : 'Los cambios se guardan sin publicar; la delegación todavía no los ve.')
       : 'Revise cada modalidad: lo que cabe en el cupo oficial ya está promovido.';
     var dl = ind('Atletas promovidos', fmt(rs.A), 'de ' + fmt(rs.capA) + (m.filas.some(function (f) { return f.exc; }) ? ' cupos, con excepción' : ' cupos oficiales'), barra([[rs.A, '#1f8923']], rs.capA)) +
       ind('Decisiones', fmt(m.total - rs.dec), 'de ' + fmt(m.total) + ' deportistas', barra([[rs.A + rs.S, '#1f8923'], [rs.N, '#9a9cb5']], m.total) +

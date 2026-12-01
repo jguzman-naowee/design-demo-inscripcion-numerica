@@ -10,10 +10,10 @@
       "Nominal con decisión del comité, finalización por delegación, cierre global y solicitudes de sobreestimación."
     ],
     "no_entra": [
-      "Integración con el back de Naowee Suite: la demo usa datos de ejemplo y localStorage.",
-      "Validación de edad por deporte (sin regla de negocio).",
-      "Topes por prueba en la nominal (D14, aplazados).",
-      "Fases anteriores (intención de participación y deportes y modalidades): solo se muestran en el hero."
+      "**Conexión con el back de Naowee Suite.** La demo no guarda en un servidor: usa datos de ejemplo y lo que se hace queda en el navegador (localStorage). Su objetivo es validar el flujo, no integrarse.",
+      "**Validación de edad por deporte.** No hay una regla de negocio que diga qué edad admite cada deporte, así que la lista larga no la revisa. Sigue abierta como pregunta de producto (ver «Por confirmar» de la lista larga).",
+      "**Topes por prueba en la nominal.** Por la decisión D14 las pruebas salieron de la numérica para validarse en la nominal, pero esa validación se aplazó: hoy la nominal solo controla el cupo por modalidad y género.",
+      "**Fases anteriores** (intención de participación y deportes y modalidades). Ya cerraron antes de esta demo: solo se muestran su estado y su fecha en la cabecera de etapas."
     ]
   },
   "decisiones": [
@@ -77,7 +77,7 @@
       "grupo": "Inscripción nominal",
       "id": "Nominal",
       "titulo": "Solo el comité edita",
-      "texto": "Vuelve el cupo oficial; el criterio de selección es libre por ahora. Estado por delegación (pendiente → borrador → finalizada, reabrible) y cierre global definitivo.",
+      "texto": "Vuelve el cupo oficial; el criterio de selección es libre por ahora. Estado por delegación (pendiente → promoción en curso → finalizada, reabrible) y cierre global definitivo.",
       "fuente": "Jorge, 1-dic-2026"
     },
     {

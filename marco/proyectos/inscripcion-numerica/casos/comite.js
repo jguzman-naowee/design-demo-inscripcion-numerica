@@ -143,13 +143,14 @@ window.CASOS = [
   },
   {
     "id": "NO-1",
+    "hu": ["HU-NO-P01"],
     "titulo": "Decidir quién se promueve en una delegación",
     "plataforma": "web",
     "steps": [
       {
         "t": "goto",
         "url": "../../../comite.html#nominal",
-        "body": "Las 34 delegaciones con su estado: pendiente, en borrador o finalizada."
+        "body": "Las 34 delegaciones con su estado: pendiente, promoción en curso o finalizada."
       },
       {
         "t": "click",
@@ -176,6 +177,7 @@ window.CASOS = [
   },
   {
     "id": "NO-2",
+    "hu": ["HU-NO-P07"],
     "titulo": "Pedir una sobreestimación por deporte",
     "plataforma": "web",
     "steps": [
@@ -204,6 +206,7 @@ window.CASOS = [
   },
   {
     "id": "NO-3",
+    "hu": ["HU-NO-P04"],
     "titulo": "Cerrar la inscripción nominal",
     "plataforma": "web",
     "steps": [
@@ -222,6 +225,7 @@ window.CASOS = [
   },
   {
     "id": "LL-1",
+    "hu": ["HU-LL-P06"],
     "titulo": "Seguir la lista larga de todas las delegaciones",
     "plataforma": "web",
     "steps": [

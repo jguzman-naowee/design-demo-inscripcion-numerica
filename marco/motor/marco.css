@@ -132,6 +132,21 @@ code { padding: 1px 6px; border-radius: var(--r-sm); background: var(--bg); font
 .pnl .hu[open] summary { font-weight: var(--w-semi); }
 .pnl .hu > :not(summary) { margin: 6px 10px; font-size: 13px; line-height: 1.5; }
 .pnl .hu .crit { padding-left: 18px; }
+/* Historias del panel: tarjetas separadas; abiertas solo muestran reproducir y los pasos. */
+.pnl .hu-lista { gap: 8px; }
+.pnl .hu-lista .sub { margin-top: 8px; font-size: 12px; }
+.pnl .hu-lista .hu { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card); }
+.pnl .hu-lista .hu[open] { border-color: var(--line-2); }
+.pnl .hu-caso { display: flex; flex-direction: column; gap: 10px; margin: 0 12px 12px; }
+.pnl .hu-play { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pnl .hu-play .nwt-button { --naotech-button-width: auto; }
+.pnl .hu-play .cnt { margin-left: auto; font-size: 12px; color: var(--mut); font-variant-numeric: tabular-nums; }
+.pnl .hu-pasos { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.45; color: var(--mut); }
+.pnl .hu-pasos li.ya { color: var(--ink); }
+.pnl .hu-pasos li.act { color: var(--ink); font-weight: var(--w-semi); }
+.pnl .hu-pasos li.act::marker { color: var(--v); }
+.pnl .hu-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); min-height: 0; padding: 0; border: 0; }
+.pnl .hu-say:has(.err, .falta) { position: static; width: auto; height: auto; clip: auto; overflow: visible; padding: 10px 12px; border: 1px solid var(--line); }
 .pnl .hu .acts .nwt-button { --naotech-button-width: auto; }
 .pnl .sub { padding: 8px 10px 2px; font-size: 12px; }
 .pnl .num { flex: none; }
@@ -277,6 +292,15 @@ body.con-pnl .pnl-velo { opacity: .32; visibility: visible; pointer-events: auto
 .top .tab-cfg[hidden] { display: none; }
 .top .tab-cfg .nwt-tabs__label { display: inline-flex; align-items: center; gap: 6px; }
 .top .tab-cfg[aria-expanded="true"], .top .tab-cfg[aria-expanded="true"] .nwt-tabs__label, .top .tab-cfg[aria-expanded="true"] .nwt-tabs__label-text { color: var(--v); }
+/* Navegación superior como botones ghost/secondary compactos en vez de pestañas (DC-159). */
+.top .nwt-toolbar__actions { align-items: center; }
+.top .nwt-tabs__list { display: flex; align-items: center; gap: 4px; border: 0; box-shadow: none; }
+.top .nwt-tabs__divider, .top .nwt-tabs__indicator { display: none; }
+.top .nwt-tabs__tab { height: 32px; min-height: 0; padding: 0 12px; border: 1px solid transparent; border-radius: var(--r-pill); background: transparent; color: var(--ink); }
+.top .nwt-tabs__tab .nwt-tabs__label, .top .nwt-tabs__tab .nwt-tabs__label-text { color: inherit; font-size: 14px; font-weight: var(--w-semi); }
+.top .nwt-tabs__tab:hover { background: var(--bg); }
+.top .nwt-tabs__tab--active, .top .tab-cfg[aria-expanded="true"] { background: var(--tint); border-color: var(--v); color: var(--v); }
+.top .nwt-tabs__tab:focus-visible { outline: 2px solid var(--v); outline-offset: 2px; }
 
 /* «Viendo como {rol}» centrado en la barra de la demo (DC-068). */
 .crumb-plat { display: flex; align-items: center; gap: 8px; }
@@ -289,8 +313,6 @@ body.con-pnl .pnl-velo { opacity: .32; visibility: visible; pointer-events: auto
 .pnl .ctx > div:empty, .pnl .tabp > div:empty { display: none; }
 .pnl .ctx .g { padding: 0; }
 .pnl .ttl { font-size: 16px; font-weight: var(--w-bold); color: var(--ink); }
-.pnl .ctx-p { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; min-width: 0; }
-.pnl .ctx-t { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .pnl .ptabs { display: flex; margin: 0 -12px; padding: 0 8px; border-bottom: 1px solid var(--line); }
 .pnl .ptabs button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 48px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; font: inherit; font-size: 14px; font-weight: var(--w-semi); color: var(--mut); cursor: pointer; }
 .pnl .ptabs button[aria-selected="true"] { color: var(--v); border-bottom-color: var(--v); }

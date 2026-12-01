@@ -159,6 +159,7 @@ window.CASOS = [
   },
   {
     "id": "NO-1",
+    "hu": ["HU-NO-P08"],
     "titulo": "Revisar solicitudes de sobreestimación",
     "plataforma": "web",
     "steps": [
@@ -177,6 +178,7 @@ window.CASOS = [
   },
   {
     "id": "LL-1",
+    "hu": ["HU-LL-P06"],
     "titulo": "Consultar la lista larga",
     "plataforma": "web",
     "steps": [

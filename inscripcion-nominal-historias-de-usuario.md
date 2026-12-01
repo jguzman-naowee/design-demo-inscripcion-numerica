@@ -8,7 +8,7 @@
 
 - **HU-NO-P01** · Comité · Decidir quién se promueve en cada delegación
 - **HU-NO-P02** · Comité · Suplentes contra su propio cupo y paso de atleta a suplente
-- **HU-NO-P03** · Comité · Borrador y finalización por delegación
+- **HU-NO-P03** · Comité · Promoción en curso y finalización por delegación
 - **HU-NO-P04** · Comité · Cerrar la inscripción nominal
 - **HU-NO-P05** · Delegado · Consultar el resultado de su delegación
 - **HU-NO-P06** · Admin · Seguir el avance de la fase
@@ -85,21 +85,21 @@ pasar a suplente a un atleta que se quedó por fuera, para no perder deportistas
   Como la lista larga ya no deja inscribir suplentes por encima del oficial, solo hay espacio cuando
   la delegación inscribió menos suplentes que el cupo.
 - Si el cupo de suplentes está lleno, la acción no está disponible y se dice por qué.
-- El cambio es reversible mientras la delegación esté en borrador.
+- El cambio es reversible mientras la promoción de la delegación esté en curso.
 
-## HU-NO-P03 — Borrador y finalización por delegación
+## HU-NO-P03 — Promoción en curso y finalización por delegación
 
 **Historia:** Como comité organizador, quiero guardar mis decisiones sin cerrarlas y finalizar cada
 delegación cuando esté lista, para avanzar por partes sin hacer esperar a las delegaciones ya revisadas.
 
 **Criterios de aceptación:**
 
-- Estados por delegación: **Pendiente** (sin tocar) → **En borrador** (hay cambios guardados) →
+- Estados por delegación: **Pendiente** (sin tocar) → **Promoción en curso** (hay cambios guardados) →
   **Finalizada**.
-- En borrador todo es editable y se guarda sin validar que todas las filas estén decididas.
+- Con la promoción en curso todo es editable y se guarda sin validar que todas las filas estén decididas.
 - «Finalizar» solo se habilita si ninguna fila queda «Por decidir» y nada supera un cupo o tope.
 - Al finalizar, la delegación queda bloqueada y el delegado ve el resultado (HU-NO-P05).
-- Mientras la fase siga abierta, una delegación finalizada se puede **reabrir**; vuelve a borrador
+- Mientras la fase siga abierta, una delegación finalizada se puede **reabrir**; vuelve a promoción en curso
   y queda registro de quién la reabrió y cuándo.
 
 ## HU-NO-P04 — Cerrar la inscripción nominal
@@ -128,7 +128,7 @@ no, para saber quiénes viajan a los Juegos.
 
 - **Aún no abre:** ve la fecha de apertura, los días que faltan y su lista larga marcada «Por revisar».
   Un aviso le dice que no tiene que hacer nada.
-- **Pendiente o en borrador:** ve su lista larga tal cual, con el aviso «En revisión del comité».
+- **Pendiente o con promoción en curso:** ve su lista larga tal cual, con el aviso «En revisión del comité».
   No ve decisiones a medias.
 - **Finalizada:** ve a todos con su estado (promovido, promovido como suplente, no promovido),
   con nombre, por deporte, modalidad y género.
@@ -146,7 +146,7 @@ saber cuánto falta para cerrar la fase.
 
 **Criterios de aceptación:**
 
-- Ve las 34 delegaciones con su estado (pendiente, en borrador, finalizada) y el conteo de cada uno.
+- Ve las 34 delegaciones con su estado (pendiente, promoción en curso, finalizada) y el conteo de cada uno.
 - Ve el detalle de cada delegación igual que el comité, sin poder editar.
 - Ve en qué momento está la fase: Aún no abre, Abierta, Lista para cerrar o Cerrada.
 
@@ -161,7 +161,7 @@ sobreestimación, para no dejar por fuera atletas cuando hay una razón justific
   géneros en esa delegación) y escribe una justificación obligatoria.
 - Solo se ofrecen deportes donde algún atleta quedó fuera por cupo; no hay más de una solicitud
   pendiente o aprobada por deporte y delegación.
-- Mientras esté **pendiente**, el comité sigue decidiendo en borrador pero **no puede finalizar** la delegación.
+- Mientras esté **pendiente**, el comité sigue decidiendo pero **no puede finalizar** la delegación.
 - Si la delegación estaba finalizada, solicitar la reabre (queda registro).
 - Con la fase cerrada no se puede solicitar.
 

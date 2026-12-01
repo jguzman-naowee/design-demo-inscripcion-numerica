@@ -178,7 +178,7 @@
         },
         {
           "nombre": "Estado de la delegación",
-          "tipo": "Pendiente · Borrador · Finalizada",
+          "tipo": "Pendiente · Promoción en curso · Finalizada",
           "obligatorio": "auto",
           "reglas": "Reabrible hasta el cierre global."
         },
@@ -187,6 +187,52 @@
           "tipo": "Sí · No",
           "obligatorio": "auto",
           "reglas": "Requiere las 34 delegaciones finalizadas; es definitivo."
+        }
+      ]
+    },
+    {
+      "grupo": "Inscripción nominal",
+      "titulo": "Lógica de sobreestimación",
+      "desc": "Cómo se infla el cupo entre fases y cómo vuelve al oficial en la nominal.",
+      "hu": [
+        "HU-IN-03"
+      ],
+      "campos": [
+        {
+          "nombre": "% de sobreestimación",
+          "tipo": "Porcentaje",
+          "obligatorio": "req",
+          "reglas": "Un solo % para todos los juegos. Lo fija el Admin y queda bloqueado al abrir la numérica."
+        },
+        {
+          "nombre": "Máximo declarable de atletas",
+          "tipo": "Número calculado",
+          "obligatorio": "auto",
+          "reglas": "ceil(cupo oficial × (1 + %)). Aplica a atletas y a los topes de atletas, también por equipo."
+        },
+        {
+          "nombre": "Suplentes",
+          "tipo": "Número",
+          "obligatorio": "auto",
+          "reglas": "No se inflan: quedan en su cupo oficial, incluido 1 suplente por arma. Los mínimos no cambian."
+        },
+        {
+          "nombre": "Lo que ve el delegado",
+          "tipo": "Texto",
+          "obligatorio": "auto",
+          "reglas": "El máximo ya elevado, sin el cálculo."
+        },
+        {
+          "nombre": "Tope en la lista larga",
+          "tipo": "Número",
+          "obligatorio": "auto",
+          "reglas": "Inscribe solo hasta lo que declaró en la numérica (declaró 10 → 10; 14 → 14)."
+        },
+        {
+          "nombre": "Tope en la nominal",
+          "tipo": "Número",
+          "obligatorio": "auto",
+          "reglas": "Vuelve el cupo oficial y el comité organizador escoge quiénes quedan."
         }
       ]
     },

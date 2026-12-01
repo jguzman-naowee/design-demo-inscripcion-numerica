@@ -2,6 +2,10 @@
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
 
+## v0.5.1 · 2026-12-01
+
+- `CH-017` **Ajuste**: Panel: una sola forma de animar, desde Historias — Sin sección Casos en Simular ni «Ver recorrido»: cada historia es una tarjeta y al abrirla muestra solo Reproducir, Paso a paso y sus pasos con el actual marcado; los casos de lista larga y nominal se enlazan a su historia (motor 1.6.0). · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&app=comite&rol=comite)
+
 ## v0.5.0 · 2026-12-01
 
 - `CH-016` **Nuevo**: Mapa de la inscripción en Para qué existe — Roles × las cinco etapas con su ciclo de vida; marca «Estás aquí» en la fase que se está viendo y detalla qué ve y qué puede cada rol en cada momento (motor 1.5.0). · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&v=docs&f=f3&d=para)

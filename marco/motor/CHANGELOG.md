@@ -2,6 +2,10 @@
 
 Versión en `motor/motor.json`. Patch: arreglo · minor: función nueva · major: cambia el contrato de `proyecto.json` (con migración en `registrar`).
 
+## 1.6.0 · sin publicar
+
+- Panel: una sola forma de animar. Sin sección «Casos» en Simular ni «Ver recorrido»: en Historias cada historia es una tarjeta y al abrirla muestra solo «▶ Reproducir», «Paso a paso» y sus pasos, con el actual marcado. Un caso se une a su historia por id o por `hu` en el caso; los que no tienen historia salen en «Otros recorridos».
+
 ## 1.5.0 · sin publicar
 
 - Para qué existe: bloque opcional `mapa` en `trabajos.json` con roles × etapas y el ciclo de vida de cada una. La etapa de la fase que se está viendo sale como «Estás aquí» y debajo se detalla qué ve y qué puede cada rol en cada estado.
@@ -9,6 +13,8 @@ Versión en `motor/motor.json`. Patch: arreglo · minor: función nueva · major
 ## 1.4.5 · sin publicar
 
 - Documentación: la barra ya no trae «Abrir la demo →» (sobraba junto a la pestaña Demo); la fase se lee como título (popover NwtDropdown, no select nativo) y su descripción como subtítulo pegado; los números de «Para qué existe» quedan centrados con el título aunque este ocupe dos líneas.
+- Barra superior: Documentación, Demo y Configuraciones son botones compactos (ghost y secondary el activo) en vez de pestañas.
+- Panel: sin la línea «Pantalla …» bajo el rol (sobraba con la pestaña Pantallas).
 - Superficie: cada vista lleva una insignia de color con su rol sobre la miniatura, y el título ya no queda con interlineado de 36px.
 - «Para qué existe» por fase: `trabajos.json` acepta `porGrupo` con `titulo`, `sub` y `fondo` propios de cada grupo de la pestaña.
 - Panel: el velo cubre toda la pantalla y entra y sale con un desvanecido al ritmo del panel; los contadores de sus pestañas son cuadraditos parejos.

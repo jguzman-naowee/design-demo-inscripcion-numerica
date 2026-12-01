@@ -817,6 +817,19 @@
     "pendiente": [],
     "versiones": [
       {
+        "version": "0.5.1",
+        "fecha": "2026-12-01",
+        "cambios": [
+          {
+            "id": "CH-017",
+            "tipo": "ajuste",
+            "texto": "Panel: una sola forma de animar, desde Historias",
+            "detalle": "Sin sección Casos en Simular ni «Ver recorrido»: cada historia es una tarjeta y al abrirla muestra solo Reproducir, Paso a paso y sus pasos con el actual marcado; los casos de lista larga y nominal se enlazan a su historia (motor 1.6.0).",
+            "ver": "../../proyecto/?p=inscripcion-numerica&app=comite&rol=comite"
+          }
+        ]
+      },
+      {
         "version": "0.5.0",
         "fecha": "2026-12-01",
         "cambios": [

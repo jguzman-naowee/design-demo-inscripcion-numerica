@@ -31,7 +31,7 @@
           "camino": "principal",
           "t": "Las 34 delegaciones",
           "vista": "no-comite",
-          "d": "Estado de cada delegación (pendiente, en borrador, finalizada) y cuántos van promovidos.",
+          "d": "Estado de cada delegación (pendiente, promoción en curso, finalizada) y cuántos van promovidos.",
           "tec": "vistaLista()",
           "hu": [
             "HU-NO-P03",

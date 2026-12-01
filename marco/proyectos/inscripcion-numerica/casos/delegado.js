@@ -245,6 +245,7 @@ window.CASOS = [
   },
   {
     "id": "LL-1",
+    "hu": ["HU-LL-P01"],
     "titulo": "Inscribir un deportista en la lista larga",
     "plataforma": "web",
     "steps": [
@@ -278,6 +279,7 @@ window.CASOS = [
   },
   {
     "id": "LL-2",
+    "hu": ["HU-LL-P04"],
     "titulo": "Importar la lista por plantilla",
     "plataforma": "web",
     "steps": [
@@ -301,6 +303,7 @@ window.CASOS = [
   },
   {
     "id": "LL-3",
+    "hu": ["HU-LL-P05"],
     "titulo": "Ver todos los cupos declarados",
     "plataforma": "web",
     "steps": [
@@ -324,6 +327,7 @@ window.CASOS = [
   },
   {
     "id": "NO-1",
+    "hu": ["HU-NO-P05"],
     "titulo": "Consultar el resultado de la nominal",
     "plataforma": "web",
     "steps": [

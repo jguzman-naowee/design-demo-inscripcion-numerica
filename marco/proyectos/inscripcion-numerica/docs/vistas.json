@@ -339,7 +339,7 @@
       "estados": [
         "Aún no abre",
         "Pendiente",
-        "Borrador",
+        "Promoción en curso",
         "Finalizada",
         "Lista para cerrar",
         "Fase cerrada"
