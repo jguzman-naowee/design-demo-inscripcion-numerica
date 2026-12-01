@@ -1,5 +1,5 @@
-/* Sobreestimación: % global que el Admin fija antes de abrir la fase. Todo máximo se infla
-   (redondeo hacia arriba) y ningún mínimo; en la nominal vuelve el cupo oficial. */
+/* Sobreestimación: % global que el Admin fija antes de abrir la fase. Se inflan los máximos de
+   atletas (redondeo hacia arriba); suplentes y mínimos no. En la nominal vuelve el cupo oficial. */
 window.InscNumSobre = (function () {
   var KEY = 'naowee-inscnum-sobreestimacion';
   var DEF = (window.INSCNUM_CONFIG && window.INSCNUM_CONFIG.sobreestimacion) != null ? window.INSCNUM_CONFIG.sobreestimacion : 40;

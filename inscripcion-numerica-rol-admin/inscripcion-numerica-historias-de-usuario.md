@@ -149,3 +149,7 @@
 - **DC-317 · A3 sin tope por delegación:** se quitan del formulario «Tope por delegación (toda la modalidad)» y «El tope se cuenta», porque los máximos de arriba ya fijan los límites. El dato y su validación en el Delegado se conservan, y A2 sigue leyéndolo. Si la modalidad lo tiene, se muestra bajo «Atletas» como texto: «Tope por delegación: N». A1 conserva la columna «Tope por delegación» y A2 la columna de la plantilla; A6 no lo menciona.
 - **DC-318 · A3 sin cards internas:** «Atletas», «Suplentes» y «Suplentes por arma» son secciones planas separadas por una línea fina, con el título en peso 600; sin cajas anidadas.
 - **DC-319 · A3, el mínimo junto al máximo:** la sección «Mínimo» desaparece y su campo pasa al bloque «Atletas», como «Mínimo de atletas», lado a lado con «Cupo máximo de atletas (entre ambos)» (una columna bajo ~480 px). Debajo siguen Hombres | Mujeres y, si existe, «Tope por delegación: N». El máximo conserva su comportamiento (editable solo con límite conjunto; sin él, solo lectura). Si el mínimo supera el cupo máximo entre ambos o la suma de los cupos, se muestra un aviso suave amarillo que no impide guardar; no admite negativos. Guardar sigue registrando «mínimo X → Y» como línea de toda la modalidad.
+
+### Decisión del 1-dic-2026 (Jorge): atletas y suplentes en la lista larga
+
+- En la lista larga cada inscrito se marca atleta o suplente; cada rol contra su máximo declarado. La nominal promueve contra los cupos oficiales de cada rol por separado.

@@ -7,7 +7,20 @@ window.InscNumLL = (function () {
   var HOY = '24/04/2027', CIERRE = '30-05-2027', PG = 10;
   var CON = window.INSCNUM_CONSOLIDADO || { delegaciones: [], filas: [] };
   var GL = { H: 'Hombres', M: 'Mujeres', X: 'Mixto' }, SXG = { Hombres: 'H', Mujeres: 'M', Mixto: 'X' };
-  var SXN = { H: 'Hombre', M: 'Mujer' };
+  var SXN = { H: 'Hombre', M: 'Mujer' }, RLN = { A: 'Atleta', S: 'Suplente' };
+  var PR = window.INSCNUM_PRUEBAS || {};
+  /* Pruebas de la matriz para el sexo; las mixtas van para los dos (Ecuestre solo tiene mixtas). */
+  function pruebasDe(dep, mod, sx) {
+    return (PR[dep + '|' + mod] || []).filter(function (p) { return !sx || p[1].indexOf(sx) >= 0 || p[1].indexOf('X') >= 0; }).map(function (p) { return p[0]; });
+  }
+  // Deportes por categoría de peso: en el ejemplo cada persona compite en una sola.
+  var UNA = /^(Boxeo|Hapkido|Levantamiento de Pesas)\||^Judo\|Shiai|^Taekwondo\|Kyorugi|^Karate\|Kumite/;
+  function pruebasEjemplo(seed, dep, mod, sx) {
+    var l = pruebasDe(dep, mod, sx), h = hash(seed + 'pr'), out = []; if (!l.length) return out;
+    var n = UNA.test(dep + '|' + mod) ? 1 : 1 + h % Math.min(2, l.length);
+    for (var i = 0; i < n; i++) { var x = l[(h >>> (3 + i * 7)) % l.length]; if (out.indexOf(x) < 0) out.push(x); }
+    return out.sort(function (a, b) { return l.indexOf(a) - l.indexOf(b); });
+  }
 
   /* Nombre corto de cada delegación: el departamento con el que termina el nombre oficial. */
   var DEPTOS = [['VALLE DEL CAUCA', 'Valle del Cauca'], ['NORTE DE SANTANDER', 'Norte de Santander'], ['LA GUAJIRA', 'La Guajira'], ['SAN ANDRES', 'San Andrés'],
@@ -45,8 +58,10 @@ window.InscNumLL = (function () {
   };
 
   /* ─── datos ─── */
-  /* Resumen que guarda la numérica del delegado: { "Deporte|Modalidad|H": atletas + suplentes }. */
+  /* Resumen que guarda la numérica del delegado: { "Deporte|Modalidad|H": { a: atletas, s: suplentes } }.
+     El formato viejo (un número) se lee como todo atletas; la numérica lo reescribe al abrirse. */
   function resumen() { try { var j = JSON.parse(lsGet(RES) || 'null'); return j && typeof j === 'object' && Object.keys(j).length ? j : null; } catch (_) { return null; } }
+  function cupoRes(v) { return typeof v === 'number' || typeof v === 'string' ? { a: +v || 0, s: 0 } : { a: +(v && v.a) || 0, s: +(v && v.s) || 0 }; }
   function combos(idx) {
     var seen = {}, out = [];
     CON.filas.forEach(function (f) {
@@ -56,10 +71,36 @@ window.InscNumLL = (function () {
     });
     return out;
   }
+  /* Cupo oficial por combinación: misma resolución que cupos() del consolidado del comité (datos-inscnum.js, carga después). */
+  function maxOf(rs, f, k) { var v = null; rs.forEach(function (r) { var x = r[f] && r[f][k]; if (typeof x === 'number' && (v == null || x > v)) v = x; }); return v; }
+  var OFI = {};
+  function oficial(c) {
+    var D = window.INSCNUM_DATA; if (!D || !D.mapaNombres) return { a: null, s: null };
+    if (OFI[c.k]) return OFI[c.k];
+    var m = D.mapaNombres.filter(function (x) { return x.deporte === c.dep && x.modalidad === c.mod; })[0];
+    var ids = m ? (m.reglaIds && m.reglaIds.length ? m.reglaIds : [m.reglaId]) : [];
+    var rs = D.reglas.filter(function (r) { return ids.indexOf(r.id) >= 0; }), a, s;
+    if (c.g === 'X') rs.forEach(function (r) { var t = r.mixtaComposicion || '', x = /(\d+)\s*suplentes?/.exec(t), aa = (r.masc.atletas || 0) + (r.fem.atletas || 0), ss = x ? +x[1] : (r.masc.suplentes || 0) + (r.fem.suplentes || 0); if (aa && (a == null || aa > a)) { a = aa; s = ss; } });
+    else {
+      var f = c.g === 'H' ? 'masc' : 'fem'; a = maxOf(rs, f, 'atletas'); s = maxOf(rs, f, 'suplentes');
+      if (c.dep === 'Ajedrez' && a == null) { a = maxOf(rs, 'fem', 'atletas'); s = maxOf(rs, 'fem', 'suplentes'); }
+    }
+    return (OFI[c.k] = { a: a == null ? null : a, s: s == null ? (a == null ? null : 0) : s });
+  }
+  /* Declarado de ejemplo: atletas entre ~60 % y el máximo con sobreestimación (algunas filas sobre el oficial); suplentes nunca sobre su cupo. */
+  function cupoEjemplo(c, idx) {
+    var o = oficial(c), pct = (window.INSCNUM_CONFIG || {}).sobreestimacion;
+    if (o.a == null) { c.n = 2 + hash(c.k + '#' + idx) % 9; c.s = c.n >= 4 ? 1 + hash(c.k + 's' + idx) % 2 : c.n >= 3 ? 1 : 0; c.a = c.n - c.s; return c; }
+    var tope = Math.ceil(o.a * (100 + (pct == null ? 40 : pct)) / 100), piso = Math.max(1, Math.ceil(o.a * 0.6)), h = hash(c.k + 'a' + idx);
+    c.a = h % 100 < 18 && tope > o.a ? o.a + 1 + (h >>> 8) % (tope - o.a) : piso + (h >>> 8) % (o.a - piso + 1);
+    c.s = o.s ? hash(c.k + 's' + idx) % (o.s + 1) : 0; c.n = c.a + c.s; c.of = o.a;
+    return c;
+  }
   function cuposDe(idx) {
     var r = idx === ATL ? resumen() : null, out;
-    if (r) out = Object.keys(r).map(function (k) { var p = k.split('|'); return { k: k, dep: p[0], mod: p[1], g: p[2], n: +r[k] }; }).filter(function (c) { return c.n > 0; });
-    else out = combos(idx).map(function (c) { c.n = 2 + hash(c.k + '#' + idx) % 9; return c; });
+    if (r) out = Object.keys(r).map(function (k) { var p = k.split('|'), v = cupoRes(r[k]); return { k: k, dep: p[0], mod: p[1], g: p[2], a: v.a, s: v.s, n: v.a + v.s }; }).filter(function (c) { return c.n > 0; });
+    // Sin declaración real se siembra contra el cupo oficial; sin tope en la regla queda el reparto fijo de antes.
+    else out = combos(idx).map(function (c) { return cupoEjemplo(c, idx); });
     return out.sort(function (a, b) { return a.dep.localeCompare(b.dep, 'es') || a.mod.localeCompare(b.mod, 'es') || a.g.localeCompare(b.g); });
   }
   function esDeclarada() { return ATL >= 0 && !!resumen(); }
@@ -73,14 +114,16 @@ window.InscNumLL = (function () {
     return { id: 'p' + h.toString(36) + seed.length, tipo: 'TI', doc: '10' + String(10000000 + h % 89999999),
       nombres: n[h % n.length], apellidos: APE[(h >>> 5) % APE.length] + ' ' + APE[(h >>> 11) % APE.length],
       sexo: sx, nac: (1 + (h >>> 3) % 28) + '/' + (1 + (h >>> 8) % 12) + '/' + (2005 + (h >>> 13) % 5),
-      dep: c.dep, mod: c.mod, g: c.g, fecha: (1 + (h >>> 17) % 24) + '/04/2027' };
+      dep: c.dep, mod: c.mod, g: c.g, fecha: (1 + (h >>> 17) % 24) + '/04/2027', pr: pruebasEjemplo(seed, c.dep, c.mod, sx) };
   }
   function pad(f) { return f.split('/').map(function (x, i) { return i < 2 && x.length < 2 ? '0' + x : x; }).join('/'); }
   function sembrar(idx, cupos, prog) {
     var out = [];
     cupos.forEach(function (c) {
-      var k = Math.min(c.n, Math.round(c.n * prog + (hash(c.k + 'v' + idx) % 3) - 1));
-      for (var i = 0; i < k; i++) { var p = persona(c.k + '#' + idx + '#' + i, c.g, c); p.nac = pad(p.nac); p.fecha = pad(p.fecha); out.push(p); }
+      var ka = Math.min(c.a, Math.round(c.a * prog + (hash(c.k + 'v' + idx) % 3) - 1)), ks = Math.min(c.s, Math.round(c.s * prog));
+      // Declarado sobre el oficial: con avance, ya se inscribió uno de más para que la nominal tenga qué decidir.
+      if (prog > 0 && c.of != null && c.a > c.of) ka = Math.max(ka, c.of + 1);
+      for (var i = 0; i < ka + Math.max(0, ks); i++) { var p = persona(c.k + '#' + idx + '#' + i, c.g, c); p.nac = pad(p.nac); p.fecha = pad(p.fecha); p.rol = i < ka ? 'A' : 'S'; out.push(p); }
     });
     return out.sort(function (a, b) { return fechaN(b.fecha) - fechaN(a.fecha) || a.nombres.localeCompare(b.nombres, 'es'); });
   }
@@ -90,19 +133,52 @@ window.InscNumLL = (function () {
   /* Inscritos del delegado (Atlántico): se siembran la primera vez y luego viven en localStorage. */
   /* Si se sembró con cupos de ejemplo y luego llega la declaración real, se vuelve a sembrar con esos cupos. */
   function leerMios() {
-    var src = esDeclarada() ? 'decl' : 'ejemplo';
-    try { var j = JSON.parse(lsGet(KEY) || 'null'); if (Array.isArray(j) && (lsGet(KEY + '-src') || 'ejemplo') === src) return j; } catch (_) { }
+    var src = esDeclarada() ? 'decl' : 'ejemplo2';
+    try { var j = JSON.parse(lsGet(KEY) || 'null'); if (Array.isArray(j) && (lsGet(KEY + '-src') || 'ejemplo') === src) return conPruebas(conRol(j)); } catch (_) { }
     var l = sembrar(ATL, cuposDe(ATL), 0.55); lsSet(KEY, JSON.stringify(l)); lsSet(KEY + '-src', src); return l;
   }
+  /* Inscritos guardados antes de separar roles: del más antiguo al más nuevo, atleta hasta llenar su máximo y luego suplente.
+     Con el resumen aún en formato viejo no se fija nada: sin rol se lee como atleta hasta que llegue el desglose. */
+  function conRol(l) {
+    if (l.every(function (p) { return p.rol === 'A' || p.rol === 'S'; })) return l;
+    var r = resumen(); if (r && Object.keys(r).some(function (k) { return typeof r[k] !== 'object'; })) return l;
+    var cu = {}, n = {};
+    cuposDe(ATL).forEach(function (c) { cu[c.k] = c; });
+    l.forEach(function (p) { if (p.rol === 'A') { var k = p.dep + '|' + p.mod + '|' + p.g; n[k] = (n[k] || 0) + 1; } });
+    for (var i = l.length - 1; i >= 0; i--) {
+      var p = l[i], k = p.dep + '|' + p.mod + '|' + p.g; if (p.rol === 'A' || p.rol === 'S') continue;
+      n[k] = (n[k] || 0) + 1; p.rol = cu[k] && n[k] > cu[k].a ? 'S' : 'A';
+    }
+    guardarMios(l); return l;
+  }
   function guardarMios(l) { lsSet(KEY, JSON.stringify(l)); }
+  /* Inscritos guardados antes de registrar pruebas: se les asignan de ejemplo, sin volver a sembrar la lista. */
+  function conPruebas(l) {
+    var cambio = false;
+    l.forEach(function (p) { if (!Array.isArray(p.pr)) { p.pr = pruebasEjemplo(p.id, p.dep, p.mod, p.sexo); cambio = true; } });
+    if (cambio) guardarMios(l); return l;
+  }
+  function prCelda(l) {
+    l = l || []; if (!l.length) return '<span class="muted">—</span>';
+    return '<span title="' + esc(l.join(', ')) + '">' + l.slice(0, 2).map(esc).join(', ') + (l.length > 2 ? ' <span class="muted">+' + (l.length - 2) + '</span>' : '') + '</span>';
+  }
   function inscritosDe(idx) { return idx === ATL ? leerMios() : sembrar(idx, cuposDe(idx), progreso(idx)); }
   function uso(cupos, ins) {
-    var u = {}; ins.forEach(function (p) { var k = p.dep + '|' + p.mod + '|' + p.g; u[k] = (u[k] || 0) + 1; });
-    return cupos.map(function (c) { var n = u[c.k] || 0; return { c: c, u: n, q: Math.max(0, c.n - n) }; });
+    var u = {}; ins.forEach(function (p) { var k = p.dep + '|' + p.mod + '|' + p.g + '|' + (p.rol === 'S' ? 'S' : 'A'); u[k] = (u[k] || 0) + 1; });
+    return cupos.map(function (c) {
+      var ua = u[c.k + '|A'] || 0, us = u[c.k + '|S'] || 0, qa = Math.max(0, c.a - ua), qs = Math.max(0, c.s - us);
+      return { c: c, u: ua + us, q: qa + qs, ua: ua, us: us, qa: qa, qs: qs };
+    });
   }
+  /* Desglose por rol donde antes iba el total: «2 de 4 atletas · 1 de 1 suplente». */
+  function rolTxt(u, bold) {
+    function t(n, d, s, p) { return (bold ? '<b>' + n + '</b>' : n) + ' de ' + d + ' ' + (d === 1 ? s : p); }
+    return t(u.ua, u.c.a, 'atleta', 'atletas') + (u.c.s || u.us ? ' · ' + t(u.us, u.c.s, 'suplente', 'suplentes') : '');
+  }
+  function quedanTxt(u, rol) { var n = rol === 'S' ? u.qs : u.qa; return n + ' ' + (rol === 'S' ? (n === 1 ? 'suplente' : 'suplentes') : (n === 1 ? 'atleta' : 'atletas')); }
   function totales(idx) {
     var cu = cuposDe(idx), ins = inscritosDe(idx), us = uso(cu, ins);
-    return { dec: cu.reduce(function (s, c) { return s + c.n; }, 0), ins: ins.length, comp: us.filter(function (x) { return x.u >= x.c.n; }).length, mods: cu.length,
+    return { dec: cu.reduce(function (s, c) { return s + c.n; }, 0), ins: ins.length, decA: cu.reduce(function (s, c) { return s + c.a; }, 0), insA: ins.filter(function (p) { return p.rol !== 'S'; }).length, comp: us.filter(function (x) { return x.u >= x.c.n; }).length, mods: cu.length,
       ult: ins.length ? ins.reduce(function (m, p) { return fechaN(p.fecha) > fechaN(m) ? p.fecha : m; }, ins[0].fecha) : null };
   }
 
@@ -123,9 +199,12 @@ window.InscNumLL = (function () {
 
   function render() {
     if (!S.el) return;
+    var d0 = S.el.querySelector('dialog'), sc = d0 ? d0.scrollTop : 0;
     S.el.innerHTML = '<div class="ll">' + (S.deleg === null ? vistaDelegaciones() : S.sub === 'cupos' ? vistaCupos() : vistaDelegacion()) + '</div>' + modalHtml() + '<div class="ll-toast" role="status" aria-live="polite"></div>';
     var d = S.el.querySelector('dialog');
     if (d && !d.open) { try { d.showModal(); } catch (_) { d.setAttribute('open', ''); } }
+    if (d && d0) d.scrollTop = sc;
+    if (S.dlg === 'form') revelar(d);
     if (S.toast) toast(S.toast), S.toast = '';
     avisoDemo();
   }
@@ -241,7 +320,7 @@ window.InscNumLL = (function () {
     return '<button type="button" class="ll-cupo' + (sel ? ' is-sel' : '') + '" data-filtro="' + esc(u.c.k) + '" aria-pressed="' + sel + '">' +
       '<span class="ll-cupo__top"><span class="ll-cupo__t"><b>' + esc(u.c.dep) + '</b><span>' + esc(u.c.mod) + ' · ' + GL[u.c.g] + '</span></span>' +
       (it.full ? '<span class="naowee-badge naowee-badge--positive naowee-badge--quiet">Completo</span>' : '') + '</span>' + it.bar +
-      '<span class="ll-cupo__n"><b>' + u.u + '</b> de ' + u.c.n + ' · quedan ' + u.q + '</span></button>';
+      '<span class="ll-cupo__n">' + rolTxt(u, true) + '</span></button>';
   }
 
   /* Vista propia de cupos del delegado: todas las modalidades, con búsqueda y estado. */
@@ -265,11 +344,11 @@ window.InscNumLL = (function () {
         return '<button type="button" data-est="' + o[0] + '" aria-pressed="' + ((S.est || '') === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>' +
       search('qc', 'Buscar deporte o modalidad', S.qc) + '</div></div>' +
       '<div class="ll-scroll"><table class="nt ll-table"><thead><tr><th scope="col">Deporte</th><th scope="col">Modalidad</th><th scope="col">Género</th>' +
-      '<th scope="col" class="num">Inscritos</th><th scope="col" class="num">Declarados</th><th scope="col" class="num">Quedan</th><th scope="col" class="ll-col-av">Avance</th><th scope="col"><span class="ll-sr">Acciones</span></th></tr></thead><tbody>' +
+      '<th scope="col" class="num">Atletas</th><th scope="col" class="num">Suplentes</th><th scope="col" class="num">Quedan</th><th scope="col" class="ll-col-av">Avance</th><th scope="col"><span class="ll-sr">Acciones</span></th></tr></thead><tbody>' +
       (l.length ? l.map(function (u) {
         var it = cupoItem(u), dep = u.c.dep !== prev ? (prev = u.c.dep) : '';
         return '<tr' + (dep ? ' class="ll-gr"' : '') + '><th scope="row">' + esc(dep) + '</th><td>' + esc(u.c.mod) + '</td><td>' + GL[u.c.g] + '</td>' +
-          '<td class="num">' + u.u + '</td><td class="num muted">' + u.c.n + '</td><td class="num">' + (it.full ? '<span class="nt-badge nt-badge--pos">Completa</span>' : u.q) + '</td>' +
+          '<td class="num">' + u.ua + ' de ' + u.c.a + '</td><td class="num">' + (u.c.s || u.us ? u.us + ' de ' + u.c.s : '<span class="muted">No declaró</span>') + '</td><td class="num">' + (it.full ? '<span class="nt-badge nt-badge--pos">Completa</span>' : u.q) + '</td>' +
           '<td><div class="ll-av">' + it.bar + '<span class="ll-av__n">' + it.pct + '%</span></div></td><td class="ll-go">' +
           (u.q > 0 ? '<button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small" data-inscribir-k="' + esc(u.c.k) + '">' + I.plus + 'Inscribir</button>' : '') +
           (u.u ? '<button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small" data-ver-k="' + esc(u.c.k) + '">Ver inscritos</button>' : '') + '</td></tr>';
@@ -281,7 +360,8 @@ window.InscNumLL = (function () {
       '<span class="ll-meter"><span style="width:' + (tot ? Math.round(x.ins.length / tot * 100) : 0) + '%"></span></span></button>';
     return '<div class="ll-mods">' + all + x.us.map(function (u) {
       var it = cupoItem(u), sel = S.filtro === u.c.k;
-      return '<button type="button" class="ll-mod' + (sel ? ' is-sel' : '') + '" data-filtro="' + esc(u.c.k) + '" aria-pressed="' + sel + '"><span class="ll-mod__r"><span>' + esc(modLbl(u.c)) + '</span><span>' + u.u + ' / ' + u.c.n + '</span></span>' + it.bar + '</button>';
+      return '<button type="button" class="ll-mod' + (sel ? ' is-sel' : '') + '" data-filtro="' + esc(u.c.k) + '" aria-pressed="' + sel + '"><span class="ll-mod__r"><span>' + esc(modLbl(u.c)) + '</span><span>' + u.u + ' / ' + u.c.n + '</span></span>' + it.bar +
+        '<span class="ll-mod__rol">' + rolTxt(u) + '</span></button>';
     }).join('') + '</div>';
   }
 
@@ -289,7 +369,7 @@ window.InscNumLL = (function () {
     var q = norm(S.q);
     return x.ins.filter(function (p) {
       if (S.filtro && p.dep + '|' + p.mod + '|' + p.g !== S.filtro) return false;
-      return !q || norm(p.nombres + ' ' + p.apellidos + ' ' + p.doc + ' ' + p.dep + ' ' + p.mod).indexOf(q) >= 0;
+      return !q || norm(p.nombres + ' ' + p.apellidos + ' ' + p.doc + ' ' + p.dep + ' ' + p.mod + ' ' + (p.pr || []).join(' ') + ' ' + RLN[p.rol === 'S' ? 'S' : 'A']).indexOf(q) >= 0;
     });
   }
   function tablaHtml(x) {
@@ -305,13 +385,13 @@ window.InscNumLL = (function () {
       (f ? '<span class="ll-chip">' + esc(modLbl(f)) + '<button type="button" data-filtro="" aria-label="Quitar filtro">' + I.x + '</button></span>' : '') +
       '<span class="ll-spacer"></span>' + pager(pages) + '</div>' +
       '<div class="ll-bar"><h2 id="ll-tins">Deportistas inscritos <span class="ll-count">' + fmt(l.length) + '</span></h2><div class="ll-acts">' + acts + '</div></div>' +
-      '<div class="ll-scroll"><table class="nt ll-table"><thead><tr><th scope="col">Nombre completo</th><th scope="col">Número de documento</th><th scope="col">Sexo</th>' +
-      '<th scope="col">Fecha de inscripción</th><th scope="col">Información deportiva</th><th scope="col">Estado</th>' + (S.ro ? '' : '<th scope="col"><span class="ll-sr">Acciones</span></th>') + '</tr></thead><tbody>' +
+      '<div class="ll-scroll"><table class="nt ll-table"><thead><tr><th scope="col">Nombre completo</th><th scope="col" class="nt-doc">Documento</th><th scope="col">Sexo</th>' +
+      '<th scope="col">Fecha de inscripción</th><th scope="col">Información deportiva</th><th scope="col">Pruebas</th><th scope="col">Estado</th>' + (S.ro ? '' : '<th scope="col"><span class="ll-sr">Acciones</span></th>') + '</tr></thead><tbody>' +
       (vis.length ? vis.map(function (p) {
         return '<tr><td>' + esc(p.nombres + ' ' + p.apellidos) + '</td><td class="tab">' + esc(p.doc) + '</td><td>' + (SXN[p.sexo] || '') + '</td><td class="tab">' + esc(p.fecha) + '</td>' +
-          '<td>' + esc(p.dep) + ' / ' + esc(p.mod) + ' · ' + GL[p.g] + '</td><td><span class="nt-badge nt-badge--pos">Inscrito</span></td>' +
+          '<td>' + esc(p.dep) + ' / ' + esc(p.mod) + ' · ' + GL[p.g] + ' · <span class="muted">' + RLN[p.rol === 'S' ? 'S' : 'A'] + '</span></td><td class="ll-pr">' + prCelda(p.pr) + '</td><td><span class="nt-badge nt-badge--pos">Inscrito</span></td>' +
           (S.ro ? '' : '<td class="ll-go"><button type="button" class="ll-icon" data-quitar="' + esc(p.id) + '" aria-label="Quitar a ' + esc(p.nombres + ' ' + p.apellidos) + ' de la lista" title="Quitar de la lista">' + I.trash + '</button></td>') + '</tr>';
-      }).join('') : '<tr><td colspan="7"><div class="naowee-empty-state"><p class="naowee-empty-state__title">' +
+      }).join('') : '<tr><td colspan="8"><div class="naowee-empty-state"><p class="naowee-empty-state__title">' +
         (x.ins.length ? 'Nadie coincide con la búsqueda' : 'Todavía no hay deportistas inscritos') + '</p><p class="naowee-empty-state__description">' +
         (x.ins.length ? 'Prueba con otro nombre o documento, o quita el filtro.' : (S.ro ? 'La delegación aún no ha inscrito a nadie en la lista larga.' : 'Inscribe uno a uno o importa varios con la plantilla.')) + '</p></div></td></tr>') +
       '</tbody></table></div>';
@@ -344,7 +424,7 @@ window.InscNumLL = (function () {
   function formHtml() {
     var x = ctx(), e = F.err || {};
     var sel = x.us.filter(function (u) { return u.c.k === F.k; })[0];
-    var info = sel ? '<div class="ll-note">' + I.info + '<div><b>Quedan ' + sel.q + ' cupo' + (sel.q === 1 ? '' : 's') + ' en ' + esc(modLbl(sel.c)) + '</b><span>Declaraste ' + sel.c.n + ' en la inscripción numérica; hay ' + sel.u + ' inscrito' + (sel.u === 1 ? '' : 's') + '.</span></div></div>'
+    var info = sel ? '<div class="ll-note">' + I.info + '<div><b>Quedan ' + quedanTxt(sel, 'A') + ' y ' + quedanTxt(sel, 'S') + ' en ' + esc(modLbl(sel.c)) + '</b><span>Inscritos: ' + rolTxt(sel) + ' declarados en la inscripción numérica.</span></div></div>'
       : '<p class="ll-hint">Solo aparecen los deportes y modalidades que declaraste. Las completas no se pueden elegir.</p>';
     function fld(name, label, input) {
       return '<label class="ll-f' + (e[name] ? ' has-err' : '') + '"><span>' + label + '</span>' + input + (e[name] ? '<small id="err-' + name + '">' + esc(e[name]) + '</small>' : '') + '</label>';
@@ -358,9 +438,42 @@ window.InscNumLL = (function () {
       '<fieldset class="ll-f ll-radios' + (e.sexo ? ' has-err' : '') + '"><legend>Sexo</legend><div>' +
       ['M', 'H'].map(function (s) { return '<label class="ll-radio' + (F.sexo === s ? ' is-on' : '') + '"><input type="radio" name="sexo" value="' + s + '"' + (F.sexo === s ? ' checked' : '') + '>' + SXN[s] + '</label>'; }).join('') +
       '</div>' + (e.sexo ? '<small>' + esc(e.sexo) + '</small>' : '') + '</fieldset></div></fieldset>' +
-      '<fieldset><legend>Información deportiva</legend>' + comboHtml(sel, e.k) + info + '</fieldset></form>';
+      (!F.sexo ? '<p class="ll-hint ll-sig">Elige el sexo para continuar con la información deportiva.</p>' :
+      '<fieldset data-rev="dep"><legend>Información deportiva</legend><fieldset class="ll-f ll-radios' + (e.rol ? ' has-err' : '') + '"><legend>Se inscribe como</legend><div>' +
+      ['A', 'S'].map(function (r) { return '<label class="ll-radio' + (F.rol === r ? ' is-on' : '') + '"><input type="radio" name="rol" value="' + r + '"' + (F.rol === r ? ' checked' : '') + '>' + RLN[r] + '</label>'; }).join('') +
+      '</div>' + (e.rol ? '<small>' + esc(e.rol) + '</small>' : '') + '</fieldset>' + comboHtml(sel, e.k) +
+      (sel ? '<div class="ll-rev-blq" data-rev="mod:' + esc(sel.c.k) + '">' + info + pruebasHtml(sel, e.pr) + '</div>' : info) + '</fieldset>') + '</form>';
     var foot = '<button type="button" class="naowee-btn naowee-btn--mute" data-act="cerrar">Cancelar</button><button type="submit" form="ll-form" class="naowee-btn naowee-btn--loud">Inscribir</button>';
-    return dlg('ll-tform', 'Inscribir deportista', 'Queda inscrito al guardar y usa un cupo de la modalidad.', body, foot);
+    return dlg('ll-tform', 'Inscribir deportista', 'Queda inscrito al guardar y usa un cupo de atleta o de suplente de la modalidad.', body, foot);
+  }
+  /* Formulario progresivo (DC-070): cada bloque nuevo muestra un cargando breve, aparece con movimiento
+     y el modal se desplaza hasta él. Al abrir el formulario lo ya visible no se anima. */
+  var REV = { f: null, vistos: {} };
+  function revelar(d) {
+    var nuevos = [].slice.call(d.querySelectorAll('[data-rev]')).filter(function (el) { return !REV.vistos[el.getAttribute('data-rev')]; });
+    if (REV.f !== F) { REV.f = F; REV.vistos = {}; nuevos.forEach(function (el) { REV.vistos[el.getAttribute('data-rev')] = 1; }); return; }
+    var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    nuevos.forEach(function (el) {
+      REV.vistos[el.getAttribute('data-rev')] = 1;
+      if (quieto) return;
+      var ld = document.createElement('div');
+      ld.className = 'll-cargando'; ld.setAttribute('role', 'status'); ld.innerHTML = '<span class="ll-spin" aria-hidden="true"></span>Cargando opciones…';
+      el.classList.add('ll-rev-oculto'); el.parentNode.insertBefore(ld, el);
+      ld.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      setTimeout(function () {
+        if (ld.parentNode) ld.parentNode.removeChild(ld);
+        el.classList.remove('ll-rev-oculto'); el.classList.add('ll-rev-in');
+        el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 450);
+    });
+  }
+  function pruebasHtml(sel, err) {
+    if (!sel || !(PR[sel.c.dep + '|' + sel.c.mod] || []).length) return '';
+    if (!F.sexo) return '<p class="ll-hint">Elige el sexo para ver las pruebas de la modalidad.</p>';
+    var l = pruebasDe(sel.c.dep, sel.c.mod, F.sexo), on = F.pr || []; if (!l.length) return '';
+    return '<fieldset class="ll-f ll-pruebas' + (err ? ' has-err' : '') + '"' + (err ? ' aria-describedby="err-pr"' : '') + '><legend>Pruebas en las que participa</legend><p class="ll-hint">Elige al menos una.</p><div class="ll-pruebas__l">' +
+      l.map(function (n) { var c = on.indexOf(n) >= 0; return '<label class="ll-check"><input type="checkbox" name="pr" value="' + esc(n) + '"' + (c ? ' checked' : '') + '><span>' + esc(n) + '</span></label>'; }).join('') +
+      '</div>' + (err ? '<small id="err-pr">' + esc(err) + '</small>' : '') + '</fieldset>';
   }
   /* Selector de modalidad en popover con buscador (DC-008): 160 opciones no caben en un select. */
   function comboHtml(sel, err) {
@@ -372,17 +485,18 @@ window.InscNumLL = (function () {
       (err ? '<small id="err-k">' + esc(err) + '</small>' : '') + '</div>';
   }
   function comboLista(q) {
-    var x = ctx(), sx = F.sexo, n = 0, prev = '';
+    var x = ctx(), sx = F.sexo, rol = F.rol, n = 0, prev = '';
     q = norm(q);
     var l = x.us.filter(function (u) { return (!sx || u.c.g === 'X' || u.c.g === sx) && (!q || norm(modLbl(u.c)).indexOf(q) >= 0); });
     var html = l.map(function (u) {
-      var full = u.q <= 0, g = u.c.dep !== prev ? '<div class="ll-pop__g" role="presentation">' + esc(prev = u.c.dep) + '</div>' : '';
+      var full = (rol === 'A' ? u.qa : rol === 'S' ? u.qs : u.q) <= 0, g = u.c.dep !== prev ? '<div class="ll-pop__g" role="presentation">' + esc(prev = u.c.dep) + '</div>' : '';
       n++;
       return g + '<button type="button" role="option" class="ll-opt" data-k="' + esc(u.c.k) + '" aria-selected="' + (F.k === u.c.k) + '"' + (full ? ' aria-disabled="true"' : '') + ' tabindex="-1">' +
-        '<span>' + esc(u.c.mod) + ' · ' + GL[u.c.g] + '</span>' + (full ? '<span class="naowee-badge naowee-badge--positive naowee-badge--quiet">Completa</span>' : '<span class="ll-opt__q">quedan ' + u.q + '</span>') + '</button>';
+        '<span>' + esc(u.c.mod) + ' · ' + GL[u.c.g] + '</span>' + (full ? '<span class="naowee-badge naowee-badge--positive naowee-badge--quiet">Completa</span>' : '<span class="ll-opt__q">quedan ' + (rol ? quedanTxt(u, rol) : quedanTxt(u, 'A') + ' · ' + quedanTxt(u, 'S')) + '</span>') + '</button>';
     }).join('');
     return { html: html || '<p class="ll-pop__empty">Ninguna modalidad coincide.</p>', n: n,
-      hint: sx ? 'Solo modalidades para ' + SXN[sx].toLowerCase() + ' y mixtas.' : 'Elige el sexo para ver solo las modalidades que le corresponden.' };
+      hint: (sx ? 'Solo modalidades para ' + SXN[sx].toLowerCase() + ' y mixtas.' : 'Elige el sexo para ver solo las modalidades que le corresponden.') +
+        (rol ? ' Completas: sin cupo de ' + RLN[rol].toLowerCase() + '.' : '') };
   }
   function comboPintar() {
     var p = S.el.querySelector('.ll-pop'); if (!p) return;
@@ -400,7 +514,7 @@ window.InscNumLL = (function () {
     } else if (!on && !p.hidden) { p.hidden = true; b.setAttribute('aria-expanded', 'false'); }
   }
   function comboElegir(k) {
-    leerForm(); F.k = k; if (F.err) delete F.err.k; render();
+    leerForm(); if (F.k !== k) F.pr = []; F.k = k; if (F.err) delete F.err.k; render();
     var b = S.el.querySelector('.ll-combo__btn'); if (b) b.focus();
   }
   function comboTecla(e) {
@@ -416,6 +530,11 @@ window.InscNumLL = (function () {
     var f = S.el.querySelector('#ll-form'); if (!f) return;
     ['tipo', 'doc', 'nombres', 'apellidos', 'nac', 'k'].forEach(function (n) { if (f.elements[n]) F[n] = f.elements[n].value.trim(); });
     var s = f.querySelector('input[name="sexo"]:checked'); F.sexo = s ? s.value : '';
+    var r = f.querySelector('input[name="rol"]:checked'); F.rol = r ? r.value : '';
+    var pr = [].map.call(f.querySelectorAll('input[name="pr"]:checked'), function (i) { return i.value; }), kp = (F.k || '').split('|');
+    // Al cambiar el sexo se sueltan las pruebas que ya no le aplican.
+    if (f.querySelector('input[name="pr"]')) F.pr = pr;
+    var ok = pruebasDe(kp[0], kp[1], F.sexo); F.pr = (F.pr || []).filter(function (n) { return ok.indexOf(n) >= 0; });
   }
   function validarForm() {
     var x = ctx(), e = {}, u = x.us.filter(function (u) { return u.c.k === F.k; })[0];
@@ -425,19 +544,23 @@ window.InscNumLL = (function () {
     if (!F.apellidos) e.apellidos = 'Escribe los apellidos.';
     if (!F.nac) e.nac = 'Elige la fecha de nacimiento.';
     if (!F.sexo) e.sexo = 'Elige el sexo.';
+    if (!F.rol) e.rol = 'Elige si se inscribe como atleta o como suplente.';
     if (!u) e.k = 'Elige el deporte y la modalidad.';
     else if (u.q <= 0) e.k = 'Esta modalidad ya está completa.';
+    else if (F.rol === 'A' && u.qa <= 0) e.k = 'Los cupos de atleta de esta modalidad están completos (' + u.ua + ' de ' + u.c.a + ').';
+    else if (F.rol === 'S' && u.qs <= 0) e.k = u.c.s ? 'Los cupos de suplente de esta modalidad están completos (' + u.us + ' de ' + u.c.s + ').' : 'No declaraste suplentes en esta modalidad.';
     else if (F.sexo && u.c.g !== 'X' && u.c.g !== F.sexo) e.k = 'La modalidad es de ' + GL[u.c.g].toLowerCase() + '; no coincide con el sexo del deportista.';
+    if (u && F.sexo && !e.k && pruebasDe(u.c.dep, u.c.mod, F.sexo).length && !(F.pr || []).length) e.pr = 'Elige al menos una prueba.';
     return e;
   }
   function inscribirForm() {
     leerForm();
     var e = validarForm();
-    if (Object.keys(e).length) { F.err = e; render(); var first = S.el.querySelector('[aria-invalid="true"], .ll-radios.has-err input'); if (first) first.focus(); return; }
+    if (Object.keys(e).length) { F.err = e; render(); var first = S.el.querySelector('[aria-invalid="true"], .ll-radios.has-err input, .ll-pruebas.has-err input'); if (first) first.focus(); return; }
     var c = cuposDe(ATL).filter(function (c) { return c.k === F.k; })[0], l = leerMios(), nac = F.nac.split('-').reverse().join('/');
-    l.unshift({ id: 'n' + Date.now().toString(36), tipo: F.tipo, doc: F.doc, nombres: F.nombres, apellidos: F.apellidos, sexo: F.sexo, nac: nac, dep: c.dep, mod: c.mod, g: c.g, fecha: HOY });
+    l.unshift({ id: 'n' + Date.now().toString(36), tipo: F.tipo, doc: F.doc, nombres: F.nombres, apellidos: F.apellidos, sexo: F.sexo, nac: nac, dep: c.dep, mod: c.mod, g: c.g, fecha: HOY, rol: F.rol, pr: F.pr || [] });
     guardarMios(l);
-    S.dlg = null; S.page = 1; S.toast = F.nombres + ' ' + F.apellidos + ' ya está en la lista: ' + modLbl(c) + '.'; F = null;
+    S.dlg = null; S.page = 1; S.toast = F.nombres + ' ' + F.apellidos + ' ya está en la lista como ' + RLN[F.rol].toLowerCase() + ': ' + modLbl(c) + '.'; F = null;
     render();
   }
 
@@ -448,7 +571,7 @@ window.InscNumLL = (function () {
   }
 
   /* ─── Carga masiva: plantilla → archivo → validación → inscribir ─── */
-  var COLS = ['tipo_documento', 'numero_documento', 'nombres', 'apellidos', 'sexo', 'fecha_nacimiento', 'deporte', 'modalidad'];
+  var COLS = ['tipo_documento', 'numero_documento', 'nombres', 'apellidos', 'sexo', 'fecha_nacimiento', 'deporte', 'modalidad', 'pruebas', 'rol'];
   var PASOS = ['Descargar plantilla', 'Subir archivo', 'Revisar validación', 'Inscribir'];
   function impHtml() {
     var m = S.imp, body = '<ol class="ll-steps" aria-label="Pasos">' + PASOS.map(function (p, i) {
@@ -457,7 +580,7 @@ window.InscNumLL = (function () {
     if (m.step === 1) {
       body += '<p class="ll-dlg__txt">Descarga la plantilla, llénala con una fila por deportista y guárdala como CSV. Las columnas son:</p>' +
         '<ul class="ll-cols">' + COLS.map(function (c) { return '<li><code>' + c + '</code></li>'; }).join('') + '</ul>' +
-        '<p class="ll-hint">El sexo va como Mujer u Hombre y la fecha como dd/mm/aaaa. Deporte y modalidad se escriben como aparecen en tus cupos; el género lo toma del sexo.</p>';
+        '<p class="ll-hint">El sexo va como Mujer u Hombre y la fecha como dd/mm/aaaa. Deporte y modalidad se escriben como aparecen en tus cupos; el género lo toma del sexo. Las pruebas van separadas por coma, escritas como en la matriz oficial, y al menos una si la modalidad las tiene. El rol va como Atleta o Suplente y cuenta contra su propio máximo.</p>';
       foot = '<button type="button" class="naowee-btn naowee-btn--mute" data-act="plantilla">' + I.down + 'Descargar plantilla</button><span class="ll-spacer"></span><button type="button" class="naowee-btn naowee-btn--loud" data-act="imp-paso" data-n="2">Siguiente</button>';
     } else if (m.step === 2) {
       body += '<label class="ll-drop">' + I.up + '<b>Elige el archivo CSV</b><span>Revisamos cada fila antes de inscribir a nadie.</span><input type="file" accept=".csv,text/csv" data-act="archivo"></label>' +
@@ -499,6 +622,7 @@ window.InscNumLL = (function () {
     if (cell || row.length) { row.push(cell); rows.push(row); }
     return rows.filter(function (r) { return r.some(function (c) { return c.trim(); }); });
   }
+  function rolDe(s) { s = norm(s); return /^(a|atleta|atletas|titular)$/.test(s) ? 'A' : /^(s|suplente|suplentes)$/.test(s) ? 'S' : ''; }
   function sexoDe(s) { s = norm(s); return /^(m|f|mujer|femenino)$/.test(s) ? 'M' : /^(h|hombre|masculino)$/.test(s) ? 'H' : ''; }
   function fechaOk(s) {
     var m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s) || (/^(\d{4})-(\d{2})-(\d{2})$/.exec(s) ? [0, s.slice(8), s.slice(5, 7), s.slice(0, 4)] : null);
@@ -512,21 +636,22 @@ window.InscNumLL = (function () {
     if (falta.length) return { err: 'Al archivo le faltan columnas de la plantilla: ' + falta.join(', ') + '. Descarga la plantilla y vuelve a intentarlo.' };
     if (rows.length < 2) return { err: 'El archivo solo tiene la fila de títulos; agrega al menos un deportista.' };
     var x = ctx(), usados = {}, docs = {};
-    x.us.forEach(function (u) { usados[u.c.k] = u.u; });
+    x.us.forEach(function (u) { usados[u.c.k + '|A'] = u.ua; usados[u.c.k + '|S'] = u.us; });
     var res = rows.slice(1).map(function (r, i) {
       var g = function (c) { return String(r[ix[c]] || '').trim(); };
       var p = { tipo: /^cc|cedula/.test(norm(g('tipo_documento'))) ? 'CC' : 'TI', doc: g('numero_documento').replace(/[.\s]/g, ''), nombres: g('nombres'), apellidos: g('apellidos'),
-        sexo: sexoDe(g('sexo')), sexoTxt: g('sexo'), nac: g('fecha_nacimiento'), dep: g('deporte'), mod: g('modalidad') };
+        sexo: sexoDe(g('sexo')), sexoTxt: g('sexo'), nac: g('fecha_nacimiento'), dep: g('deporte'), mod: g('modalidad'), prTxt: g('pruebas'), pr: g('pruebas').split(/[,|]/).map(function (n) { return n.trim(); }).filter(Boolean), rol: rolDe(g('rol')), rolTxt: g('rol') };
       (docs[p.doc] = docs[p.doc] || []).push(i + 2);
       return { fila: i + 2, p: p };
     });
     res.forEach(function (x0) {
       var p = x0.p, falt = [];
-      [['nombres', 'nombres'], ['apellidos', 'apellidos'], ['doc', 'número de documento'], ['sexoTxt', 'sexo'], ['nac', 'fecha de nacimiento'], ['dep', 'deporte'], ['mod', 'modalidad']]
+      [['nombres', 'nombres'], ['apellidos', 'apellidos'], ['doc', 'número de documento'], ['sexoTxt', 'sexo'], ['nac', 'fecha de nacimiento'], ['dep', 'deporte'], ['mod', 'modalidad'], ['rolTxt', 'rol']]
         .forEach(function (f) { if (!p[f[0]]) falt.push(f[1]); });
       if (falt.length) return (x0.err = 'Falta: ' + falt.join(', ') + '.');
       if (!/^\d{6,11}$/.test(p.doc)) return (x0.err = 'El número de documento no es válido (solo números, 6 a 11 dígitos).');
       if (!p.sexo) return (x0.err = 'El sexo debe ser Mujer u Hombre.');
+      if (!p.rol) return (x0.err = 'El rol debe ser Atleta o Suplente.');
       var f = fechaOk(p.nac); if (!f) return (x0.err = 'La fecha de nacimiento debe ir como dd/mm/aaaa.'); p.nac = f;
       if (docs[p.doc].length > 1) return (x0.err = 'Este documento está ' + docs[p.doc].length + ' veces en el archivo (filas ' + docs[p.doc].join(' y ') + ').');
       var ya = x.ins.filter(function (q) { return q.doc === p.doc; })[0];
@@ -535,8 +660,15 @@ window.InscNumLL = (function () {
       if (!mismas.length) return (x0.err = 'No declaraste esta modalidad en la inscripción numérica.');
       var c = mismas.filter(function (c) { return c.g === p.sexo; })[0] || mismas.filter(function (c) { return c.g === 'X'; })[0];
       if (!c) return (x0.err = 'El sexo no coincide con la modalidad (es de ' + GL[mismas[0].g].toLowerCase() + ').');
-      if ((usados[c.k] || 0) >= c.n) return (x0.err = 'La modalidad ya está completa (' + c.n + ' de ' + c.n + ').');
-      usados[c.k] = (usados[c.k] || 0) + 1; x0.c = c;
+      var cat = pruebasDe(c.dep, c.mod, p.sexo);
+      if (cat.length && !p.pr.length) return (x0.err = 'Falta: pruebas. Esta modalidad pide al menos una.');
+      var malas = p.pr.filter(function (n) { return !cat.some(function (m) { return norm(m) === norm(n); }); });
+      if (malas.length) return (x0.err = (malas.length > 1 ? 'Estas pruebas no son' : 'Esta prueba no es') + ' de ' + c.dep + ' · ' + c.mod + ' para ' + SXN[p.sexo].toLowerCase() + ': ' + malas.join(', ') + '.');
+      p.pr = cat.filter(function (m) { return p.pr.some(function (n) { return norm(m) === norm(n); }); });
+      var rk = c.k + '|' + p.rol, max = p.rol === 'S' ? c.s : c.a;
+      if (p.rol === 'S' && !c.s) return (x0.err = 'No declaraste suplentes en esta modalidad.');
+      if ((usados[rk] || 0) >= max) return (x0.err = 'Los cupos de ' + RLN[p.rol].toLowerCase() + ' de la modalidad están completos (' + max + ' de ' + max + ').');
+      usados[rk] = (usados[rk] || 0) + 1; x0.c = c;
     });
     return { res: res };
   }
@@ -548,10 +680,14 @@ window.InscNumLL = (function () {
   }
   function ejemplo() {
     var x = ctx(), out = [COLS.join(';')], n = 0, libres = x.us.filter(function (u) { return u.q > 0 && u.c.g !== 'X'; });
-    function fila(p, dep, mod, sx) { out.push([p.tipo, p.doc, p.nombres, p.apellidos, sx, p.nac, dep, mod].join(';')); }
-    libres.slice(0, 14).forEach(function (u, i) { var p = persona('ej' + i + u.c.k, u.c.g, u.c); fila(p, u.c.dep, u.c.mod, SXN[p.sexo]); n++; });
-    var lleno = x.us.filter(function (u) { return u.q <= 0 && u.c.g !== 'X'; })[0] || x.us.filter(function (u) { return u.c.g !== 'X'; }).sort(function (a, b) { return a.q - b.q; })[0];
-    if (lleno) for (var i = 0; i <= lleno.q; i++) { var p = persona('ll' + i, lleno.c.g, lleno.c); fila(p, lleno.c.dep, lleno.c.mod, SXN[p.sexo]); }
+    function fila(p, dep, mod, sx, rol, pr) { out.push([p.tipo, p.doc, p.nombres, p.apellidos, sx, p.nac, dep, mod, (pr || pruebasEjemplo(p.id, dep, mod, sexoDe(sx))).join(', '), rol || 'Atleta'].join(';')); }
+    libres.slice(0, 14).forEach(function (u, i) { var p = persona('ej' + i + u.c.k, u.c.g, u.c); fila(p, u.c.dep, u.c.mod, SXN[p.sexo], u.qa > 0 ? 'Atleta' : 'Suplente'); n++; });
+    /* Errores por rol: se pasa del máximo de atletas en una modalidad y se inscribe un suplente donde no se declararon. */
+    var usada = {}; libres.slice(0, 14).forEach(function (u) { usada[u.c.k] = 1; });
+    var lleno = x.us.filter(function (u) { return u.qa <= 0 && u.c.g !== 'X'; })[0] || x.us.filter(function (u) { return u.c.g !== 'X' && !usada[u.c.k]; }).sort(function (a, b) { return a.qa - b.qa; })[0];
+    if (lleno) for (var i = 0; i <= lleno.qa; i++) { var p = persona('ll' + i, lleno.c.g, lleno.c); fila(p, lleno.c.dep, lleno.c.mod, SXN[p.sexo], 'Atleta'); }
+    var sinS = x.us.filter(function (u) { return !u.c.s && u.c.g !== 'X'; })[0];
+    if (sinS) { var pS = persona('ss', sinS.c.g, sinS.c); fila(pS, sinS.c.dep, sinS.c.mod, SXN[pS.sexo], 'Suplente'); }
     var u0 = libres[0] || x.us[0];
     /* Para el error de sexo hace falta una modalidad de un solo género. */
     var solo = x.us.filter(function (u) { return u.c.g !== 'X' && !x.cu.some(function (c) { return c !== u.c && c.dep === u.c.dep && c.mod === u.c.mod; }); })[0];
@@ -560,13 +696,18 @@ window.InscNumLL = (function () {
       var p2 = persona('dup', u0.c.g, u0.c); fila(p2, u0.c.dep, u0.c.mod, SXN[p2.sexo]); fila(p2, u0.c.dep, u0.c.mod, SXN[p2.sexo]);
       var p3 = persona('nd', 'H', u0.c); fila(p3, 'Golf', 'Individual', 'Hombre');
       var p4 = persona('nf', u0.c.g, u0.c); p4.nac = ''; fila(p4, u0.c.dep, u0.c.mod, SXN[p4.sexo]);
-      if (x.ins[0]) { var y = x.ins[0]; out.push([y.tipo, y.doc, y.nombres, y.apellidos, SXN[y.sexo], y.nac, y.dep, y.mod].join(';')); }
+      var p5 = persona('nr', u0.c.g, u0.c); fila(p5, u0.c.dep, u0.c.mod, SXN[p5.sexo], 'Entrenador');
+      /* Errores de pruebas: una que no es de la modalidad y una fila sin pruebas donde la modalidad las pide. */
+      var cp = x.us.filter(function (u) { return u.c.g !== 'X' && u.qa > 0 && pruebasDe(u.c.dep, u.c.mod, u.c.g).length; });
+      if (cp[0]) { var p6 = persona('pm', cp[0].c.g, cp[0].c); fila(p6, cp[0].c.dep, cp[0].c.mod, SXN[p6.sexo], 'Atleta', [cp[0].c.dep === 'Esgrima' ? 'Salto Triple' : 'Florete Individual']); }
+      if (cp[1]) { var p7 = persona('pv', cp[1].c.g, cp[1].c); fila(p7, cp[1].c.dep, cp[1].c.mod, SXN[p7.sexo], 'Atleta', []); }
+      if (x.ins[0]) { var y = x.ins[0]; out.push([y.tipo, y.doc, y.nombres, y.apellidos, SXN[y.sexo], y.nac, y.dep, y.mod, (y.pr || []).join(', '), RLN[y.rol === 'S' ? 'S' : 'A']].join(';')); }
     }
     cargar(out.join('\n'), 'inscripciones-atlantico.csv');
   }
   function importarValidas() {
     var l = leerMios(), ok = S.imp.res.filter(function (x) { return !x.err; });
-    ok.forEach(function (x, i) { var p = x.p; l.unshift({ id: 'i' + Date.now().toString(36) + i, tipo: p.tipo, doc: p.doc, nombres: p.nombres, apellidos: p.apellidos, sexo: p.sexo, nac: p.nac, dep: x.c.dep, mod: x.c.mod, g: x.c.g, fecha: HOY }); });
+    ok.forEach(function (x, i) { var p = x.p; l.unshift({ id: 'i' + Date.now().toString(36) + i, tipo: p.tipo, doc: p.doc, nombres: p.nombres, apellidos: p.apellidos, sexo: p.sexo, nac: p.nac, dep: x.c.dep, mod: x.c.mod, g: x.c.g, fecha: HOY, rol: p.rol, pr: p.pr }); });
     guardarMios(l);
     S.imp = { step: 4, hechos: ok.length, malas: S.imp.res.length - ok.length }; S.page = 1;
     render();
@@ -613,20 +754,20 @@ window.InscNumLL = (function () {
       case 'imp-paso': S.imp = { step: +t.getAttribute('data-n') }; render(); break;
       case 'ejemplo': ejemplo(); break;
       case 'imp-ok': importarValidas(); break;
-      case 'plantilla': bajar('plantilla-lista-larga.csv', [COLS, ['TI', '1042318760', 'Valentina', 'Ríos Mejía', 'Mujer', '14/03/2009', 'Atletismo', 'Pista']]); break;
+      case 'plantilla': bajar('plantilla-lista-larga.csv', [COLS, ['TI', '1042318760', 'Valentina', 'Ríos Mejía', 'Mujer', '14/03/2009', 'Atletismo', 'Pista', '100 m, 200 m', 'Atleta']]); break;
       case 'csv-err': bajar('filas-con-error.csv', [['fila'].concat(COLS, ['error'])].concat(S.imp.res.filter(function (x) { return x.err; }).map(function (x) {
-        var p = x.p; return [x.fila, p.tipo, p.doc, p.nombres, p.apellidos, p.sexoTxt, p.nac, p.dep, p.mod, x.err]; }))); break;
+        var p = x.p; return [x.fila, p.tipo, p.doc, p.nombres, p.apellidos, p.sexoTxt, p.nac, p.dep, p.mod, p.prTxt, p.rolTxt, x.err]; }))); break;
       case 'quitar-ok':
         var id = t.getAttribute('data-id'), l = leerMios(), p = l.filter(function (q) { return q.id === id; })[0];
         guardarMios(l.filter(function (q) { return q.id !== id; }));
         S.dlg = null; S.toast = p ? p.nombres + ' ' + p.apellidos + ' salió de la lista; se liberó un cupo en ' + p.dep + ' · ' + p.mod + '.' : ''; render(); break;
       case 'csv':
         var x = ctx(), nom = corto(CON.delegaciones[S.deleg] || '');
-        bajar('lista-larga-' + slug(nom) + '.csv', [['Nombre completo', 'Tipo de documento', 'Número de documento', 'Sexo', 'Fecha de nacimiento', 'Fecha de inscripción', 'Deporte', 'Modalidad', 'Género', 'Estado']]
-          .concat(filtrados(x).map(function (p) { return [p.nombres + ' ' + p.apellidos, p.tipo, p.doc, SXN[p.sexo], p.nac, p.fecha, p.dep, p.mod, GL[p.g], 'Inscrito']; }))); break;
+        bajar('lista-larga-' + slug(nom) + '.csv', [['Nombre completo', 'Tipo de documento', 'Número de documento', 'Sexo', 'Fecha de nacimiento', 'Fecha de inscripción', 'Deporte', 'Modalidad', 'Género', 'Pruebas', 'Rol', 'Estado']]
+          .concat(filtrados(x).map(function (p) { return [p.nombres + ' ' + p.apellidos, p.tipo, p.doc, SXN[p.sexo], p.nac, p.fecha, p.dep, p.mod, GL[p.g], (p.pr || []).join(', '), RLN[p.rol === 'S' ? 'S' : 'A'], 'Inscrito']; }))); break;
       case 'csv-del':
-        bajar('lista-larga-delegaciones.csv', [['Delegación', 'Nombre oficial', 'Inscritos', 'Cupos declarados', 'Avance %', 'Modalidades completas', 'Modalidades declaradas', 'Última inscripción']]
-          .concat(CON.delegaciones.map(function (n, i) { var r = totales(i); return [corto(n), n, r.ins, r.dec, r.dec ? Math.round(r.ins / r.dec * 100) : 0, r.comp, r.mods, r.ult || '']; }))); break;
+        bajar('lista-larga-delegaciones.csv', [['Delegación', 'Nombre oficial', 'Inscritos', 'Atletas inscritos', 'Suplentes inscritos', 'Cupos declarados', 'Atletas declarados', 'Suplentes declarados', 'Avance %', 'Modalidades completas', 'Modalidades declaradas', 'Última inscripción']]
+          .concat(CON.delegaciones.map(function (n, i) { var r = totales(i); return [corto(n), n, r.ins, r.insA, r.ins - r.insA, r.dec, r.decA, r.dec - r.decA, r.dec ? Math.round(r.ins / r.dec * 100) : 0, r.comp, r.mods, r.ult || '']; }))); break;
     }
   }
   function onInput(e) {
@@ -648,9 +789,9 @@ window.InscNumLL = (function () {
       var rd = new FileReader(); rd.onload = function () { cargar(String(rd.result), f.name); }; rd.readAsText(f, 'utf-8');
       return;
     }
-    if (S.dlg === 'form' && e.target.closest('#ll-form') && (e.target.name === 'k' || e.target.name === 'sexo')) {
+    if (S.dlg === 'form' && e.target.closest('#ll-form') && (e.target.name === 'k' || e.target.name === 'sexo' || e.target.name === 'rol')) {
       leerForm(); if (F.err) { delete F.err[e.target.name]; } var n = e.target.name; render();
-      var el = S.el.querySelector(n === 'sexo' ? 'input[name="sexo"]:checked' : '[name="k"]'); if (el) el.focus();
+      var el = S.el.querySelector(n === 'sexo' || n === 'rol' ? 'input[name="' + n + '"]:checked' : '[name="k"]'); if (el) el.focus();
     }
   }
   function onSubmit(e) { if (e.target.id === 'll-form') { e.preventDefault(); inscribirForm(); } }
@@ -678,5 +819,17 @@ window.InscNumLL = (function () {
   /* Otra pestaña (el delegado inscribiendo) actualiza la vista de Admin/Comité al momento. */
   window.addEventListener('storage', function (e) { if (S.el && document.body.contains(S.el) && !S.dlg && (e.key === KEY || e.key === RES)) render(); });
 
-  return { mount: mount };
+  /* Contrato para la nominal: cupos declarados por rol e inscritos del más antiguo al más nuevo (copias, no el estado). */
+  function datos(idx) {
+    idx = +idx;
+    if (!(idx >= 0 && idx < CON.delegaciones.length)) return { cupos: [], inscritos: [] };
+    return {
+      cupos: cuposDe(idx).map(function (c) { return { k: c.k, dep: c.dep, mod: c.mod, g: c.g, a: c.a, s: c.s, n: c.a + c.s }; }),
+      inscritos: inscritosDe(idx).slice().reverse().map(function (p) {
+        return { id: p.id, tipo: p.tipo, doc: p.doc, nombres: p.nombres, apellidos: p.apellidos, sexo: p.sexo, nac: p.nac, dep: p.dep, mod: p.mod, g: p.g, fecha: p.fecha, rol: p.rol === 'S' ? 'S' : 'A' };
+      })
+    };
+  }
+
+  return { mount: mount, datos: datos, corto: corto, ATL: ATL };
 })();

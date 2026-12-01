@@ -64,10 +64,10 @@ window.INSCNUM_FLUJOS = {
       { id: 'n7-cert', de: 'n7', p: 'n7', v: 'ventana:cerrada,accion:cert', t: 'Certificado de cierre', hu: ['16'], d: 'Certificado de inscripción numérica de la delegación.', tec: 'x.cert=true' },
 
       { id: 'll', de: 'n7', rel: 'accion', et: 'Siguiente etapa', vista: 'lista-larga', principal: true, t: 'Lista larga',
-        d: 'Inscribe deportistas hasta lo declarado en la numérica.', tec: 'naowee-inscnum-lista-larga' },
-      { id: 'll-ins', de: 'll', vista: 'lista-larga', v: 'll:inscribir', t: 'Inscribir deportista', d: 'Alta individual contra el cupo declarado.', tec: 'data-act=inscribir' },
-      { id: 'll-imp', de: 'll', vista: 'lista-larga', v: 'll:importar', t: 'Importar lista', d: 'Carga por plantilla.', tec: 'data-act=importar' },
-      { id: 'll-cup', de: 'll', vista: 'lista-larga', v: 'll:ver-cupos', t: 'Ver cupos', d: 'Cupos declarados y cuánto queda por inscribir.', tec: 'data-act=ver-cupos' },
+        d: 'Inscribe atletas y suplentes, cada rol hasta su máximo declarado en la numérica.', tec: 'naowee-inscnum-lista-larga' },
+      { id: 'll-ins', de: 'll', vista: 'lista-larga', v: 'll:inscribir', t: 'Inscribir deportista', d: 'Alta individual como atleta o suplente, contra el máximo declarado de ese rol.', tec: 'data-act=inscribir' },
+      { id: 'll-imp', de: 'll', vista: 'lista-larga', v: 'll:importar', t: 'Importar lista', d: 'Carga por plantilla, con la columna rol (atleta o suplente).', tec: 'data-act=importar' },
+      { id: 'll-cup', de: 'll', vista: 'lista-larga', v: 'll:ver-cupos', t: 'Ver cupos', d: 'Atletas y suplentes declarados y cuánto queda de cada uno.', tec: 'data-act=ver-cupos' },
 
       { id: 'ev', p: 'estados', principal: true, t: 'Estados de la ventana · abierta', d: 'Referencia: cómo se ve la cabecera en cada momento.', tec: 'Tablero EV' },
       { id: 'ev-abre', de: 'ev', p: 'estados', v: 'vista:abre', t: 'Aún no abre', d: 'Cuenta los días para abrir.', tec: 'EV state=abre' },

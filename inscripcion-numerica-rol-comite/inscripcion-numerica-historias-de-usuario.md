@@ -231,3 +231,7 @@ _Vive en «Consolidado», vista «Por delegación»: lista de delegaciones a la 
 ### Decisión del 21-oct-2026 (Jorge): Tablero oculto por ahora
 
 - El Tablero (C6) y HU-IN-10 a HU-IN-13 están ocultos por `INSCNUM_CONFIG.tablero=false` (`shared/config-demo.js`); el código sigue intacto y `true` los reactiva.
+
+### Decisión del 1-dic-2026 (Jorge): atletas y suplentes en la lista larga
+
+- En la lista larga cada inscrito se marca atleta o suplente; cada rol contra su máximo declarado. La nominal promueve contra los cupos oficiales de cada rol por separado.

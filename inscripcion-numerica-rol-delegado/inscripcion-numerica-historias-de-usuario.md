@@ -244,3 +244,7 @@
 **Adjuntos/referencias:** Ninguno en la hoja. Base: HU-IN-16 (membrete) y la vista de confirmación.
 
 **Nota:** Propuesta del equipo de diseño por pedido de Negocio (9-oct-2026). Pendiente de validación de Jorge Guzmán. Formato Excel y columnas por respuesta de Negocio (Daniel), 16-oct-2026.
+
+### Decisión del 1-dic-2026 (Jorge): atletas y suplentes en la lista larga
+
+- En la lista larga cada inscrito se marca atleta o suplente; cada rol contra su máximo declarado. La nominal promueve contra los cupos oficiales de cada rol por separado.
