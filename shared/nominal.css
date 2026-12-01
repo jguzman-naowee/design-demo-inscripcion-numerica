@@ -1,0 +1,58 @@
+/* Inscripción nominal: reusa la anatomía de la lista larga (.ll-*); aquí solo lo propio. */
+.nm .nm-dec { color: #b23c06; font-weight: 600; }
+.nm-b--dec { background: transparent; color: #b23c06; box-shadow: inset 0 0 0 1px #f0a27a; }
+.nm-b--borr { background: #fff1e8; color: #9c3304; }
+.ll-st.nm-st--cerrada { background: #ececf3; color: #45465e; }
+.ll-st.nm-st--rev { background: #fff1e8; color: #9c3304; }
+.nm-note--ok svg { color: #1f8923; }
+.nm-cupo { display: inline-flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--text-secondary); }
+.nm-cupo b { color: var(--text-primary); }
+.nm .ll-side .ll-seg { align-self: flex-start; }
+.nm [aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+.nm .nm-hint { margin: 0 0 10px; }
+.nm .ll-table.nm-table { min-width: 640px; }
+.nm-table th, .nm-table td { padding-left: 12px; padding-right: 12px; }
+.nm .ll-bar .ll-acts { max-width: 100%; min-width: 0; }
+@media (max-width: 560px) { .nm .ll-bar .ll-seg { flex-wrap: wrap; border-radius: 18px; } }
+.nm .ll-bar .ll-search { min-width: 0; flex: 1 1 200px; }
+/* En móvil el lateral apilado no puede quedar fijo: taparía la tabla al desplazarse. */
+@media (max-width: 720px) { .nm .ll-side { position: static; max-width: none; max-height: 360px; } }
+/* Solicitudes de sobreestimación (HU-NO-P07/P08). */
+.nm-b--exc { background: #e8f1ff; color: #0b4fb3; }
+.nm .nm-mot { display: block; margin-top: 4px; font-size: 12.5px; color: var(--text-secondary); }
+.nm .nm-just { min-width: 220px; max-width: 420px; white-space: normal; }
+.nm-acc { display: inline-flex; gap: 8px; }
+.nm .ll-table.nm-sol { min-width: 640px; }
+.ll-dlg .ll-f > textarea { box-sizing: border-box; width: 100%; min-height: 96px; resize: vertical; border: 1px solid var(--field-border-idle); border-radius: 8px; padding: 10px 12px; font: inherit; font-weight: 400; color: var(--text-primary); background: var(--surface); }
+.ll-dlg .ll-f > textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(215, 64, 9, .15); }
+.ll-dlg .ll-f.has-err > textarea { border-color: #c62828; }
+/* DC-074: ítems del lateral en dos niveles (deporte / modalidad · género) con el conteo a la derecha. */
+.nm .nm-mod { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "tt n" "st n"; gap: 8px 12px; align-items: start; }
+.nm-mod__tt { grid-area: tt; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.nm-mod__tt b { font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--text-primary); }
+.nm-mod__tt span { font-size: 12.5px; line-height: 1.35; color: var(--text-secondary); }
+.nm-mod__n { grid-area: n; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; }
+.nm-mod__n b { font-size: 18px; font-weight: 700; line-height: 1.2; color: var(--text-primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nm-mod__n small { max-width: 92px; font-size: 11.5px; line-height: 1.25; color: var(--text-secondary); }
+.nm-mod__st { grid-area: st; }
+.nm-b--ok { background: #e6f4e7; color: #1b6e1f; }
+/* DC-073: modal de decisión por persona. */
+.nm-dlg { display: flex; flex-direction: column; gap: 16px; padding: 20px 24px; }
+.nm-cupos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; }
+.nm-cupos > div { padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); }
+.nm-cupos dt { font-size: 12.5px; color: var(--text-secondary); }
+.nm-cupos dd { margin: 2px 0 0; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.nm-opts { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.nm-opts legend { padding: 0; margin-bottom: 8px; font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+.nm-opt { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); cursor: pointer; }
+.nm-opt:hover:not(.is-off) { border-color: var(--field-border-hover); }
+.nm-opt:has(input:checked) { border: 2px solid var(--accent); padding: 11px 13px; background: #fff8f3; }
+.nm-opt:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nm-opt input { margin: 3px 0 0; accent-color: var(--accent); flex: none; }
+.nm-opt > span { display: flex; flex-direction: column; gap: 2px; }
+.nm-opt b { font-size: 14px; font-weight: 600; }
+.nm-opt small { font-size: 13px; line-height: 1.4; color: var(--text-secondary); }
+.nm-opt.is-off { cursor: not-allowed; background: var(--bg); }
+.nm-opt.is-off b { color: var(--text-secondary); }
+.nm-opt.is-off small { color: #9c3304; }
+@media (max-width: 560px) { .nm-cupos { grid-template-columns: 1fr; } }

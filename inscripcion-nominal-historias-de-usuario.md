@@ -1,0 +1,186 @@
+# Inscripción nominal — historias de usuario (propuesta de diseño)
+
+> Origen: conversación de diseño de Jorge Guzmán (1-dic-2026). No hay hoja de historias de negocio
+> para esta fase; todo lo de abajo es **propuesta de diseño** (prefijo `HU-NO-P`) hasta validarlo con Daniel.
+> Fase oficial: hasta el 30-09-2027 (ver `PREGUNTAS-PARA-DANIEL.md`).
+
+## Índice
+
+- **HU-NO-P01** · Comité · Decidir quién se promueve en cada delegación
+- **HU-NO-P02** · Comité · Suplentes contra su propio cupo y paso de atleta a suplente
+- **HU-NO-P03** · Comité · Borrador y finalización por delegación
+- **HU-NO-P04** · Comité · Cerrar la inscripción nominal
+- **HU-NO-P05** · Delegado · Consultar el resultado de su delegación
+- **HU-NO-P06** · Admin · Seguir el avance de la fase
+- **HU-NO-P07** · Comité · Solicitar la sobreestimación para un deporte de una delegación
+- **HU-NO-P08** · Admin · Aprobar o rechazar la solicitud de sobreestimación
+
+---
+
+## Reglas de la fase
+
+- **La sobreestimación no aplica.** En la numérica y la lista larga la sobreestimación (40 % en el
+  demo) sube solo los máximos de **atletas** y los topes de delegación; **suplentes, mínimos y
+  composición** (ej. 1 suplente por arma) se quedan en el oficial. En la nominal **vuelve el cupo
+  oficial** para todo.
+- **Consecuencia:** el exceso solo puede estar en **atletas** (y en los topes de delegación). Los
+  suplentes nunca llegan pasados de cupo, así que el comité no recorta suplentes, solo atletas.
+- **Solo el comité organizador edita.** El admin y el delegado solo consultan.
+- **Unidad de decisión:** delegación × deporte × modalidad × género, la misma de la numérica.
+- **Criterio de selección libre.** Todavía no hay definición de negocio (ranking, marca, etc.);
+  el comité escoge a mano. La lista llega en el orden de la lista larga.
+- **Transparencia total:** al finalizar, el delegado ve promovidos y no promovidos con nombre.
+- **Topes por prueba** (ej. máximo 4 del Triatlón), aplazados desde la numérica (D14), se validan acá.
+  **Fuera de la demo:** la lista larga ya registra las pruebas de cada persona (1-dic-2026), pero la
+  nominal todavía no valida estos topes.
+- **Límites que cruzan modalidades** sí se validan: una regla repartida en varias modalidades
+  (Esgrima: 12 + 3 por género entre Espada, Florete y Sable) y el límite conjunto H+M (D19).
+- **Atleta o suplente** viene marcado desde la lista larga (decisión del 1-dic-2026).
+- **Excepción puntual de sobreestimación** (1-dic-2026): el comité puede pedir, para una delegación y un
+  **deporte completo**, promover con el % global de la fase (40 % en el demo) sobre el cupo oficial de
+  **atletas**. Suplentes no. La aprueba el admin de plataforma (HU-NO-P07 y P08).
+- Las reglas de edad ya se validaron en la lista larga (P5); acá no se repiten.
+
+## HU-NO-P01 — Decidir quién se promueve en cada delegación
+
+**Historia:** Como comité organizador, quiero escoger qué deportistas de la lista larga de cada
+delegación se promueven a la nominal, para que cada delegación quede dentro del cupo oficial.
+
+**Criterios de aceptación:**
+
+- Cada fila (deporte × modalidad × género) muestra el cupo oficial, cuántos inscribió la delegación
+  en la lista larga y cuántos sobran.
+- **Dentro del cupo:** todos quedan «Promovido» de entrada. El comité puede cambiar a cualquiera.
+- **Sobre el cupo de atletas:** la fila queda «Por decidir» y ningún atleta está promovido de entrada.
+  El comité marca a quién promueve hasta llenar el cupo; el resto queda «No promovido».
+- **Suplentes:** siempre llegan dentro de su cupo oficial, así que quedan «Promovido como suplente»
+  de entrada (el comité puede cambiarlos).
+- **Topes de delegación:** si al sumar las filas la delegación pasa un tope de delegación (que también
+  venía sobreestimado), se marca y no deja finalizar hasta ajustarlo.
+- No se puede promover más allá del cupo oficial: al llenarlo, el resto de la lista queda inactiva
+  con el motivo a la vista.
+- Si una prueba tiene tope propio, se valida igual que el cupo y se dice qué tope se pasó.
+- Cada deportista tiene uno de tres estados: **Promovido**, **Promovido como suplente** o **No promovido**.
+
+## HU-NO-P02 — Suplentes contra su propio cupo y paso de atleta a suplente
+
+**Historia:** Como comité organizador, quiero manejar los suplentes contra su propio cupo y poder
+pasar a suplente a un atleta que se quedó por fuera, para no perder deportistas que ya estaban inscritos.
+
+**Criterios de aceptación:**
+
+- Los suplentes se promueven contra el **cupo oficial de suplentes**, separado del de atletas, y
+  respetan la composición (ej. 1 suplente por arma en Tiro Deportivo).
+- Un atleta no promovido puede pasar a «Promovido como suplente» si queda cupo de suplentes.
+  Como la lista larga ya no deja inscribir suplentes por encima del oficial, solo hay espacio cuando
+  la delegación inscribió menos suplentes que el cupo.
+- Si el cupo de suplentes está lleno, la acción no está disponible y se dice por qué.
+- El cambio es reversible mientras la delegación esté en borrador.
+
+## HU-NO-P03 — Borrador y finalización por delegación
+
+**Historia:** Como comité organizador, quiero guardar mis decisiones sin cerrarlas y finalizar cada
+delegación cuando esté lista, para avanzar por partes sin hacer esperar a las delegaciones ya revisadas.
+
+**Criterios de aceptación:**
+
+- Estados por delegación: **Pendiente** (sin tocar) → **En borrador** (hay cambios guardados) →
+  **Finalizada**.
+- En borrador todo es editable y se guarda sin validar que todas las filas estén decididas.
+- «Finalizar» solo se habilita si ninguna fila queda «Por decidir» y nada supera un cupo o tope.
+- Al finalizar, la delegación queda bloqueada y el delegado ve el resultado (HU-NO-P05).
+- Mientras la fase siga abierta, una delegación finalizada se puede **reabrir**; vuelve a borrador
+  y queda registro de quién la reabrió y cuándo.
+
+## HU-NO-P04 — Cerrar la inscripción nominal
+
+**Historia:** Como comité organizador, quiero cerrar la inscripción nominal cuando todas las
+delegaciones estén finalizadas, para dejar en firme la lista oficial de quienes van a los Juegos.
+
+**Criterios de aceptación:**
+
+- «Cerrar inscripción nominal» solo se habilita con las 34 delegaciones finalizadas; si no, dice
+  cuántas faltan y cuáles.
+- Una delegación sin inscritos en la lista larga (ej. Vichada) cuenta como finalizada («Sin inscritos»).
+- Pide confirmación con un aviso explícito: el cierre es definitivo y nadie podrá cambiar nada.
+- Al cerrar, ninguna delegación se puede reabrir y todos los roles quedan en solo lectura.
+- (Por definir) Si el cierre genera un listado oficial o certificado descargable, como en la numérica.
+
+## HU-NO-P05 — Consultar el resultado de su delegación (delegado)
+
+**Historia:** Como delegado, quiero ver qué deportistas de mi delegación promovió el comité y cuáles
+no, para saber quiénes viajan a los Juegos.
+
+**Criterios de aceptación:**
+
+- **Pendiente o en borrador:** ve su lista larga tal cual, con el aviso «En revisión del comité».
+  No ve decisiones a medias.
+- **Finalizada:** ve a todos con su estado (promovido, promovido como suplente, no promovido),
+  con nombre, por deporte, modalidad y género.
+- **Reabierta:** sigue viendo la última versión finalizada, con un aviso de que el comité está
+  revisando cambios.
+- No tiene ninguna acción de edición.
+
+## HU-NO-P06 — Seguir el avance de la fase (admin)
+
+**Historia:** Como administrador, quiero ver en qué estado está cada delegación en la nominal, para
+saber cuánto falta para cerrar la fase.
+
+**Criterios de aceptación:**
+
+- Ve las 34 delegaciones con su estado (pendiente, en borrador, finalizada) y el conteo de cada uno.
+- Ve el detalle de cada delegación igual que el comité, sin poder editar.
+- Ve si la fase está abierta o cerrada.
+
+## HU-NO-P07 — Solicitar la sobreestimación para un deporte de una delegación (comité)
+
+**Historia:** Como comité organizador, quiero pedir que en un deporte de una delegación se promueva con la
+sobreestimación, para no dejar por fuera atletas cuando hay una razón justificada.
+
+**Criterios de aceptación:**
+
+- Desde el detalle de la delegación, el comité elige un **deporte** (aplica a todas sus modalidades y
+  géneros en esa delegación) y escribe una justificación obligatoria.
+- Solo se ofrecen deportes donde algún atleta quedó fuera por cupo; no hay más de una solicitud
+  pendiente o aprobada por deporte y delegación.
+- Mientras esté **pendiente**, el comité sigue decidiendo en borrador pero **no puede finalizar** la delegación.
+- Si la delegación estaba finalizada, solicitar la reabre (queda registro).
+- Con la fase cerrada no se puede solicitar.
+
+## HU-NO-P08 — Aprobar o rechazar la solicitud de sobreestimación (admin)
+
+**Historia:** Como administrador de plataforma, quiero revisar las solicitudes de sobreestimación del comité,
+para autorizar excepciones puntuales sin cambiar la regla global.
+
+**Criterios de aceptación:**
+
+- Bandeja «Solicitudes de sobreestimación»: delegación, deporte, justificación, fecha y estado
+  (Pendiente, Aprobada, Rechazada).
+- Aprobar sube el cupo de **atletas** de cada fila de ese deporte a `ceil(oficial × (1 + %))`; los límites
+  que cruzan modalidades (Esgrima, H+M) suben igual. Suplentes no cambian.
+- Rechazar pide un motivo, que el comité ve.
+- Las filas con la excepción aprobada muestran «Cupo ampliado por excepción» a los tres roles.
+
+**Decisiones de implementación (1-dic-2026):**
+
+- **Al aprobar, solo cambia lo que seguía «Por decidir».** Si con el cupo ampliado una fila ya no se
+  pasa, sus atletas sin decisión quedan «Promovido». Lo que el comité ya decidió, incluido el
+  «No promovido» de una delegación que estaba finalizada y se reabrió al solicitar, no cambia: el comité
+  promueve a mano a quienes ahora caben.
+- **El delegado ve la marca solo en la versión finalizada que la usó.** Si la excepción se aprueba con la
+  delegación reabierta, el delegado sigue viendo la versión anterior sin marca hasta que el comité vuelva
+  a finalizar.
+- **Una solicitud rechazada no bloquea el deporte:** el comité puede volver a pedirla con otra justificación.
+- **La bandeja también vive en el detalle:** el comité y el admin ven las solicitudes de esa delegación en su
+  detalle; el admin puede responderlas desde ahí o desde la bandeja general.
+
+## Preguntas abiertas
+
+- **Paso a suplente (pesa más desde que los suplentes no se sobreestiman):** la mayoría de delegaciones
+  llegará con el cupo de suplentes lleno, así que el paso a suplente casi nunca tendrá espacio libre.
+  ¿El comité puede sacar a un suplente de la lista larga para meter a un atleta no promovido? Hoy: solo con espacio libre.
+- **Cierre por fecha:** si llega el 30-09-2027 con delegaciones sin finalizar, ¿qué pasa con ellas?
+- **Salida del cierre:** ¿listado oficial, certificado, o ambos?
+- **Revocar una excepción aprobada:** ¿se puede, y qué pasa con los promovidos de más? Hoy (supuesto): no se revoca.
+- **El delegado y la excepción:** hoy (supuesto, por transparencia) ve la marca «Cupo ampliado por excepción».
+- **Límite de solicitudes o fecha tope** antes del cierre: hoy (supuesto) ninguno.

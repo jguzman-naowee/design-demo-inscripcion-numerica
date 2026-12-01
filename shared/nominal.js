@@ -1,0 +1,511 @@
+/* Inscripción nominal: el comité promueve, contra el cupo oficial, a quienes inscribió cada delegación
+   en la lista larga. Admin y delegado solo ven. Lo monta sidebar.js; HU en inscripcion-nominal-historias-de-usuario.md. */
+window.InscNumNom = (function () {
+  'use strict';
+
+  var KEY = 'naowee-inscnum-nominal', HOY = '15/09/2027', CIERRE = '30-09-2027', N_DEL = 34;
+  var LL = function () { return window.InscNumLL; };
+  var CON = window.INSCNUM_CONSOLIDADO || { delegaciones: [], filas: [] };
+  var DATA = window.INSCNUM_DATA || { reglas: [], mapaNombres: [] };
+  var LC = window.INSCNUM_LC || {};
+  var GL = { H: 'Hombres', M: 'Mujeres', X: 'Mixto' };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function hash(s) { var x = 2166136261; for (var i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } return x; }
+  function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim(); }
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (_) { } }
+  function ahora() { var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }; return HOY + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+  function ICO(d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
+  var I = {
+    search: ICO('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'), prev: ICO('<path d="m15 6-6 6 6 6"/>'), next: ICO('<path d="m9 6 6 6-6 6"/>'),
+    lock: ICO('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'), cal: ICO('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/>'),
+    info: ICO('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'), x: ICO('<path d="M6 6l12 12M18 6 6 18"/>'), ok: ICO('<path d="m5 12 4 4 10-10"/>')
+  };
+
+  /* ─── Cupo oficial: misma resolución que el consolidado del comité (fase.html, cupos()) ─── */
+  var RB = {}; DATA.reglas.forEach(function (r) { RB[r.id] = r; });
+  var MAPA = {}; (DATA.mapaNombres || []).forEach(function (m) { MAPA[m.deporte + '|' + m.modalidad] = m; });
+  function num(c) { return c == null ? null : typeof c === 'number' ? c : parseInt(String(c).split('–').pop(), 10); }
+  function maxOf(rs, f, k) { var v = null; rs.forEach(function (r) { var x = r[f] && r[f][k]; if (typeof x === 'number' && (v == null || x > v)) v = x; }); return v; }
+  function reglasDe(dep, mod) { var m = MAPA[dep + '|' + mod], ids = m ? (m.reglaIds && m.reglaIds.length ? m.reglaIds : [m.reglaId]) : []; return { ids: ids, rs: ids.map(function (i) { return RB[i]; }).filter(Boolean) }; }
+  function oficial(dep, mod, g) {
+    var rs = reglasDe(dep, mod).rs, a, s;
+    if (g === 'X') {
+      // Ecuestre: cupo mixto propio, igual que ecu() del comité.
+      rs.forEach(function (r) { var t = r.mixtaComposicion || '', x = /(\d+)\s*suplentes?/.exec(t), aa = (r.masc.atletas || 0) + (r.fem.atletas || 0), ss = x ? +x[1] : (r.masc.suplentes || 0) + (r.fem.suplentes || 0); if (aa && (a == null || aa > a)) { a = aa; s = ss; } });
+    } else {
+      var f = g === 'H' ? 'masc' : 'fem'; a = maxOf(rs, f, 'atletas'); s = maxOf(rs, f, 'suplentes');
+      if (dep === 'Ajedrez' && a == null) { a = maxOf(rs, 'fem', 'atletas'); s = maxOf(rs, 'fem', 'suplentes'); }
+    }
+    return { a: a == null ? null : a, s: s == null ? (a == null ? null : 0) : s };
+  }
+
+  /* ─── Estado guardado: borrador y última versión finalizada van separados (HU-NO-P05) ─── */
+  function leer() { try { var j = JSON.parse(lsGet(KEY) || 'null'); if (j && j.d) { j.sol = j.sol || []; return j; } } catch (_) { } return { cerrada: null, d: {}, sol: [] }; }
+  function guardar(st) { lsSet(KEY, JSON.stringify(st)); }
+
+  /* Excepción puntual (HU-NO-P07/P08): solo sube atletas, con el % global de la fase. */
+  function sobre(c) { return c == null ? null : window.InscNumSobre ? window.InscNumSobre.max(c) : c; }
+  function solDe(st, idx) { return st.sol.filter(function (s) { return s.deleg === idx; }); }
+  function aprobados(idx) { var o = {}; solDe(leer(), idx).forEach(function (s) { if (s.est === 'ok') o[s.dep] = s; }); return o; }
+
+  /* ─── Modelo de una delegación ─── */
+  function modelo(idx) {
+    var ll = LL(), dt = ll && ll.datos ? ll.datos(idx) : { cupos: [], inscritos: [] };
+    var filas = {}, orden = [], ap = aprobados(idx);
+    dt.inscritos.forEach(function (p) {
+      var k = p.dep + '|' + p.mod + '|' + p.g, f = filas[k];
+      if (!f) {
+        var of = oficial(p.dep, p.mod, p.g);
+        f = filas[k] = { k: k, dep: p.dep, mod: p.mod, g: p.g, of0: of, of: ap[p.dep] ? { a: sobre(of.a), s: of.s } : of, exc: ap[p.dep] || null, A: [], S: [], todos: [] }; orden.push(f);
+      }
+      f[p.rol === 'S' ? 'S' : 'A'].push(p); f.todos.push(p);
+    });
+    orden.sort(function (a, b) { return a.dep.localeCompare(b.dep, 'es') || a.mod.localeCompare(b.mod, 'es') || a.g.localeCompare(b.g); });
+    // Límites que cruzan filas: una regla repartida en varias modalidades (Esgrima) y el conjunto H+M (D19).
+    var grupos = [];
+    function grupo(id, etq, cap, rol, fs) { if (cap == null || fs.length < 2) return; grupos.push({ id: id, etq: etq, cap: cap, rol: rol, filas: fs }); }
+    var porRegla = {};
+    orden.forEach(function (f) { var r = reglasDe(f.dep, f.mod); if (r.ids.length === 1) (porRegla[r.ids[0] + '|' + f.g] = porRegla[r.ids[0] + '|' + f.g] || []).push(f); });
+    Object.keys(porRegla).forEach(function (k) {
+      var fs = porRegla[k]; if (fs.length < 2) return;
+      var etq = fs[0].dep + ' · ' + fs.map(function (f) { return f.mod; }).join(' + ') + ' · ' + GL[fs[0].g];
+      grupo('r:' + k + ':A', etq, fs[0].of.a, 'A', fs); grupo('r:' + k + ':S', etq, fs[0].of.s, 'S', fs);
+    });
+    var porMod = {};
+    orden.forEach(function (f) { if (f.g !== 'X') (porMod[f.dep + '|' + f.mod] = porMod[f.dep + '|' + f.mod] || []).push(f); });
+    Object.keys(porMod).forEach(function (k) {
+      var fs = porMod[k], ids = reglasDe(fs[0].dep, fs[0].mod).ids.filter(function (i) { return LC[i]; });
+      if (!ids.length) return;
+      var a = Math.max.apply(null, ids.map(function (i) { return LC[i].a || 0; })), s = ids.map(function (i) { return LC[i].s; }).filter(function (x) { return x != null; });
+      var etq = fs[0].dep + ' · ' + fs[0].mod + ' · Hombres + Mujeres';
+      grupo('lc:' + k + ':A', etq, a ? (ap[fs[0].dep] ? sobre(a) : a) : null, 'A', fs); if (s.length) grupo('lc:' + k + ':S', etq, Math.max.apply(null, s), 'S', fs);
+    });
+    var m = { idx: idx, filas: orden, grupos: grupos, total: dt.inscritos.length, porId: {} };
+    orden.forEach(function (f) { f.todos.forEach(function (p) { m.porId[p.id] = { p: p, f: f }; }); });
+    return m;
+  }
+  /* Exceso: lo inscrito con un rol supera algún límite que lo cubre (por fila o de grupo). */
+  function excede(m, f, rol) {
+    var cap = rol === 'A' ? f.of.a : f.of.s;
+    if (cap != null && f[rol].length > cap) return true;
+    return m.grupos.some(function (g) { return g.rol === rol && g.filas.indexOf(f) >= 0 && g.filas.reduce(function (s, x) { return s + x[rol].length; }, 0) > g.cap; });
+  }
+  /* Decisión por defecto: si un rol cabe, queda promovido; si no, queda por decidir. */
+  function porDefecto(m) {
+    var d = {};
+    m.filas.forEach(function (f) { ['A', 'S'].forEach(function (r) { var ex = excede(m, f, r); f[r].forEach(function (p) { d[p.id] = ex ? null : r; }); }); });
+    return d;
+  }
+  /* Delegaciones sembradas: la mayoría ya finalizada para que el cierre se pueda ver (Atlántico arranca pendiente). */
+  function semilla(m) {
+    var ll = LL(), atl = ll ? ll.ATL : -1, h = hash('nom' + m.idx) % 10;
+    if (!m.total) return { est: 'fin', dec: {}, fin: { dec: {}, fecha: '02/09/2027 10:15' }, auto: true };
+    if (m.idx === atl || h < 2) return { est: 'pend', dec: null, fin: null };
+    var d = porDefecto(m);
+    // El comité escoge en el orden de la lista larga; el resto pasa a suplente si cabe.
+    Object.keys(d).forEach(function (id) { if (d[id] === null) d[id] = puede(m, d, id, 'A') ? 'A' : puede(m, d, id, 'S') ? 'S' : 'N'; });
+    if (h < 4) { var parcial = {}; Object.keys(d).forEach(function (id, i) { parcial[id] = i % 3 ? d[id] : null; }); return { est: 'borr', dec: parcial, fin: null }; }
+    return { est: 'fin', dec: d, fin: { dec: d, fecha: '0' + (1 + h) + '/09/2027 1' + h + ':30' } };
+  }
+  function reg(st, m) { return st.d[m.idx] || semilla(m); }
+  function decActual(st, m) { var r = reg(st, m); return r.dec || porDefecto(m); }
+
+  /* ¿Cabe una persona más con ese rol? Revisa la fila y todos los grupos que la cubren. */
+  function cuenta(m, d, fs, rol, sin) { var n = 0; fs.forEach(function (f) { f.todos.forEach(function (p) { if (p.id !== sin && d[p.id] === rol) n++; }); }); return n; }
+  function puede(m, d, id, rol) {
+    var e = m.porId[id]; if (!e) return false;
+    if (rol === 'N') return true;
+    if (rol === 'A' && e.p.rol === 'S') return false;
+    var cap = rol === 'A' ? e.f.of.a : e.f.of.s;
+    if (cap != null && cuenta(m, d, [e.f], rol, id) >= cap) return false;
+    return !m.grupos.some(function (g) { return g.rol === rol && g.filas.indexOf(e.f) >= 0 && cuenta(m, d, g.filas, rol, id) >= g.cap; });
+  }
+  /* Quien no tiene decisión y ya no cabe en ningún rol queda «No promovido» sin que el comité lo marque. */
+  function efectiva(m, d, id) {
+    var v = d[id]; if (v) return v;
+    return puede(m, d, id, 'A') || puede(m, d, id, 'S') ? null : 'N';
+  }
+  function resumen(m, d) {
+    var r = { A: 0, S: 0, N: 0, dec: 0, capA: 0 };
+    m.filas.forEach(function (f) { if (f.of.a != null) r.capA += Math.min(f.of.a, f.todos.length); f.todos.forEach(function (p) { var v = efectiva(m, d, p.id); if (v) r[v]++; else r.dec++; }); });
+    return r;
+  }
+  function filaDec(m, d, f) { return f.todos.filter(function (p) { return !efectiva(m, d, p.id); }).length; }
+
+  /* ─── Vista ─── */
+  var S = { el: null, code: null, deleg: null, fila: null, q: '', est: '', sest: '', soloDec: false, dlg: null, F: {}, toast: '', back: null };
+  function ro() { return S.code !== 'comite' || !!leer().cerrada; }
+
+  function mount(el, code) {
+    S.el = el; S.code = code; S.deleg = code === 'delegado' ? (LL() ? LL().ATL : 0) : null; S.fila = null; S.q = ''; S.est = ''; S.dlg = null;
+    el.addEventListener('click', onClick); el.addEventListener('input', onInput); el.addEventListener('change', onCampo);
+    render();
+  }
+  function render() {
+    if (!S.el) return;
+    if (!LL() || !LL().datos) { S.el.innerHTML = '<div class="ll"><div class="ll-note">' + I.info + '<div><b>Falta la lista larga</b><span>La nominal parte de lo inscrito en la lista larga.</span></div></div></div>'; return; }
+    var html = S.code === 'delegado' ? vistaDelegado() : S.deleg === null ? vistaLista() : vistaDetalle();
+    S.el.innerHTML = '<div class="ll nm">' + html + '</div>' + dlgHtml() + '<div class="ll-toast" role="status" aria-live="polite"></div>';
+    var dl = S.el.querySelector('dialog'); if (dl && !dl.open) { try { dl.showModal(); } catch (_) { dl.setAttribute('open', ''); } }
+    if (S.toast) { toast(S.toast); S.toast = ''; }
+    var er = S.el.querySelector('dialog .has-err select, dialog .has-err textarea'); if (er) er.focus();
+    // El foco vuelve al botón que abrió el modal; dentro del modal arranca en la opción marcada.
+    var op = S.el.querySelector('dialog .nm-opt input:checked, dialog .nm-opt input:not(:disabled)'); if (op) op.focus();
+    if (!S.dlg && S.back) { var bt = S.el.querySelector('[data-decidir="' + String(S.back).replace(/"/g, '\\"') + '"]'); if (bt) bt.focus(); S.back = null; }
+  }
+  function nombre(i) { var ll = LL(), n = CON.delegaciones[i] || ''; return ll && ll.corto ? ll.corto(n) : n; }
+
+  function cabecera(o) {
+    return '<header class="ll-hd">' + (o.back || '') + '<div class="ll-hd__tt"><h1>' + o.title + '</h1>' + (o.pill || '') +
+      (o.acts ? '<span class="ll-hd__acts">' + o.acts + '</span>' : '') + '</div>' + (o.p ? '<p>' + o.p + '</p>' : '') + (o.dl ? '<dl class="ll-k">' + o.dl + '</dl>' : '') + '</header>';
+  }
+  function ind(dt, v, u, extra, cls) { return '<div' + (cls ? ' class="' + cls + '"' : '') + '><dt>' + dt + '</dt><dd><span class="ll-v"><b>' + v + '</b>' + (u || '') + '</span>' + (extra || '') + '</dd></div>'; }
+  function barra(seg, tot) { return '<span class="ll-sg" aria-hidden="true">' + seg.map(function (g) { return '<i style="background:' + g[1] + ';width:' + (tot ? (g[0] / tot * 100).toFixed(2) : 0) + '%"></i>'; }).join('') + '</span>'; }
+  function leyenda(l) { return '<span class="ll-lg">' + l.map(function (g) { return '<span><i style="background:' + g[1] + '"></i>' + g[0] + '</span>'; }).join('') + '</span>'; }
+  function indCierre() {
+    var p = HOY.split('/'), c = CIERRE.split('-'), d = Math.round((new Date(+c[2], c[1] - 1, +c[0]) - new Date(+p[2], p[1] - 1, +p[0])) / 864e5);
+    return ind('Cierre de la etapa', Math.max(d, 0), d === 1 ? 'día restante' : 'días restantes', '<span class="ll-d">' + I.cal + CIERRE + ' · 23:59</span>', 'cz');
+  }
+  function search(name, ph, val) {
+    return '<label class="naowee-searchbox ll-search"><span class="ll-sr">' + ph + '</span><span class="naowee-searchbox__input-wrap"><span class="naowee-searchbox__icon">' + I.search + '</span>' +
+      '<input class="naowee-searchbox__input" type="search" data-q="' + name + '" placeholder="' + ph + '" value="' + esc(val) + '"></span></label>';
+  }
+  function faseBadge() { var c = leer().cerrada; return c ? '<span class="ll-st nm-st--cerrada">Cerrada</span>' : '<span class="ll-st">Abierta</span>'; }
+  var EST_TXT = { pend: 'Pendiente', borr: 'En borrador', fin: 'Finalizada' };
+  function estBadge(r) {
+    if (r.auto) return '<span class="nt-badge nt-badge--off">Sin inscritos</span>';
+    if (r.est === 'fin') return '<span class="nt-badge nt-badge--pos">Finalizada</span>';
+    if (r.est === 'borr') return '<span class="nt-badge nm-b--borr">' + (r.fin ? 'Reabierta' : 'En borrador') + '</span>';
+    return '<span class="nt-badge nt-badge--off">Pendiente</span>';
+  }
+  var DEC_TXT = { A: 'Promovido', S: 'Promovido como suplente', N: 'No promovido' };
+  function decBadge(v) {
+    if (v === 'A') return '<span class="nt-badge nt-badge--pos">Promovido</span>';
+    if (v === 'S') return '<span class="nt-badge nt-badge--info">Promovido como suplente</span>';
+    if (v === 'N') return '<span class="nt-badge nt-badge--off">No promovido</span>';
+    return '<span class="nt-badge nm-b--dec">Por decidir</span>';
+  }
+  function rolTxt(p) { return p.rol === 'S' ? 'Suplente' : 'Atleta'; }
+  function capTxt(c) { return c == null ? 'sin tope' : fmt(c); }
+
+  /* ── Solicitudes de sobreestimación (HU-NO-P07/P08) ── */
+  function pct() { return window.InscNumSobre ? window.InscNumSobre.pct() : 40; }
+  function pendiente(st, idx) { return solDe(st, idx).filter(function (s) { return s.est === 'pend'; })[0] || null; }
+  // Solo deportes con atletas por fuera del cupo y sin otra solicitud pendiente o aprobada.
+  function elegibles(st, m) {
+    var ya = {}, o = []; solDe(st, m.idx).forEach(function (s) { if (s.est !== 'rech') ya[s.dep] = 1; });
+    m.filas.forEach(function (f) { if (!ya[f.dep] && o.indexOf(f.dep) < 0 && excede(m, f, 'A')) o.push(f.dep); });
+    return o;
+  }
+  function solBadge(s) {
+    return s.est === 'ok' ? '<span class="nt-badge nt-badge--pos">Aprobada</span>' : s.est === 'rech' ? '<span class="nt-badge nt-badge--neg">Rechazada</span>' : '<span class="nt-badge nm-b--borr">Pendiente</span>';
+  }
+  function solTabla(l, acc, conDel) {
+    var n = 4 + (acc ? 1 : 0) + (conDel ? 1 : 0);
+    return '<div class="ll-scroll"><table class="nt ll-table nm-sol"><thead><tr>' + (conDel ? '<th scope="col">Delegación</th>' : '') + '<th scope="col">Deporte</th><th scope="col">Justificación</th><th scope="col">Solicitada el</th><th scope="col">Estado</th>' +
+      (acc ? '<th scope="col"><span class="ll-sr">Acción</span></th>' : '') + '</tr></thead><tbody>' +
+      (l.length ? l.map(function (s) {
+        var det = s.est === 'rech' ? 'Motivo: ' + esc(s.motivo) : s.est === 'ok' ? 'El ' + esc(s.fechaRes) : '';
+        return '<tr>' + (conDel ? '<th scope="row"><span class="ll-del">' + esc(nombre(s.deleg)) + '</span></th>' : '') + '<td>' + esc(s.dep) + '</td><td class="nm-just">' + esc(s.just) + '</td><td class="muted">' + esc(s.fecha) + '</td>' +
+          '<td>' + solBadge(s) + (det ? '<span class="nm-mot">' + det + '</span>' : '') + '</td>' +
+          (acc ? '<td class="ll-go">' + (s.est === 'pend' ? '<span class="nm-acc"><button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small" data-rech="' + esc(s.id) + '">Rechazar</button><button type="button" class="naowee-btn naowee-btn--loud naowee-btn--small" data-apr="' + esc(s.id) + '">Aprobar</button></span>' : '') + '</td>' : '') + '</tr>';
+      }).join('') : '<tr><td colspan="' + n + '" class="ll-empty">No hay solicitudes de sobreestimación.</td></tr>') + '</tbody></table></div>';
+  }
+  function bandeja(st) {
+    var EST = [['', 'Todas'], ['pend', 'Pendientes'], ['ok', 'Aprobadas'], ['rech', 'Rechazadas']];
+    var l = st.sol.map(function (s, i) { return { s: s, i: i }; }).filter(function (x) { return !S.sest || x.s.est === S.sest; })
+      .sort(function (a, b) { return (a.s.est === 'pend' ? 0 : 1) - (b.s.est === 'pend' ? 0 : 1) || b.i - a.i; }).map(function (x) { return x.s; });
+    return '<section class="ll-card" aria-labelledby="nm-tsol"><div class="ll-bar"><h2 id="nm-tsol">Solicitudes de sobreestimación <span class="ll-count">' + l.length + '</span></h2><div class="ll-acts">' +
+      '<div class="ll-seg" role="group" aria-label="Estado de la solicitud">' + EST.map(function (o) { return '<button type="button" data-sest="' + o[0] + '" aria-pressed="' + (S.sest === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div></div></div>' +
+      solTabla(l, true, true) + '</section>';
+  }
+
+  /* ── Admin y Comité: las 34 delegaciones ── */
+  function todas() {
+    var st = leer();
+    return CON.delegaciones.slice(0, N_DEL).map(function (n, i) { var m = modelo(i), r = reg(st, m), d = r.dec || porDefecto(m), rs = resumen(m, d); return { i: i, m: m, r: r, rs: rs, nom: nombre(i), full: n }; });
+  }
+  function vistaLista() {
+    var st = leer(), l = todas(), fin = l.filter(function (x) { return x.r.est === 'fin'; }).length, borr = l.filter(function (x) { return x.r.est === 'borr'; }).length;
+    var prom = l.reduce(function (s, x) { return s + x.rs.A + x.rs.S; }, 0), tot = l.reduce(function (s, x) { return s + x.m.total; }, 0);
+    var faltan = l.filter(function (x) { return x.r.est !== 'fin'; });
+    var acts = S.code === 'comite' && !st.cerrada
+      ? '<button type="button" class="naowee-btn naowee-btn--loud" data-act="cerrar-fase"' + (faltan.length ? ' aria-disabled="true"' : '') + '>' + I.lock + 'Cerrar inscripción nominal</button>'
+      : S.code === 'admin' ? '<span class="ll-lock">' + I.lock + 'Solo lectura: decide el comité organizador</span>' : '';
+    var q = norm(S.q), vis = l.filter(function (x) {
+      if (S.est && (S.est === 'fin' ? x.r.est !== 'fin' : x.r.est !== S.est)) return false;
+      return !q || norm(x.nom + ' ' + x.full).indexOf(q) >= 0;
+    });
+    var aviso = st.cerrada ? '<div class="ll-note nm-note--ok">' + I.ok + '<div><b>Inscripción nominal cerrada</b><span>Se cerró el ' + esc(st.cerrada.fecha) + '. La lista de quienes van a los Juegos quedó en firme y nadie puede cambiarla.</span></div></div>'
+      : S.code === 'comite' && faltan.length ? '<div class="ll-note">' + I.info + '<div><b>Para cerrar la inscripción nominal faltan ' + faltan.length + ' delegaciones por finalizar</b><span>' + esc(faltan.slice(0, 6).map(function (x) { return x.nom; }).join(', ') + (faltan.length > 6 ? ' y ' + (faltan.length - 6) + ' más' : '')) + '.</span></div></div>' : '';
+    var EST = [['', 'Todas'], ['pend', 'Pendientes'], ['borr', 'En borrador'], ['fin', 'Finalizadas']];
+    return cabecera({ title: 'Inscripción nominal por delegación', pill: faseBadge(), acts: acts,
+      p: 'El comité organizador define, dentro del cupo oficial, quiénes de la lista larga viajan a los Juegos.',
+      dl: ind('Delegaciones finalizadas', fin, 'de ' + l.length, barra([[fin, '#1f8923'], [borr, '#d74009']], l.length) + leyenda([[borr + ' en borrador', '#d74009'], [(l.length - fin - borr) + ' pendientes', '#c9ccdb']])) +
+        ind('Deportistas promovidos', fmt(prom), 'de ' + fmt(tot) + ' inscritos', barra([[prom, '#1f8923']], tot)) + indCierre() }) + aviso + (S.code === 'admin' ? bandeja(st) : '') +
+      '<section class="ll-card" aria-labelledby="nm-tdel"><div class="ll-bar"><h2 id="nm-tdel">Delegaciones <span class="ll-count">' + vis.length + '</span></h2><div class="ll-acts">' +
+      '<div class="ll-seg" role="group" aria-label="Estado de la delegación">' + EST.map(function (o) { return '<button type="button" data-est="' + o[0] + '" aria-pressed="' + (S.est === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>' +
+      search('q', 'Buscar delegación', S.q) + '</div></div>' +
+      '<div class="ll-scroll"><table class="nt ll-table ll-table--del"><thead><tr><th scope="col">Delegación</th><th scope="col">Estado</th><th scope="col" class="num">Inscritos</th><th scope="col" class="num">Promovidos</th><th scope="col" class="num">Por decidir</th><th scope="col">Finalizada el</th><th scope="col"><span class="ll-sr">Acción</span></th></tr></thead><tbody>' +
+      (vis.length ? vis.map(function (x) {
+        return '<tr><th scope="row"><span class="ll-del">' + esc(x.nom) + '</span></th><td>' + estBadge(x.r) + (pendiente(st, x.i) ? ' <span class="nt-badge nm-b--dec">Sobreestimación pendiente</span>' : '') + '</td><td class="num">' + fmt(x.m.total) + '</td><td class="num">' + fmt(x.rs.A + x.rs.S) + '</td>' +
+          '<td class="num' + (x.rs.dec ? ' nm-dec' : ' muted') + '">' + (x.rs.dec || '—') + '</td><td class="muted">' + (x.r.est === 'fin' && x.r.fin ? esc(x.r.fin.fecha) : '—') + '</td>' +
+          '<td class="ll-go">' + (x.m.total ? '<button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small" data-deleg="' + x.i + '">' + (S.code === 'comite' && !st.cerrada && x.r.est !== 'fin' ? 'Revisar' : 'Ver detalle') + I.next + '</button>' : '') + '</td></tr>';
+      }).join('') : '<tr><td colspan="7" class="ll-empty">Ninguna delegación coincide con la búsqueda.</td></tr>') + '</tbody></table></div></section>';
+  }
+
+  /* ── Detalle de una delegación (comité edita; admin solo ve) ── */
+  function vistaDetalle() {
+    var st = leer(), m = modelo(S.deleg), r = reg(st, m), d = r.dec || porDefecto(m), rs = resumen(m, d), edit = !ro() && r.est !== 'fin';
+    if (!S.fila || !m.filas.some(function (f) { return f.k === S.fila; })) { var p = m.filas.filter(function (f) { return filaDec(m, d, f); })[0] || m.filas[0]; S.fila = p ? p.k : null; }
+    var ps = pendiente(st, S.deleg), sols = solDe(st, S.deleg), listo = !rs.dec && !excesoGrupo(m, d).length && !ps;
+    var pedir = S.code === 'comite' && !st.cerrada && elegibles(st, m).length ? '<button type="button" class="naowee-btn naowee-btn--mute" data-act="solicitar">Solicitar sobreestimación</button>' : '';
+    var acts = S.code === 'admin' ? '<span class="ll-lock">' + I.lock + 'Solo lectura: decide el comité organizador</span>'
+      : st.cerrada ? '<span class="ll-lock">' + I.lock + 'Inscripción nominal cerrada</span>'
+      : pedir + (r.est === 'fin' ? '<button type="button" class="naowee-btn naowee-btn--mute" data-act="reabrir">Reabrir</button>'
+      : '<button type="button" class="naowee-btn naowee-btn--loud" data-act="finalizar"' + (listo ? '' : ' aria-disabled="true"') + '>' + I.ok + 'Finalizar delegación</button>');
+    var avSol = ps ? '<div class="ll-note">' + I.info + '<div><b>Solicitud de sobreestimación pendiente para ' + esc(ps.dep) + '</b><span>' +
+      (S.code === 'admin' ? 'El comité no puede finalizar esta delegación hasta que usted responda la solicitud.' : 'Puede seguir decidiendo en borrador, pero no podrá finalizar la delegación hasta que el administrador responda.') + '</span></div></div>' : '';
+    var tSol = sols.length ? '<section class="ll-card" aria-labelledby="nm-tsold"><div class="ll-bar"><h2 id="nm-tsold">Solicitudes de sobreestimación <span class="ll-count">' + sols.length + '</span></h2></div>' + solTabla(sols.slice().reverse(), S.code === 'admin' && !st.cerrada, false) + '</section>' : '';
+    var sub = r.est === 'fin' ? 'Finalizada el ' + esc(r.fin.fecha) + '. La delegación ya ve el resultado.'
+      : r.est === 'borr' ? (r.fin ? (r.reab ? 'Reabierta el ' + esc(r.reab.fecha) + ' por ' + r.reab.por + '. ' : '') + 'La delegación sigue viendo la versión finalizada el ' + esc(r.fin.fecha) + '.' : 'Los cambios se guardan como borrador; la delegación todavía no los ve.')
+      : 'Revise cada modalidad: lo que cabe en el cupo oficial ya está promovido.';
+    var dl = ind('Atletas promovidos', fmt(rs.A), 'de ' + fmt(rs.capA) + (m.filas.some(function (f) { return f.exc; }) ? ' cupos, con excepción' : ' cupos oficiales'), barra([[rs.A, '#1f8923']], rs.capA)) +
+      ind('Decisiones', fmt(m.total - rs.dec), 'de ' + fmt(m.total) + ' deportistas', barra([[rs.A + rs.S, '#1f8923'], [rs.N, '#9a9cb5']], m.total) +
+        leyenda([[rs.S + ' suplentes', '#1f6fbf'], [rs.N + ' no promovidos', '#9a9cb5'], [rs.dec + ' por decidir', '#d74009']]));
+    return cabecera({ back: '<button type="button" class="ll-back" data-act="volver">' + I.prev + 'Delegaciones</button>', title: esc(nombre(S.deleg)), pill: estBadge(r), acts: acts, p: sub, dl: dl }) +
+      avSol + gruposAviso(m, d) + tSol + '<div class="ll-split">' + aside(m, d) + filaCard(m, d, edit) + '</div>';
+  }
+  function excesoGrupo(m, d) { return m.grupos.filter(function (g) { return cuenta(m, d, g.filas, g.rol) > g.cap; }); }
+  function g2txt(g) { return g.etq.split(' · ').slice(1).join(' · '); }
+  function gTxt(m, d, g) { return esc(g.etq) + ': ' + cuenta(m, d, g.filas, g.rol) + ' de ' + g.cap + ' ' + (g.rol === 'A' ? 'atletas' : 'suplentes') + ' en total'; }
+  // Arriba solo lo que bloquea finalizar; cada fila muestra los límites que la cubren.
+  function gruposAviso(m, d) {
+    var ex = excesoGrupo(m, d); if (!ex.length) return '';
+    return '<div class="ll-note">' + I.info + '<div><b>Límites que cruzan modalidades superados</b>' + ex.map(function (g) { return '<span class="nm-dec">' + gTxt(m, d, g) + '.</span>'; }).join('') + '</div></div>';
+  }
+  /* Motivo a la vista cuando un rol ya no admite a nadie más en la fila. */
+  function lleno(m, d, f, rol) {
+    var cap = rol === 'A' ? f.of.a : f.of.s, n = cuenta(m, d, [f], rol), q = rol === 'A' ? 'atletas' : 'suplentes';
+    if (cap != null && n >= cap) return 'Cupo ' + (rol === 'A' && f.exc ? 'ampliado' : 'oficial') + ' de ' + q + ' completo (' + n + ' de ' + cap + ').';
+    var g = m.grupos.filter(function (g) { return g.rol === rol && g.filas.indexOf(f) >= 0 && cuenta(m, d, g.filas, rol) >= g.cap; })[0];
+    return g ? 'Límite conjunto completo: ' + gTxt(m, d, g) + '.' : '';
+  }
+  function aside(m, d) {
+    var l = m.filas.filter(function (f) { return !S.soloDec || filaDec(m, d, f); });
+    return '<aside class="ll-card ll-side" aria-labelledby="nm-tmod"><h2 id="nm-tmod">Modalidades</h2>' +
+      '<div class="ll-seg" role="group" aria-label="Filtrar modalidades"><button type="button" data-solo="0" aria-pressed="' + !S.soloDec + '">Todas</button><button type="button" data-solo="1" aria-pressed="' + S.soloDec + '">Por decidir</button></div>' +
+      '<div class="ll-mods">' + (l.length ? l.map(function (f) {
+        var n = filaDec(m, d, f), a = cuenta(m, d, [f], 'A'), sel = S.fila === f.k;
+        // Dos niveles: deporte arriba, modalidad y género debajo; el número es atletas promovidos del cupo oficial.
+        return '<button type="button" class="ll-mod nm-mod' + (sel ? ' is-sel' : '') + '" data-fila="' + esc(f.k) + '" aria-pressed="' + sel + '">' +
+          '<span class="nm-mod__tt"><b>' + esc(f.dep) + '</b><span>' + esc(f.mod + ' · ' + GL[f.g]) + '</span></span>' +
+          '<span class="nm-mod__n"><b>' + (f.of.a == null ? a : a + ' / ' + f.of.a) + '</b><small>atletas promovidos</small></span>' +
+          '<span class="nm-mod__st">' + (n ? '<span class="nt-badge nm-b--dec">' + n + ' por decidir</span>' : '<span class="nt-badge nm-b--ok">Decidida</span>') + '</span></button>';
+      }).join('') : '<p class="ll-empty">No queda nada por decidir.</p>') + '</div></aside>';
+  }
+  function filaCard(m, d, edit) {
+    var f = m.filas.filter(function (x) { return x.k === S.fila; })[0];
+    if (!f) return '<section class="ll-card ll-card--tabla"><p class="ll-empty">Esta delegación no inscribió deportistas.</p></section>';
+    var a = cuenta(m, d, [f], 'A'), s = cuenta(m, d, [f], 'S'), exA = f.A.length > (f.of.a == null ? Infinity : f.of.a);
+    // En edición, el límite ya completo sale en el motivo; aquí no se repite.
+    var gs = m.grupos.filter(function (g) { return g.filas.indexOf(f) >= 0 && (!edit || cuenta(m, d, g.filas, g.rol) < g.cap); }), mot = [lleno(m, d, f, 'A'), lleno(m, d, f, 'S')].filter(Boolean);
+    var gA = !exA && excede(m, f, 'A') && m.grupos.filter(function (g) { return g.rol === 'A' && g.filas.indexOf(f) >= 0; })[0];
+    var nota = (f.exc && f.of0.a != null ? '<p class="ll-hint nm-hint">Cupo oficial de ' + f.of0.a + ' atletas ampliado a ' + f.of.a + ' por la solicitud aprobada el ' + esc(f.exc.fechaRes) + '.</p>' : '') +
+      (exA && edit ? '<p class="ll-hint nm-hint">Inscribió ' + f.A.length + ' atletas para ' + f.of.a + (f.exc ? ' cupos ampliados' : ' cupos oficiales') + ': escoja a quiénes promueve. Quien no quepa como atleta puede pasar a suplente si queda cupo.</p>' : '') +
+      (gA && edit ? '<p class="ll-hint nm-hint">Inscribió ' + f.A.length + ' atletas, pero el límite conjunto «' + esc(g2txt(gA)) + '» es de ' + gA.cap + ' atletas en total: escoja a quiénes promueve.</p>' : '') +
+      (edit && mot.length ? '<p class="ll-hint nm-hint">' + mot.join(' ') + '</p>' : '') +
+      (gs.length ? '<p class="ll-hint nm-hint">' + gs.map(function (g) { return gTxt(m, d, g) + '.'; }).join('<br>') + '</p>' : '');
+    return '<section class="ll-card ll-card--tabla" aria-labelledby="nm-tfila"><div class="ll-bar"><h2 id="nm-tfila">' + esc(f.dep + ' · ' + f.mod + ' · ' + GL[f.g]) + '</h2>' +
+      '<span class="nm-cupo">' + (f.exc ? '<span class="nt-badge nm-b--exc">Cupo ampliado por excepción</span>' : '') + '<span>Inscritos <b>' + f.todos.length + '</b></span><span>Atletas <b>' + a + '</b> de ' + capTxt(f.of.a) + '</span><span>Suplentes <b>' + s + '</b> de ' + capTxt(f.of.s) + '</span></span></div>' + nota +
+      '<div class="ll-scroll"><table class="nt ll-table nm-table"><thead><tr><th scope="col">Nombre completo</th><th scope="col" class="nt-doc">Documento</th><th scope="col">Inscrito como</th><th scope="col">' + (edit ? 'Estado de la decisión' : 'Estado') + '</th>' + (edit ? '<th scope="col"><span class="ll-sr">Acción</span></th>' : '') + '</tr></thead><tbody>' +
+      f.todos.map(function (p) {
+        var v = efectiva(m, d, p.id);
+        return '<tr><td>' + esc(p.nombres + ' ' + p.apellidos) + '</td><td class="tab">' + esc(p.doc) + '</td><td>' + rolTxt(p) + '</td>' + (edit ? control(m, d, p, v) : '<td>' + decBadge(v) + '</td>') + '</tr>';
+      }).join('') + '</tbody></table></div></section>';
+  }
+  var DEC_OP = { A: 'Atleta', S: 'Suplente', N: 'No promovido' };
+  /* La decisión se toma en un modal; la fila solo muestra su estado y abre el modal. */
+  function control(m, d, p, v) {
+    var nom = esc(p.nombres + ' ' + p.apellidos), bad = !v ? '<span class="nt-badge nm-b--dec">Pendiente</span>'
+      : '<span class="nt-badge nt-badge--' + (v === 'A' ? 'pos' : v === 'S' ? 'info' : 'off') + '">Aplicado: ' + DEC_OP[v] + '</span>';
+    return '<td>' + bad + '</td><td class="ll-go"><button type="button" class="naowee-btn naowee-btn--' + (v ? 'mute' : 'loud') + ' naowee-btn--small" data-decidir="' + esc(p.id) + '" aria-label="' + (v ? 'Cambiar la decisión de ' : 'Decidir para ') + nom + '">' + (v ? 'Cambiar' : 'Decidir') + '</button></td>';
+  }
+  /* Cuerpo del modal de decisión: cupo restante y una opción por rol, con el motivo si ya no cabe. */
+  function dlgDec() {
+    var st = leer(), m = modelo(S.deleg), r = reg(st, m), d = r.dec || porDefecto(m), e = m.porId[S.F.id];
+    if (!e) return null;
+    var p = e.p, f = e.f, cur = efectiva(m, d, p.id), ops = p.rol === 'S' ? ['S', 'N'] : ['A', 'S', 'N'];
+    var DESC = { A: 'Promueve a la persona como atleta del cupo.', S: 'Promueve a la persona como suplente.', N: 'La persona no viaja a los Juegos.' };
+    function resta(rol) { var cap = rol === 'A' ? f.of.a : f.of.s; return cap == null ? 'sin tope' : Math.max(cap - cuenta(m, d, [f], rol, p.id), 0) + ' de ' + cap; }
+    S.F.cur = cur || null;
+    return { t: 'Decisión para ' + esc(p.nombres + ' ' + p.apellidos), sub: esc(f.dep + ' · ' + f.mod + ' · ' + GL[f.g]) + ' · Inscrito como ' + rolTxt(p).toLowerCase(),
+      body: '<div class="nm-dlg"><dl class="nm-cupos"><div><dt>Cupo de atletas restante</dt><dd>' + resta('A') + '</dd></div><div><dt>Cupo de suplentes restante</dt><dd>' + resta('S') + '</dd></div></dl>' +
+        '<fieldset class="nm-opts"><legend>Escoja la decisión</legend>' + ops.map(function (o) {
+          var on = S.F.sel === o, ok = o === cur || puede(m, d, p.id, o), mot = ok ? '' : (lleno(m, d, f, o) || 'Cupo completo.');
+          return '<label class="nm-opt' + (ok ? '' : ' is-off') + '"><input type="radio" name="nm-dec" data-f="sel" value="' + o + '"' + (on ? ' checked' : '') + (ok ? '' : ' disabled') + '><span><b>' + DEC_OP[o] + '</b><small>' + (mot ? esc(mot) : DESC[o]) + '</small></span></label>';
+        }).join('') + '</fieldset></div>' };
+  }
+
+  /* ── Delegado: solo ve la última versión finalizada (HU-NO-P05) ── */
+  function vistaDelegado() {
+    var st = leer(), m = modelo(S.deleg), r = reg(st, m), fin = r.fin, d = fin ? fin.dec : null;
+    var pill = st.cerrada ? '<span class="ll-st nm-st--cerrada">Cerrada</span>' : fin ? '<span class="ll-st">Finalizada</span>' : '<span class="ll-st nm-st--rev">En revisión del comité</span>';
+    if (!fin) {
+      return cabecera({ title: 'Inscripción nominal', pill: pill, p: 'El comité organizador define, dentro del cupo oficial, quiénes de su lista larga viajan a los Juegos.', dl: ind('Deportistas en revisión', fmt(m.total), 'de su lista larga') + indCierre() }) +
+        '<div class="ll-note">' + I.info + '<div><b>El comité organizador está revisando su lista larga</b><span>Cuando termine verá aquí quiénes fueron promovidos y quiénes no. Mientras tanto no tiene que hacer nada.</span></div></div>' +
+        tablaDelegado(m, null);
+    }
+    var rs = resumen(m, d);
+    var aviso = r.est === 'borr' ? '<div class="ll-note">' + I.info + '<div><b>El comité está revisando cambios</b><span>Esta es la versión finalizada el ' + esc(fin.fecha) + '. Si el comité cambia algo, lo verá aquí cuando vuelva a finalizar.</span></div></div>' : '';
+    return cabecera({ title: 'Inscripción nominal', pill: pill, p: 'Resultado de la revisión del comité organizador (finalizada el ' + esc(fin.fecha) + ').',
+      dl: ind('Promovidos', fmt(rs.A + rs.S), 'de ' + fmt(m.total) + ' inscritos', barra([[rs.A, '#1f8923'], [rs.S, '#1f6fbf']], m.total) + leyenda([[rs.A + ' atletas', '#1f8923'], [rs.S + ' suplentes', '#1f6fbf'], [rs.N + ' no promovidos', '#c9ccdb']])) + indCierre() }) +
+      aviso + tablaDelegado(m, d, fin.exc || []);
+  }
+  function tablaDelegado(m, d, exc) {
+    var q = norm(S.q), l = [];
+    m.filas.forEach(function (f) { f.todos.forEach(function (p) { l.push({ p: p, f: f, v: d ? efectiva(m, d, p.id) : null }); }); });
+    var EST = [['', 'Todos'], ['si', 'Promovidos'], ['no', 'No promovidos']];
+    var vis = l.filter(function (x) {
+      if (d && S.est === 'si' && !(x.v === 'A' || x.v === 'S')) return false;
+      if (d && S.est === 'no' && x.v !== 'N') return false;
+      return !q || norm(x.p.nombres + ' ' + x.p.apellidos + ' ' + x.p.doc + ' ' + x.f.dep + ' ' + x.f.mod).indexOf(q) >= 0;
+    });
+    return '<section class="ll-card ll-card--tabla" aria-labelledby="nm-tdep"><div class="ll-bar"><h2 id="nm-tdep">Deportistas <span class="ll-count">' + fmt(vis.length) + '</span></h2><div class="ll-acts">' +
+      (d ? '<div class="ll-seg" role="group" aria-label="Filtrar por resultado">' + EST.map(function (o) { return '<button type="button" data-est="' + o[0] + '" aria-pressed="' + (S.est === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>' : '') +
+      search('q', 'Buscar por nombre o documento', S.q) + '</div></div>' +
+      '<div class="ll-scroll"><table class="nt ll-table"><thead><tr><th scope="col">Nombre completo</th><th scope="col" class="nt-doc">Documento</th><th scope="col">Información deportiva</th><th scope="col">Inscrito como</th><th scope="col">Estado</th></tr></thead><tbody>' +
+      (vis.length ? vis.map(function (x) {
+        return '<tr><td>' + esc(x.p.nombres + ' ' + x.p.apellidos) + '</td><td class="tab">' + esc(x.p.doc) + '</td><td>' + esc(x.f.dep + ' / ' + x.f.mod + ' · ' + GL[x.f.g]) + (exc && exc.indexOf(x.f.dep) >= 0 ? ' <span class="nt-badge nm-b--exc">Cupo ampliado por excepción</span>' : '') + '</td><td>' + rolTxt(x.p) + '</td>' +
+          '<td>' + (d ? decBadge(x.v) : '<span class="nt-badge nt-badge--off">En revisión</span>') + '</td></tr>';
+      }).join('') : '<tr><td colspan="5" class="ll-empty">' + (l.length ? 'Nadie coincide con la búsqueda.' : 'Su delegación no inscribió deportistas en la lista larga.') + '</td></tr>') + '</tbody></table></div></section>';
+  }
+
+  /* ─── Diálogos ─── */
+  function campo(lab, input, err) { return '<label class="ll-f' + (err ? ' has-err' : '') + '"><span>' + lab + '</span>' + input + (err ? '<small>' + esc(err) + '</small>' : '') + '</label>'; }
+  function area(name, ph) { var e = (S.F.err || {})[name]; return '<textarea data-f="' + name + '" rows="4" placeholder="' + ph + '"' + (e ? ' aria-invalid="true"' : '') + '>' + esc(S.F[name] || '') + '</textarea>'; }
+  function solPorId(id) { return leer().sol.filter(function (s) { return s.id === id; })[0]; }
+  function dlgHtml() {
+    if (!S.dlg) return '';
+    var t, body, e = S.F.err || {}, sol;
+    if (S.dlg === 'cerrar') t = ['Cerrar la inscripción nominal', '', 'Las 34 delegaciones están finalizadas. Al cerrar, la lista de quienes van a los Juegos queda en firme: nadie podrá reabrir delegaciones ni cambiar decisiones. Esta acción no se puede deshacer.', 'Cerrar inscripción nominal'];
+    else if (S.dlg === 'fin') t = ['Finalizar ' + esc(nombre(S.deleg)), '', 'La delegación verá quiénes fueron promovidos y quiénes no. Mientras la inscripción nominal siga abierta podrá reabrirla.', 'Finalizar delegación'];
+    else if (S.dlg === 'sol') {
+      var st = leer(), m = modelo(S.deleg), r = reg(st, m), el = elegibles(st, m);
+      t = ['Solicitar sobreestimación', esc(nombre(S.deleg)), null, 'Enviar solicitud'];
+      body = '<div class="ll-form"><p class="ll-hint">Aplica a todas las modalidades y géneros del deporte en esta delegación. Si el administrador la aprueba, el cupo de atletas sube un ' + pct() + ' % sobre el oficial; los suplentes no cambian.' +
+        (r.est === 'fin' ? ' La delegación está finalizada: al enviar la solicitud se reabre.' : '') + '</p>' +
+        campo('Deporte', '<select data-f="dep"' + (e.dep ? ' aria-invalid="true"' : '') + '><option value="">Seleccione un deporte</option>' + el.map(function (x) { return '<option' + (S.F.dep === x ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select>', e.dep) +
+        campo('Justificación', area('just', 'Explique por qué esta delegación necesita más cupos de atletas en este deporte'), e.just) + '</div>';
+    } else if (S.dlg === 'apr') {
+      sol = solPorId(S.F.id) || {};
+      t = ['Aprobar solicitud', esc(nombre(sol.deleg) + ' · ' + sol.dep), 'En ' + esc(sol.dep) + ', el cupo de atletas de cada modalidad de esta delegación sube con la sobreestimación de la fase (' + pct() + ' %). Los suplentes siguen en el oficial y las decisiones que el comité ya tomó no cambian.', 'Aprobar solicitud'];
+    } else if (S.dlg === 'dec') {
+      var dd = dlgDec(); if (!dd) return '';
+      t = [dd.t, dd.sub, null, 'Aplicar decisión']; body = dd.body;
+    } else {
+      sol = solPorId(S.F.id) || {};
+      t = ['Rechazar solicitud', esc(nombre(sol.deleg) + ' · ' + sol.dep), null, 'Rechazar solicitud'];
+      body = '<div class="ll-form">' + campo('Motivo del rechazo', area('motivo', 'El comité organizador verá este motivo'), e.motivo) + '</div>';
+    }
+    return '<dialog class="ll-dlg" aria-labelledby="nm-dlg"><div class="ll-dlg__head"><div><h2 id="nm-dlg">' + t[0] + '</h2>' + (t[1] ? '<p>' + t[1] + '</p>' : '') + '</div><button type="button" class="ll-icon" data-act="dlg-x" aria-label="Cerrar">' + I.x + '</button></div>' +
+      (body || '<p class="ll-dlg__txt">' + t[2] + '</p>') + '<div class="ll-dlg__foot"><button type="button" class="naowee-btn naowee-btn--mute" data-act="dlg-x">Cancelar</button><button type="button" class="naowee-btn naowee-btn--loud" data-act="dlg-ok"' + (S.dlg === 'dec' && (!S.F.sel || S.F.sel === S.F.cur) ? ' disabled' : '') + '>' + t[3] + '</button></div></dialog>';
+  }
+
+  /* ─── Acciones ─── */
+  function mutar(fn) { var st = leer(), m = modelo(S.deleg), r = reg(st, m); r = { est: r.est, dec: r.dec ? JSON.parse(JSON.stringify(r.dec)) : porDefecto(m), fin: r.fin, reab: r.reab }; fn(r, m); st.d[S.deleg] = r; guardar(st); }
+  /* La delegación se guarda tal como está al pedir: si no, la semilla se recalcularía con el cupo ampliado. */
+  function solicitar() {
+    var st = leer(), m = modelo(S.deleg), r = reg(st, m), fin = r.est === 'fin';
+    if (st.cerrada) return 'Con la inscripción nominal cerrada no se puede solicitar.';
+    r = { est: fin ? 'borr' : r.est, dec: r.dec ? JSON.parse(JSON.stringify(r.dec)) : null, fin: r.fin, reab: fin ? { fecha: ahora(), por: 'el comité organizador' } : r.reab };
+    st.d[S.deleg] = r;
+    st.sol.push({ id: 's' + Date.now(), deleg: S.deleg, dep: S.F.dep, just: S.F.just.trim(), fecha: ahora(), est: 'pend' });
+    guardar(st);
+    return 'Solicitud enviada al administrador.' + (fin ? ' La delegación se reabrió.' : '');
+  }
+  /* Al aprobar, quien seguía por decidir y ahora cabe queda promovido; lo ya decidido no cambia. */
+  function aprobar(id) {
+    var st = leer(), s = st.sol.filter(function (x) { return x.id === id; })[0]; if (!s || s.est !== 'pend') return;
+    s.est = 'ok'; s.fechaRes = ahora(); guardar(st);
+    var m = modelo(s.deleg); st = leer(); var r = st.d[s.deleg];
+    if (r && r.dec) { m.filas.forEach(function (f) { if (f.dep === s.dep && !excede(m, f, 'A')) f.A.forEach(function (p) { if (r.dec[p.id] == null) r.dec[p.id] = 'A'; }); }); guardar(st); }
+  }
+  function rechazar(id, mot) { var st = leer(), s = st.sol.filter(function (x) { return x.id === id; })[0]; if (!s || s.est !== 'pend') return; s.est = 'rech'; s.motivo = mot; s.fechaRes = ahora(); guardar(st); }
+  function onClick(e) {
+    var t = e.target.closest('button'); if (!t || !S.el.contains(t)) return;
+    if (t.getAttribute('aria-disabled') === 'true') {
+      var ps = S.deleg !== null && pendiente(leer(), S.deleg);
+      S.toast = t.getAttribute('data-act') !== 'finalizar' ? 'Faltan delegaciones por finalizar.' : ps ? 'No puede finalizar mientras la solicitud de sobreestimación para ' + ps.dep + ' esté pendiente.' : 'Para finalizar no puede quedar nadie por decidir ni un límite superado.'; return render();
+    }
+    if (t.hasAttribute('data-deleg')) { S.deleg = +t.getAttribute('data-deleg'); S.fila = null; S.soloDec = false; return arriba(), render(); }
+    if (t.hasAttribute('data-fila')) { S.fila = t.getAttribute('data-fila'); return render(); }
+    if (t.hasAttribute('data-solo')) { S.soloDec = t.getAttribute('data-solo') === '1'; return render(); }
+    if (t.hasAttribute('data-est')) { S.est = t.getAttribute('data-est'); return render(); }
+    if (t.hasAttribute('data-sest')) { S.sest = t.getAttribute('data-sest'); return render(); }
+    if (t.hasAttribute('data-apr')) { S.dlg = 'apr'; S.F = { id: t.getAttribute('data-apr') }; return render(); }
+    if (t.hasAttribute('data-rech')) { S.dlg = 'rech'; S.F = { id: t.getAttribute('data-rech') }; return render(); }
+    if (t.hasAttribute('data-decidir')) { S.dlg = 'dec'; S.F = { id: t.getAttribute('data-decidir') }; S.back = S.F.id; return render(); }
+    switch (t.getAttribute('data-act')) {
+      case 'volver': S.deleg = null; S.q = ''; S.est = ''; arriba(); return render();
+      case 'finalizar': S.dlg = 'fin'; return render();
+      case 'solicitar': S.dlg = 'sol'; S.F = {}; return render();
+      case 'cerrar-fase': S.dlg = 'cerrar'; return render();
+      case 'reabrir': mutar(function (r) { r.est = 'borr'; r.reab = { fecha: ahora(), por: 'el comité organizador' }; }); S.toast = 'Delegación reabierta: sigue viendo la versión finalizada hasta que vuelva a finalizar.'; return render();
+      case 'dlg-x': S.dlg = null; S.F = {}; return render();
+      case 'dlg-ok': return confirmar();
+    }
+  }
+  function confirmar() {
+    var F = S.F, err = {};
+    if (S.dlg === 'fin') {
+      // La marca de excepción viaja con la versión finalizada: es la que ve el delegado.
+      mutar(function (r, m) { var d = {}, ex = []; Object.keys(m.porId).forEach(function (k) { d[k] = efectiva(m, r.dec, k); }); m.filas.forEach(function (f) { if (f.exc && ex.indexOf(f.dep) < 0) ex.push(f.dep); }); r.dec = d; r.est = 'fin'; r.fin = { dec: d, fecha: ahora(), exc: ex }; });
+      S.toast = nombre(S.deleg) + ' finalizada.'; S.deleg = null; arriba();
+    } else if (S.dlg === 'cerrar') {
+      var st = leer(); st.cerrada = { fecha: ahora() }; guardar(st); S.toast = 'Inscripción nominal cerrada.'; arriba();
+    } else if (S.dlg === 'sol') {
+      if (!F.dep) err.dep = 'Seleccione el deporte.';
+      if (!String(F.just || '').trim()) err.just = 'Escriba la justificación.';
+      if (err.dep || err.just) { F.err = err; return render(); }
+      S.toast = solicitar();
+    } else if (S.dlg === 'apr') {
+      aprobar(F.id); S.toast = 'Solicitud aprobada: el cupo de atletas quedó ampliado.';
+    } else if (S.dlg === 'dec') {
+      var mm = modelo(S.deleg), rr = reg(leer(), mm), dd0 = rr.dec || porDefecto(mm), pe = mm.porId[F.id];
+      if (!pe || !F.sel) return;
+      if (!puede(mm, dd0, F.id, F.sel)) { S.toast = 'Ya no hay cupo para esa opción.'; }
+      else { mutar(function (r) { r.dec[F.id] = F.sel; r.est = 'borr'; }); S.toast = 'Decisión aplicada: ' + pe.p.nombres + ' ' + pe.p.apellidos + ' queda como ' + DEC_OP[F.sel].toLowerCase() + '. Guardada en borrador.'; }
+    } else if (S.dlg === 'rech') {
+      if (!String(F.motivo || '').trim()) { F.err = { motivo: 'Escriba el motivo del rechazo.' }; return render(); }
+      rechazar(F.id, F.motivo.trim()); S.toast = 'Solicitud rechazada. El comité verá el motivo.';
+    }
+    S.dlg = null; S.F = {}; return render();
+  }
+  function onCampo(e) {
+    var f = e.target.closest && e.target.closest('[data-f]'), k = f && f.getAttribute('data-f'); if (!f) return;
+    S.F[k] = f.value;
+    if (k === 'sel') { var ok = S.el.querySelector('dialog [data-act="dlg-ok"]'); if (ok) ok.disabled = !f.value || f.value === S.F.cur; return; }
+    if (S.F.err && S.F.err[k] && String(f.value).trim()) { delete S.F.err[k]; var l = f.closest('.ll-f'), sm = l && l.querySelector('small'); if (l) l.classList.remove('has-err'); if (sm) sm.remove(); f.removeAttribute('aria-invalid'); }
+  }
+  function onInput(e) {
+    if (e.target.closest('[data-f]')) return onCampo(e);
+    var i = e.target.closest('[data-q]'); if (!i) return;
+    S.q = i.value; var pos = i.selectionStart; render();
+    var n = S.el.querySelector('[data-q]'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (_) { } }
+  }
+  function arriba() { window.scrollTo(0, 0); var pg = document.getElementById('page'); if (pg) pg.scrollTop = 0; }
+  function toast(msg) {
+    var t = S.el.querySelector('.ll-toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('is-on');
+    clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove('is-on'); }, 4500);
+  }
+  document.addEventListener('cancel', function (e) { if (S.el && S.el.contains(e.target) && S.dlg) { e.preventDefault(); S.dlg = null; render(); } }, true);
+  /* Comité y delegado en pestañas distintas: lo que finaliza uno lo ve el otro al momento. */
+  window.addEventListener('storage', function (e) { if (S.el && document.body.contains(S.el) && !S.dlg && e.key === KEY) render(); });
+
+  return { mount: mount, KEY: KEY, _modelo: modelo, _oficial: oficial };
+})();
