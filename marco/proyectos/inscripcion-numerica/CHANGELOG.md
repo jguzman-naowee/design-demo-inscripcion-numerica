@@ -2,9 +2,9 @@
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
 
-## Sin publicar
+## v0.3.1 · 2026-12-01
 
-- `CH-013` **Arreglo**: Roles: las historias de varios roles cuentan en cada uno — En la lista larga el admin y el comité mostraban 0 historias (motor 1.4.3).
+- `CH-013` **Arreglo**: Roles: las historias de varios roles cuentan en cada uno — En la lista larga el admin y el comité mostraban 0 historias (motor 1.4.3). · código en GitHub: [1f774a5](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/1f774a5)
 
 ## v0.3.0 · 2026-12-01 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/compare/58f2ea3...388ad77)
 

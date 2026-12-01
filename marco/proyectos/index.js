@@ -787,16 +787,23 @@ window.PROYECTOS = [
       "vistas": "docs/vistas.json"
     },
     "cambios": {
-      "pendiente": [
-        {
-          "id": "CH-013",
-          "tipo": "arreglo",
-          "texto": "Roles: las historias de varios roles cuentan en cada uno",
-          "detalle": "En la lista larga el admin y el comité mostraban 0 historias (motor 1.4.3).",
-          "fecha": "2026-12-01"
-        }
-      ],
+      "pendiente": [],
       "versiones": [
+        {
+          "version": "0.3.1",
+          "fecha": "2026-12-01",
+          "cambios": [
+            {
+              "id": "CH-013",
+              "tipo": "arreglo",
+              "texto": "Roles: las historias de varios roles cuentan en cada uno",
+              "detalle": "En la lista larga el admin y el comité mostraban 0 historias (motor 1.4.3).",
+              "commits": [
+                "1f774a5"
+              ]
+            }
+          ]
+        },
         {
           "version": "0.3.0",
           "fecha": "2026-12-01",
