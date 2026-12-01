@@ -817,6 +817,23 @@
     "pendiente": [],
     "versiones": [
       {
+        "version": "0.4.0",
+        "fecha": "2026-12-01",
+        "cambios": [
+          {
+            "id": "CH-015",
+            "tipo": "nuevo",
+            "texto": "Nominal: ciclo de vida de la fase en Simular",
+            "detalle": "Aún no abre · Abierta · Lista para cerrar · Cerrada en los tres roles; cerrar sigue siendo del comité. Historias, vistas, base técnica y flujos de la nominal al día.",
+            "app": "comite",
+            "ver": "../../proyecto/?p=inscripcion-numerica&app=delegado&rol=delegado",
+            "commits": [
+              "2c0670c"
+            ]
+          }
+        ]
+      },
+      {
         "version": "0.3.2",
         "fecha": "2026-12-01",
         "cambios": [

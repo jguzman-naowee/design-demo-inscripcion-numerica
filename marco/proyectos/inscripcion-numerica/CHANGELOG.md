@@ -2,6 +2,10 @@
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
 
+## v0.4.0 · 2026-12-01
+
+- `CH-015` **Nuevo**: Nominal: ciclo de vida de la fase en Simular — Aún no abre · Abierta · Lista para cerrar · Cerrada en los tres roles; cerrar sigue siendo del comité. Historias, vistas, base técnica y flujos de la nominal al día. _(comite)_ · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&app=delegado&rol=delegado) · código en GitHub: [2c0670c](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/2c0670c)
+
 ## v0.3.2 · 2026-12-01
 
 - `CH-014` **Ajuste**: Casos por fase en la Documentación — Cada fase muestra solo sus casos: 14 en la numérica, 5 en la lista larga y 5 en la nominal (motor 1.4.4).

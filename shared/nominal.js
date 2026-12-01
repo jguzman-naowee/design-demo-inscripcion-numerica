@@ -6,7 +6,18 @@ window.InscNumNom = (function () {
   var KEY = 'naowee-inscnum-nominal', N_DEL = 34;
   /* Fechas y «hoy» de la etapa salen de su ciclo de vida (shared/ciclo.js); el cierre lo hace el comité a mano. */
   var CI = window.InscNumCiclo;
-  function ciclo() { return CI ? CI.cfg('nominal') : { st: 'abierta', abre: '2027-09-01T08:00', cierra: '2027-09-30T23:59', hoy: '2027-09-15T12:00' }; }
+  function ciclo() {
+    var c = CI ? CI.cfg('nominal') : { st: 'abierta', abre: '2027-09-01T08:00', cierra: '2027-09-30T23:59', hoy: '2027-09-15T12:00' };
+    if (OVER) { c.st = OVER.v === 'antes' ? 'antes' : 'abierta'; c.hoy = OVER.v === 'antes' ? '2027-08-31T12:00' : '2027-09-15T12:00'; }
+    return c;
+  }
+  // ?v=ciclo:<estado> (mapa de flujos) simula el momento solo en memoria: no toca lo guardado.
+  var OVER = null;
+  function overEstado() {
+    OVER.st = { cerrada: null, d: {}, sol: [] };
+    if (OVER.v === 'lista' || OVER.v === 'cerrada') finalizarTodas(OVER.st);
+    if (OVER.v === 'cerrada') OVER.st.cerrada = { fecha: ahora() };
+  }
   function dmy(x) { return x.slice(8, 10) + '-' + x.slice(5, 7) + '-' + x.slice(0, 4); }
   function antes() { return ciclo().st === 'antes' && !leer().cerrada; }
   var LL = function () { return window.InscNumLL; };
@@ -48,8 +59,8 @@ window.InscNumNom = (function () {
   }
 
   /* ─── Estado guardado: borrador y última versión finalizada van separados (HU-NO-P05) ─── */
-  function leer() { try { var j = JSON.parse(lsGet(KEY) || 'null'); if (j && j.d) { j.sol = j.sol || []; return j; } } catch (_) { } return { cerrada: null, d: {}, sol: [] }; }
-  function guardar(st) { lsSet(KEY, JSON.stringify(st)); }
+  function leer() { if (OVER) { if (!OVER.st) overEstado(); return OVER.st; } try { var j = JSON.parse(lsGet(KEY) || 'null'); if (j && j.d) { j.sol = j.sol || []; return j; } } catch (_) { } return { cerrada: null, d: {}, sol: [] }; }
+  function guardar(st) { if (OVER) { OVER.st = st; return; } lsSet(KEY, JSON.stringify(st)); }
 
   /* Excepción puntual (HU-NO-P07/P08): solo sube atletas, con el % global de la fase. */
   function sobre(c) { return c == null ? null : window.InscNumSobre ? window.InscNumSobre.max(c) : c; }
@@ -206,6 +217,7 @@ window.InscNumNom = (function () {
     if (code !== 'delegado' && V.nom === 'detalle' && LL()) S.deleg = LL().ATL;
     if (code === 'comite' && /^(fin|sol|cerrar)$/.test(V.dlg || '')) { if (V.dlg !== 'cerrar' && LL()) S.deleg = LL().ATL; S.dlg = V.dlg; }
     if (/^(pend|borr|fin)$/.test(V.est || '')) S.est = V.est;
+    OVER = /^(antes|abierta|lista|cerrada)$/.test(V.ciclo || '') ? { v: V.ciclo } : null;
     el.addEventListener('click', onClick); el.addEventListener('input', onInput); el.addEventListener('change', onCampo);
     render(); simLocal();
   }

@@ -337,9 +337,11 @@
       "pantalla": "nominal",
       "para": "El comité promueve contra el cupo oficial: Promovido, Promovido como suplente o No promovido.",
       "estados": [
+        "Aún no abre",
         "Pendiente",
         "Borrador",
         "Finalizada",
+        "Lista para cerrar",
         "Fase cerrada"
       ],
       "hu": [
@@ -360,6 +362,13 @@
       "para": "El delegado consulta quién quedó promovido y quién no, al finalizar.",
       "hu": [
         "HU-NO-P05"
+      ],
+      "estados": [
+        "Aún no abre",
+        "En revisión del comité",
+        "Finalizada",
+        "Lista para cerrar",
+        "Cerrada"
       ]
     },
     "no-admin": {
@@ -373,6 +382,12 @@
       "hu": [
         "HU-NO-P06",
         "HU-NO-P08"
+      ],
+      "estados": [
+        "Aún no abre",
+        "Abierta",
+        "Lista para cerrar",
+        "Cerrada"
       ]
     },
     "ll-admin": {

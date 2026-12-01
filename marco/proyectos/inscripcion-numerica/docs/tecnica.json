@@ -53,6 +53,13 @@
       "fuente": "Decisión del 1-dic-2026"
     },
     {
+      "grupo": "Inscripción nominal",
+      "id": "Ciclo de la nominal",
+      "titulo": "La nominal tiene cuatro momentos y el cierre es del comité",
+      "texto": "Aún no abre · Abierta · Lista para cerrar · Cerrada. Fechas y «hoy» en shared/ciclo.js (naowee-inscnum-nom-ventana); «Lista para cerrar» es abierta con las 34 finalizadas y «Cerrada» es el cierre guardado por el comité (naowee-inscnum-nominal → cerrada), no la fecha. Se simula en «Ciclo de vida de la fase» de los tres roles; ?v=ciclo:<estado> lo simula solo en memoria para el mapa de flujos.",
+      "fuente": "Decisión del 1-dic-2026"
+    },
+    {
       "grupo": "Lista larga",
       "id": "Roles",
       "titulo": "Atleta o suplente desde la lista larga",

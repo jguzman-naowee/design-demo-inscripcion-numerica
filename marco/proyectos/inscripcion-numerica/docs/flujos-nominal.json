@@ -39,6 +39,22 @@
           ]
         },
         {
+          "id": "no-antes",
+          "carril": "comite",
+          "de": "no",
+          "et": "Antes del 01-09",
+          "t": "Aún no abre",
+          "vista": "no-comite",
+          "query": {
+            "v": "ciclo:antes"
+          },
+          "d": "Las 34 delegaciones pendientes y nadie edita; en lugar de cerrar se ve «Abre el 01-09-2027».",
+          "tec": "ciclo().st=antes → ro()",
+          "hu": [
+            "HU-NO-P04"
+          ]
+        },
+        {
           "id": "no-pend",
           "carril": "comite",
           "de": "no",
@@ -105,16 +121,33 @@
           ]
         },
         {
-          "id": "no-cerrar",
+          "id": "no-lista",
           "carril": "comite",
           "de": "no-fin",
           "camino": "principal",
-          "rel": "accion",
           "et": "Las 34 finalizadas",
+          "t": "Lista para cerrar",
+          "vista": "no-comite",
+          "query": {
+            "v": "ciclo:lista"
+          },
+          "d": "Sigue abierta: el aviso dice que ya se puede cerrar y una delegación todavía se puede reabrir.",
+          "tec": "estado()=lista",
+          "hu": [
+            "HU-NO-P04"
+          ]
+        },
+        {
+          "id": "no-cerrar",
+          "carril": "comite",
+          "de": "no-lista",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Cerrar",
           "t": "Cerrar la inscripción nominal",
           "vista": "no-comite",
           "query": {
-            "v": "dlg:cerrar"
+            "v": "ciclo:lista,dlg:cerrar"
           },
           "d": "La lista queda en firme: nadie puede reabrir ni cambiar decisiones.",
           "tec": "S.dlg=cerrar (requiere todas finalizadas)",
@@ -173,6 +206,54 @@
           "vista": "no-delegado",
           "d": "Al finalizar, ve con nombre quiénes fueron promovidos y quiénes no; antes ve «En revisión».",
           "tec": "vistaDelegado(): última versión finalizada",
+          "hu": [
+            "HU-NO-P05"
+          ]
+        },
+        {
+          "id": "nd-antes",
+          "carril": "delegado",
+          "de": "no",
+          "et": "Antes del 01-09",
+          "t": "Aún no abre",
+          "vista": "no-delegado",
+          "query": {
+            "v": "ciclo:antes"
+          },
+          "d": "Fecha de apertura, días que faltan y su lista larga «Por revisar»; no tiene que hacer nada.",
+          "tec": "vistaDelegado() con antes()",
+          "hu": [
+            "HU-NO-P05"
+          ]
+        },
+        {
+          "id": "nd-lista",
+          "carril": "delegado",
+          "de": "no",
+          "et": "Las 34 finalizadas",
+          "t": "Lista para cerrar",
+          "vista": "no-delegado",
+          "query": {
+            "v": "ciclo:lista"
+          },
+          "d": "Ve su resultado y que falta el cierre del comité; su delegación todavía se puede reabrir.",
+          "tec": "estado()=lista",
+          "hu": [
+            "HU-NO-P05"
+          ]
+        },
+        {
+          "id": "nd-cerrada",
+          "carril": "delegado",
+          "de": "nd-lista",
+          "et": "El comité cierra",
+          "t": "Cerrada",
+          "vista": "no-delegado",
+          "query": {
+            "v": "ciclo:cerrada"
+          },
+          "d": "Resultado definitivo con la fecha del cierre: quienes salen promovidos viajan a los Juegos.",
+          "tec": "st.cerrada",
           "hu": [
             "HU-NO-P05"
           ]

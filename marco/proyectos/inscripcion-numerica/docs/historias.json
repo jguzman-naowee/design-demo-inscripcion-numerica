@@ -718,6 +718,8 @@
       "texto": "Como comité organizador, quiero cerrar la inscripción nominal cuando todas las delegaciones estén finalizadas, para dejar en firme la lista oficial de quienes van a los Juegos.",
       "criterios": [
         "«Cerrar inscripción nominal» solo se habilita con las 34 delegaciones finalizadas; si no, dice cuántas faltan y cuáles.",
+        "Con las 34 finalizadas la fase queda lista para cerrar: un aviso lo dice al comité («Ya puede cerrar») y al admin («Falta que el comité cierre»).",
+        "Antes de que la fase abra no hay botón de cerrar: en su lugar se ve «Abre el <fecha>».",
         "Una delegación sin inscritos en la lista larga (ej. Vichada) cuenta como finalizada («Sin inscritos»).",
         "Pide confirmación con un aviso explícito: el cierre es definitivo y nadie podrá cambiar nada.",
         "Al cerrar, ninguna delegación se puede reabrir y todos los roles quedan en solo lectura.",
@@ -735,9 +737,12 @@
       "titulo": "Consultar el resultado de su delegación (delegado)",
       "texto": "Como delegado, quiero ver qué deportistas de mi delegación promovió el comité y cuáles no, para saber quiénes viajan a los Juegos.",
       "criterios": [
+        "Aún no abre: ve la fecha de apertura, los días que faltan y su lista larga marcada «Por revisar»; un aviso le dice que no tiene que hacer nada.",
         "Pendiente o en borrador: ve su lista larga tal cual, con el aviso «En revisión del comité». No ve decisiones a medias.",
         "Finalizada: ve a todos con su estado (promovido, promovido como suplente, no promovido), con nombre, por deporte, modalidad y género.",
         "Reabierta: sigue viendo la última versión finalizada, con un aviso de que el comité está revisando cambios.",
+        "Lista para cerrar: ve su resultado con el aviso de que todas las delegaciones finalizaron y falta el cierre del comité; hasta entonces su delegación todavía se puede reabrir.",
+        "Cerrada: ve el resultado definitivo con la fecha del cierre.",
         "No tiene ninguna acción de edición."
       ],
       "recorrido": false,
@@ -754,7 +759,7 @@
       "criterios": [
         "Ve las 34 delegaciones con su estado (pendiente, en borrador, finalizada) y el conteo de cada uno.",
         "Ve el detalle de cada delegación igual que el comité, sin poder editar.",
-        "Ve si la fase está abierta o cerrada."
+        "Ve en qué momento está la fase: Aún no abre, Abierta, Lista para cerrar o Cerrada."
       ],
       "recorrido": false,
       "vistas": [
