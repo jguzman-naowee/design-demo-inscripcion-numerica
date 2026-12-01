@@ -176,18 +176,23 @@ ol.pasos { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
 .vista.docs { display: flex; flex-direction: column; overflow: hidden; }
 /* Barra de Documentación con los mismos estilos que la barra de la demo (DC-062). */
 .doc { display: flex; align-items: center; gap: 0 16px; padding: 2px 24px; min-height: 0; flex: none; }
-.doc #irDemo { --pvt-button-font-color: var(--v); color: var(--v); }
-.doc .fase { display: flex; align-items: center; gap: 10px; padding: 0; }
+.doc .fase { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 0; min-width: 0; }
+/* La fase se lee como título y su descripción como subtítulo, no como un campo de formulario (DC-105). */
+.doc .fase .nwt-select { min-width: 0; }
+.doc .fase .nwt-input-box { border-color: transparent; background: transparent; box-shadow: none; padding: 0; min-height: 0; height: auto; }
+.doc .fase .nwt-input-box__content, .doc .fase .nwt-input-box__control { padding: 0; min-height: 0; height: auto; border-color: transparent; background: transparent; }
+.doc .fase .nwt-select__input { font-size: 16px; font-weight: var(--w-semi); color: var(--ink); padding: 0 4px 0 0; height: auto; }
+.doc .fase > b { font-size: 16px; font-weight: var(--w-semi); color: var(--ink); }
+.doc .fase__s { font-size: 12px; line-height: 1.3; color: var(--mut); white-space: nowrap; }
 .doc > .nwt-divider { height: 32px; }
 .dt { flex: 1; min-width: 0; overflow-x: auto; align-self: flex-end; }
 .dt .nwt-tabs { width: max-content; }
-.doc > .nwt-button { margin: 0; }
 .docframe { flex: 1; min-height: 0; width: 100%; border: 0; background: var(--card); }
 /* Casos, Roles y Cambios dentro de Documentación desplazan solos: la vista no tiene scroll propio (DC-102). */
 .docfija { flex: 1; min-height: 0; overflow-y: auto; }
 
 @media (max-width: 760px) { .vista.demo { flex-direction: column; overflow: auto; } .stage { min-height: 70vh; } }
-@media (prefers-reduced-motion: reduce) { .pnl, .spot, .cursor { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .pnl, .spot, .cursor, .pnl-velo { transition: none; } }
 
 /* Selector de rol (DC-048): NwtDropdown con avatar genérico, rol y quién lo ocupa. */
 .rol-dd { position: relative; }
@@ -251,10 +256,10 @@ body.presentando .cap { display: none; }
 .pnl .pie .nwt-textlink { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* Velo: tapa la app mientras el panel está abierto y lo cierra al tocarlo (DC-064). */
-.pnl-velo { display: none; }
-body.con-pnl .pnl-velo { display: block; position: fixed; inset: 0 360px 0 0; z-index: calc(var(--naotech-z-drawer) - 2); background: var(--naotech-app-color-900); opacity: .32; cursor: pointer; }
+/* Desvanecido de pantalla completa al ritmo del panel, sin borde que se desfase con el corrimiento (DC-128). */
+.pnl-velo { position: fixed; inset: 0; z-index: calc(var(--naotech-z-drawer) - 2); background: var(--naotech-app-color-900); opacity: 0; visibility: hidden; pointer-events: none; cursor: pointer; transition: opacity .25s ease, visibility 0s linear .25s; }
+body.con-pnl .pnl-velo { opacity: .32; visibility: visible; pointer-events: auto; transition: opacity .25s ease, visibility 0s; }
 
-@media (max-width: 1099px) { body.con-pnl .pnl-velo { right: 0; } }
 
 /* Configuraciones dentro de la navegación (DC-066): abierto, se marca en el color primario. */
 .top .tab-cfg[hidden] { display: none; }
@@ -278,7 +283,8 @@ body.con-pnl .pnl-velo { display: block; position: fixed; inset: 0 360px 0 0; z-
 .pnl .ptabs button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 48px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; font: inherit; font-size: 14px; font-weight: var(--w-semi); color: var(--mut); cursor: pointer; }
 .pnl .ptabs button[aria-selected="true"] { color: var(--v); border-bottom-color: var(--v); }
 .pnl .ptabs button:focus-visible { outline: 2px solid var(--v); outline-offset: -2px; }
-.pnl .ptabs .cnt { min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--r-circulo); background: var(--line); color: var(--ink); font-size: 11px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+/* Contador como cuadradito parejo: el .cnt global trae flex:1 y lo estiraba (DC-129). */
+.pnl .ptabs .cnt { flex: none; box-sizing: border-box; min-width: 20px; height: 20px; padding: 0 4px; border-radius: var(--r-sm); background: var(--line); color: var(--ink); font-size: 11px; font-weight: var(--w-bold); line-height: 1; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; justify-content: center; }
 .pnl .tabp { display: flex; flex-direction: column; gap: 20px; padding: 16px 4px 8px; }
 .pnl .tabp[hidden] { display: none; }
 .pnl .tabp .g { padding: 0; gap: 20px; }
@@ -405,8 +411,8 @@ body.con-pnl .pnl-velo { display: block; position: fixed; inset: 0 360px 0 0; z-
 .sec-doc .sec-h2 { margin: 8px 0 0; font-size: 18px; color: var(--ink); }
 .jtbd { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; counter-reset: jt; }
 .jtbd-t { counter-increment: jt; display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card); }
-.jtbd-t h3 { margin: 0; font-size: 16px; color: var(--ink); }
-.jtbd-t h3::before { content: counter(jt); display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 8px; border-radius: var(--r-circulo); background: var(--v); color: var(--sobre-v); font-size: 12px; }
+.jtbd-t h3 { margin: 0; font-size: 16px; line-height: 1.35; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+.jtbd-t h3::before { content: counter(jt); display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: var(--r-circulo); background: var(--v); color: var(--sobre-v); font-size: 12px; line-height: 1; font-variant-numeric: tabular-nums; }
 .jtbd-t dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; font-size: 14px; }
 .jtbd-t dt { font-weight: var(--w-semi); color: var(--mut); }
 .jtbd-t dd { margin: 0; }

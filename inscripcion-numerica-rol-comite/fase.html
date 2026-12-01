@@ -352,33 +352,30 @@ body{background:#fff;color:var(--fg);font-family:var(--font);margin:0;line-heigh
 }
 .po{display:grid;grid-template-columns:minmax(260px,300px) minmax(0,1fr);gap:20px;align-items:start}
 .po-l,.po-card,.po-sp{background:#fff;border:1px solid #e7e9f3;border-radius:12px;box-shadow:var(--sh)}
-.po-l{position:sticky;top:16px;display:flex;flex-direction:column;max-height:calc(100vh - 32px);overflow:hidden}
-.po-lh{padding:18px 14px 14px;display:flex;flex-direction:column;gap:14px}
-.po-lt{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.po-lt h3{margin:0;font-size:16px;font-weight:600;letter-spacing:-.01em}
-.po-q{display:flex;align-items:center;gap:10px;height:44px;border:1px solid var(--g-300);border-radius:99px;padding:0 16px;color:var(--g-700);background:#fff}
+.po-l{display:flex;flex-direction:column;overflow:clip}
+.tb2-r .po-q{flex:1 1 240px;min-width:0}
+.po-q{display:flex;align-items:center;gap:10px;height:40px;border:1px solid var(--g-300);border-radius:99px;padding:0 16px;color:var(--g-700);background:#fff}
 .po-q:focus-within{border-color:var(--n-700);outline:2px solid var(--n-700);outline-offset:1px}
 .po-q input{border:0;outline:0;font:inherit;font-size:14px;flex:1;min-width:0;background:none;color:var(--g-900)}
 .po-ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .po-chs{display:flex;gap:8px;flex-wrap:wrap}
-.po-sel{width:100%}.po-sel select{flex:1;min-width:0;max-width:none}
 .po-chip{border:1px solid var(--g-300);background:#fff;border-radius:99px;padding:7px 14px;font-size:13px;font-weight:500;color:var(--g-700);cursor:pointer}
 .po-chip:hover{background:var(--g-100)}
 .po-chip.on{border-color:var(--n-700);background:var(--n-050);color:var(--n-900);font-weight:600}
 .po-chip:focus-visible,.po-it:focus-visible,.po-lnk:focus-visible,.po-back:focus-visible,.po-sh button:focus-visible{outline:2px solid var(--n-700);outline-offset:-2px}
-.po-lst{border-top:1px solid var(--g-200);overflow-y:auto;flex:1;min-height:0}
-.po-it{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-left:3px solid transparent;border-bottom:1px solid var(--g-200);background:#fff;padding:12px 14px 12px 12px;cursor:pointer;color:var(--g-900)}
+.po-lst{border-top:1px solid var(--g-200)}
+.po-it{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-left:3px solid transparent;border-bottom:1px solid var(--g-200);background:#fff;min-height:40px;padding:9px 14px 9px 12px;cursor:pointer;color:var(--g-900)}
 .po-it:hover{background:var(--g-100)}
 .po-it.on{background:var(--n-050);border-left-color:var(--n-700)}
 .po-tx{flex:1;min-width:0}
-.po-tx b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px;line-height:1.3;font-weight:500}
-.po-tx small{display:block;margin-top:3px;font-size:12px;color:var(--g-700)}
+.po-tx b{display:block;font-size:14px;line-height:1.3;font-weight:600}
+.po-tx small{display:block;margin-top:2px;font-size:12px;color:var(--g-700);opacity:.85}
 .po-rw{display:flex;align-items:center;gap:10px;margin-top:7px}
 .po-rw .po-bar{flex:1;margin-top:0}
-.po-pc{font-size:13px;font-weight:700;color:var(--g-700);min-width:36px;text-align:right}
+.po-pc{font-size:12px;font-weight:500;color:var(--g-700);min-width:32px;text-align:right}
 .po-dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none;margin-right:0}
 .d-ok{background:#1f8923}.d-wa{background:#e08a14}.d-er{background:var(--err-700)}
-.po-bar{display:block;height:5px;border-radius:99px;background:#eceef6;margin-top:7px;overflow:hidden}
+.po-bar{display:block;height:3px;border-radius:99px;background:#eceef6;margin-top:7px;overflow:hidden}
 .po-bar u{display:block;height:100%;border-radius:99px;background:#e08a14}.po-bar.ok u{background:#1f8923}
 .po-none{margin:0;padding:28px 18px;text-align:center;color:var(--g-700)}
 .po-r{display:flex;flex-direction:column;gap:16px;min-width:0}
@@ -435,7 +432,6 @@ body{background:#fff;color:var(--fg);font-family:var(--font);margin:0;line-heigh
 .po-lg .po-dot{margin:0}
 @media (max-width:999px){
  .po{grid-template-columns:minmax(0,1fr)}
- .po-l{position:static;max-height:none}
  .po-t{min-width:640px}
  .po-lst{overflow:visible}
  .po.md .po-l{display:none}.po:not(.md) .po-r{display:none}
@@ -647,13 +643,13 @@ function rowSport(c){
  return '<div class="rw'+(open?' op':'')+'"><button type="button" class="rw-h" data-a="c1x:'+c.i+'" aria-expanded="'+open+'" aria-label="'+esc(c.deporte)+', '+esc(c.modalidad)+'"><span class="chv">'+CHV+'</span><b class="dp" aria-hidden="true"></b><span class="md" title="'+esc(c.modalidad)+'">'+esc(c.modalidad)+'</span>'+cells+'<span class="chs">'+chipsOf(c.porSexo)+'</span><span class="badge info">'+c.organizaciones+' delegaciones</span></button>'+body+'</div>'}
 function sexOpts(sel){return '<option value="">Todos</option>'+SEXK.map(function(k){return '<option value="'+k+'"'+(sel===k?' selected':'')+'>'+(k==='Mixto'?'Mixto (solo Ecuestre)':SEXL[k])+'</option>'}).join('')}
 function c1Ahora(){
- var st=S.c1,f=S.f,body,pages=1,total,nf=(f.sport?1:0)+(f.sexo?1:0);
+ var st=S.c1,f=S.f,body,pages=1,total,nf=(f.sport?1:0)+(f.sexo?1:0)+(f.view==='byOrg'&&st.st!=='Todas'?1:0);
  if(f.view==='bySport'){var l=combsFiltered();total=l.length;pages=Math.max(1,Math.ceil(total/PG));st.page=clamp(st.page,pages);
   body=total?'<div class="sc"><div class="scr" tabindex="0" role="region" aria-label="Tabla que se desplaza hacia los lados"><div class="hsi"><div class="cq-h"><span style="grid-area:1/1/3/2"></span><span class="sh l" style="grid-area:1/2/3/3">Deporte</span><span class="sh l" style="grid-area:1/3/3/4">Modalidad</span><span class="sh m g" style="grid-area:1/4/2/6">Hombres</span><span class="sh f g" style="grid-area:1/6/2/8">Mujeres</span><span class="sh m" style="grid-area:2/4">Cupos</span><span class="sh m" style="grid-area:2/5">Suplentes</span><span class="sh f" style="grid-area:2/6">Cupos</span><span class="sh f" style="grid-area:2/7">Suplentes</span><span class="sh j" style="grid-area:1/8/3/9">Límite conjunto H+M</span><span style="grid-area:1/9/3/11"></span></div><div class="rws">'+l.slice((st.page-1)*PG,st.page*PG).map(function(c,k,a){return (k&&a[k-1].deporte===c.deporte?'':'<div class="rw-grp" role="presentation">'+esc(c.deporte)+'</div>')+rowSport(c)}).join('')+'</div></div></div></div>':'<div class="nores">'+(f.org!==''&&isHab(+f.org)?esc(DELN[+f.org])+' no declaró deportes ni modalidades; quedó habilitada por precaución.':'Ninguna combinación coincide con tus filtros. Prueba quitando alguno.')+'</div>'}
  else{total=orgsFiltered().length;body=poView()}
- var panel=st.fm?'<div class="fpanel" role="dialog" aria-label="Filtros"><label>Deporte<select data-a="fs">'+opts(DEPS,f.sport,'Todos')+'</select></label><label>Género<select data-a="fg">'+sexOpts(f.sexo)+'</select></label><button type="button" class="btn sec sm" data-a="c1clr">Limpiar filtros</button></div>':'';
+ var panel=st.fm?'<div class="fpanel" role="dialog" aria-label="Filtros"><label>Deporte<select data-a="fs">'+opts(DEPS,f.sport,'Todos')+'</select></label><label>Género<select data-a="fg">'+sexOpts(f.sexo)+'</select></label>'+(f.view==='byOrg'?poEstado():'')+'<button type="button" class="btn sec sm" data-a="c1clr">Limpiar filtros</button></div>':'';
  var tb='<div class="toolbar tb2"><div class="tb2-h"><h2 class="ini-k">Declaraciones</h2><span class="ini-b inf">'+fmt(total)+(f.view==='bySport'?' combinaciones':' delegaciones')+'</span></div><div class="tb2-r"><div class="seg seg-fill"><button data-a="fv:bySport" class="'+(f.view==='bySport'?'on':'')+'">Por deporte</button><button data-a="fv:byOrg" class="'+(f.view==='byOrg'?'on':'')+'">Por delegación</button></div>'+
- '<label class="sel"><select data-a="fo" aria-label="Delegación">'+optsI(DELN,f.org,'Todas las delegaciones')+'</select></label>'+
+ (f.view==='byOrg'?'<label class="po-q">'+ICO_Q+'<input type="text" data-a="c1q" value="'+esc(st.q)+'" placeholder="Buscar delegación" aria-label="Buscar delegación" autocomplete="off"></label>'+'':'')+
  '<span class="menuwrap fwrap"><button type="button" class="sel flt" data-a="c1fm" aria-expanded="'+st.fm+'">'+ICO_FL.replace('<svg','<svg width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.8"')+' Filtros'+(nf?' ('+nf+')':'')+' ▾</button>'+panel+'</span></div></div>';
  var lst=body+(f.view==='bySport'?'<div class="pgn-b toolbar">'+pager(st.page,pages,'c1p')+'</div>':'');
  return '<div class="page">'+HEAD({t:'Inscripción numérica',s:wCfg().st==='cerrada'?'Cifras finales: lo que declararon las delegaciones al cierre del '+wDmy(wCfg().cierra)+'.':'Revise lo declarado por las delegaciones, por deporte o delegación.',a:'<button class="btn sec"'+GO('c4')+'>'+ICO_DL+'Exportar</button>',tab:'c1',kt:'Resumen de las declaraciones',
@@ -780,13 +776,14 @@ function poDetail(i){
  var none=!cards?'<div class="nores">Ninguna modalidad coincide con tus filtros. Prueba quitando alguno.</div>':'';
  var lg='<p class="po-lg"><span><i class="po-dot d-wa"></i>Falta por declarar</span><span><i class="po-dot d-ok"></i>Completo</span></p>';
  return back+'<section class="po-card">'+hd+bar+'</section>'+cards+none+lg}
+var poCn={Todas:0};
+function poEstado(){var st=S.c1,cn=poCn;return '<label>Estado <select data-a="c1st"><option value="Todas"'+(st.st==='Todas'?' selected':'')+'>Todas ('+cn.Todas+')</option>'+ESTK.map(function(k){return '<option value="'+k+'"'+(st.st===k?' selected':'')+'>'+k+' ('+(cn[k]||0)+')</option>'}).join('')+'</select></label>'}
 function poView(){
  var st=S.c1,vis=poVisible(),cn={Todas:vis.length},shown;
- ESTK.forEach(function(k){cn[k]=0});vis.forEach(function(i){cn[ORG[i].est]++});
+ ESTK.forEach(function(k){cn[k]=0});vis.forEach(function(i){cn[ORG[i].est]++});poCn=cn;
  shown=st.st==='Todas'?vis:vis.filter(function(i){return ORG[i].est===st.st});
  if(shown.indexOf(st.sel)<0)st.sel=shown.length?shown[0]:null;
- var chips='<label class="sel po-sel">Estado <select data-a="c1st"><option value="Todas"'+(st.st==='Todas'?' selected':'')+'>Todas ('+cn.Todas+')</option>'+ESTK.map(function(k){return '<option value="'+k+'"'+(st.st===k?' selected':'')+'>'+k+' ('+cn[k]+')</option>'}).join('')+'</select></label>';
- var left='<aside class="po-l" aria-label="Delegaciones" data-t="po-list"><div class="po-lh"><div class="po-lt"><h3>Delegaciones</h3><span class="ini-b">'+shown.length+(shown.length===1?' delegación':' delegaciones')+'</span></div><label class="po-q">'+ICO_Q+'<input type="text" data-a="c1q" value="'+esc(st.q)+'" placeholder="Buscar delegación" aria-label="Buscar delegación" autocomplete="off"></label>'+chips+'</div><div class="po-lst">'+(shown.length?shown.map(function(i){return poItem(i,i===st.sel)}).join(''):'<p class="po-none">Ninguna delegación coincide. Prueba quitando algún filtro.</p>')+'</div></aside>';
+ var left='<aside class="po-l" aria-label="Delegaciones" data-t="po-list"><div class="po-lst">'+(shown.length?shown.map(function(i){return poItem(i,i===st.sel)}).join(''):'<p class="po-none">Ninguna delegación coincide. Prueba quitando algún filtro.</p>')+'</div></aside>';
  var right='<div class="po-r" data-t="po-head">'+(st.sel==null?'<div class="nores">Ninguna delegación coincide con tus filtros. Prueba quitando alguno.</div>':poDetail(st.sel))+'</div>';
  return '<div class="po'+(st.mob&&st.sel!=null?' md':'')+'">'+left+right+'</div>'}
 
@@ -1038,7 +1035,7 @@ document.addEventListener('click',function(e){
  else if(a0==='c1col'){var o1=ORG[S.c1.sel];if(o1)o1.deps.forEach(function(g){S.c1.col[S.c1.sel+'|'+g.d]=true});draw('c1')}
  else if(a0==='c1x'){S.c1.open[a1]=!S.c1.open[a1];draw('c1')}
  else if(a0==='c1fm'){S.c1.fm=!S.c1.fm;draw('c1')}
- else if(a0==='c1clr'){S.f.sport='';S.f.sexo='';S.f.org='';S.c1.page=1;redrawF()}
+ else if(a0==='c1clr'){S.f.sport='';S.f.sexo='';S.f.org='';S.c1.st='Todas';S.c1.page=1;redrawF()}
  else if(a0==='c1p'){if(a1==='prev')S.c1.page--;else if(a1==='next')S.c1.page++;else return;draw('c1')}
  else if(a0==='c5p'){if(a1==='prev')S.c5.page--;else if(a1==='next')S.c5.page++;else return;draw('c5')}
  else if(a0==='c3f'){S.c3.f=a1;draw('c3')}
@@ -1140,7 +1137,7 @@ var TOURS_COM={
    {board:'c1',sel:'#c1 .cq-h',open:'#c1 [data-a="fv:bySport"]',body:'Hay cuatro columnas nuevas después de Modalidad: «Cupos» y «Suplentes» de <b>hombres</b> y de <b>mujeres</b>.'},
    {board:'c1',sel:'#c1 .rw',open:'#c1 [data-a="fv:bySport"]',body:'Mira estos casos: Subacuáticas tiene <b>18 y 2</b> en ambos géneros; Ajedrez, 5 y 1; Arquería, 4 y 1.'},
    {board:'c1',sel:'#c1 .cq-h .sh.j',open:'#c1 [data-a="fv:bySport"]',body:'Una columna más, <b>«Límite conjunto H+M»</b>, para las modalidades con pruebas mixtas. Se declaran Hombres y Mujeres, y el límite es la suma de los dos. «Mixto» queda solo para Ecuestre.'},
-   {board:'c1',sel:'#c1 .toolbar',body:'Lo de antes sigue igual: <b>Por deporte / Por delegación</b>, filtros, selector de delegación, conteo por fila y Exportar.'},
+   {board:'c1',sel:'#c1 .toolbar',body:'Lo de antes sigue igual: <b>Por deporte / Por delegación</b>, filtros, buscador de delegaciones, conteo por fila y Exportar.'},
    {board:'c1',sel:'#c1 [data-t="po-list"]',open:'#c1 [data-a="fv:byOrg"]',body:'En <b>Por delegación</b> ves las 34 delegaciones con su avance y su estado (Completo, Parcial, Sin declarar o Habilitada). Busca por nombre, filtra por estado y elige una para ver su detalle al lado.'},
    {board:'c1',sel:'#c1 .po-hd',open:'#c1 [data-a="fv:byOrg"]',body:'El encabezado dice de qué delegación se trata: nombre, departamento, región, última modificación y estado (Completo, Parcial, Sin declarar o Habilitada).'},
    {board:'c1',sel:'#c1 [data-t="po-chips"]',open:'#c1 [data-a="fv:byOrg"]',body:'Junto al cupo ves lo <b>declarado</b> en cada modalidad y si falta por declarar o ya está completo. Lo declarado se compara con el <b>máximo declarable</b> (cupo oficial + '+(window.InscNumSobre?InscNumSobre.pct():40)+' % de sobreestimación en atletas; los suplentes van contra el oficial) y debajo se lee el cupo oficial: en la nominal vuelve ese cupo y el comité escoge quiénes quedan. Los chips filtran por estado y cada deporte se abre o se cierra.'},

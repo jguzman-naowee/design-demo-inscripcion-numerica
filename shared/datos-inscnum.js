@@ -164,8 +164,8 @@ window.INSCNUM_DATA = {
     "X": true
    },
    "masc": {
-    "atletas": null,
-    "suplentes": null,
+    "atletas": 5,
+    "suplentes": 1,
     "nota": null
    },
    "fem": {
@@ -203,8 +203,8 @@ window.INSCNUM_DATA = {
     "X": true
    },
    "masc": {
-    "atletas": null,
-    "suplentes": null,
+    "atletas": 5,
+    "suplentes": 1,
     "nota": null
    },
    "fem": {
@@ -344,10 +344,10 @@ window.INSCNUM_DATA = {
     "sinSuplentes": true
    },
    "fem": {
-    "atletas": null,
-    "suplentes": null,
+    "atletas": 90,
+    "suplentes": 0,
     "nota": null,
-    "sinTope": true
+    "sinSuplentes": true
    },
    "mixtaComposicion": null,
    "notas": [],
@@ -406,10 +406,10 @@ window.INSCNUM_DATA = {
     "sinSuplentes": true
    },
    "fem": {
-    "atletas": null,
-    "suplentes": null,
+    "atletas": 90,
+    "suplentes": 0,
     "nota": null,
-    "sinTope": true
+    "sinSuplentes": true
    },
    "mixtaComposicion": null,
    "notas": [],
@@ -467,10 +467,10 @@ window.INSCNUM_DATA = {
     "sinSuplentes": true
    },
    "fem": {
-    "atletas": null,
-    "suplentes": null,
+    "atletas": 90,
+    "suplentes": 0,
     "nota": null,
-    "sinTope": true
+    "sinSuplentes": true
    },
    "mixtaComposicion": null,
    "notas": [],
@@ -522,10 +522,10 @@ window.INSCNUM_DATA = {
     "sinSuplentes": true
    },
    "fem": {
-    "atletas": null,
-    "suplentes": null,
+    "atletas": 90,
+    "suplentes": 0,
     "nota": null,
-    "sinTope": true
+    "sinSuplentes": true
    },
    "mixtaComposicion": null,
    "notas": [],
@@ -572,10 +572,10 @@ window.INSCNUM_DATA = {
     "sinSuplentes": true
    },
    "fem": {
-    "atletas": null,
-    "suplentes": null,
+    "atletas": 90,
+    "suplentes": 0,
     "nota": null,
-    "sinTope": true
+    "sinSuplentes": true
    },
    "mixtaComposicion": null,
    "notas": [],
@@ -902,23 +902,21 @@ window.INSCNUM_DATA = {
     "X": false
    },
    "masc": {
-    "atletas": null,
-    "suplentes": null,
-    "nota": null,
-    "sinTope": true
+    "atletas": 2,
+    "suplentes": 1,
+    "nota": null
    },
    "fem": {
-    "atletas": null,
-    "suplentes": null,
-    "nota": null,
-    "sinTope": true
+    "atletas": 2,
+    "suplentes": 1,
+    "nota": null
    },
    "mixtaComposicion": null,
    "notas": [],
    "minimo": null,
    "topeDelegacion": null,
    "heredado": false,
-   "sinCupo": true,
+   "sinCupo": false,
    "matriz": {
     "pruebas": 0,
     "sedes": [],
@@ -937,23 +935,21 @@ window.INSCNUM_DATA = {
     "X": true
    },
    "masc": {
-    "atletas": null,
-    "suplentes": null,
-    "nota": null,
-    "sinTope": true
+    "atletas": 2,
+    "suplentes": 1,
+    "nota": null
    },
    "fem": {
-    "atletas": null,
-    "suplentes": null,
-    "nota": null,
-    "sinTope": true
+    "atletas": 2,
+    "suplentes": 1,
+    "nota": null
    },
    "mixtaComposicion": null,
    "notas": [],
    "minimo": null,
    "topeDelegacion": null,
    "heredado": false,
-   "sinCupo": true,
+   "sinCupo": false,
    "matriz": {
     "pruebas": 0,
     "sedes": [],
@@ -972,23 +968,21 @@ window.INSCNUM_DATA = {
     "X": true
    },
    "masc": {
-    "atletas": null,
-    "suplentes": null,
-    "nota": null,
-    "sinTope": true
+    "atletas": 2,
+    "suplentes": 1,
+    "nota": null
    },
    "fem": {
-    "atletas": null,
-    "suplentes": null,
-    "nota": null,
-    "sinTope": true
+    "atletas": 2,
+    "suplentes": 1,
+    "nota": null
    },
    "mixtaComposicion": null,
    "notas": [],
    "minimo": null,
    "topeDelegacion": null,
    "heredado": false,
-   "sinCupo": true,
+   "sinCupo": false,
    "matriz": {
     "pruebas": 0,
     "sedes": [],
@@ -1551,10 +1545,9 @@ window.INSCNUM_DATA = {
     "nota": null
    },
    "fem": {
-    "atletas": null,
-    "suplentes": null,
-    "nota": null,
-    "sinTope": true
+    "atletas": 5,
+    "suplentes": 3,
+    "nota": null
    },
    "mixtaComposicion": null,
    "notas": [],
@@ -1608,10 +1601,9 @@ window.INSCNUM_DATA = {
     "nota": null
    },
    "fem": {
-    "atletas": null,
-    "suplentes": null,
-    "nota": null,
-    "sinTope": true
+    "atletas": 5,
+    "suplentes": 3,
+    "nota": null
    },
    "mixtaComposicion": null,
    "notas": [],
@@ -1665,10 +1657,9 @@ window.INSCNUM_DATA = {
     "nota": null
    },
    "fem": {
-    "atletas": null,
-    "suplentes": null,
-    "nota": null,
-    "sinTope": true
+    "atletas": 5,
+    "suplentes": 3,
+    "nota": null
    },
    "mixtaComposicion": null,
    "notas": [],
@@ -2415,10 +2406,9 @@ window.INSCNUM_DATA = {
     "X": false
    },
    "masc": {
-    "atletas": null,
-    "suplentes": null,
-    "nota": null,
-    "sinTope": true
+    "atletas": 10,
+    "suplentes": 0,
+    "nota": null
    },
    "fem": {
     "atletas": null,
@@ -2430,7 +2420,7 @@ window.INSCNUM_DATA = {
    "minimo": null,
    "topeDelegacion": null,
    "heredado": false,
-   "sinCupo": true,
+   "sinCupo": false,
    "matriz": {
     "pruebas": 0,
     "sedes": [],
@@ -2449,23 +2439,21 @@ window.INSCNUM_DATA = {
     "X": false
    },
    "masc": {
-    "atletas": null,
-    "suplentes": null,
-    "nota": null,
-    "sinTope": true
+    "atletas": 10,
+    "suplentes": 0,
+    "nota": null
    },
    "fem": {
-    "atletas": null,
-    "suplentes": null,
-    "nota": null,
-    "sinTope": true
+    "atletas": 10,
+    "suplentes": 0,
+    "nota": null
    },
    "mixtaComposicion": null,
    "notas": [],
    "minimo": null,
    "topeDelegacion": null,
    "heredado": false,
-   "sinCupo": true,
+   "sinCupo": false,
    "matriz": {
     "pruebas": 0,
     "sedes": [],

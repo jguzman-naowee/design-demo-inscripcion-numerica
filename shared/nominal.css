@@ -16,7 +16,7 @@
 @media (max-width: 560px) { .nm .ll-bar .ll-seg { flex-wrap: wrap; border-radius: 18px; } }
 .nm .ll-bar .ll-search { min-width: 0; flex: 1 1 200px; }
 /* En móvil el lateral apilado no puede quedar fijo: taparía la tabla al desplazarse. */
-@media (max-width: 720px) { .nm .ll-side { position: static; max-width: none; max-height: 360px; } }
+@media (max-width: 720px) { .nm .ll-side { max-width: none; } }
 /* Solicitudes de sobreestimación (HU-NO-P07/P08). */
 .nm-b--exc { background: #e8f1ff; color: #0b4fb3; }
 .nm .nm-mot { display: block; margin-top: 4px; font-size: 12.5px; color: var(--text-secondary); }
@@ -26,15 +26,6 @@
 .ll-dlg .ll-f > textarea { box-sizing: border-box; width: 100%; min-height: 96px; resize: vertical; border: 1px solid var(--field-border-idle); border-radius: 8px; padding: 10px 12px; font: inherit; font-weight: 400; color: var(--text-primary); background: var(--surface); }
 .ll-dlg .ll-f > textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(215, 64, 9, .15); }
 .ll-dlg .ll-f.has-err > textarea { border-color: #c62828; }
-/* DC-074: ítems del lateral en dos niveles (deporte / modalidad · género) con el conteo a la derecha. */
-.nm .nm-mod { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "tt n" "st n"; gap: 8px 12px; align-items: start; }
-.nm-mod__tt { grid-area: tt; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.nm-mod__tt b { font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--text-primary); }
-.nm-mod__tt span { font-size: 12.5px; line-height: 1.35; color: var(--text-secondary); }
-.nm-mod__n { grid-area: n; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; }
-.nm-mod__n b { font-size: 18px; font-weight: 700; line-height: 1.2; color: var(--text-primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.nm-mod__n small { max-width: 92px; font-size: 11.5px; line-height: 1.25; color: var(--text-secondary); }
-.nm-mod__st { grid-area: st; }
 .nm-b--ok { background: #e6f4e7; color: #1b6e1f; }
 /* DC-073: modal de decisión por persona. */
 .nm-dlg { display: flex; flex-direction: column; gap: 16px; padding: 20px 24px; }
@@ -56,3 +47,78 @@
 .nm-opt.is-off b { color: var(--text-secondary); }
 .nm-opt.is-off small { color: #9c3304; }
 @media (max-width: 560px) { .nm-cupos { grid-template-columns: 1fr; } }
+/* DC-117/121: panel denso; controles fijos arriba y scroll solo en la lista. */
+.nm .ll-side { display: flex; flex-direction: column; gap: 8px; padding: 14px; max-height: none; overflow: visible; position: static; }
+.nm .ll-side h2 { margin: 0; }
+.nm .ll-side .ll-mods { display: block; margin: 0; padding: 0; overflow: visible; }
+.nm-dep { display: block; }
+.nm-dep__h { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 8px 6px; border-bottom: 1px solid var(--border); }
+.nm-dep__tt { display: flex; flex-direction: column; min-width: 0; }
+.nm-dep__tt b { font-size: 13.5px; font-weight: 600; color: var(--text-primary); }
+.nm-dep__tt span { font-size: 12px; color: var(--text-secondary); }
+.nm-gen__t { margin: 0; padding: 8px 8px 2px; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+.nm .nm-mod { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; width: 100%; padding: 7px 8px 7px 13px; background: none; border: 0; border-bottom: 1px solid var(--border); border-left: 3px solid transparent; border-radius: 0; }
+.nm .nm-mod:hover { background: var(--bg); }
+.nm .nm-mod.is-sel { background: #fff8f3; border-left-color: var(--accent); padding: 7px 8px 7px 13px; }
+.nm-mod__tt { font-size: 13px; font-weight: 500; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nm-mod__n { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.nm-b--ok { background: #e6f4e7; color: #1b6e1f; }
+/* DC-120: «No promovido» en el pie, a la izquierda. */
+.nm-foot__l { margin-right: auto; }
+.nm .nm-btn--neg, .ll-dlg .nm-btn--neg { color: #b23c06; }
+.ll-dlg .naowee-btn--loud.nm-btn--neg { background: #b23c06; color: #fff; }
+/* DC-124: segmentado y buscador en una línea; solo bajan en anchos chicos. */
+.nm .ll-bar .ll-acts { flex-wrap: nowrap; }
+.nm .ll-bar .ll-acts .ll-seg button { white-space: nowrap; }
+.nm .ll-bar .ll-acts .ll-search { flex: 0 1 280px; }
+@media (max-width: 900px) { .nm .ll-bar .ll-acts { flex-wrap: wrap; } }
+/* DC-133: a 1280 px el panel de 280 dejaba la tabla en scroll; se estrecha para que quepa entera. */
+.nm .ll-split > .ll-side { flex: 0 0 290px; max-width: 290px; }
+.nm .ll-split > .ll-card--tabla { flex: 1 1 0; min-width: 0; }
+.nm .ll-table.nm-table { min-width: 540px; }
+/* El panel ganó ancho (DC-141): nombre, inscrito como y estado ceden el suyo. */
+.nm .nm-table th, .nm .nm-table td { padding-left: 10px; padding-right: 10px; }
+.nm .nm-table td:first-child { max-width: 170px; }
+.nm .nm-table th:nth-child(3), .nm .nm-table td:nth-child(3), .nm .nm-table th:nth-child(4), .nm .nm-table td:nth-child(4) { width: 1%; white-space: nowrap; }
+@media (max-width: 720px) { .nm .ll-split > .ll-side { flex-basis: auto; max-width: none; } }
+/* DC-122: barra de filtros sobre las dos columnas (se había perdido al reescribir el panel). */
+.nm-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.nm-ctl__r { display: contents; }
+.nm .nm-mq { flex: 0 1 320px; max-width: 320px; }
+.nm .nm-seg { padding: 2px; }
+.nm .nm-seg button { height: 26px; padding: 0 10px; font-size: 12px; white-space: nowrap; }
+/* DC-134: más jerarquía y aire en el panel, sin cards ni contadores n/n. */
+.nm-dep + .nm-dep { margin-top: 18px; }
+.nm-dep__h { padding: 8px 8px 8px; }
+.nm-dep__tt b { font-size: 15px; font-weight: 700; }
+.nm-dep__tt span { font-size: 12px; margin-top: 2px; }
+.nm-gen__t { padding: 10px 8px 4px; font-size: 11.5px; font-weight: 500; color: var(--text-secondary); opacity: .8; }
+.nm .nm-mod { grid-template-columns: minmax(0, 1fr) auto; min-height: 40px; padding: 9px 8px 9px 13px; border-bottom-color: rgba(0, 0, 0, .06); }
+.nm .nm-mod.is-sel { padding: 9px 8px 9px 13px; }
+/* DC-135: filtros como selects en una línea con el buscador. */
+.nm-ctl { flex-wrap: nowrap; }
+.nm .nm-mq { flex: 1 1 200px; min-width: 160px; max-width: 320px; }
+.nm-sel { flex: 0 1 auto; flex-direction: row; align-items: center; gap: 6px; font-size: 13px; color: var(--text-secondary); white-space: nowrap; }
+.nm-sel > select { width: auto; height: 36px; padding: 0 8px; font-size: 13px; }
+@media (max-width: 1000px) { .nm-ctl { flex-wrap: wrap; } }
+/* DC-138: fila de grupo por deporte en la tabla del delegado. */
+.nm .ll-table tr.nm-gr th { padding: 10px 12px; text-align: left; font-size: 14px; font-weight: 700; color: var(--text-primary); background: var(--bg); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.nm .ll-table tr.nm-gr th span { margin-left: 8px; font-size: 12.5px; font-weight: 400; color: var(--text-secondary); }
+.nm .ll-table tr.nm-gr:not(:first-child) th { border-top-width: 2px; }
+
+/* Ícono de género a la izquierda del rótulo del subgrupo (DC-139). */
+.nm-gen__t { display: flex; align-items: center; gap: 6px; }
+.nm-gen__t svg { width: 14px; height: 14px; flex: none; }
+.nm-dep__h { position: relative; }
+.nm-prog { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--border); overflow: hidden; }
+.nm-prog > i { display: block; height: 100%; background: #e8a10c; }
+.nm-prog.is-ok > i { background: #1f8923; }
+/* DC-142: buscador que se estira y chevron del DS (18px, gris) en vez de la flecha nativa del navegador. */
+.nm .nm-mq { flex: 1 1 260px; max-width: none; }
+.nm-sel__w { position: relative; display: inline-flex; align-items: center; }
+/* DC-143: al envolver el select en un span dejó de aplicarle «.ll-f > select»; se repite aquí el campo del DS. */
+.nm-sel__w > select { -webkit-appearance: none; appearance: none; box-sizing: border-box; height: 44px; padding: 0 36px 0 12px; border: 1px solid var(--field-border-idle); border-radius: 8px; background: var(--surface); font: inherit; font-size: 14px; color: var(--text-primary); cursor: pointer; }
+.nm-sel__w > select:hover { border-color: var(--field-border-hover); }
+.nm-sel__w > select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(215, 64, 9, .15); }
+.nm-sel__w > svg { position: absolute; right: 10px; width: 18px; height: 18px; color: var(--text-secondary); pointer-events: none; }
+.nm-sel__w:hover > svg { color: var(--accent); }

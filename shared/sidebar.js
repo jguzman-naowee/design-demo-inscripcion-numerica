@@ -221,7 +221,7 @@
       '<section class="ph-card ph-dc" aria-labelledby="ph-h1"><div class="ph-tt"><h1 id="ph-h1">' + esc(f.label) + '</h1><span class="ph-st ' + est[0] + '">' + est[1] + '</span></div>' +
       '<p>' + esc(FASE_TXT[f.id] || '') + '</p>' +
       '<div class="ph-k"><div class="cz"><span class="ph-kl">' + (f.done ? 'Etapa cerrada' : 'Cierre de la etapa') + '</span><span class="ph-d">' + IC.cal + esc(f.nota) + '</span></div>' +
-      '<p class="ph-n">Esta fase todavía no tiene pantallas en la demo. Desde aquí se gestionará con los mismos permisos por rol que la numérica.</p></div></section></div>';
+      '</div></section></div>';
   }
 
   /* Pantalla de una fase o sección que la demo no cubre: solo su estado y fecha. */
@@ -262,8 +262,8 @@
   function render(view) {
     var code = current.code, role = ROLES[code];
     current.view = view;
-    // Dentro del marco, la vista viaja como «demo-ruta»: al cambiar de rol se abre la misma (DC-097).
-    if (window.parent !== window) { try { parent.postMessage({ type: 'demo-ruta', hash: '#' + view }, '*'); } catch (_) { } }
+    var sub = ''; try { if (view === 'numerica' && frame) sub = frame.contentWindow.location.hash; } catch (_) { }
+    reportar(view, sub);
     var sb = document.getElementById('nsb');
     sb.innerHTML = sidebarHtml(code, view);
     // Cada vista vuelve a registrar su simulador local (la lista larga lo hace al montarse).
@@ -276,7 +276,11 @@
         stage.innerHTML = '<iframe class="stage-frame" name="maqueta" title="Maqueta de ' + esc(role.label) + '"></iframe>';
         frame = stage.querySelector('iframe');
         frame.src = faseInicial(code);
-        var fr = frame; fr.addEventListener('load', function () { railEnFrame(fr); });
+        var fr = frame; fr.addEventListener('load', function () {
+          railEnFrame(fr);
+          // La pantalla de la fase también viaja en la ruta (#numerica/a5) para sobrevivir al refresco.
+          try { var w = fr.contentWindow; reportar('numerica', w.location.hash); w.addEventListener('hashchange', function () { if (current.view === 'numerica') reportar('numerica', w.location.hash); }); } catch (_) { }
+        });
       }
       /* Una sola tarjeta de etapas, del mismo tamaño en todos los roles y fases. */
       railEnFrame(frame);
@@ -298,7 +302,12 @@
       page.classList.remove('page--embed');
       stage.innerHTML = '<div class="ph-wrap"><div class="ph-m">' + stubHtml(view) + '</div></div>';
     }
-    try { history.replaceState(null, '', '#' + view); } catch (_) { }
+  }
+  function reportar(view, sub) {
+    var h = '#' + view + (sub && sub.length > 1 ? '/' + sub.replace(/^#/, '') : '');
+    try { history.replaceState(null, '', h); } catch (_) { }
+    // Dentro del marco, la vista viaja como «demo-ruta»: al cambiar de rol se abre la misma (DC-097).
+    if (window.parent !== window) { try { parent.postMessage({ type: 'demo-ruta', hash: h }, '*'); } catch (_) { } }
   }
 
   function bootSidebar() {
@@ -341,7 +350,8 @@
 
     document.getElementById('topHeader').innerHTML = headerHtml(role);
     bootSidebar();
-    var start = location.hash.replace('#', '');
+    var ruta = location.hash.replace('#', '').split('/'), start = ruta[0];
+    if (start === 'numerica' && ruta[1] && !INI.p) INI.p = ruta[1];
     var valid = FASES.some(function (f) { return f.id === start; });
     render(valid ? start : 'numerica');
   }

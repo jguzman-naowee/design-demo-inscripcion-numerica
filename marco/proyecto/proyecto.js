@@ -911,6 +911,9 @@
   function filtrar(d, t) {
     if (!t.grupos || !t.grupos.length) return d;
     const ok = (g) => t.grupos.includes(g || ""), o = Object.assign({}, d);
+    /* «porGrupo» cambia título, subtítulo y fondo según la fase de la pestaña. */
+    const pg = d.porGrupo && t.grupos.map((g) => d.porGrupo[g]).find(Boolean);
+    if (pg) ["titulo", "sub", "fondo"].forEach((k) => { if (pg[k]) o[k] = pg[k]; });
     if (d.grupos) o.grupos = d.grupos.filter((g) => ok(g.id));
     if (d.historias) o.historias = d.historias.filter((h) => ok(h.grupo));
     if (d.vistas && Object.values(d.vistas).every((v) => v && typeof v === "object")) o.vistas = Object.fromEntries(Object.entries(d.vistas).filter(([, v]) => ok(v.grupo)));
@@ -1272,17 +1275,14 @@
     const num = (x, i) => M.insignia(String(i + 1).padStart(2, "0"), x === t ? "primary" : "neutral", { size: "small", variante: x === t ? "loud" : "quiet", clase: "num" });
     vista.innerHTML = '<div class="doc nwt-subheader"><div class="fase">' +
       (fs.length > 1 ? M.selector("selFase", "Fase", fs.map((x) => [x.id, x.nombre || x.id]), f.id, "fase") : "<b>" + esc(f.nombre || f.id) + "</b>") +
-      (f.titulo ? '<span class="mu">' + esc(f.titulo) + "</span>" : "") + "</div>" + M.divisor(true) + '<div class="dt">' +
-      M.pestanas("Documentación", ts.map((x, i) => [x.id, x.etiqueta || x.id, num(x, i)]), t ? t.id : "", "d") + "</div>" +
-      M.boton("Abrir la demo →", { variante: "mute", attrs: { id: "irDemo", "nwt-size": "small" } }) +
-      "</div>" +
+      (f.titulo ? '<span class="fase__s">' + esc(f.titulo) + "</span>" : "") + "</div>" + M.divisor(true) + '<div class="dt">' +
+      M.pestanas("Documentación", ts.map((x, i) => [x.id, x.etiqueta || x.id, num(x, i)]), t ? t.id : "", "d") + "</div></div>" +
       (t && (t.fija || sec) ? '<div class="docfija" id="docFija"></div>' : dest ? '<iframe class="docframe" title="' + esc((t && t.etiqueta) || "Documentación") + '" src="' + esc(dest) + '"></iframe>' : M.vacio("Sin pestañas"));
     if (t && t.fija) { S.d = t.id; ({ casos: pintarCasos, roles: pintarRoles, cambios: pintarCambios })[t.id]($("#docFija")); }
     else if (sec) { S.d = t.id; pintarSeccion(t, $("#docFija")); }
     M.indicadores(vista);
     $("#selFase") && $("#selFase").addEventListener("change", (e) => { S.f = e.target.value; S.d = ""; conFoco(pintarDocs); sync(); });
     $(".dt", vista).addEventListener("click", (e) => { const b = e.target.closest("button[data-d]"); if (b) { S.d = b.dataset.d; conFoco(pintarDocs); sync(); } });
-    $("#irDemo").addEventListener("click", () => mostrar("demo"));
     sim.grupos = []; sim.visto = false;
     if (t && !t.fija && !sec) pintarPanelDoc(); else abrir(false);
     cfgDisponible();

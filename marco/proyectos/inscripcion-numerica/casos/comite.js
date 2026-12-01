@@ -31,7 +31,7 @@ window.CASOS = [
       {
         "t": "note",
         "sel": "iframe[name=\"maqueta\"] >> #c1 .toolbar",
-        "body": "Lo de antes sigue igual: Por deporte / Por delegación, filtros, selector de delegación, conteo por fila y Exportar."
+        "body": "Lo de antes sigue igual: Por deporte / Por delegación, filtros, buscador de delegaciones, conteo por fila y Exportar."
       },
       {
         "t": "note",

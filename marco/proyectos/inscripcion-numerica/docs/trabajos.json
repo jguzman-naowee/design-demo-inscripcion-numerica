@@ -157,5 +157,34 @@
       ],
       "fuente": "HU-NO-P04"
     }
-  ]
+  ],
+  "porGrupo": {
+    "Inscripción numérica": {
+      "titulo": "Para qué existe la inscripción numérica",
+      "sub": "Primera fase: cada delegación declara cuántos atletas y suplentes lleva, dentro del cupo oficial.",
+      "fondo": {
+        "titulo": "Que cada delegación deje en firme su tamaño sin salirse del cupo oficial",
+        "texto": "Se cargan los cupos oficiales por deporte, modalidad y género, se abre la ventana con su margen de sobreestimación y cada delegación declara cuántos lleva. El comité hace seguimiento y cierra con soporte formal.",
+        "fuente": "PR-08 · Módulo de inscripción numérica"
+      }
+    },
+    "Lista larga": {
+      "titulo": "Para qué existe la lista larga",
+      "sub": "Segunda fase: cada delegación pone nombre a lo que declaró en la numérica.",
+      "fondo": {
+        "titulo": "Que cada cupo declarado tenga nombre propio y sus pruebas",
+        "texto": "La delegación inscribe a sus deportistas hasta lo declarado, rol por rol, y registra en qué pruebas compite cada uno. Así la nominal parte de una lista completa y validable.",
+        "fuente": "PR-08 · Módulo de inscripción numérica"
+      }
+    },
+    "Inscripción nominal": {
+      "titulo": "Para qué existe la inscripción nominal",
+      "sub": "Tercera fase: el comité decide quiénes de la lista larga viajan, contra el cupo oficial.",
+      "fondo": {
+        "titulo": "Que viajen solo quienes caben en el cupo oficial, con decisiones trazables",
+        "texto": "El comité promueve a cada deportista como atleta, suplente o no promovido, dentro del cupo oficial de cada modalidad. Al cerrar, la lista queda en firme y la delegación ve el resultado.",
+        "fuente": "Decisión del 1-dic-2026"
+      }
+    }
+  }
 }

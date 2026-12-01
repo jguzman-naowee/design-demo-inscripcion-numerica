@@ -56,6 +56,8 @@ window.InscNumLL = (function () {
   function modLbl(c) { return c.dep + ' · ' + c.mod + ' · ' + GL[c.g]; }
   function ICO(d, sw) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
   var I = {
+    mujer: ICO('<circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/>'),
+    hombre: ICO('<circle cx="10" cy="14" r="5"/><path d="M13.5 10.5 20 4m-5 0h5v5"/>'),
     search: ICO('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
     down: ICO('<path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/>'),
     up: ICO('<path d="M12 15V4m0 0-4 4m4-4 4 4M5 20h14"/>'),
@@ -302,9 +304,9 @@ window.InscNumLL = (function () {
     var x = ctx(), dec = x.cu.reduce(function (s, c) { return s + c.n; }, 0), nom = corto(CON.delegaciones[S.deleg] || '');
     var comp = x.us.filter(function (u) { return u.q <= 0; }).length, par = x.us.filter(function (u) { return u.u > 0 && u.q > 0; }).length, sin = x.us.length - comp - par;
     var h = x.ins.filter(function (p) { return p.sexo === 'H'; }).length, m = x.ins.length - h;
-    var dl = ind('Avance por modalidad', comp, 'de ' + x.us.length + ' completas', barra([[comp, '#1f8923'], [par, '#e8a10c']], x.us.length) +
-        leyenda([[comp + ' completas', '#1f8923'], [par + (par === 1 ? ' parcial' : ' parciales'), '#e8a10c'], [sin + ' sin inscritos', '#c9ccdb']])) +
-      ind('Deportistas inscritos', fmt(x.ins.length), 'en total', barra([[h, '#1f6fbf'], [m, '#c0397a']], x.ins.length) + leyenda([[h + ' hombres', '#1f6fbf'], [m + ' mujeres', '#c0397a']]));
+    var dl = ind('Deportistas inscritos', fmt(x.ins.length), 'en total', barra([[h, '#1f6fbf'], [m, '#c0397a']], x.ins.length) + leyenda([[h + ' hombres', '#1f6fbf'], [m + ' mujeres', '#c0397a']])) +
+      ind('Avance de inscritos por modalidad', comp, 'de ' + x.us.length + ' completas', barra([[comp, '#1f8923'], [par, '#e8a10c']], x.us.length) +
+        leyenda([[comp + ' completas', '#1f8923'], [par + (par === 1 ? ' parcial' : ' parciales'), '#e8a10c'], [sin + ' sin inscritos', '#c9ccdb']]));
     var head = S.ro
       ? cabecera({ back: '<button type="button" class="ll-back" data-act="volver">' + I.prev + 'Delegaciones</button>', title: esc(nom),
           acts: '<span class="ll-lock">' + I.lock + 'Solo lectura: inscribe el delegado</span>',
@@ -313,7 +315,7 @@ window.InscNumLL = (function () {
     var cupos = S.ro ? '' : resumenCupos(x);
     var tabla = '<section class="ll-card ll-card--tabla" aria-labelledby="ll-tins">' + tablaHtml(x) + '</section>';
     if (!S.ro) return head + cupos + tabla;
-    return head + '<div class="ll-split"><aside class="ll-card ll-side" aria-labelledby="ll-tmod"><h2 id="ll-tmod">Cupos por modalidad</h2>' + listaCupos(x) + '</aside>' + tabla + '</div>';
+    return head + '<div class="ll-split"><aside class="ll-card ll-side" aria-labelledby="ll-tmod"><h2 id="ll-tmod">Inscritos por modalidad</h2>' + listaCupos(x) + '</aside>' + tabla + '</div>';
   }
 
   function cupoItem(u, sel) {
@@ -325,16 +327,9 @@ window.InscNumLL = (function () {
   function resumenCupos(x) {
     var libres = x.us.reduce(function (s, u) { return s + u.q; }, 0);
     var l = x.us.filter(function (u) { return u.q > 0 || S.filtro === u.c.k; }).slice(0, MUESTRA);
-    return '<section class="ll-cupos" aria-labelledby="ll-tcup"><div class="ll-cupos__bar"><h2 id="ll-tcup">Cupos por modalidad <span>· ' + fmt(libres) + ' cupo' + (libres === 1 ? '' : 's') + ' libre' + (libres === 1 ? '' : 's') + '</span></h2>' +
-      '<button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small" data-act="ver-cupos">Ver todos los cupos' + I.next + '</button></div>' +
-      '<div class="ll-cupos__grid">' + l.map(cupoCard).join('') + masCard(x, x.cu.length - l.length) + '</div></section>';
-  }
-  /* Cierre del resumen: cuántas modalidades faltan por ver y el avance general (DC-010). */
-  function masCard(x, resto) {
-    var dec = x.cu.reduce(function (s, c) { return s + c.n; }, 0), pct = dec ? Math.round(x.ins.length / dec * 100) : 0;
-    return '<button type="button" class="ll-cupo ll-cupo--mas" data-act="ver-cupos"><span class="ll-cupo__t"><b>' + (resto > 0 ? '+' + fmt(resto) + ' modalidades más' : 'Todas las modalidades') + '</b>' +
-      '<span>Inscripción general: ' + pct + '%</span></span><span class="ll-meter"><span style="width:' + pct + '%"></span></span>' +
-      '<span class="ll-cupo__n"><b>' + fmt(x.ins.length) + '</b> de ' + fmt(dec) + ' cupos usados</span></button>';
+    return '<section class="ll-cupos" aria-labelledby="ll-tcup"><div class="ll-cupos__bar"><h2 id="ll-tcup">Inscritos por modalidad <span>· ' + fmt(libres) + ' cupo' + (libres === 1 ? '' : 's') + ' libre' + (libres === 1 ? '' : 's') + '</span></h2>' +
+      '<button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small" data-act="ver-cupos">Ver todos los cupos <span class="ll-count">' + x.cu.length + '</span>' + I.next + '</button></div>' +
+      '<div class="ll-cupos__grid">' + l.map(cupoCard).join('') + '</div></section>';
   }
   function cupoCard(u) {
     var it = cupoItem(u), sel = S.filtro === u.c.k;
@@ -349,7 +344,7 @@ window.InscNumLL = (function () {
   function vistaCupos() {
     var x = ctx(), comp = x.us.filter(function (u) { return u.q <= 0; }).length, libres = x.us.reduce(function (s, u) { return s + u.q; }, 0);
     var dec = x.cu.reduce(function (s, c) { return s + c.n; }, 0);
-    return cabecera({ back: '<button type="button" class="ll-back" data-act="cupos-volver">' + I.prev + 'Lista larga</button>', title: 'Cupos por modalidad',
+    return cabecera({ back: '<button type="button" class="ll-back" data-act="cupos-volver">' + I.prev + 'Lista larga</button>', title: 'Inscritos por modalidad',
       p: 'Cupos declarados y cuántos le quedan en cada modalidad.',
       dl: ind('Modalidades con cupo libre', x.cu.length - comp, 'de ' + x.cu.length, barra([[x.cu.length - comp, '#e8a10c']], x.cu.length) + leyenda([[comp + ' completas', '#1f8923']])) +
         ind('Cupos libres', fmt(libres), 'de ' + fmt(dec) + ' declarados', barra([[dec - libres, '#1f8923']], dec) + leyenda([[fmt(dec - libres) + ' usados', '#1f8923']])) }) +
@@ -376,13 +371,21 @@ window.InscNumLL = (function () {
       }).join('') : '<tr><td colspan="8" class="ll-empty">Ninguna modalidad coincide con la búsqueda.</td></tr>') + '</tbody></table></div>';
   }
   function listaCupos(x) {
-    var tot = x.cu.reduce(function (s, c) { return s + c.n; }, 0);
-    var all = '<button type="button" class="ll-mod' + (!S.filtro ? ' is-sel' : '') + '" data-filtro="" aria-pressed="' + !S.filtro + '"><span class="ll-mod__r"><b>Todas las modalidades</b><span>' + x.ins.length + ' / ' + tot + '</span></span>' +
-      '<span class="ll-meter"><span style="width:' + (tot ? Math.round(x.ins.length / tot * 100) : 0) + '%"></span></span></button>';
-    return '<div class="ll-mods">' + all + x.us.map(function (u) {
-      var it = cupoItem(u), sel = S.filtro === u.c.k;
-      return '<button type="button" class="ll-mod' + (sel ? ' is-sel' : '') + '" data-filtro="' + esc(u.c.k) + '" aria-pressed="' + sel + '"><span class="ll-mod__r"><span>' + esc(modLbl(u.c)) + '</span><span>' + u.u + ' / ' + u.c.n + '</span></span>' + it.bar +
-        '<span class="ll-mod__rol">' + rolTxt(u) + '</span></button>';
+    var tot = x.cu.reduce(function (s, c) { return s + c.n; }, 0), deps = [], por = {}, ic = { H: I.hombre, M: I.mujer, X: I.mixto || '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="12" r="4"/><circle cx="15" cy="12" r="4"/></svg>' };
+    var all = '<button type="button" class="ll-mx-row ll-mx-all' + (!S.filtro ? ' is-sel' : '') + '" data-filtro="" aria-pressed="' + !S.filtro + '"><span class="ll-mx-row__t">Todas las modalidades</span><span class="ll-mx-row__n">' + x.ins.length + ' / ' + tot + '</span></button>';
+    x.us.forEach(function (u) { if (!por[u.c.dep]) { por[u.c.dep] = []; deps.push(u.c.dep); } por[u.c.dep].push(u); });
+    deps.sort(function (p, q) { return p.localeCompare(q, 'es'); });
+    return '<div class="ll-mods ll-mx">' + all + deps.map(function (dep) {
+      var us = por[dep].slice().sort(function (p, q) { return 'HMX'.indexOf(p.c.g) - 'HMX'.indexOf(q.c.g) || p.c.mod.localeCompare(q.c.mod, 'es'); });
+      var ins = us.reduce(function (t, u) { return t + u.u; }, 0), cap = us.reduce(function (t, u) { return t + u.c.n; }, 0), pct = cap ? Math.min(100, Math.round(ins / cap * 100)) : 0;
+      return '<section class="ll-mx-dep" aria-label="' + esc(dep) + '"><div class="ll-mx-dep__h"><span class="ll-mx-dep__t"><b>' + esc(dep) + '</b><span>' + us.length + (us.length === 1 ? ' modalidad' : ' modalidades') + '</span></span><span class="ll-mx-row__n">' + ins + ' / ' + cap + '</span>' +
+        '<span class="ll-mx-prog' + (ins >= cap ? ' is-full' : '') + '" aria-hidden="true"><i style="width:' + pct + '%"></i></span></div>' +
+        ['H', 'M', 'X'].filter(function (g) { return us.some(function (u) { return u.c.g === g; }); }).map(function (g) {
+          return '<div class="ll-mx-gen" role="group" aria-label="' + GL[g] + '"><h3 class="ll-mx-gen__t">' + (ic[g] || '') + GL[g] + '</h3>' + us.filter(function (u) { return u.c.g === g; }).map(function (u) {
+            var sel = S.filtro === u.c.k;
+            return '<button type="button" class="ll-mx-row' + (sel ? ' is-sel' : '') + '" data-filtro="' + esc(u.c.k) + '" aria-pressed="' + sel + '"><span class="ll-mx-row__t">' + esc(u.c.mod) + '</span><span class="ll-mx-row__n">' + u.u + ' / ' + u.c.n + '</span><span class="ll-mx-row__rol">' + rolTxt(u) + '</span></button>';
+          }).join('') + '</div>';
+        }).join('') + '</section>';
     }).join('') + '</div>';
   }
 
@@ -456,11 +459,11 @@ window.InscNumLL = (function () {
       fld('doc', 'Número de documento', inp('doc', 'text', ' inputmode="numeric" autocomplete="off"')) +
       fld('nombres', 'Nombres', inp('nombres', 'text')) + fld('apellidos', 'Apellidos', inp('apellidos', 'text')) +
       fld('nac', 'Fecha de nacimiento', inp('nac', 'date', ' max="2015-12-31" min="1980-01-01"')) +
-      '<fieldset class="ll-f ll-radios' + (e.sexo ? ' has-err' : '') + '"><legend>Sexo</legend><div>' +
-      ['M', 'H'].map(function (s) { return '<label class="ll-radio' + (F.sexo === s ? ' is-on' : '') + '"><input type="radio" name="sexo" value="' + s + '"' + (F.sexo === s ? ' checked' : '') + '>' + SXN[s] + '</label>'; }).join('') +
+      '<fieldset class="ll-f ll-radios ll-radios--seg' + (e.sexo ? ' has-err' : '') + '"><legend>Sexo</legend><div>' +
+      ['M', 'H'].map(function (s) { return '<label class="ll-radio' + (F.sexo === s ? ' is-on' : '') + '"><input type="radio" name="sexo" value="' + s + '"' + (F.sexo === s ? ' checked' : '') + '>' + (s === 'M' ? I.mujer : I.hombre) + SXN[s] + '</label>'; }).join('') +
       '</div>' + (e.sexo ? '<small>' + esc(e.sexo) + '</small>' : '') + '</fieldset></div></fieldset>' +
       (!F.sexo ? '<p class="ll-hint ll-sig">Elige el sexo para continuar con la información deportiva.</p>' :
-      '<fieldset data-rev="dep"><legend>Información deportiva</legend><fieldset class="ll-f ll-radios' + (e.rol ? ' has-err' : '') + '"><legend>Se inscribe como</legend><div>' +
+      '<fieldset data-rev="dep"><legend>Información deportiva</legend><fieldset class="ll-f ll-radios ll-radios--seg' + (e.rol ? ' has-err' : '') + '"><legend>Se inscribe como</legend><div>' +
       ['A', 'S'].map(function (r) { return '<label class="ll-radio' + (F.rol === r ? ' is-on' : '') + '"><input type="radio" name="rol" value="' + r + '"' + (F.rol === r ? ' checked' : '') + '>' + RLN[r] + '</label>'; }).join('') +
       '</div>' + (e.rol ? '<small>' + esc(e.rol) + '</small>' : '') + '</fieldset>' + comboHtml(sel, e.k) +
       (sel ? '<div class="ll-rev-blq" data-rev="mod:' + esc(sel.c.k) + '">' + info + pruebasHtml(sel, e.pr) + '</div>' : info) + '</fieldset>') + '</form>';
@@ -786,7 +789,8 @@ window.InscNumLL = (function () {
       case 'csv':
         var x = ctx(), nom = corto(CON.delegaciones[S.deleg] || '');
         bajar('lista-larga-' + slug(nom) + '.csv', [['Nombre completo', 'Tipo de documento', 'Número de documento', 'Sexo', 'Fecha de nacimiento', 'Fecha de inscripción', 'Deporte', 'Modalidad', 'Género', 'Pruebas', 'Rol', 'Estado']]
-          .concat(filtrados(x).map(function (p) { return [p.nombres + ' ' + p.apellidos, p.tipo, p.doc, SXN[p.sexo], p.nac, p.fecha, p.dep, p.mod, GL[p.g], (p.pr || []).join(', '), RLN[p.rol === 'S' ? 'S' : 'A'], 'Inscrito']; }))); break;
+          /* El reporte es de toda la lista, no de la modalidad filtrada (DC-115). */
+          .concat(x.ins.map(function (p) { return [p.nombres + ' ' + p.apellidos, p.tipo, p.doc, SXN[p.sexo], p.nac, p.fecha, p.dep, p.mod, GL[p.g], (p.pr || []).join(', '), RLN[p.rol === 'S' ? 'S' : 'A'], 'Inscrito']; }))); break;
       case 'csv-del':
         bajar('lista-larga-delegaciones.csv', [['Delegación', 'Nombre oficial', 'Inscritos', 'Atletas inscritos', 'Suplentes inscritos', 'Cupos declarados', 'Atletas declarados', 'Suplentes declarados', 'Avance %', 'Modalidades completas', 'Modalidades declaradas', 'Última inscripción']]
           .concat(CON.delegaciones.map(function (n, i) { var r = totales(i); return [corto(n), n, r.ins, r.insA, r.ins - r.insA, r.dec, r.decA, r.dec - r.decA, r.dec ? Math.round(r.ins / r.dec * 100) : 0, r.comp, r.mods, r.ult || '']; }))); break;

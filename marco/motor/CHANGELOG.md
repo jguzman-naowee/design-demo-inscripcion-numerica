@@ -2,6 +2,12 @@
 
 Versión en `motor/motor.json`. Patch: arreglo · minor: función nueva · major: cambia el contrato de `proyecto.json` (con migración en `registrar`).
 
+## 1.4.5 · sin publicar
+
+- Documentación: la barra ya no trae «Abrir la demo →» (sobraba junto a la pestaña Demo); la fase se lee como título y su descripción como subtítulo; los números de «Para qué existe» quedan centrados con el título aunque este ocupe dos líneas.
+- «Para qué existe» por fase: `trabajos.json` acepta `porGrupo` con `titulo`, `sub` y `fondo` propios de cada grupo de la pestaña.
+- Panel: el velo cubre toda la pantalla y entra y sale con un desvanecido al ritmo del panel; los contadores de sus pestañas son cuadraditos parejos.
+
 ## 1.4.4 · sin publicar
 
 - Casos por fase: la sección `casos` con `grupos` muestra solo los casos con ese `grupo` (un caso sin `grupo` sale en todas).

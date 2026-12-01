@@ -290,7 +290,6 @@ a:hover { text-decoration: none; }
 .ph-kl { font-size: 13px; font-weight: 600; color: #942700; }
 .ph-d { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
 .ph-d svg { width: 16px; height: 16px; flex: none; stroke: #646587; }
-.ph-n { flex: 1 1 280px; margin: 0; padding: 4px 0 4px 24px; border-left: 1px solid #e7e9f3; font-size: 13px; line-height: 1.5; color: #646587; }
 @media (max-width: 760px) {
   .ph-et, .ph-dc { padding: 20px; }
   .ph-tt h1 { font-size: 22px; }

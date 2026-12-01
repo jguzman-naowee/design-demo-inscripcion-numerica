@@ -70,6 +70,35 @@
           }
         }
       }
+    },
+    "porGrupo": {
+      "type": "object",
+      "description": "Por grupo de la pestaña: titulo, sub y fondo propios de esa fase.",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "titulo": {
+            "type": "string"
+          },
+          "sub": {
+            "type": "string"
+          },
+          "fondo": {
+            "type": "object",
+            "properties": {
+              "titulo": {
+                "type": "string"
+              },
+              "texto": {
+                "type": "string"
+              },
+              "fuente": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
     }
   }
 }
