@@ -884,7 +884,8 @@ window.PROYECTOS = [
               "fecha": "2026-12-01",
               "ver": "../../proyecto/?p=inscripcion-numerica&v=docs&d=responsive"
             }
-          ]
+          ],
+          "hasta": "d67fa01"
         },
         {
           "version": "0.5.1",
