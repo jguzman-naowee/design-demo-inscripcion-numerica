@@ -1,124 +1,101 @@
-/* Inscripción nominal: reusa la anatomía de la lista larga (.ll-*); aquí solo lo propio. */
-.nm .nm-dec { color: #b23c06; font-weight: 600; }
-.nm-b--dec { background: transparent; color: #b23c06; box-shadow: inset 0 0 0 1px #f0a27a; }
-.nm-b--borr { background: #fff1e8; color: #9c3304; }
-.ll-st.nm-st--cerrada { background: #ececf3; color: #45465e; }
-.ll-st.nm-st--rev { background: #fff1e8; color: #9c3304; }
-.nm-note--ok svg { color: #1f8923; }
-.nm-cupo { display: inline-flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--text-secondary); }
-.nm-cupo b { color: var(--text-primary); }
+/* Inscripción nominal: reusa la anatomía de la lista larga (.ll-*); aquí solo lo propio, con piezas y tokens del SDK. */
+.nm .nm-dec { color: var(--naotech-caution-color-800); font-weight: var(--naotech-font-weight-semibold); }
+.nm-cupo { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-size: 13px; color: var(--naotech-app-color-700); }
+.nm-cupo b { color: var(--naotech-app-color-900); }
 .nm .ll-side .ll-seg { align-self: flex-start; }
 .nm [aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
 .nm .nm-hint { margin: 0 0 10px; }
-.nm .ll-table.nm-table { min-width: 640px; }
-.nm-table th, .nm-table td { padding-left: 12px; padding-right: 12px; }
 .nm .ll-bar .ll-acts { max-width: 100%; min-width: 0; }
-@media (max-width: 560px) { .nm .ll-bar .ll-seg { flex-wrap: wrap; border-radius: 18px; } }
+@media (max-width: 560px) { .nm .ll-bar .ll-seg { flex-wrap: wrap; border-radius: var(--naotech-radius-xxl); } }
 .nm .ll-bar .ll-search { min-width: 0; flex: 1 1 200px; }
 /* En móvil el lateral apilado no puede quedar fijo: taparía la tabla al desplazarse. */
 @media (max-width: 720px) { .nm .ll-side { max-width: none; } }
+
+.nm .nm-back { align-self: flex-start; }
+/* nwt-alert hace las veces de .ll-note: título arriba y detalle debajo. */
+.nm .nm-alert { display: block; }
+.nm .nm-alert__tx { display: flex; flex-direction: column; gap: 2px; }
+.nm .nm-alert__tx b { font-weight: var(--naotech-font-weight-semibold); }
+.nm nwt-searchbox.ll-search { display: block; }
+
+/* Tablas nwt-datatable: numéricas y acciones a la derecha con el hook del SDK. */
+.nm .nm-dt { border: 1px solid var(--naotech-app-color-200); border-radius: var(--naotech-radius-xl); overflow: hidden; }
+.nm .nm-dt .nm-num, .nm .nm-dt .nm-end { --naotech-datatable-justify-content: flex-end; }
+.nm .nm-dt .nm-num, .nm .nm-dt .tab { font-variant-numeric: tabular-nums; }
+.nm .nm-dt .muted { color: var(--naotech-app-color-700); }
+.nm .nm-dt .ll-empty { --naotech-datatable-justify-content: center; padding: 32px 0; color: var(--naotech-app-color-700); }
+.nm .nm-est { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+/* DC-138: fila de grupo por deporte (nwt-datatable-subheader) en la tabla del delegado. */
+.nm .nm-gr { align-items: baseline; gap: 8px; padding-top: 10px; padding-bottom: 10px; font-size: 14px; color: var(--naotech-app-color-900); border-top: 1px solid var(--naotech-app-color-200); }
+.nm .nm-gr span { font-size: 12.5px; font-weight: var(--naotech-font-weight-regular); color: var(--naotech-app-color-700); }
+
 /* Solicitudes de sobreestimación (HU-NO-P07/P08). */
-.nm-b--exc { background: #e8f1ff; color: #0b4fb3; }
-.nm .nm-mot { display: block; margin-top: 4px; font-size: 12.5px; color: var(--text-secondary); }
-.nm .nm-just { min-width: 220px; max-width: 420px; white-space: normal; }
+.nm .nm-mot { display: block; margin-top: 4px; font-size: 12.5px; color: var(--naotech-app-color-700); }
+.nm .nm-just { white-space: normal; }
 .nm-acc { display: inline-flex; gap: 8px; }
-.nm .ll-table.nm-sol { min-width: 640px; }
-.ll-dlg .ll-f > textarea { box-sizing: border-box; width: 100%; min-height: 96px; resize: vertical; border: 1px solid var(--field-border-idle); border-radius: 8px; padding: 10px 12px; font: inherit; font-weight: 400; color: var(--text-primary); background: var(--surface); }
-.ll-dlg .ll-f > textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(215, 64, 9, .15); }
-.ll-dlg .ll-f.has-err > textarea { border-color: #c62828; }
-.nm-b--ok { background: #e6f4e7; color: #1b6e1f; }
+.ll-dlg .ll-f > textarea { box-sizing: border-box; width: 100%; min-height: 96px; resize: vertical; border: 1px solid var(--naotech-app-color-300); border-radius: var(--naotech-radius-lg); padding: 10px 12px; font: inherit; font-weight: var(--naotech-font-weight-regular); color: var(--naotech-app-color-900); background: var(--naotech-app-background); }
+.ll-dlg .ll-f > textarea:focus { outline: none; border-color: var(--naotech-primary-color-700); box-shadow: 0 0 0 3px var(--naotech-primary-color-100); }
+.ll-dlg .ll-f.has-err > textarea { border-color: var(--naotech-negative-color-700); }
+
 /* DC-073: modal de decisión por persona. */
 .nm-dlg { display: flex; flex-direction: column; gap: 16px; padding: 20px 24px; }
 .nm-cupos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; }
-.nm-cupos > div { padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); }
-.nm-cupos dt { font-size: 12.5px; color: var(--text-secondary); }
-.nm-cupos dd { margin: 2px 0 0; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.nm-cupos > div { padding: 10px 14px; border: 1px solid var(--naotech-app-color-200); border-radius: var(--naotech-radius-xl); background: var(--naotech-app-background); }
+.nm-cupos dt { font-size: 12.5px; color: var(--naotech-app-color-700); }
+.nm-cupos dd { margin: 2px 0 0; font-size: 16px; font-weight: var(--naotech-font-weight-semibold); font-variant-numeric: tabular-nums; }
 .nm-opts { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
-.nm-opts legend { padding: 0; margin-bottom: 8px; font-size: 13px; font-weight: 600; color: var(--text-secondary); }
-.nm-opt { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); cursor: pointer; }
-.nm-opt:hover:not(.is-off) { border-color: var(--field-border-hover); }
-.nm-opt:has(input:checked) { border: 2px solid var(--accent); padding: 11px 13px; background: #fff8f3; }
-.nm-opt:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-.nm-opt input { margin: 3px 0 0; accent-color: var(--accent); flex: none; }
+.nm-opts legend { padding: 0; margin-bottom: 8px; font-size: 13px; font-weight: var(--naotech-font-weight-semibold); color: var(--naotech-app-color-700); }
+.nm-opt { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--naotech-app-color-200); border-radius: var(--naotech-radius-xl); background: var(--naotech-app-background); cursor: pointer; }
+.nm-opt:hover:not(.is-off) { border-color: var(--naotech-app-color-400); }
+.nm-opt:has(input:checked) { border: 2px solid var(--naotech-primary-color-700); padding: 11px 13px; background: var(--naotech-primary-color-050); }
+.nm-opt:has(input:focus-visible) { outline: 2px solid var(--naotech-primary-color-700); outline-offset: 2px; }
+.nm-opt input { margin: 3px 0 0; accent-color: var(--naotech-primary-color-700); flex: none; }
 .nm-opt > span { display: flex; flex-direction: column; gap: 2px; }
-.nm-opt b { font-size: 14px; font-weight: 600; }
-.nm-opt small { font-size: 13px; line-height: 1.4; color: var(--text-secondary); }
-.nm-opt.is-off { cursor: not-allowed; background: var(--bg); }
-.nm-opt.is-off b { color: var(--text-secondary); }
-.nm-opt.is-off small { color: #9c3304; }
+.nm-opt b { font-size: 14px; font-weight: var(--naotech-font-weight-semibold); }
+.nm-opt small { font-size: 13px; line-height: 1.4; color: var(--naotech-app-color-700); }
+.nm-opt.is-off { cursor: not-allowed; background: var(--naotech-app-color-050); }
+.nm-opt.is-off b { color: var(--naotech-app-color-700); }
+.nm-opt.is-off small { color: var(--naotech-caution-color-800); }
 @media (max-width: 560px) { .nm-cupos { grid-template-columns: 1fr; } }
+/* DC-120: «No promovido» en el pie, a la izquierda. */
+.nm-dlgw .nm-foot__l { margin-right: auto; }
+
 /* DC-117/121: panel denso; controles fijos arriba y scroll solo en la lista. */
 .nm .ll-side { display: flex; flex-direction: column; gap: 8px; padding: 14px; max-height: none; overflow: visible; position: static; }
 .nm .ll-side h2 { margin: 0; }
 .nm .ll-side .ll-mods { display: block; margin: 0; padding: 0; overflow: visible; }
 .nm-dep { display: block; }
-.nm-dep__h { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 8px 6px; border-bottom: 1px solid var(--border); }
+/* DC-134: más jerarquía y aire en el panel, sin cards ni contadores n/n. */
+.nm-dep + .nm-dep { margin-top: 18px; }
+.nm-dep__h { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px; border-bottom: 1px solid var(--naotech-app-color-200); }
 .nm-dep__tt { display: flex; flex-direction: column; min-width: 0; }
-.nm-dep__tt b { font-size: 13.5px; font-weight: 600; color: var(--text-primary); }
-.nm-dep__tt span { font-size: 12px; color: var(--text-secondary); }
-.nm-gen__t { margin: 0; padding: 8px 8px 2px; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
-.nm .nm-mod { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; width: 100%; padding: 7px 8px 7px 13px; background: none; border: 0; border-bottom: 1px solid var(--border); border-left: 3px solid transparent; border-radius: 0; }
-.nm .nm-mod:hover { background: var(--bg); }
-.nm .nm-mod.is-sel { background: #fff8f3; border-left-color: var(--accent); padding: 7px 8px 7px 13px; }
-.nm-mod__tt { font-size: 13px; font-weight: 500; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.nm-mod__n { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-primary); }
-.nm-b--ok { background: #e6f4e7; color: #1b6e1f; }
-/* DC-120: «No promovido» en el pie, a la izquierda. */
-.nm-foot__l { margin-right: auto; }
-.nm .nm-btn--neg, .ll-dlg .nm-btn--neg { color: #b23c06; }
-.ll-dlg .naowee-btn--loud.nm-btn--neg { background: #b23c06; color: #fff; }
+.nm-dep__tt b { font-size: 15px; font-weight: var(--naotech-font-weight-bold); color: var(--naotech-app-color-900); }
+.nm-dep__tt span { font-size: 12px; margin-top: 2px; color: var(--naotech-app-color-700); }
+/* Ícono de género a la izquierda del rótulo del subgrupo (DC-139). */
+.nm-gen__t { display: flex; align-items: center; gap: 6px; margin: 0; padding: 10px 8px 4px; font-size: 11.5px; font-weight: var(--naotech-font-weight-medium); color: var(--naotech-app-color-700); opacity: .8; }
+.nm-gen__t svg { width: 14px; height: 14px; flex: none; }
+.nm .nm-mod { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; width: 100%; min-height: 40px; padding: 9px 8px 9px 13px; background: none; border: 0; border-bottom: 1px solid var(--naotech-app-color-200); border-left: 3px solid transparent; border-radius: 0; }
+.nm .nm-mod:hover { background: var(--naotech-app-color-050); }
+.nm .nm-mod.is-sel { background: var(--naotech-primary-color-050); border-left-color: var(--naotech-primary-color-700); }
+.nm-mod__tt { font-size: 13px; font-weight: var(--naotech-font-weight-medium); color: var(--naotech-app-color-900); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* DC-140: progreso mínimo pegado al borde inferior del deporte. */
+.nm-prog { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--naotech-app-color-200); overflow: hidden; }
+.nm-prog > i { display: block; height: 100%; background: var(--naotech-warning-color-500); }
+.nm-prog.is-ok > i { background: var(--naotech-positive-color-700); }
+
+/* DC-133/141: a 1280 px el panel de 290 deja la tabla entera; las columnas cortas ceden su ancho. */
+.nm .ll-split > .ll-side { flex: 0 0 290px; max-width: 290px; }
+.nm .ll-split > .ll-card--tabla { flex: 1 1 0; min-width: 0; }
+@media (max-width: 720px) { .nm .ll-split > .ll-side { flex-basis: auto; max-width: none; } }
 /* DC-124: segmentado y buscador en una línea; solo bajan en anchos chicos. */
 .nm .ll-bar .ll-acts { flex-wrap: nowrap; }
 .nm .ll-bar .ll-acts .ll-seg button { white-space: nowrap; }
 .nm .ll-bar .ll-acts .ll-search { flex: 0 1 280px; }
 @media (max-width: 900px) { .nm .ll-bar .ll-acts { flex-wrap: wrap; } }
-/* DC-133: a 1280 px el panel de 280 dejaba la tabla en scroll; se estrecha para que quepa entera. */
-.nm .ll-split > .ll-side { flex: 0 0 290px; max-width: 290px; }
-.nm .ll-split > .ll-card--tabla { flex: 1 1 0; min-width: 0; }
-.nm .ll-table.nm-table { min-width: 540px; }
-/* El panel ganó ancho (DC-141): nombre, inscrito como y estado ceden el suyo. */
-.nm .nm-table th, .nm .nm-table td { padding-left: 10px; padding-right: 10px; }
-.nm .nm-table td:first-child { max-width: 170px; }
-.nm .nm-table th:nth-child(3), .nm .nm-table td:nth-child(3), .nm .nm-table th:nth-child(4), .nm .nm-table td:nth-child(4) { width: 1%; white-space: nowrap; }
-@media (max-width: 720px) { .nm .ll-split > .ll-side { flex-basis: auto; max-width: none; } }
-/* DC-122: barra de filtros sobre las dos columnas (se había perdido al reescribir el panel). */
-.nm-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-.nm-ctl__r { display: contents; }
-.nm .nm-mq { flex: 0 1 320px; max-width: 320px; }
-.nm .nm-seg { padding: 2px; }
-.nm .nm-seg button { height: 26px; padding: 0 10px; font-size: 12px; white-space: nowrap; }
-/* DC-134: más jerarquía y aire en el panel, sin cards ni contadores n/n. */
-.nm-dep + .nm-dep { margin-top: 18px; }
-.nm-dep__h { padding: 8px 8px 8px; }
-.nm-dep__tt b { font-size: 15px; font-weight: 700; }
-.nm-dep__tt span { font-size: 12px; margin-top: 2px; }
-.nm-gen__t { padding: 10px 8px 4px; font-size: 11.5px; font-weight: 500; color: var(--text-secondary); opacity: .8; }
-.nm .nm-mod { grid-template-columns: minmax(0, 1fr) auto; min-height: 40px; padding: 9px 8px 9px 13px; border-bottom-color: rgba(0, 0, 0, .06); }
-.nm .nm-mod.is-sel { padding: 9px 8px 9px 13px; }
-/* DC-135: filtros como selects en una línea con el buscador. */
-.nm-ctl { flex-wrap: nowrap; }
-.nm .nm-mq { flex: 1 1 200px; min-width: 160px; max-width: 320px; }
-.nm-sel { flex: 0 1 auto; flex-direction: row; align-items: center; gap: 6px; font-size: 13px; color: var(--text-secondary); white-space: nowrap; }
-.nm-sel > select { width: auto; height: 36px; padding: 0 8px; font-size: 13px; }
+/* DC-122/135/142: buscador que se estira y filtros (nwt-select) en una línea. */
+.nm-ctl { display: flex; flex-wrap: nowrap; align-items: flex-end; gap: 8px 12px; }
+.nm .nm-mq { flex: 1 1 260px; min-width: 160px; }
+.nm .nm-sel { flex: 0 1 190px; min-width: 150px; }
 @media (max-width: 1000px) { .nm-ctl { flex-wrap: wrap; } }
-/* DC-138: fila de grupo por deporte en la tabla del delegado. */
-.nm .ll-table tr.nm-gr th { padding: 10px 12px; text-align: left; font-size: 14px; font-weight: 700; color: var(--text-primary); background: var(--bg); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-.nm .ll-table tr.nm-gr th span { margin-left: 8px; font-size: 12.5px; font-weight: 400; color: var(--text-secondary); }
-.nm .ll-table tr.nm-gr:not(:first-child) th { border-top-width: 2px; }
-
-/* Ícono de género a la izquierda del rótulo del subgrupo (DC-139). */
-.nm-gen__t { display: flex; align-items: center; gap: 6px; }
-.nm-gen__t svg { width: 14px; height: 14px; flex: none; }
-.nm-dep__h { position: relative; }
-.nm-prog { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--border); overflow: hidden; }
-.nm-prog > i { display: block; height: 100%; background: #e8a10c; }
-.nm-prog.is-ok > i { background: #1f8923; }
-/* DC-142: buscador que se estira y chevron del DS (18px, gris) en vez de la flecha nativa del navegador. */
-.nm .nm-mq { flex: 1 1 260px; max-width: none; }
-.nm-sel__w { position: relative; display: inline-flex; align-items: center; }
-/* DC-143: al envolver el select en un span dejó de aplicarle «.ll-f > select»; se repite aquí el campo del DS. */
-.nm-sel__w > select { -webkit-appearance: none; appearance: none; box-sizing: border-box; height: 44px; padding: 0 36px 0 12px; border: 1px solid var(--field-border-idle); border-radius: 8px; background: var(--surface); font: inherit; font-size: 14px; color: var(--text-primary); cursor: pointer; }
-.nm-sel__w > select:hover { border-color: var(--field-border-hover); }
-.nm-sel__w > select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(215, 64, 9, .15); }
-.nm-sel__w > svg { position: absolute; right: 10px; width: 18px; height: 18px; color: var(--text-secondary); pointer-events: none; }
-.nm-sel__w:hover > svg { color: var(--accent); }
+/* Envoltorio único de las filas dentro de nwt-datatable (ver dtab en nominal.js). */
+.nm .nm-filas { display: contents; }

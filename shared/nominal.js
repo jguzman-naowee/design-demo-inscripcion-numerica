@@ -43,6 +43,49 @@ window.InscNumNom = (function () {
     info: ICO('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'), x: ICO('<path d="M6 6l12 12M18 6 6 18"/>'), ok: ICO('<path d="m5 12 4 4 10-10"/>')
   };
 
+  /* ─── Piezas del SDK (Stencil nwt-*): los data-* van en el host, que es lo que leen clics y casos ─── */
+  function at(o) { return Object.keys(o || {}).map(function (k) { var v = o[k]; return v == null || v === false ? '' : ' ' + k + (v === true ? '' : '="' + esc(v) + '"'); }).join(''); }
+  function btn(v, tx, a, sz) { return '<nwt-button nwt-variant="' + v + '" nwt-size="' + (sz || 'medium') + '"' + at(a) + '>' + tx + '</nwt-button>'; }
+  /* LIGERO: en listas de cientos de filas se pinta el marcado del SDK con sus clases de foundations,
+     sin un componente por celda: hidratar miles de nwt-* costaba ~3 s por tecla en el buscador. */
+  var LIGERO = false;
+  function bdg(th, v, tx, x) {
+    if (LIGERO) return '<span class="nwt-badge' + (x ? ' nwt-badge--bordered' : '') + '" nwt-size="small" nwt-theme="' + th + '" nwt-variant="' + v + '"><span class="nwt-badge__content"><span class="nwt-badge__label">' + tx + '</span></span></span>';
+    return '<nwt-badge nwt-size="small" nwt-theme="' + th + '" nwt-variant="' + v + '"' + (x || '') + '>' + tx + '</nwt-badge>';
+  }
+  function off(tx) {
+    if (LIGERO) return '<span class="nwt-badge nwt-badge--off nwt-badge--bordered" nwt-size="small"><span class="nwt-badge__content"><span class="nwt-badge__label">' + tx + '</span></span></span>';
+    return '<nwt-badge nwt-size="small" off bordered>' + tx + '</nwt-badge>';
+  }
+  /* Aviso fijo: nwt-alert sin cierre; título en <b> y detalle en <span>. */
+  function nota(th, ic) { return '<nwt-alert class="nm-alert" visible closable="false" nwt-theme="' + th + '" icon="' + ic + '"><span class="nm-alert__tx">'; }
+  var NOTA_FIN = '</span></nwt-alert>';
+  /* Colores de barras y leyendas: solo tokens de foundations. */
+  var C = { ok: 'var(--naotech-positive-color-700)', borr: 'var(--naotech-primary-color-700)', vacio: 'var(--naotech-app-color-300)', no: 'var(--naotech-app-color-500)', sup: 'var(--naotech-informative-color-700)' };
+  function pill(th, tx) { return '<nwt-badge nwt-size="medium" nwt-theme="' + th + '" nwt-variant="quiet" vignette>' + tx + '</nwt-badge>'; }
+  /* Tabla: nwt-datatable con su encabezado; cada celda lleva `label` para la vista en tarjetas del móvil.
+     Las filas van en un solo envoltorio: Stencil reubica cada hijo del slot y con cientos tardaba segundos. */
+  function dtab(cls, cols, filas, vacio) {
+    return '<nwt-datatable class="nm-dt ' + cls + '" min-column-width="72px" mobile-cards><nwt-datatable-header slot="header">' +
+      cols.map(function (c) { return '<nwt-datatable-title' + at({ size: c[1], class: c[2] }) + '>' + (c[3] ? '<span class="ll-sr">' + c[0] + '</span>' : c[0]) + '</nwt-datatable-title>'; }).join('') +
+      '</nwt-datatable-header>' + (filas.length ? '<div class="nm-filas" role="presentation">' + filas.join('') + '</div>' : '<nwt-datatable-record><nwt-datatable-cell class="ll-empty">' + vacio + '</nwt-datatable-cell></nwt-datatable-record>') + '</nwt-datatable>';
+  }
+  function fila(cols, celdas) {
+    if (LIGERO) return '<div class="nwt-datatable__record" role="row">' + celdas.map(function (h, i) { var c = cols[i]; return '<div role="cell"' + at({ class: 'nwt-datatable__cell' + (c[2] ? ' ' + c[2] : ''), 'data-label': c[3] ? null : c[0], style: ancho(c[1]) }) + '>' + h + '</div>'; }).join('') + '</div>';
+    return '<nwt-datatable-record>' + celdas.map(function (h, i) { var c = cols[i]; return '<nwt-datatable-cell' + at({ size: c[1], class: c[2], label: c[3] ? null : c[0] }) + '>' + h + '</nwt-datatable-cell>'; }).join('') + '</nwt-datatable-record>';
+  }
+  /* Mismo cálculo que `size` en nwt-datatable-cell (column-style.ts) para que las filas ligeras alineen con el encabezado. */
+  function ancho(z) {
+    var mn = 'var(--nwt-datatable-min-column-width, 160px)', mm = /^minmax\(\s*([^,]+),\s*([\d.]+)fr\s*\)$/.exec(z || ''), fr = /^([\d.]+)fr$/.exec(z || '');
+    if (mm) { var lo = 'max(' + mn + ', ' + mm[1] + ')'; return 'flex:' + mm[2] + ' 0 ' + lo + ';min-width:' + lo; }
+    if (fr) return 'flex:' + fr[1] + ' 0 ' + mn + ';min-width:' + mn;
+    return z ? 'flex:0 0 ' + z + ';min-width:max(' + mn + ', ' + z + ')' : null;
+  }
+  /* El host de nwt-button no recibe foco: se enfoca su <button> interno, y se reintenta porque
+     Stencil oculta (visibility) a los ancestros nwt-* hasta que terminan de hidratar. */
+  function foco(h, n) { if (!h || !h.isConnected) return; n = n || 0; var b = h.querySelector('button, input'); if (b) { try { b.focus({ preventScroll: true }); } catch (_) { b.focus(); } }
+    if ((!b || document.activeElement !== b) && n < 20) setTimeout(function () { foco(h, n + 1); }, 50); }
+
   /* ─── Cupo oficial: misma resolución que el consolidado del comité (fase.html, cupos()) ─── */
   var RB = {}; DATA.reglas.forEach(function (r) { RB[r.id] = r; });
   var MAPA = {}; (DATA.mapaNombres || []).forEach(function (m) { MAPA[m.deporte + '|' + m.modalidad] = m; });
@@ -228,25 +271,43 @@ window.InscNumNom = (function () {
     if (code === 'comite' && /^(fin|sol|cerrar)$/.test(V.dlg || '')) { if (V.dlg !== 'cerrar' && LL()) S.deleg = LL().ATL; S.dlg = V.dlg; }
     if (/^(pend|borr|fin)$/.test(V.est || '')) S.est = V.est;
     OVER = /^(antes|abierta|lista|cerrada)$/.test(V.ciclo || '') ? { v: V.ciclo } : null;
-    el.addEventListener('click', onClick); el.addEventListener('input', onInput); el.addEventListener('change', onCampo);
+    el.addEventListener('click', onClick); el.addEventListener('input', onInput); el.addEventListener('change', onCampo); el.addEventListener('nwtChange', onNwt);
     render(); simLocal();
+  }
+  /* Buscadores y selects del SDK avisan con nwtChange (valor en e.detail), no con input/change nativos. */
+  function onNwt(e) {
+    var h = e.target; if (!h || !h.hasAttribute) return;
+    if (h.hasAttribute('data-q')) { S.q = e.detail || ''; return render(); }
+    if (h.hasAttribute('data-mq')) { S.mq = e.detail || ''; return render(); }
+    if (h.hasAttribute('data-sel')) { var k = h.getAttribute('data-sel'), v = String(e.detail == null ? '' : e.detail); if (k === 'solo') S.soloDec = v === '1'; else S[k] = v; return render(); }
+  }
+  /* Las opciones de nwt-select son una propiedad (arreglo): el HTML las trae en data-opts y aquí se cargan. */
+  function selects() {
+    Array.prototype.forEach.call(S.el.querySelectorAll('nwt-select[data-opts]'), function (s) {
+      var o = JSON.parse(s.getAttribute('data-opts')), v = s.getAttribute('data-val');
+      var set = function () { s.options = o; s.value = v; };
+      if (window.customElements && !customElements.get('nwt-select')) customElements.whenDefined('nwt-select').then(set); else set();
+    });
   }
   function render() {
     if (!S.el) return;
-    if (!LL() || !LL().datos) { S.el.innerHTML = '<div class="ll"><div class="ll-note">' + I.info + '<div><b>Falta la lista larga</b><span>La nominal parte de lo inscrito en la lista larga.</span></div></div></div>'; return; }
+    if (!LL() || !LL().datos) { S.el.innerHTML = '<div class="ll nm">' + nota('neutral', 'info') + '<b>Falta la lista larga</b><span>La nominal parte de lo inscrito en la lista larga.</span>' + NOTA_FIN + '</div>'; return; }
     // Reemplazar el DOM resetea scroll y foco; se restauran para que tocar o filtrar no suba la página.
     var sc = [], n0 = S.el; while (n0) { if (n0.scrollTop) sc.push([n0, n0.scrollTop]); n0 = n0.parentElement; }
-    var wy = window.scrollY, fq = document.activeElement && document.activeElement.hasAttribute && document.activeElement.hasAttribute('data-mq') ? document.activeElement.selectionStart : null;
+    var wy = window.scrollY, ae = document.activeElement, vivo = ae && ae.closest ? ae.closest('nwt-searchbox') : null;
+    // El buscador con foco se reinserta vivo: rehidratar uno nuevo perdería teclas mientras carga.
+    var clave = vivo && S.el.contains(vivo) ? (vivo.hasAttribute('data-mq') ? '[data-mq]' : '[data-q="' + vivo.getAttribute('data-q') + '"]') : null, pos = clave ? ae.selectionStart : null;
     var html = S.code === 'delegado' ? vistaDelegado() : S.deleg === null ? vistaLista() : vistaDetalle();
     S.el.innerHTML = '<div class="ll nm">' + html + '</div>' + dlgHtml() + '<div class="ll-toast" role="status" aria-live="polite"></div>';
+    if (clave) { var nv = S.el.querySelector(clave); if (nv) { nv.replaceWith(vivo); var qi = vivo.querySelector('input'); if (qi) { qi.focus({ preventScroll: true }); try { qi.setSelectionRange(pos, pos); } catch (_) { } } } }
+    selects();
     var dl = S.el.querySelector('dialog'); if (dl && !dl.open) { try { dl.showModal(); } catch (_) { dl.setAttribute('open', ''); } }
     sc.forEach(function (x) { x[0].scrollTop = x[1]; }); window.scrollTo(0, wy);
-    if (fq !== null) { var qi = S.el.querySelector('[data-mq]'); if (qi) { qi.focus({ preventScroll: true }); try { qi.setSelectionRange(fq, fq); } catch (_) { } } }
     if (S.toast) { toast(S.toast); S.toast = ''; }
     var er = S.el.querySelector('dialog .has-err select, dialog .has-err textarea'); if (er) er.focus();
     // El foco vuelve al botón que abrió el modal; dentro del modal arranca en la opción marcada.
     var op = S.el.querySelector('dialog .nm-opt input:checked, dialog .nm-opt input:not(:disabled)'); if (op) op.focus();
-    if (!S.dlg && S.back) { var bt = S.el.querySelector('[data-decidir="' + String(S.back).replace(/"/g, '\\"') + '"]'); if (bt) bt.focus(); S.back = null; }
+    if (!S.dlg && S.back) { foco(S.el.querySelector('[data-decidir="' + String(S.back).replace(/"/g, '\\"') + '"]')); S.back = null; }
   }
   function nombre(i) { var ll = LL(), n = CON.delegaciones[i] || ''; return ll && ll.corto ? ll.corto(n) : n; }
 
@@ -264,25 +325,22 @@ window.InscNumNom = (function () {
     var d = dd(c.hoy, c.cierra);
     return ind('Cierre de la etapa', Math.max(d, 0), d === 1 ? 'día restante' : 'días restantes', '<span class="ll-d">' + I.cal + dmy(c.cierra) + ' · ' + c.cierra.slice(11) + '</span>', 'cz');
   }
-  function search(name, ph, val) {
-    return '<label class="naowee-searchbox ll-search"><span class="ll-sr">' + ph + '</span><span class="naowee-searchbox__input-wrap"><span class="naowee-searchbox__icon">' + I.search + '</span>' +
-      '<input class="naowee-searchbox__input" type="search" data-q="' + name + '" placeholder="' + ph + '" value="' + esc(val) + '"></span></label>';
-  }
-  function faseBadge() { return leer().cerrada ? '<span class="ll-st nm-st--cerrada">Cerrada</span>' : antes() ? '<span class="ll-st ll-st--antes">Aún no abre</span>' : '<span class="ll-st">Abierta</span>'; }
+  function search(name, ph, val) { return '<nwt-searchbox class="ll-search" nwt-size="medium"' + at({ 'data-q': name, placeholder: ph, value: val }) + '></nwt-searchbox>'; }
+  function faseBadge() { return leer().cerrada ? pill('neutral', 'Cerrada') : antes() ? pill('informative', 'Aún no abre') : pill('positive', 'Abierta'); }
   function abreTxt() { var c = ciclo(); return 'La inscripción nominal abre el ' + dmy(c.abre) + ' a las ' + c.abre.slice(11) + '.'; }
   var EST_TXT = { pend: 'Pendiente', borr: 'Promoción en curso', fin: 'Finalizada' };
   function estBadge(r) {
-    if (r.auto) return '<span class="nt-badge nt-badge--off">Sin inscritos</span>';
-    if (r.est === 'fin') return '<span class="nt-badge nt-badge--pos">Finalizada</span>';
-    if (r.est === 'borr') return '<span class="nt-badge nm-b--borr">' + (r.fin ? 'Reabierta' : 'Promoción en curso') + '</span>';
-    return '<span class="nt-badge nt-badge--off">Pendiente</span>';
+    if (r.auto) return off('Sin inscritos');
+    if (r.est === 'fin') return bdg('positive', 'loud', 'Finalizada');
+    if (r.est === 'borr') return bdg('caution', 'quiet', r.fin ? 'Reabierta' : 'Promoción en curso');
+    return off('Pendiente');
   }
   var DEC_TXT = { A: 'Promovido', S: 'Promovido como suplente', N: 'No promovido' };
   function decBadge(v) {
-    if (v === 'A') return '<span class="nt-badge nt-badge--pos">Promovido</span>';
-    if (v === 'S') return '<span class="nt-badge nt-badge--info">Promovido como suplente</span>';
-    if (v === 'N') return '<span class="nt-badge nt-badge--off">No promovido</span>';
-    return '<span class="nt-badge nm-b--dec">Por decidir</span>';
+    if (v === 'A') return bdg('positive', 'loud', 'Promovido');
+    if (v === 'S') return bdg('informative', 'loud', 'Promovido como suplente');
+    if (v === 'N') return off('No promovido');
+    return bdg('caution', 'mute', 'Por decidir', ' bordered');
   }
   function rolTxt(p) { return p.rol === 'S' ? 'Suplente' : 'Atleta'; }
   function capTxt(c) { return c == null ? 'sin tope' : fmt(c); }
@@ -297,18 +355,16 @@ window.InscNumNom = (function () {
     return o;
   }
   function solBadge(s) {
-    return s.est === 'ok' ? '<span class="nt-badge nt-badge--pos">Aprobada</span>' : s.est === 'rech' ? '<span class="nt-badge nt-badge--neg">Rechazada</span>' : '<span class="nt-badge nm-b--borr">Pendiente</span>';
+    return s.est === 'ok' ? bdg('positive', 'loud', 'Aprobada') : s.est === 'rech' ? bdg('negative', 'loud', 'Rechazada') : bdg('caution', 'quiet', 'Pendiente');
   }
   function solTabla(l, acc, conDel) {
-    var n = 4 + (acc ? 1 : 0) + (conDel ? 1 : 0);
-    return '<div class="ll-scroll"><table class="nt ll-table nm-sol"><thead><tr>' + (conDel ? '<th scope="col">Delegación</th>' : '') + '<th scope="col">Deporte</th><th scope="col">Justificación</th><th scope="col">Solicitada el</th><th scope="col">Estado</th>' +
-      (acc ? '<th scope="col"><span class="ll-sr">Acción</span></th>' : '') + '</tr></thead><tbody>' +
-      (l.length ? l.map(function (s) {
-        var det = s.est === 'rech' ? 'Motivo: ' + esc(s.motivo) : s.est === 'ok' ? 'El ' + esc(s.fechaRes) : '';
-        return '<tr>' + (conDel ? '<th scope="row"><span class="ll-del">' + esc(nombre(s.deleg)) + '</span></th>' : '') + '<td>' + esc(s.dep) + '</td><td class="nm-just">' + esc(s.just) + '</td><td class="muted">' + esc(s.fecha) + '</td>' +
-          '<td>' + solBadge(s) + (det ? '<span class="nm-mot">' + det + '</span>' : '') + '</td>' +
-          (acc ? '<td class="ll-go">' + (s.est === 'pend' ? '<span class="nm-acc"><button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small" data-rech="' + esc(s.id) + '">Rechazar</button><button type="button" class="naowee-btn naowee-btn--loud naowee-btn--small" data-apr="' + esc(s.id) + '">Aprobar</button></span>' : '') + '</td>' : '') + '</tr>';
-      }).join('') : '<tr><td colspan="' + n + '" class="ll-empty">No hay solicitudes de sobreestimación.</td></tr>') + '</tbody></table></div>';
+    var cols = (conDel ? [['Delegación', '1fr']] : []).concat([['Deporte', '1fr'], ['Justificación', 'minmax(220px, 2fr)', 'nm-just'], ['Solicitada el', '150px', 'muted'], ['Estado', '1fr']]).concat(acc ? [['Acción', '200px', 'nm-end', 1]] : []);
+    return dtab('nm-sol', cols, l.map(function (s) {
+      var det = s.est === 'rech' ? 'Motivo: ' + esc(s.motivo) : s.est === 'ok' ? 'El ' + esc(s.fechaRes) : '';
+      return fila(cols, (conDel ? ['<span class="ll-del">' + esc(nombre(s.deleg)) + '</span>'] : []).concat([esc(s.dep), esc(s.just), esc(s.fecha),
+        '<span class="nm-est">' + solBadge(s) + (det ? '<span class="nm-mot">' + det + '</span>' : '') + '</span>'])
+        .concat(acc ? [s.est === 'pend' ? '<span class="nm-acc">' + btn('mute', 'Rechazar', { 'data-rech': s.id }, 'small') + btn('loud', 'Aprobar', { 'data-apr': s.id }, 'small') + '</span>' : ''] : []));
+    }), 'No hay solicitudes de sobreestimación.');
   }
   function bandeja(st) {
     var EST = [['', 'Todas'], ['pend', 'Pendientes'], ['ok', 'Aprobadas'], ['rech', 'Rechazadas']];
@@ -330,53 +386,53 @@ window.InscNumNom = (function () {
     var faltan = l.filter(function (x) { return x.r.est !== 'fin'; });
     var acts = antes() ? '<span class="ll-lock">' + I.lock + 'Abre el ' + dmy(ciclo().abre) + '</span>'
       : S.code === 'comite' && !st.cerrada
-      ? '<button type="button" class="naowee-btn naowee-btn--loud" data-act="cerrar-fase"' + (faltan.length ? ' aria-disabled="true"' : '') + '>' + I.lock + 'Cerrar inscripción nominal</button>'
+      ? btn('loud', 'Cerrar inscripción nominal', { 'data-act': 'cerrar-fase', icon: 'padlock-close', 'aria-disabled': faltan.length ? 'true' : null })
       : S.code === 'admin' ? '<span class="ll-lock">' + I.lock + 'Solo lectura: decide el comité organizador</span>' : '';
     var q = norm(S.q), vis = l.filter(function (x) {
       if (S.est && (S.est === 'fin' ? x.r.est !== 'fin' : x.r.est !== S.est)) return false;
       return !q || norm(x.nom + ' ' + x.full).indexOf(q) >= 0;
     });
-    var aviso = st.cerrada ? '<div class="ll-note nm-note--ok">' + I.ok + '<div><b>Inscripción nominal cerrada</b><span>Se cerró el ' + esc(st.cerrada.fecha) + '. La lista de quienes van a los Juegos quedó en firme y nadie puede cambiarla.</span></div></div>'
-      : antes() ? '<div class="ll-note">' + I.cal + '<div><b>' + abreTxt() + '</b><span>Desde ese día el comité organizador promueve, dentro del cupo oficial, a quienes cada delegación inscribió en la lista larga.</span></div></div>'
-      : !faltan.length ? '<div class="ll-note nm-note--ok">' + I.ok + '<div><b>Las ' + l.length + ' delegaciones están finalizadas</b><span>' + (S.code === 'comite' ? 'Ya puede cerrar la inscripción nominal. Al cerrarla, la lista de quienes van a los Juegos queda en firme.' : 'Falta que el comité organizador cierre la inscripción nominal.') + '</span></div></div>'
-      : S.code === 'comite' && faltan.length ? '<div class="ll-note">' + I.info + '<div><b>Para cerrar la inscripción nominal faltan ' + faltan.length + ' delegaciones por finalizar</b><span>' + esc(faltan.slice(0, 6).map(function (x) { return x.nom; }).join(', ') + (faltan.length > 6 ? ' y ' + (faltan.length - 6) + ' más' : '')) + '.</span></div></div>' : '';
+    var aviso = st.cerrada ? nota('positive', 'positive') + '<b>Inscripción nominal cerrada</b><span>Se cerró el ' + esc(st.cerrada.fecha) + '. La lista de quienes van a los Juegos quedó en firme y nadie puede cambiarla.</span>' + NOTA_FIN
+      : antes() ? nota('neutral', 'calendar') + '<b>' + abreTxt() + '</b><span>Desde ese día el comité organizador promueve, dentro del cupo oficial, a quienes cada delegación inscribió en la lista larga.</span>' + NOTA_FIN
+      : !faltan.length ? nota('positive', 'positive') + '<b>Las ' + l.length + ' delegaciones están finalizadas</b><span>' + (S.code === 'comite' ? 'Ya puede cerrar la inscripción nominal. Al cerrarla, la lista de quienes van a los Juegos queda en firme.' : 'Falta que el comité organizador cierre la inscripción nominal.') + '</span>' + NOTA_FIN
+      : S.code === 'comite' && faltan.length ? nota('neutral', 'info') + '<b>Para cerrar la inscripción nominal faltan ' + faltan.length + ' delegaciones por finalizar</b><span>' + esc(faltan.slice(0, 6).map(function (x) { return x.nom; }).join(', ') + (faltan.length > 6 ? ' y ' + (faltan.length - 6) + ' más' : '')) + '.</span>' + NOTA_FIN : '';
     var EST = [['', 'Todas'], ['pend', 'Pendientes'], ['borr', 'Promoción en curso'], ['fin', 'Finalizadas']];
     return cabecera({ title: 'Inscripción nominal por delegación', pill: faseBadge(), acts: acts,
       p: 'El comité organizador define, dentro del cupo oficial, quiénes de la lista larga viajan a los Juegos.',
-      dl: ind('Delegaciones finalizadas', fin, 'de ' + l.length, barra([[fin, '#1f8923'], [borr, '#d74009']], l.length) + leyenda([[borr + ' con promoción en curso', '#d74009'], [(l.length - fin - borr) + ' pendientes', '#c9ccdb']])) +
-        ind('Deportistas promovidos', fmt(prom), 'de ' + fmt(tot) + ' inscritos', barra([[prom, '#1f8923']], tot)) + indCierre() }) + aviso + (S.code === 'admin' ? bandeja(st) : '') +
+      dl: ind('Delegaciones finalizadas', fin, 'de ' + l.length, barra([[fin, C.ok], [borr, C.borr]], l.length) + leyenda([[borr + ' con promoción en curso', C.borr], [(l.length - fin - borr) + ' pendientes', C.vacio]])) +
+        ind('Deportistas promovidos', fmt(prom), 'de ' + fmt(tot) + ' inscritos', barra([[prom, C.ok]], tot)) + indCierre() }) + aviso + (S.code === 'admin' ? bandeja(st) : '') +
       '<section class="ll-card" aria-labelledby="nm-tdel"><div class="ll-bar"><h2 id="nm-tdel">Delegaciones <span class="ll-count">' + vis.length + '</span></h2><div class="ll-acts">' +
       '<div class="ll-seg" role="group" aria-label="Estado de la delegación">' + EST.map(function (o) { return '<button type="button" data-est="' + o[0] + '" aria-pressed="' + (S.est === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>' +
       search('q', 'Buscar delegación', S.q) + '</div></div>' +
-      '<div class="ll-scroll"><table class="nt ll-table ll-table--del"><thead><tr><th scope="col">Delegación</th><th scope="col">Estado</th><th scope="col" class="num">Inscritos</th><th scope="col" class="num">Promovidos</th><th scope="col" class="num">Por decidir</th><th scope="col">Finalizada el</th><th scope="col"><span class="ll-sr">Acción</span></th></tr></thead><tbody>' +
-      (vis.length ? vis.map(function (x) {
-        return '<tr><th scope="row"><span class="ll-del">' + esc(x.nom) + '</span></th><td>' + estBadge(x.r) + (pendiente(st, x.i) ? ' <span class="nt-badge nm-b--dec">Sobreestimación pendiente</span>' : '') + '</td><td class="num">' + fmt(x.m.total) + '</td><td class="num">' + fmt(x.rs.A + x.rs.S) + '</td>' +
-          '<td class="num' + (x.rs.dec ? ' nm-dec' : ' muted') + '">' + (x.rs.dec || '—') + '</td><td class="muted">' + (x.r.est === 'fin' && x.r.fin ? esc(x.r.fin.fecha) : '—') + '</td>' +
-          '<td class="ll-go">' + (x.m.total ? '<button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small" data-deleg="' + x.i + '">' + (S.code === 'comite' && !ro() && x.r.est !== 'fin' ? 'Revisar' : 'Ver detalle') + I.next + '</button>' : '') + '</td></tr>';
-      }).join('') : '<tr><td colspan="7" class="ll-empty">Ninguna delegación coincide con la búsqueda.</td></tr>') + '</tbody></table></div></section>';
+      dtab('ll-table--del', DCOL, vis.map(function (x) {
+        return fila(DCOL, ['<span class="ll-del">' + esc(x.nom) + '</span>', '<span class="nm-est">' + estBadge(x.r) + (pendiente(st, x.i) ? bdg('caution', 'mute', 'Sobreestimación pendiente', ' bordered') : '') + '</span>', fmt(x.m.total), fmt(x.rs.A + x.rs.S),
+          x.rs.dec ? '<span class="nm-dec">' + x.rs.dec + '</span>' : '<span class="muted">—</span>', '<span class="muted">' + (x.r.est === 'fin' && x.r.fin ? esc(x.r.fin.fecha) : '—') + '</span>',
+          x.m.total ? btn('mute', S.code === 'comite' && !ro() && x.r.est !== 'fin' ? 'Revisar' : 'Ver detalle', { 'data-deleg': x.i, 'icon-end': 'chevron-right' }, 'small') : '']);
+      }), 'Ninguna delegación coincide con la búsqueda.') + '</section>';
   }
+  var DCOL = [['Delegación', 'minmax(180px, 2fr)'], ['Estado', 'minmax(170px, 1.4fr)'], ['Inscritos', '92px', 'nm-num'], ['Promovidos', '104px', 'nm-num'], ['Por decidir', '104px', 'nm-num'], ['Finalizada el', '150px'], ['Acción', '140px', 'nm-end', 1]];
 
   /* ── Detalle de una delegación (comité edita; admin solo ve) ── */
   function vistaDetalle() {
     var st = leer(), m = modelo(S.deleg), r = reg(st, m), d = r.dec || porDefecto(m), rs = resumen(m, d), edit = !ro() && r.est !== 'fin';
     if (!S.fila || !m.filas.some(function (f) { return f.k === S.fila; })) { var p = m.filas.filter(function (f) { return filaDec(m, d, f); })[0] || m.filas[0]; S.fila = p ? p.k : null; }
     var ps = pendiente(st, S.deleg), sols = solDe(st, S.deleg), listo = !rs.dec && !excesoGrupo(m, d).length && !ps;
-    var pedir = MOSTRAR_SOLICITUD && S.code === 'comite' && !st.cerrada && elegibles(st, m).length ? '<button type="button" class="naowee-btn naowee-btn--mute" data-act="solicitar">Solicitar sobreestimación</button>' : '';
+    var pedir = MOSTRAR_SOLICITUD && S.code === 'comite' && !st.cerrada && elegibles(st, m).length ? btn('mute', 'Solicitar sobreestimación', { 'data-act': 'solicitar' }) : '';
     var acts = S.code === 'admin' ? '<span class="ll-lock">' + I.lock + 'Solo lectura: decide el comité organizador</span>'
       : st.cerrada ? '<span class="ll-lock">' + I.lock + 'Inscripción nominal cerrada</span>'
       : antes() ? '<span class="ll-lock">' + I.lock + 'Abre el ' + dmy(ciclo().abre) + '</span>'
-      : pedir + (r.est === 'fin' ? '<button type="button" class="naowee-btn naowee-btn--mute" data-act="reabrir">Reabrir</button>'
-      : '<button type="button" class="naowee-btn naowee-btn--loud" data-act="finalizar"' + (listo ? '' : ' aria-disabled="true"') + '>' + I.ok + 'Finalizar delegación</button>');
-    var avSol = ps ? '<div class="ll-note">' + I.info + '<div><b>Solicitud de sobreestimación pendiente para ' + esc(ps.dep) + '</b><span>' +
-      (S.code === 'admin' ? 'El comité no puede finalizar esta delegación hasta que usted responda la solicitud.' : 'Puede seguir decidiendo, pero no podrá finalizar la delegación hasta que el administrador responda.') + '</span></div></div>' : '';
+      : pedir + (r.est === 'fin' ? btn('mute', 'Reabrir', { 'data-act': 'reabrir' })
+      : btn('loud', 'Finalizar delegación', { 'data-act': 'finalizar', icon: 'positive', 'aria-disabled': listo ? null : 'true' }));
+    var avSol = ps ? nota('neutral', 'info') + '<b>Solicitud de sobreestimación pendiente para ' + esc(ps.dep) + '</b><span>' +
+      (S.code === 'admin' ? 'El comité no puede finalizar esta delegación hasta que usted responda la solicitud.' : 'Puede seguir decidiendo, pero no podrá finalizar la delegación hasta que el administrador responda.') + '</span>' + NOTA_FIN : '';
     var tSol = sols.length ? '<section class="ll-card" aria-labelledby="nm-tsold"><div class="ll-bar"><h2 id="nm-tsold">Solicitudes de sobreestimación <span class="ll-count">' + sols.length + '</span></h2></div>' + solTabla(sols.slice().reverse(), S.code === 'admin' && !st.cerrada, false) + '</section>' : '';
     var sub = r.est === 'fin' ? 'Finalizada el ' + esc(r.fin.fecha) + '. La delegación ya ve el resultado.'
       : r.est === 'borr' ? (r.fin ? (r.reab ? 'Reabierta el ' + esc(r.reab.fecha) + ' por ' + r.reab.por + '. ' : '') + 'La delegación sigue viendo la versión finalizada el ' + esc(r.fin.fecha) + '.' : 'Los cambios se guardan sin publicar; la delegación todavía no los ve.')
       : 'Revise cada modalidad: lo que cabe en el cupo oficial ya está promovido.';
-    var dl = ind('Atletas promovidos', fmt(rs.A), 'de ' + fmt(rs.capA) + (m.filas.some(function (f) { return f.exc; }) ? ' cupos, con excepción' : ' cupos oficiales'), barra([[rs.A, '#1f8923']], rs.capA)) +
-      ind('Decisiones', fmt(m.total - rs.dec), 'de ' + fmt(m.total) + ' deportistas', barra([[rs.A + rs.S, '#1f8923'], [rs.N, '#9a9cb5']], m.total) +
-        leyenda([[rs.S + ' suplentes', '#1f6fbf'], [rs.N + ' no promovidos', '#9a9cb5'], [rs.dec + ' por decidir', '#d74009']]));
-    return cabecera({ back: '<button type="button" class="ll-back" data-act="volver">' + I.prev + 'Delegaciones</button>', title: esc(nombre(S.deleg)), pill: estBadge(r), acts: acts, p: sub, dl: dl }) +
+    var dl = ind('Atletas promovidos', fmt(rs.A), 'de ' + fmt(rs.capA) + (m.filas.some(function (f) { return f.exc; }) ? ' cupos, con excepción' : ' cupos oficiales'), barra([[rs.A, C.ok]], rs.capA)) +
+      ind('Decisiones', fmt(m.total - rs.dec), 'de ' + fmt(m.total) + ' deportistas', barra([[rs.A + rs.S, C.ok], [rs.N, C.no]], m.total) +
+        leyenda([[rs.S + ' suplentes', C.sup], [rs.N + ' no promovidos', C.no], [rs.dec + ' por decidir', C.borr]]));
+    return cabecera({ back: btn('mute', 'Delegaciones', { 'data-act': 'volver', icon: 'chevron-left', class: 'nm-back' }, 'small'), title: esc(nombre(S.deleg)), pill: estBadge(r), acts: acts, p: sub, dl: dl }) +
       avSol + gruposAviso(m, d) + tSol + (function (a) { return a.ctl + '<div class="ll-split">' + a.side; })(aside(m, d)) + filaCard(m, d, edit) + '</div>';
   }
   function excesoGrupo(m, d) { return m.grupos.filter(function (g) { return cuenta(m, d, g.filas, g.rol) > g.cap; }); }
@@ -385,7 +441,7 @@ window.InscNumNom = (function () {
   // Arriba solo lo que bloquea finalizar; cada fila muestra los límites que la cubren.
   function gruposAviso(m, d) {
     var ex = excesoGrupo(m, d); if (!ex.length) return '';
-    return '<div class="ll-note">' + I.info + '<div><b>Límites que cruzan modalidades superados</b>' + ex.map(function (g) { return '<span class="nm-dec">' + gTxt(m, d, g) + '.</span>'; }).join('') + '</div></div>';
+    return nota('neutral', 'info') + '<b>Límites que cruzan modalidades superados</b>' + ex.map(function (g) { return '<span class="nm-dec">' + gTxt(m, d, g) + '.</span>'; }).join('') + NOTA_FIN;
   }
   /* Motivo a la vista cuando un rol ya no admite a nadie más en la fila. */
   function lleno(m, d, f, rol) {
@@ -406,7 +462,7 @@ window.InscNumNom = (function () {
       var n = filaDec(m, d, f), a = cuenta(m, d, [f], 'A'), sel = S.fila === f.k;
       return '<button type="button" class="ll-mod nm-mod' + (sel ? ' is-sel' : '') + '" data-fila="' + esc(f.k) + '" aria-pressed="' + sel + '">' +
         '<span class="nm-mod__tt">' + esc(f.mod) + '</span>' +
-        (n ? '<span class="nt-badge nm-b--dec">' + n + ' por decidir</span>' : '<span class="nt-badge nm-b--ok">Decidida</span>') + '</button>';
+        (n ? bdg('caution', 'mute', n + ' por decidir', ' bordered') : bdg('positive', 'quiet', 'Decidida')) + '</button>';
     };
     /* Progreso mínimo pegado al borde inferior del deporte, en prueba en lugar del badge (DC-140). */
     var nmProg = function (tot, n) {
@@ -424,10 +480,9 @@ window.InscNumNom = (function () {
           return '<div class="nm-gen" role="group" aria-label="' + GL[g] + '"><h3 class="nm-gen__t">' + ({ H: I.hombre, M: I.mujer, X: I.mixto }[g] || '') + GL[g] + '</h3>' + fs.filter(function (f) { return f.g === g; }).map(cards).join('') + '</div>';
         }).join('') + '</div></section>';
     };
-    // Selects nativos con el estilo de campo `.ll-f` de la demo; mismos valores que los segmentados anteriores.
-    var sel = function (k, lb, v, op) { return '<label class="ll-f nm-sel"><span>' + lb + '</span><span class="nm-sel__w"><select data-sel="' + k + '">' + op.map(function (o) { return '<option value="' + o[0] + '"' + (v === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' + I.chev + '</span></label>'; };
-    var ctl = '<div class="nm-ctl"><label class="naowee-searchbox ll-search nm-mq"><span class="ll-sr">Buscar deporte o modalidad</span><span class="naowee-searchbox__input-wrap"><span class="naowee-searchbox__icon">' + I.search + '</span>' +
-      '<input class="naowee-searchbox__input" type="search" data-mq placeholder="Buscar deporte o modalidad" value="' + esc(S.mq) + '"></span></label>' +
+    // nwt-select del SDK; mismos valores que los segmentados anteriores (las opciones se cargan en selects()).
+    var sel = function (k, lb, v, op) { return '<nwt-select class="nm-sel" nwt-size="medium"' + at({ 'data-sel': k, label: lb, 'data-val': v, 'data-opts': JSON.stringify(op.map(function (o) { return { label: o[1], value: o[0] }; })) }) + '></nwt-select>'; };
+    var ctl = '<div class="nm-ctl"><nwt-searchbox class="ll-search nm-mq" nwt-size="medium" data-mq' + at({ placeholder: 'Buscar deporte o modalidad', value: S.mq }) + '></nwt-searchbox>' +
       sel('gen', 'Género', S.gen, [['', 'Todos'], ['H', 'Hombres'], ['M', 'Mujeres'], ['X', 'Mixto']]) +
       sel('solo', 'Mostrar', S.soloDec ? '1' : '0', [['0', 'Todas las modalidades'], ['1', 'Por decidir']]) +
       sel('ord', 'Orden', S.ord, [['az', 'A–Z'], ['dec', 'Más por decidir']]) + '</div>';
@@ -447,19 +502,19 @@ window.InscNumNom = (function () {
       (edit && mot.length ? '<p class="ll-hint nm-hint">' + mot.join(' ') + '</p>' : '') +
       (gs.length ? '<p class="ll-hint nm-hint">' + gs.map(function (g) { return gTxt(m, d, g) + '.'; }).join('<br>') + '</p>' : '');
     return '<section class="ll-card ll-card--tabla" aria-labelledby="nm-tfila"><div class="ll-bar"><h2 id="nm-tfila">' + esc(f.dep + ' · ' + f.mod + ' · ' + GL[f.g]) + '</h2>' +
-      '<span class="nm-cupo">' + (f.exc ? '<span class="nt-badge nm-b--exc">Cupo ampliado por excepción</span>' : '') + '<span>Inscritos <b>' + f.todos.length + '</b></span><span>Atletas <b>' + a + '</b> de ' + capTxt(f.of.a) + '</span><span>Suplentes <b>' + s + '</b> de ' + capTxt(f.of.s) + '</span></span></div>' + nota +
-      '<div class="ll-scroll"><table class="nt ll-table nm-table"><thead><tr><th scope="col">Nombre completo</th><th scope="col" class="nt-doc">Documento</th><th scope="col">Inscrito como</th><th scope="col">' + (edit ? 'Estado de la decisión' : 'Estado') + '</th>' + (edit ? '<th scope="col"><span class="ll-sr">Acción</span></th>' : '') + '</tr></thead><tbody>' +
-      f.todos.map(function (p) {
+      '<span class="nm-cupo">' + (f.exc ? bdg('informative', 'quiet', 'Cupo ampliado por excepción') : '') + '<span>Inscritos <b>' + f.todos.length + '</b></span><span>Atletas <b>' + a + '</b> de ' + capTxt(f.of.a) + '</span><span>Suplentes <b>' + s + '</b> de ' + capTxt(f.of.s) + '</span></span></div>' + nota +
+      dtab('nm-table', PCOL(edit), f.todos.map(function (p) {
         var v = efectiva(m, d, p.id);
-        return '<tr><td>' + esc(p.nombres + ' ' + p.apellidos) + '</td><td class="tab">' + esc(p.doc) + '</td><td>' + rolTxt(p) + '</td>' + (edit ? control(m, d, p, v) : '<td>' + decBadge(v) + '</td>') + '</tr>';
-      }).join('') + '</tbody></table></div></section>';
+        return fila(PCOL(edit), [esc(p.nombres + ' ' + p.apellidos), '<span class="tab">' + esc(p.doc) + '</span>', rolTxt(p)].concat(edit ? control(m, d, p, v) : [decBadge(v)]));
+      }), '') + '</section>';
   }
+  function PCOL(edit) { return [['Nombre completo', 'minmax(150px, 2fr)'], ['Documento', '120px'], ['Inscrito como', '110px'], [edit ? 'Estado de la decisión' : 'Estado', 'minmax(150px, 1.4fr)']].concat(edit ? [['Acción', '112px', 'nm-end', 1]] : []); }
   var DEC_OP = { A: 'Atleta', S: 'Suplente', N: 'No promovido' };
   /* La decisión se toma en un modal; la fila solo muestra su estado y abre el modal. */
   function control(m, d, p, v) {
-    var nom = esc(p.nombres + ' ' + p.apellidos), bad = !v ? '<span class="nt-badge nm-b--dec">Pendiente</span>'
-      : '<span class="nt-badge nt-badge--' + (v === 'A' ? 'pos' : v === 'S' ? 'info' : 'off') + '">Aplicado: ' + DEC_OP[v] + '</span>';
-    return '<td>' + bad + '</td><td class="ll-go"><button type="button" class="naowee-btn naowee-btn--' + (v ? 'mute' : 'loud') + ' naowee-btn--small" data-decidir="' + esc(p.id) + '" aria-label="' + (v ? 'Cambiar la decisión de ' : 'Promover a ') + nom + '">' + (v ? 'Cambiar' : 'Promover') + '</button></td>';
+    var nom = esc(p.nombres + ' ' + p.apellidos), bad = !v ? bdg('caution', 'mute', 'Pendiente', ' bordered')
+      : v === 'N' ? off('Aplicado: ' + DEC_OP[v]) : bdg(v === 'A' ? 'positive' : 'informative', 'loud', 'Aplicado: ' + DEC_OP[v]);
+    return [bad, btn(v ? 'mute' : 'loud', v ? 'Cambiar' : 'Promover', { 'data-decidir': p.id, title: (v ? 'Cambiar la decisión de ' : 'Promover a ') + nom }, 'small')];
   }
   /* Cuerpo del modal de decisión: cupo restante y una opción por rol, con el motivo si ya no cabe. */
   function dlgDec() {
@@ -491,24 +546,24 @@ window.InscNumNom = (function () {
   /* ── Delegado: solo ve la última versión finalizada (HU-NO-P05) ── */
   function vistaDelegado() {
     var st = leer(), m = modelo(S.deleg), r = reg(st, m), fin = r.fin, d = fin ? fin.dec : null;
-    var pill = st.cerrada ? '<span class="ll-st nm-st--cerrada">Cerrada</span>' : fin ? '<span class="ll-st">Finalizada</span>' : '<span class="ll-st nm-st--rev">En revisión del comité</span>';
+    var pl = st.cerrada ? pill('neutral', 'Cerrada') : fin ? pill('positive', 'Finalizada') : pill('caution', 'En revisión del comité');
     if (antes()) {
       return cabecera({ title: 'Inscripción nominal', pill: faseBadge(), p: 'El comité organizador definirá, dentro del cupo oficial, quiénes de su lista larga viajan a los Juegos.', dl: ind('Deportistas en su lista larga', fmt(m.total), 'por revisar') + indCierre() }) +
-        '<div class="ll-note">' + I.cal + '<div><b>' + abreTxt() + '</b><span>Desde ese día el comité organizador revisa su lista larga. Usted no tiene que hacer nada: aquí verá el resultado.</span></div></div>' +
+        nota('neutral', 'calendar') + '<b>' + abreTxt() + '</b><span>Desde ese día el comité organizador revisa su lista larga. Usted no tiene que hacer nada: aquí verá el resultado.</span>' + NOTA_FIN +
         tablaDelegado(m, null);
     }
     if (!fin) {
-      return cabecera({ title: 'Inscripción nominal', pill: pill, p: 'El comité organizador define, dentro del cupo oficial, quiénes de su lista larga viajan a los Juegos.', dl: ind('Deportistas en revisión', fmt(m.total), 'de su lista larga') + indCierre() }) +
-        '<div class="ll-note">' + I.info + '<div><b>El comité organizador está revisando su lista larga</b><span>Cuando termine verá aquí quiénes fueron promovidos y quiénes no. Mientras tanto no tiene que hacer nada.</span></div></div>' +
+      return cabecera({ title: 'Inscripción nominal', pill: pl, p: 'El comité organizador define, dentro del cupo oficial, quiénes de su lista larga viajan a los Juegos.', dl: ind('Deportistas en revisión', fmt(m.total), 'de su lista larga') + indCierre() }) +
+        nota('neutral', 'info') + '<b>El comité organizador está revisando su lista larga</b><span>Cuando termine verá aquí quiénes fueron promovidos y quiénes no. Mientras tanto no tiene que hacer nada.</span>' + NOTA_FIN +
         tablaDelegado(m, null);
     }
     var rs = resumen(m, d);
     var lista = !st.cerrada && estado() === 'lista';
-    var aviso = st.cerrada ? '<div class="ll-note nm-note--ok">' + I.ok + '<div><b>Inscripción nominal cerrada</b><span>Se cerró el ' + esc(st.cerrada.fecha) + '. Este es el resultado definitivo: quienes aparecen como promovidos viajan a los Juegos.</span></div></div>'
-      : lista ? '<div class="ll-note">' + I.info + '<div><b>Todas las delegaciones están finalizadas</b><span>Falta que el comité organizador cierre la inscripción nominal. Hasta entonces todavía puede reabrir su delegación y hacer cambios.</span></div></div>'
-      : r.est === 'borr' ? '<div class="ll-note">' + I.info + '<div><b>El comité está revisando cambios</b><span>Esta es la versión finalizada el ' + esc(fin.fecha) + '. Si el comité cambia algo, lo verá aquí cuando vuelva a finalizar.</span></div></div>' : '';
-    return cabecera({ title: 'Inscripción nominal', pill: pill, p: 'Resultado de la revisión del comité organizador (finalizada el ' + esc(fin.fecha) + ').',
-      dl: ind('Promovidos', fmt(rs.A + rs.S), 'de ' + fmt(m.total) + ' inscritos', barra([[rs.A, '#1f8923'], [rs.S, '#1f6fbf']], m.total) + leyenda([[rs.A + ' atletas', '#1f8923'], [rs.S + ' suplentes', '#1f6fbf'], [rs.N + ' no promovidos', '#c9ccdb']])) + indCierre() }) +
+    var aviso = st.cerrada ? nota('positive', 'positive') + '<b>Inscripción nominal cerrada</b><span>Se cerró el ' + esc(st.cerrada.fecha) + '. Este es el resultado definitivo: quienes aparecen como promovidos viajan a los Juegos.</span>' + NOTA_FIN
+      : lista ? nota('neutral', 'info') + '<b>Todas las delegaciones están finalizadas</b><span>Falta que el comité organizador cierre la inscripción nominal. Hasta entonces todavía puede reabrir su delegación y hacer cambios.</span>' + NOTA_FIN
+      : r.est === 'borr' ? nota('neutral', 'info') + '<b>El comité está revisando cambios</b><span>Esta es la versión finalizada el ' + esc(fin.fecha) + '. Si el comité cambia algo, lo verá aquí cuando vuelva a finalizar.</span>' + NOTA_FIN : '';
+    return cabecera({ title: 'Inscripción nominal', pill: pl, p: 'Resultado de la revisión del comité organizador (finalizada el ' + esc(fin.fecha) + ').',
+      dl: ind('Promovidos', fmt(rs.A + rs.S), 'de ' + fmt(m.total) + ' inscritos', barra([[rs.A, C.ok], [rs.S, C.sup]], m.total) + leyenda([[rs.A + ' atletas', C.ok], [rs.S + ' suplentes', C.sup], [rs.N + ' no promovidos', C.vacio]])) + indCierre() }) +
       aviso + tablaDelegado(m, d, fin.exc || []);
   }
   function tablaDelegado(m, d, exc) {
@@ -523,14 +578,15 @@ window.InscNumNom = (function () {
     return '<section class="ll-card ll-card--tabla" aria-labelledby="nm-tdep"><div class="ll-bar"><h2 id="nm-tdep">Deportistas <span class="ll-count">' + fmt(vis.length) + '</span></h2><div class="ll-acts">' +
       (d ? '<div class="ll-seg" role="group" aria-label="Filtrar por resultado">' + EST.map(function (o) { return '<button type="button" data-est="' + o[0] + '" aria-pressed="' + (S.est === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>' : '') +
       search('q', 'Buscar por nombre o documento', S.q) + '</div></div>' +
-      '<div class="ll-scroll"><table class="nt ll-table"><thead><tr><th scope="col">Nombre completo</th><th scope="col" class="nt-doc">Documento</th><th scope="col">Información deportiva</th><th scope="col">Inscrito como</th><th scope="col">Estado</th></tr></thead><tbody>' +
-      (vis.length ? (vis.sort(function (x, y) { return x.f.dep.localeCompare(y.f.dep, 'es') || x.f.mod.localeCompare(y.f.mod, 'es') || 'HMX'.indexOf(x.f.g) - 'HMX'.indexOf(y.f.g); }), vis).map(function (x, i) {
+      (LIGERO = true, '') + dtab('nm-pers', GCOL, (vis.sort(function (x, y) { return x.f.dep.localeCompare(y.f.dep, 'es') || x.f.mod.localeCompare(y.f.mod, 'es') || 'HMX'.indexOf(x.f.g) - 'HMX'.indexOf(y.f.g); }), vis).map(function (x, i) {
         // Fila de grupo por deporte; no es una persona, por eso no entra en el conteo del encabezado.
-        var gr = i && vis[i - 1].f.dep === x.f.dep ? '' : '<tr class="nm-gr"><th scope="rowgroup" colspan="5">' + esc(x.f.dep) + ' <span>' + vis.filter(function (y) { return y.f.dep === x.f.dep; }).length + (vis.filter(function (y) { return y.f.dep === x.f.dep; }).length === 1 ? ' persona' : ' personas') + '</span></th></tr>';
-        return gr + '<tr><td>' + esc(x.p.nombres + ' ' + x.p.apellidos) + '</td><td class="tab">' + esc(x.p.doc) + '</td><td>' + esc(x.f.mod + ' · ' + GL[x.f.g]) + (exc && exc.indexOf(x.f.dep) >= 0 ? ' <span class="nt-badge nm-b--exc">Cupo ampliado por excepción</span>' : '') + '</td><td>' + rolTxt(x.p) + '</td>' +
-          '<td>' + (d ? decBadge(x.v) : '<span class="nt-badge nt-badge--off">' + pRev + '</span>') + '</td></tr>';
-      }).join('') : '<tr><td colspan="5" class="ll-empty">' + (l.length ? 'Nadie coincide con la búsqueda.' : 'Su delegación no inscribió deportistas en la lista larga.') + '</td></tr>') + '</tbody></table></div></section>';
+        var nd = vis.filter(function (y) { return y.f.dep === x.f.dep; }).length;
+        var gr = i && vis[i - 1].f.dep === x.f.dep ? '' : '<div class="nwt-datatable__subheader nm-gr" role="row"><b>' + esc(x.f.dep) + '</b><span>' + nd + (nd === 1 ? ' persona' : ' personas') + '</span></div>';
+        return gr + fila(GCOL, [esc(x.p.nombres + ' ' + x.p.apellidos), '<span class="tab">' + esc(x.p.doc) + '</span>', '<span class="nm-est">' + esc(x.f.mod + ' · ' + GL[x.f.g]) + (exc && exc.indexOf(x.f.dep) >= 0 ? bdg('informative', 'quiet', 'Cupo ampliado por excepción') : '') + '</span>', rolTxt(x.p),
+          d ? decBadge(x.v) : off(pRev)]);
+      }), l.length ? 'Nadie coincide con la búsqueda.' : 'Su delegación no inscribió deportistas en la lista larga.') + (LIGERO = false, '') + '</section>';
   }
+  var GCOL = [['Nombre completo', 'minmax(170px, 2fr)'], ['Documento', '120px'], ['Información deportiva', 'minmax(170px, 2fr)'], ['Inscrito como', '110px'], ['Estado', 'minmax(150px, 1.2fr)']];
 
   /* ─── Diálogos ─── */
   function campo(lab, input, err) { return '<label class="ll-f' + (err ? ' has-err' : '') + '"><span>' + lab + '</span>' + input + (err ? '<small>' + esc(err) + '</small>' : '') + '</label>'; }
@@ -559,10 +615,11 @@ window.InscNumNom = (function () {
       t = ['Rechazar solicitud', esc(nombre(sol.deleg) + ' · ' + sol.dep), null, 'Rechazar solicitud'];
       body = '<div class="ll-form">' + campo('Motivo del rechazo', area('motivo', 'El comité organizador verá este motivo'), e.motivo) + '</div>';
     }
-    var btn = function (c, act, tx, x) { return '<button type="button" class="naowee-btn naowee-btn--' + c + (x ? ' ' + x : '') + '" data-act="' + act + '"' + (act === 'dlg-ok' && S.dlg === 'dec' && (!S.F.sel || S.F.sel === S.F.cur) ? ' disabled' : '') + '>' + tx + '</button>'; };
-    var foot = S.dlg === 'dec' && S.F.conf ? btn('mute', 'dec-n-no', 'Volver') + btn('loud', 'dec-n-ok', 'Confirmar', 'nm-btn--neg')
-      : (S.dlg === 'dec' && dd.puedeN ? btn('mute', 'dec-n', 'No promover', 'nm-btn--neg nm-foot__l') : '') + btn('mute', 'dlg-x', 'Cancelar') + btn('loud', 'dlg-ok', t[3]);
-    return '<dialog class="ll-dlg" aria-labelledby="nm-dlg"><div class="ll-dlg__head"><div><h2 id="nm-dlg">' + t[0] + '</h2>' + (t[1] ? '<p>' + t[1] + '</p>' : '') + '</div><button type="button" class="ll-icon" data-act="dlg-x" aria-label="Cerrar">' + I.x + '</button></div>' +
+    // «No promover» y «Confirmar» van con el tema negativo del SDK en vez de un rojo propio.
+    var bt = function (c, act, tx, x) { return btn(c, tx, { 'data-act': act, 'nwt-theme': /neg/.test(x || '') ? 'negative' : null, class: x ? x.replace('nm-btn--neg', '').trim() || null : null, disabled: act === 'dlg-ok' && S.dlg === 'dec' && (!S.F.sel || S.F.sel === S.F.cur) }); };
+    var foot = S.dlg === 'dec' && S.F.conf ? bt('mute', 'dec-n-no', 'Volver') + bt('loud', 'dec-n-ok', 'Confirmar', 'nm-btn--neg')
+      : (S.dlg === 'dec' && dd.puedeN ? bt('mute', 'dec-n', 'No promover', 'nm-btn--neg nm-foot__l') : '') + bt('mute', 'dlg-x', 'Cancelar') + bt('loud', 'dlg-ok', t[3]);
+    return '<dialog class="ll-dlg nm-dlgw" aria-labelledby="nm-dlg"><div class="ll-dlg__head"><div><h2 id="nm-dlg">' + t[0] + '</h2>' + (t[1] ? '<p>' + t[1] + '</p>' : '') + '</div><button type="button" class="ll-icon" data-act="dlg-x" aria-label="Cerrar">' + I.x + '</button></div>' +
       (body || '<p class="ll-dlg__txt">' + t[2] + '</p>') + '<div class="ll-dlg__foot">' + foot + '</div></dialog>';
   }
 
@@ -587,7 +644,8 @@ window.InscNumNom = (function () {
   }
   function rechazar(id, mot) { var st = leer(), s = st.sol.filter(function (x) { return x.id === id; })[0]; if (!s || s.est !== 'pend') return; s.est = 'rech'; s.motivo = mot; s.fechaRes = ahora(); guardar(st); }
   function onClick(e) {
-    var t = e.target.closest('button'); if (!t || !S.el.contains(t)) return;
+    // Los data-* van en el host de nwt-button; el clic llega al <button> interno o al host (casos del marco).
+    var t = e.target.closest('nwt-button') || e.target.closest('button'); if (!t || !S.el.contains(t)) return;
     if (t.getAttribute('aria-disabled') === 'true') {
       var ps = S.deleg !== null && pendiente(leer(), S.deleg);
       S.toast = t.getAttribute('data-act') !== 'finalizar' ? 'Faltan delegaciones por finalizar.' : ps ? 'No puede finalizar mientras la solicitud de sobreestimación para ' + ps.dep + ' esté pendiente.' : 'Para finalizar no puede quedar nadie por decidir ni un límite superado.'; return render();
@@ -647,22 +705,15 @@ window.InscNumNom = (function () {
     S.dlg = null; S.F = {}; return render();
   }
   function onCampo(e) {
-    var ds = e.target.closest && e.target.closest('[data-sel]');
-    if (ds) { var k0 = ds.getAttribute('data-sel'); if (k0 === 'solo') S.soloDec = ds.value === '1'; else S[k0] = ds.value; return render(); }
+    if (e.target.closest && e.target.closest('nwt-select, nwt-searchbox')) return;
     var f = e.target.closest && e.target.closest('[data-f]'), k = f && f.getAttribute('data-f'); if (!f) return;
     S.F[k] = f.value;
     if (k === 'sale') return;
     if (k === 'sel') { render(); var rd = S.el.querySelector('dialog input[name="nm-dec"]:checked'); if (rd) rd.focus(); return; }
     if (S.F.err && S.F.err[k] && String(f.value).trim()) { delete S.F.err[k]; var l = f.closest('.ll-f'), sm = l && l.querySelector('small'); if (l) l.classList.remove('has-err'); if (sm) sm.remove(); f.removeAttribute('aria-invalid'); }
   }
-  function onInput(e) {
-    if (e.target.closest('[data-f]')) return onCampo(e);
-    var mi = e.target.closest('[data-mq]');
-    if (mi) { S.mq = mi.value; var mp = mi.selectionStart; render(); var mn = S.el.querySelector('[data-mq]'); if (mn) { mn.focus(); try { mn.setSelectionRange(mp, mp); } catch (_) { } } return; }
-    var i = e.target.closest('[data-q]'); if (!i) return;
-    S.q = i.value; var pos = i.selectionStart; render();
-    var n = S.el.querySelector('[data-q]'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (_) { } }
-  }
+  // Los buscadores son nwt-searchbox y avisan por nwtChange (onNwt); aquí solo quedan los campos del modal.
+  function onInput(e) { if (e.target.closest('[data-f]')) return onCampo(e); }
   function arriba() { window.scrollTo(0, 0); var pg = document.getElementById('page'); if (pg) pg.scrollTop = 0; }
   function toast(msg) {
     var t = S.el.querySelector('.ll-toast'); if (!t) return;
