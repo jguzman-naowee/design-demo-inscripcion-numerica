@@ -78,6 +78,8 @@ nwt-button[aria-disabled="true"] .nwt-button{opacity:.5;cursor:not-allowed}
 /* Fila destacada: gris azulado neutro; la identifica la insignia, no un tinte cálido. */
 .dt-wrap nwt-datatable-record.hl,.dt-wrap nwt-datatable-record.sel-r{background:var(--naotech-app-color-050)}
 .lcn{display:block}
+/* Nivel del cupo: unidades que quedarían con el nivel elegido. */
+#a1-nv .ul li{display:block}#a1-nv .ul .mini{display:block;margin-top:2px}#a1-nv-no{margin:0;padding-left:18px}
 #a1-card{overflow:visible}
 /* ---------- Formularios ---------- */
 .fl{margin-bottom:14px}.fl>label{display:block;font-size:13px;font-weight:600;color:var(--naotech-app-color-700);margin-bottom:6px}
@@ -209,7 +211,7 @@ nwt-modal.mw2{--naotech-modal-max-width:35rem}
 <script src="../shared/datos-consolidado.js?v=0.2.0"></script>
 <script src="../shared/limites-conjuntos.js?v=0.2.0"></script>
 <script src="../shared/pruebas-catalogo.js?v=0.2.0"></script>
-<script src="../shared/nivel-cupo.js?v=0.1.1"></script>
+<script src="../shared/nivel-cupo.js?v=0.2.0"></script>
 <script src="../shared/sobreestimacion.js"></script>
 <main>
 <div class="board cur" id="a1" data-board><div class="app" id="a1-app"></div></div>
@@ -278,7 +280,7 @@ function faseSync(){var st=winSt(),cl=st==='Cerrada';document.body.setAttribute(
  $$('.fz-n').forEach(function(n){n.hidden=!cl})}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest(FZ_SEL);
  if(!t||document.body.getAttribute('data-fase')!=='cerrada')return;e.preventDefault();e.stopImmediatePropagation();toast('La fase cerró: los cupos y límites quedaron congelados.')},true);
-function a1Head(k){return header({title:'Cupos por deporte, modalidad y género',sub:'Máximo de atletas y suplentes por deporte, modalidad y género.',ind:k?'<dl class="ph-k" id="a1-sum" role="group" aria-label="Resumen del catálogo">'+evtD('Evento','XXIII Juegos Deportivos Nacionales')+'</dl>':'',actions:btn('pri','Importar desde Excel',{'data-go':'a2'},true),tab:'a1'})}
+function a1Head(k){return header({title:'Cupos por deporte, modalidad y género',sub:'Máximo de atletas y suplentes por deporte, modalidad y género.',ind:k?'<dl class="ph-k" id="a1-sum" role="group" aria-label="Resumen del catálogo">'+evtD('Evento','XXIII Juegos Deportivos Nacionales')+'</dl>':'',actions:btn('sec','Nivel del cupo',{id:'a1-niv'},true)+btn('pri','Importar desde Excel',{'data-go':'a2'},true),tab:'a1'})}
 
 /* ---------- Datos reales y estado de la sesión ---------- */
 var DATA=window.INSCNUM_DATA,CON=window.INSCNUM_CONSOLIDADO;
@@ -340,7 +342,8 @@ function lcLine(r){var l=r.lc;if(!lcDef(r))return '';return (l.atletas!=null?pl(
 /* El límite queda por debajo del cupo de un género: ese cupo no se puede completar. */
 function lcRev(r){if(!r.lc||r.lc.atletas==null)return false;var m=Math.max(r.generos.H&&r.masc.atletas!=null?r.masc.atletas:0,r.generos.M&&r.fem.atletas!=null?r.fem.atletas:0);return m>r.lc.atletas}
 function save(){try{sessionStorage.setItem(SKEY,JSON.stringify(ST))}catch(_){}}
-function loadState(){try{var j=sessionStorage.getItem(SKEY);if(j){var s=JSON.parse(j);if(s&&s.reglas&&s.reglas.length===DATA.reglas.length)return s}}catch(_){}return null}
+function ids(rs){return rs.map(function(r){return r.id}).join('|')}
+function loadState(){try{var j=sessionStorage.getItem(SKEY);if(j){var s=JSON.parse(j);if(s&&s.reglas&&ids(s.reglas)===ids(DATA.reglas))return s}}catch(_){}return null}
 ST=loadState()||freshState();decorate();
 function resetState(){ST=freshState();decorate();try{sessionStorage.removeItem(SKEY)}catch(_){}}
 function logIt(t,nd){ST.log.unshift([t,'Tú (admin de plataforma)',stamp(),nd==null?null:nd]);save()}
@@ -365,7 +368,7 @@ var CFIX={'Criterio oficial':['Manda lo documentado: primero las reglas oficiale
  'Tenis de Campo':['Cupo 4 + 1 por modalidad y género. Los topes por prueba quedan fuera de esta fase.',''],
  'Atletismo':['Hasta 90 atletas en total. Los topes por prueba quedan fuera de esta fase.',''],
  'Natación artística':['Equipo de 4 a 8 atletas + 2 reservas (reglas oficiales); el límite conjunto Hombres + Mujeres es de 8 atletas + 2 suplentes.','El «10» oficial es 8 atletas + 2 reservas.'],
- 'Géneros no habilitados':['Antes quedaban filas declaradas con un género que la modalidad no habilitaba (Ajedrez Hombres y Ecuestre Mixto). Se habilitaron; el consolidado actual no trae filas con un género sin habilitar.','La modalidad no habilitaba ese género.'],
+ 'Géneros no habilitados':['Antes quedaban filas declaradas con un género que la modalidad no habilitaba. Se corrigió la intención (2-dic): salen Ajedrez Hombres y el Mixto de Gimnasia Trampolín, Natación Carreras y Squash; Ecuestre conserva su Mixto.','La modalidad no habilitaba ese género.'],
  'Patinaje':['Artístico y Skateboarding no llevan tope por delegación; los topes por prueba quedan fuera de esta fase.',''],
  'Triatlón y Duatlón':[null,'Las reglas oficiales dan un tope distinto para cada modalidad; la HU-IN-09 decía 4 para las dos.'],
  'Tejo':['Cupo 10 + 1.',''],
@@ -425,6 +428,12 @@ function a1View(){
  '<nwt-select id="a1-e" nwt-size="medium" aria-label="Estado"></nwt-select></div>'+
  '<div class="dt-wrap" id="a1-tbl"></div>'+
  '<div class="bar" style="margin-top:14px;padding-top:24px;justify-content:center"><nwt-pagination id="a1-pg" nwt-size="medium" current-page="1" total-pages="1"></nwt-pagination></div></section></div>'+
+ '<nwt-modal class="mw" id="a1-nv" heading="Nivel del cupo"><div class="mbody" role="document"><p>Define si el cupo de un deporte se asigna al deporte completo, a cada modalidad o a cada prueba. Delegado, Comité, lista larga y nominal leen las mismas filas.</p>'+
+ alertB('warning','',{id:'a1-nv-lk',role:'status',hidden:true})+
+ '<nwt-select id="a1-nv-d" nwt-size="medium" label="Deporte" aria-label="Deporte"></nwt-select>'+
+ '<nwt-radio-group id="a1-nv-n" label="El cupo se asigna por" nwt-direction="horizontal"></nwt-radio-group><ul class="mini" id="a1-nv-no"></ul>'+
+ '<div><p class="mini" id="a1-nv-t" style="margin:0 0 8px"></p><ul class="ul" id="a1-nv-u"></ul></div>'+
+ '<div class="foot">'+btn('sec','Cancelar',{id:'a1-nv-c'},true)+btn('pri','Aplicar',{id:'a1-nv-ok'},true)+'</div></div></nwt-modal>'+
  '<nwt-modal class="mw" id="a1-cm" heading="Criterios aplicados"><div class="mbody" role="document"><p>Manda lo documentado, con precedencia: primero las reglas oficiales, después las historias (decisión del 9-oct-2026). Donde se complementan, valen las dos.</p><div id="a1-cl" style="max-height:340px;overflow:auto"></div><div class="foot">'+btn('pri','Cerrar',{id:'a1-cc'},true)+'</div></div></nwt-modal>';
 }
 function a1Match(r){
@@ -446,16 +455,41 @@ function a1Draw(){
   kv('Decisiones',c.conf,btn('lk','Criterios aplicados',{id:'a1-conf'}));
  var im=$('#a1-imp');if(ST.imp){im.hidden=false;bt(im,'Última importación: '+ST.imp.n+' filas guardadas ('+ST.imp.a+' con alerta) y '+ST.imp.e+' omitidas por error.')}else im.hidden=true;
  var page=list.slice((A1.p-1)*PER,A1.p*PER);
- $('#a1-tbl').innerHTML=DT(A1C,page.map(function(r){var nt=notasR(r),k=r.id+'|'+(gKeys(r)[0]||'H'),x={r:r,g:'H'},ln=lcNote(r);
+ $('#a1-tbl').innerHTML=DT(A1C,page.map(function(r){var nt=nvNota(r).concat(notasR(r)),k=r.id+'|'+(gKeys(r)[0]||'H'),x={r:r,g:'H'},ln=lcNote(r);
   return TR(A1C,['<b>'+esc(r.nombre.d)+'</b>',esc(r.nombre.m),cupoCell(r),minCell(x),topeCell(x),'<span class="mini">'+(ln||'')+(nt.length?'<span class="lcn">'+esc(nt.join(' · '))+'</span>':(ln?'':DIM))+'</span>',btn('lk','Editar cupo',{'data-go':'a3','data-mx':r.id})],{'data-k':k})}),{id:'a1-b'})+(page.length?'':emptyS('Sin resultados','Prueba con otro deporte, género o término.'));
  var pg=$('#a1-pg');pg.totalPages=pn;pg.currentPage=A1.p;
  $$('#a1-sum [data-e]').forEach(function(b){b.onclick=function(){A1.e=b.getAttribute('data-e');A1.p=1;$('#a1-e').value=A1.e;a1Draw()}});
- $('#a1-conf').onclick=function(){a1Conf(true)};faseSync();
+ $('#a1-conf').onclick=function(){a1Conf(true)};$('#a1-niv').onclick=function(){a1Nv(true)};faseSync();
 }
 function a1Conf(on){
  if(on)$('#a1-cl').innerHTML='<ul class="ul" style="margin:0">'+CRIT.map(function(k){
   return '<li style="display:block"><b>'+esc(k.tema)+'</b> '+badge('',esc({precedencia:'Precedencia',complementario:'Se complementan',equivalencia:'Equivalencia','sin-contraste':'Sin contraste',decision:'Decisión',genero:'Género',observacion:'Observación'}[k.tipo]||k.tipo))+'<br>Criterio aplicado: '+esc(k.criterio)+' <span class="mini">'+esc(k.porque||'')+'</span>'+'</li>'}).join('')+'</ul>';
  $('#a1-cm').visible=!!on}
+/* Nivel del cupo (correo de Daniel, 2-dic): se fija antes de abrir, porque cambia las filas que declaran las delegaciones. */
+var IN=window.InscNumNivel,NV={d:'',n:''},NVL={deporte:'Deporte',modalidad:'Modalidad',prueba:'Prueba'};
+function nvDeps(){return IN?IN.deportes().filter(function(d){return IN.opciones(d).filter(function(o){return o.ok}).length>1}).sort(function(a,b){return a.localeCompare(b,'es')}):[]}
+function nvNota(r){if(r.nivel==='deporte')return ['Un solo cupo para '+(r.agrupaModalidades||[]).join(' y ')];if(r.nivel==='prueba')return ['Cupo por prueba'];return []}
+function nvCupo(r){if(!r)return '';var p=[];[['H','masc','Hombres'],['M','fem','Mujeres']].forEach(function(g){var x=r[g[1]];if((r.generos[g[0]]||r.generos.X)&&x&&x.atletas!=null)p.push(g[2]+' '+x.atletas+(x.suplentes?' + '+x.suplentes:''))});return p.join(' · ')}
+function a1Nv(on,dep){var m=$('#a1-nv');if(!on){m.visible=false;return}
+ var ds=nvDeps(),f=ds.filter(function(d){return norm(d)===norm(dep||'')||norm(d)===norm(A1.s||'')})[0];
+ NV.d=f||ds[0];NV.n=IN.nivel(NV.d);
+ var sd=$('#a1-nv-d');sd.options=ds.map(function(d){return {label:d+(IN.nivel(d)!=='modalidad'?' · por '+IN.nivel(d):''),value:d}});sd.value=NV.d;
+ a1NvDraw();m.visible=true}
+function a1NvDraw(){var lk=winSt()!=='Aún no abre',os=IN.opciones(NV.d),rg=$('#a1-nv-n'),us=IN.unidadesDe(NV.d,NV.n),pa=us.filter(function(u){return u.regla&&u.regla.porAsignar}).length;
+ rg.options=os.map(function(o){return {label:'Por '+NVL[o.v].toLowerCase(),value:o.v,disabled:!o.ok}});rg.value=NV.n;rg.disabled=lk;
+ $('#a1-nv-no').innerHTML=os.filter(function(o){return !o.ok}).map(function(o){return '<li>Por '+NVL[o.v].toLowerCase()+' no está disponible: '+esc(o.why.charAt(0).toLowerCase()+o.why.slice(1))+'</li>'}).join('');
+ var l=$('#a1-nv-lk');l.hidden=!lk;if(lk)l.innerHTML='<span class="bt"><b>La numérica ya '+(winSt()==='Cerrada'?'cerró':'abrió')+'.</b> El nivel del cupo se fija antes de abrir, porque cambia las filas que declaran las delegaciones. Para probarlo, en Ventana elige «Aún no abre» desde Simular.</span>';
+ $('#a1-nv-t').textContent=(NV.n===IN.nivel(NV.d)?'Hoy':'Al aplicar')+', '+NV.d+' queda en '+pl(us.length,'fila','filas')+' de cupo:';
+ $('#a1-nv-u').innerHTML=us.map(function(u){return '<li><b>'+esc(u.etq)+'</b><span class="mini">'+(u.regla&&u.regla.porAsignar?'Por asignar: la hoja no trae un cupo común':esc(nvCupo(u.regla)))+'</span></li>'}).join('');
+ var ok=$('#a1-nv-ok');if(lk||NV.n===IN.nivel(NV.d)||pa)ok.setAttribute('aria-disabled','true');else ok.removeAttribute('aria-disabled')}
+function a1NvApply(){if($('#a1-nv-ok').getAttribute('aria-disabled'))return;
+ var old=ST,by={},d=NV.d,n=NV.n;IN.fijar(d,n);
+ /* Lo editado en la sesión sobrevive en las filas que siguen; las nuevas entran con el cupo de la hoja. */
+ old.reglas.forEach(function(r){by[r.id]=r});ST=freshState();ST.reglas=ST.reglas.map(function(r){return by[r.id]||r});ST.imp=old.imp;ST.log=old.log;
+ logIt('Nivel del cupo de '+d+': por '+NVL[n].toLowerCase());
+ try{sessionStorage.setItem('naowee-inscnum-nivel-aviso',d+'|'+n)}catch(_){}
+ /* Shell y fase leen los datos al cargar: se recarga el shell del rol (admin.html), no el marco. */
+ var w=window.parent!==window&&window.parent.InscNum?window.parent:window;w.location.reload()}
 function a1Fill(){
  var seen={},os=[{label:'Deportes',value:''}];ST.reglas.forEach(function(r){if(!seen[r.deporte]){seen[r.deporte]=1;os.push({label:r.nombre.d,value:r.deporte})}});
  var sel=function(id,opts,k){var e=$(id);e.options=opts;e.value=A1[k];e.addEventListener('nwtChange',function(ev){A1[k]=ev.detail==null?'':ev.detail;A1.p=1;a1Draw()})};
@@ -464,7 +498,11 @@ function a1Fill(){
  sel('#a1-e',[{label:'Estados',value:''},{label:'Sin suplentes',value:'nos'},{label:'Cupo distinto por género',value:'dist'},{label:'Con límite conjunto Hombres + Mujeres',value:'lc'}],'e');
  $('#a1-q').addEventListener('nwtChange',function(e){A1.q=e.detail||'';A1.p=1;a1Draw()});
  $('#a1-pg').addEventListener('nwtChange',function(e){A1.p=e.detail;a1Draw()});
- $('#a1-cc').onclick=function(){a1Conf(false)};$('#a1-cm').addEventListener('nwtClose',function(){a1Conf(false)});
+ $('#a1-cc').onclick=function(){a1Conf(false)};
+ $('#a1-nv-d').addEventListener('nwtChange',function(e){if(e.detail){NV.d=e.detail;NV.n=IN.nivel(NV.d);a1NvDraw()}});
+ $('#a1-nv-n').addEventListener('nwtValue',function(e){NV.n=e.detail;a1NvDraw()});
+ $('#a1-nv-c').onclick=function(){a1Nv(false)};$('#a1-nv-ok').onclick=a1NvApply;
+ $('#a1-nv').addEventListener('nwtClose',function(){a1Nv(false)});$('#a1-cm').addEventListener('nwtClose',function(){a1Conf(false)});
  a1Draw()}
 
 /* ---------- A2: las reglas reales hacen de archivo subido ---------- */
@@ -493,7 +531,7 @@ function a2Facts(rows){
  sdr.forEach(function(r){L.push('Regla sin declaraciones: '+r.nombre.d+' · '+r.nombre.m)});
  L.push(pl(lcD,'modalidad con límite conjunto Hombres + Mujeres reconocido','modalidades con límite conjunto Hombres + Mujeres reconocido')+' ('+pl(lcN-lcD,'sin límite definido','sin límite definido')+'); la columna «Cupos mixtos» solo aplica a Ecuestre');
  if(rv)L.push(pl(rv,'límite conjunto menor que el cupo de un género','límites conjuntos menores que el cupo de un género')+': se guardan y quedan «Por revisar» en Límites conjuntos');
- L.push(vg.no?vg.no+' filas declaradas con un género que la modalidad no habilita (se revisan aparte)':'Todas las filas declaradas caen en un género habilitado (Ajedrez Hombres y Ecuestre Mixto, ya habilitados)');
+ L.push(vg.no?vg.no+' filas declaradas con un género que la modalidad no habilita (se revisan aparte)':'Todas las filas declaradas caen en un género habilitado (la intención se corrigió el 2-dic)');
  if(vg.lcm)L.push(vg.lcm+' filas declaradas como Mixto en modalidades con límite conjunto (se revisan aparte)');
  return L}
 /* Filas de V3 cuyo género no habilita ninguna regla; el Mixto de las modalidades con límite conjunto se cuenta aparte. */
@@ -923,6 +961,10 @@ buildBar();show(location.hash.slice(1)||'a5');
  if(v.ejemplo)a3Draw(v.ejemplo);
  if(v.editar==='fila'){var b=$('#a1 [data-k] [data-go="a3"]');if(b)b.click()}
  if(v.cambio==='aplicado')$('#g-a').click();
+ /* Recién aplicado un nivel, se avisa en vez de volver a abrir el modal que pedía la URL. */
+ var av=null;try{av=sessionStorage.getItem('naowee-inscnum-nivel-aviso');sessionStorage.removeItem('naowee-inscnum-nivel-aviso')}catch(_){}
+ if(av){av=av.split('|');show('a1');toast(av[0]+': el cupo ahora se asigna por '+(NVL[av[1]]||'').toLowerCase()+'. Los tres roles ya ven las filas nuevas.')}
+ else if(v.nivel){show('a1');a1Nv(true,v.nivel)}
 })(window.InscNumV?InscNumV():{});
 window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
 })();

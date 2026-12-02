@@ -461,7 +461,7 @@ body{background:var(--naotech-app-background);color:var(--naotech-app-color-900)
 <script src="../shared/datos-consolidado.js?v=0.2.0"></script>
 <script src="../shared/limites-conjuntos.js?v=0.2.0"></script>
 <script src="../shared/pruebas-catalogo.js?v=0.2.0"></script>
-<script src="../shared/nivel-cupo.js?v=0.1.1"></script>
+<script src="../shared/nivel-cupo.js?v=0.2.0"></script>
 <script src="../shared/sobreestimacion.js"></script>
 <script>
 (function(){
@@ -492,9 +492,7 @@ function cupos(c){
  var m=MAPA[c.deporte+'|'+c.modalidad],ids=m?(m.reglaIds&&m.reglaIds.length?m.reglaIds:[m.reglaId]):[];
  var rs=ids.map(function(i){return RB[i]}).filter(Boolean);
  var mn=null;rs.forEach(function(r){var q=r.minimo&&r.minimo.atletas;if(typeof q==='number'&&(mn==null||q>mn))mn=q});
- var cp={mn:mn,mc:pick(rs,'masc','atletas'),ms:pick(rs,'masc','suplentes'),fc:pick(rs,'fem','atletas'),fs:pick(rs,'fem','suplentes'),mx:null,cj:null,ov:false};
- // La HU fija Ajedrez en 5 y 1 para ambos géneros; la hoja solo trae FEM (MASC en blanco).
- if(c.deporte==='Ajedrez'&&cp.mc==null&&cp.fc!=null){cp.mc=cp.fc;cp.ms=cp.fs;cp.ov=true}
+ var cp={mn:mn,mc:pick(rs,'masc','atletas'),ms:pick(rs,'masc','suplentes'),fc:pick(rs,'fem','atletas'),fs:pick(rs,'fem','suplentes'),mx:null,cj:null};
  // Ecuestre es el único con cupo mixto; el resto declara H y M contra el límite conjunto.
  if(c.deporte==='Ecuestre'){var e=ecu(rs);cp.mx=e}
  else if(tieneLC(rs))cp.cj=conjV(rs);
@@ -613,10 +611,9 @@ function filtChips(prefix){var f=S.f;
 
 /* ---------- C1 ---------- */
 function cqv(v,sep,tip){var cls='cq'+(sep?' sep':'');if(v==null)return '<span class="'+cls+' nil"'+(tip?' title="'+tip+'"':'')+'>—</span>';return '<span class="'+cls+'"'+(tip?' title="'+tip+'"':'')+'>'+v+(tip?'<sup>*</sup>':'')+'</span>'}
-var TIPOV='Valor acordado; las reglas aún no traen este cupo';
 function rowSport(c){
- var cp=c.cp,tip=cp.ov?TIPOV:'',open=!!S.c1.open[c.i],f=S.f;
- var jt=jtxt(cp.cj),cells=cqv(cp.mc,1,tip)+cqv(cp.ms,0,tip)+cqv(cp.fc,1)+cqv(cp.fs,0)+(jt?'<span class="cq sep cj" title="Límite conjunto Hombres + Mujeres: lo declarado en ambos se suma y se compara con este valor">'+jt+'</span>':'<span class="cq sep nil">—</span>');
+ var cp=c.cp,open=!!S.c1.open[c.i],f=S.f;
+ var jt=jtxt(cp.cj),cells=cqv(cp.mc,1)+cqv(cp.ms,0)+cqv(cp.fc,1)+cqv(cp.fs,0)+(jt?'<span class="cq sep cj" title="Límite conjunto Hombres + Mujeres: lo declarado en ambos se suma y se compara con este valor">'+jt+'</span>':'<span class="cq sep nil">—</span>');
  var body=open?'<div class="rw-b">'+(jt?'<p class="pager-note">'+ICO_INF+'<span>Aquí se declaran Hombres y Mujeres. El límite es la suma de los dos: <b>'+jt+'</b>.</span></p>':'')+'<div class="nt-card"><b>Delegaciones que declararon esta combinación ('+c.orgIdx.length+')</b><ul class="nt-names">'+c.orgIdx.map(function(i){return '<li'+(f.org!==''&&+f.org===i?' class="hit"':'')+'><span class="nt-name">'+esc(DEPT[i])+'</span><span class="nt-of" title="'+esc(DISP[i])+'">'+esc(DISP[i])+'</span></li>'}).join('')+'</ul></div></div>':'';
  return '<div class="rw'+(open?' op':'')+'"><button type="button" class="rw-h" data-a="c1x:'+c.i+'" aria-expanded="'+open+'" aria-label="'+esc(c.deporte)+', '+esc(c.modalidad)+'"><span class="chv">'+CHV+'</span><b class="dp" aria-hidden="true"></b><span class="md" title="'+esc(c.modalidad)+'">'+esc(c.modalidad)+'</span>'+cells+'<span class="chs">'+chipsOf(c.porSexo)+'</span>'+BDG('informative','quiet',c.organizaciones+' delegaciones')+'</button>'+body+'</div>'}
 function sexOpts(){return [['','Todos']].concat(SEXK.map(function(k){return [k,k==='Mixto'?'Mixto (solo Ecuestre)':SEXL[k]]}))}
@@ -1129,7 +1126,7 @@ var TOURS_COM={
   purpose:'Como comité organizador, quiero ver el cupo máximo de atletas y suplentes de cada deporte y modalidad en el consolidado de intenciones, para comparar de un vistazo lo declarado con el tope del reglamento.',
   steps:[
    {board:'c1',sel:'#c1 .cq-h',open:'#c1 [data-a="fv:bySport"]',body:'Hay cuatro columnas nuevas después de Modalidad: «Cupos» y «Suplentes» de <b>hombres</b> y de <b>mujeres</b>.'},
-   {board:'c1',sel:'#c1 .rw',open:'#c1 [data-a="fv:bySport"]',body:'Mira estos casos: Subacuáticas tiene <b>18 y 2</b> en ambos géneros; Ajedrez, 5 y 1; Arquería, 4 y 1.'},
+   {board:'c1',sel:'#c1 .rw',open:'#c1 [data-a="fv:bySport"]',body:'Mira estos casos: Subacuáticas tiene <b>18 y 2</b> en ambos géneros; Ajedrez, 5 y 1 solo en mujeres; Arquería, 4 y 1.'},
    {board:'c1',sel:'#c1 .cq-h .sh.j',open:'#c1 [data-a="fv:bySport"]',body:'Una columna más, <b>«Límite conjunto H+M»</b>, para las modalidades con pruebas mixtas. Se declaran Hombres y Mujeres, y el límite es la suma de los dos. «Mixto» queda solo para Ecuestre.'},
    {board:'c1',sel:'#c1 .toolbar',body:'Lo de antes sigue igual: <b>Por deporte / Por delegación</b>, filtros, buscador de delegaciones, conteo por fila y Exportar.'},
    {board:'c1',sel:'#c1 [data-t="po-list"]',open:'#c1 [data-a="fv:byOrg"]',body:'En <b>Por delegación</b> ves las 34 delegaciones con su avance y su estado (Completo, Parcial, Sin declarar o Habilitada). Busca por nombre, filtra por estado y elige una para ver su detalle al lado.'},

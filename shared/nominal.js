@@ -99,7 +99,6 @@ window.InscNumNom = (function () {
       rs.forEach(function (r) { var t = r.mixtaComposicion || '', x = /(\d+)\s*suplentes?/.exec(t), aa = (r.masc.atletas || 0) + (r.fem.atletas || 0), ss = x ? +x[1] : (r.masc.suplentes || 0) + (r.fem.suplentes || 0); if (aa && (a == null || aa > a)) { a = aa; s = ss; } });
     } else {
       var f = g === 'H' ? 'masc' : 'fem'; a = maxOf(rs, f, 'atletas'); s = maxOf(rs, f, 'suplentes');
-      if (dep === 'Ajedrez' && a == null) { a = maxOf(rs, 'fem', 'atletas'); s = maxOf(rs, 'fem', 'suplentes'); }
     }
     return { a: a == null ? null : a, s: s == null ? (a == null ? null : 0) : s };
   }

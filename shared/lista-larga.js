@@ -27,7 +27,7 @@ window.InscNumLL = (function () {
     return (PR[dep + '|' + mod] || []).filter(function (p) { return !sx || p[1].indexOf(sx) >= 0 || p[1].indexOf('X') >= 0; }).map(function (p) { return p[0]; });
   }
   // Deportes por categoría de peso: en el ejemplo cada persona compite en una sola.
-  var UNA = /^(Boxeo|Hapkido|Levantamiento de Pesas)\||^Judo\|Shiai|^Taekwondo\|Kyorugi|^Karate\|Kumite/;
+  var UNA = /^(Boxeo|Hapkido|Levantamiento de Pesas|Lucha)\||^Judo\|Shiai|^Taekwondo\|Kyorugi|^Karate\|Kumite/;
   function pruebasEjemplo(seed, dep, mod, sx) {
     var l = pruebasDe(dep, mod, sx), h = hash(seed + 'pr'), out = []; if (!l.length) return out;
     var n = UNA.test(dep + '|' + mod) ? 1 : 1 + h % Math.min(2, l.length);
@@ -122,7 +122,6 @@ window.InscNumLL = (function () {
     if (c.g === 'X') rs.forEach(function (r) { var t = r.mixtaComposicion || '', x = /(\d+)\s*suplentes?/.exec(t), aa = (r.masc.atletas || 0) + (r.fem.atletas || 0), ss = x ? +x[1] : (r.masc.suplentes || 0) + (r.fem.suplentes || 0); if (aa && (a == null || aa > a)) { a = aa; s = ss; } });
     else {
       var f = c.g === 'H' ? 'masc' : 'fem'; a = maxOf(rs, f, 'atletas'); s = maxOf(rs, f, 'suplentes');
-      if (c.dep === 'Ajedrez' && a == null) { a = maxOf(rs, 'fem', 'atletas'); s = maxOf(rs, 'fem', 'suplentes'); }
     }
     return (OFI[c.k] = { a: a == null ? null : a, s: s == null ? (a == null ? null : 0) : s });
   }

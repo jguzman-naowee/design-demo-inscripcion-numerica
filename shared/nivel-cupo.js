@@ -43,9 +43,9 @@
     });
     return r;
   }
-  /* Unidades de cupo de una modalidad (o del deporte entero): etiqueta y regla. Sin cupo oficial quedan «por asignar». */
-  function unidades(dep, mod) {
-    var n = nivel(dep), ms = modsDe(dep);
+  /* Unidades de cupo de una modalidad (o del deporte entero): etiqueta y regla. Sin cupo común quedan «por asignar». */
+  function unidades(dep, mod, nv) {
+    var n = nv || nivel(dep), ms = modsDe(dep);
     if (n === 'deporte' && ms.length > 1) {
       var rs = [], pr = [], etq = ms.length <= 3 ? lista(ms.map(function (m) { return m.modalidad; })) : 'Todas las modalidades';
       ms.forEach(function (m) { idsDe(m).forEach(function (i) { if (RS[i]) rs.push(RS[i]); }); (PR[dep + '|' + m.modalidad] || []).forEach(function (p) { pr.push([p[0] === m.modalidad ? p[0] : m.modalidad + ' - ' + p[0], p[1]]); }); });
@@ -63,14 +63,8 @@
       r.modalidad = e; r.nivel = 'prueba';
       return { etq: e, regla: r, pruebas: null, reemplaza: [] };
     });
-    var ps = PR[dep + '|' + mod] || [], base = RS[idsDe(m)[0]];
-    if (ps.length < 2 || !base) return null;
-    return ps.map(function (p) {
-      var e = mod + ' - ' + p[0], r = { id: base.id + '--' + slug(p[0]), deporte: base.deporte, modalidad: e, nivel: 'prueba',
-        generos: { H: p[1].indexOf('H') >= 0, M: p[1].indexOf('M') >= 0, X: p[1].indexOf('X') >= 0 }, masc: vacio(), fem: vacio(),
-        mixtaComposicion: null, notas: [], minimo: null, topeDelegacion: null, heredado: false, sinCupo: false, composicion: [], porAsignar: true };
-      return { etq: e, regla: r, pruebas: null, reemplaza: [base.id] };
-    });
+    // Sin cupo por prueba en la hoja, la modalidad sigue con el suyo: una prueba en 0 no se le mostraría al Delegado.
+    return null;
   }
 
   /* Reescribe en sitio los datos globales con las unidades del nivel elegido; los consumidores leen después. */
@@ -154,18 +148,20 @@
     lsSet(FIRMA, f);
   }
 
-  /* Opciones del selector del Admin: solo los niveles que la matriz sostiene para ese deporte. */
+  function unidadesDe(dep, nv) {
+    var l = [];
+    modsDe(dep).forEach(function (m) { var u = unidades(dep, m.modalidad, nv); (u || [{ etq: m.modalidad, regla: RS[idsDe(m)[0]] }]).forEach(function (x) { if (!l.some(function (y) { return y.etq === x.etq; })) l.push(x); }); });
+    return l;
+  }
+  /* Opciones del selector del Admin. Un nivel sin cupo en la hoja no se ofrece: quedaría en 0 y el deporte
+     desaparecería para el Delegado sin que nadie lo note. */
   function opciones(dep) {
-    var ms = modsDe(dep);
-    var conPr = ms.some(function (m) { return SRC.grupo[m.reglaId] || (PR[dep + '|' + m.modalidad] || []).length > 1; });
-    return [
-      { v: 'deporte', ok: ms.length > 1, why: ms.length > 1 ? '' : 'El deporte tiene una sola modalidad.' },
-      { v: 'modalidad', ok: true, why: '' },
-      { v: 'prueba', ok: conPr, why: conPr ? '' : 'La matriz no trae varias pruebas para sus modalidades.' }
-    ];
+    var ms = modsDe(dep), conPr = ms.some(function (m) { var g = SRC.grupo[m.reglaId]; return g && g.agrupa && g.agrupa.length; });
+    var d = ms.length < 2 ? 'El deporte tiene una sola modalidad.' : unidadesDe(dep, 'deporte')[0].regla.porAsignar ? 'Sus modalidades tienen cupos distintos y la hoja no trae uno común.' : '';
+    var p = conPr ? '' : 'La hoja no trae cupo por prueba para sus modalidades.';
+    return [{ v: 'deporte', ok: !d, why: d }, { v: 'modalidad', ok: true, why: '' }, { v: 'prueba', ok: !p, why: p }];
   }
   function fijar(dep, n) { var o = guardado(); if (n === (DEF[dep] || 'modalidad')) delete o[dep]; else o[dep] = n; lsSet(KEY, JSON.stringify(o)); aplicar(); }
-  window.InscNumNivel = { nivel: nivel, defecto: function (dep) { return DEF[dep] || 'modalidad'; }, deportes: deportes, opciones: opciones, fijar: fijar,
-    unidadesDe: function (dep) { var l = []; modsDe(dep).forEach(function (m) { var u = unidades(dep, m.modalidad); (u || [{ etq: m.modalidad, regla: RS[idsDe(m)[0]] }]).forEach(function (x) { if (!l.some(function (y) { return y.etq === x.etq; })) l.push(x); }); }); return l; } };
+  window.InscNumNivel = { nivel: nivel, defecto: function (dep) { return DEF[dep] || 'modalidad'; }, deportes: deportes, opciones: opciones, fijar: fijar, unidadesDe: unidadesDe };
   aplicar();
 })();
