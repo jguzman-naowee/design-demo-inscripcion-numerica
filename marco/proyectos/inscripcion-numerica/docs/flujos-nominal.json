@@ -192,6 +192,23 @@
           ]
         },
         {
+          "id": "no-cerrada",
+          "carril": "comite",
+          "de": "no-cerrar",
+          "camino": "principal",
+          "et": "Cerrada",
+          "t": "Inscripción nominal cerrada",
+          "vista": "no-comite",
+          "query": {
+            "v": "ciclo:cerrada"
+          },
+          "d": "Las 34 finalizadas y el aviso de cierre: la lista de quienes van a los Juegos quedó en firme.",
+          "tec": "st.cerrada",
+          "hu": [
+            "HU-NO-P04"
+          ]
+        },
+        {
           "id": "no",
           "carril": "admin",
           "camino": "principal",
@@ -216,6 +233,54 @@
           },
           "d": "El mismo detalle que ve el comité, sin poder decidir.",
           "tec": "vistaDetalle() solo lectura",
+          "hu": [
+            "HU-NO-P06"
+          ]
+        },
+        {
+          "id": "no-antes",
+          "carril": "admin",
+          "de": "no",
+          "et": "Antes del 01-09",
+          "t": "Aún no abre",
+          "vista": "no-admin",
+          "query": {
+            "v": "ciclo:antes"
+          },
+          "d": "Fecha de apertura y días que faltan; la bandeja de sobreestimación está vacía.",
+          "tec": "ciclo().st=antes",
+          "hu": [
+            "HU-NO-P06"
+          ]
+        },
+        {
+          "id": "no-lista",
+          "carril": "admin",
+          "de": "no",
+          "et": "Las 34 finalizadas",
+          "t": "Lista para cerrar",
+          "vista": "no-admin",
+          "query": {
+            "v": "ciclo:lista"
+          },
+          "d": "Ve que todas las delegaciones finalizaron y que falta el cierre del comité.",
+          "tec": "estado()=lista",
+          "hu": [
+            "HU-NO-P06"
+          ]
+        },
+        {
+          "id": "no-cerrada",
+          "carril": "admin",
+          "de": "no-lista",
+          "et": "El comité cierra",
+          "t": "Cerrada",
+          "vista": "no-admin",
+          "query": {
+            "v": "ciclo:cerrada"
+          },
+          "d": "Cifras definitivas y la fecha del cierre; nadie puede cambiar la lista.",
+          "tec": "st.cerrada",
           "hu": [
             "HU-NO-P06"
           ]
@@ -305,6 +370,16 @@
           "de": "comite:no-fin",
           "a": "delegado:no",
           "et": "El delegado ve el resultado"
+        },
+        {
+          "de": "comite:no-cerrada",
+          "a": "delegado:nd-cerrada",
+          "et": "El delegado ve el resultado definitivo"
+        },
+        {
+          "de": "comite:no-cerrada",
+          "a": "admin:no-cerrada",
+          "et": "La fase queda cerrada"
         }
       ]
     }

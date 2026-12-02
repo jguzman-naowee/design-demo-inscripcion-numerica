@@ -1,7 +1,10 @@
 {
   "$schema": "../../../motor/schema/docs/responsive.schema.json",
+  "previewQuery": {
+    "preview": "1"
+  },
   "titulo": "Responsive",
-  "sub": "Cada vista de la fase en vivo a 375, 768 y 1280 px, con lo que se midió en cada ancho.",
+  "sub": "Cada vista de la fase a 375, 768 y 1280 px, con lo que se midió en cada ancho.",
   "fecha": "01-12-2026",
   "anchos": [
     375,

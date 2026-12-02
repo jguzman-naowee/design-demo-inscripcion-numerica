@@ -464,6 +464,11 @@ window.PROYECTOS = [
                 "admin",
                 "comite",
                 "Inscripción numérica"
+              ],
+              "junta": [
+                {
+                  "seccion": "roles"
+                }
               ]
             },
             {
@@ -482,24 +487,11 @@ window.PROYECTOS = [
                 "admin",
                 "comite",
                 "Inscripción numérica"
-              ]
-            },
-            {
-              "id": "roles",
-              "etiqueta": "Roles",
-              "seccion": "roles",
-              "grupos": [
-                "parametrizacion-de-cupos",
-                "captura-de-cantidades",
-                "validaciones",
-                "reportes",
-                "certificado-de-cierre",
-                "experiencia-del-delegado",
-                "seguimiento",
-                "delegado",
-                "admin",
-                "comite",
-                "Inscripción numérica"
+              ],
+              "junta": [
+                {
+                  "seccion": "casos"
+                }
               ]
             },
             {
@@ -518,6 +510,15 @@ window.PROYECTOS = [
                 "admin",
                 "comite",
                 "Inscripción numérica"
+              ],
+              "lente": "Catálogo",
+              "junta": [
+                {
+                  "seccion": "responsive",
+                  "fuente": "docs/responsive.json",
+                  "etiqueta": "Responsive",
+                  "como": "lente"
+                }
               ]
             },
             {
@@ -528,7 +529,7 @@ window.PROYECTOS = [
             },
             {
               "id": "datos",
-              "etiqueta": "Datos",
+              "etiqueta": "Datos y reglas",
               "seccion": "datos",
               "fuente": "docs/datos.json",
               "grupos": [
@@ -543,6 +544,16 @@ window.PROYECTOS = [
                 "admin",
                 "comite",
                 "Inscripción numérica"
+              ],
+              "junta": [
+                {
+                  "id": "reglas",
+                  "seccion": "tecnica",
+                  "fuente": "docs/tecnica.json",
+                  "comunes": false,
+                  "titulo": "Reglas de la fase",
+                  "sub": "Cómo calcula y valida la demo en esta fase, qué se decidió y qué falta confirmar. La arquitectura, el almacenamiento y el contrato con el back están en «Base técnica»."
+                }
               ]
             },
             {
@@ -550,72 +561,27 @@ window.PROYECTOS = [
               "etiqueta": "Base técnica",
               "seccion": "tecnica",
               "fuente": "docs/tecnica.json",
-              "grupos": [
-                "parametrizacion-de-cupos",
-                "captura-de-cantidades",
-                "validaciones",
-                "reportes",
-                "certificado-de-cierre",
-                "experiencia-del-delegado",
-                "seguimiento",
-                "delegado",
-                "admin",
-                "comite",
-                "Inscripción numérica"
-              ]
+              "comunes": "solo",
+              "final": true
+            },
+            {
+              "id": "sdk-app",
+              "etiqueta": "Demo → SDK App",
+              "url": "../../../demo-sdk-app.html",
+              "final": true
             },
             {
               "id": "anexos",
               "etiqueta": "Anexos",
               "seccion": "anexos",
-              "fuente": "docs/anexos.json"
-            },
-            {
-              "id": "responsive",
-              "etiqueta": "Responsive",
-              "seccion": "responsive",
-              "fuente": "docs/responsive.json",
-              "grupos": [
-                "parametrizacion-de-cupos",
-                "captura-de-cantidades",
-                "validaciones",
-                "reportes",
-                "certificado-de-cierre",
-                "experiencia-del-delegado",
-                "seguimiento",
-                "delegado",
-                "admin",
-                "comite",
-                "Inscripción numérica"
-              ]
-            },
-            {
-              "id": "descargas",
-              "etiqueta": "Archivos generables",
-              "url": "../../../comparativo-descargas.html"
+              "fuente": "docs/anexos.json",
+              "final": true
             },
             {
               "id": "cambios",
-              "etiqueta": "Cambios",
-              "seccion": "cambios"
-            },
-            {
-              "id": "casos",
-              "etiqueta": "Casos",
-              "seccion": "casos",
-              "grupos": [
-                "parametrizacion-de-cupos",
-                "captura-de-cantidades",
-                "validaciones",
-                "reportes",
-                "certificado-de-cierre",
-                "experiencia-del-delegado",
-                "seguimiento",
-                "delegado",
-                "admin",
-                "comite",
-                "Inscripción numérica"
-              ]
+              "etiqueta": "Changelog",
+              "seccion": "cambios",
+              "final": true
             }
           ]
         },
@@ -632,6 +598,11 @@ window.PROYECTOS = [
               "grupos": [
                 "lista-larga",
                 "Lista larga"
+              ],
+              "junta": [
+                {
+                  "seccion": "roles"
+                }
               ]
             },
             {
@@ -641,15 +612,11 @@ window.PROYECTOS = [
               "grupos": [
                 "lista-larga",
                 "Lista larga"
-              ]
-            },
-            {
-              "id": "roles",
-              "etiqueta": "Roles",
-              "seccion": "roles",
-              "grupos": [
-                "lista-larga",
-                "Lista larga"
+              ],
+              "junta": [
+                {
+                  "seccion": "casos"
+                }
               ]
             },
             {
@@ -659,6 +626,15 @@ window.PROYECTOS = [
               "grupos": [
                 "lista-larga",
                 "Lista larga"
+              ],
+              "lente": "Catálogo",
+              "junta": [
+                {
+                  "seccion": "responsive",
+                  "fuente": "docs/responsive.json",
+                  "etiqueta": "Responsive",
+                  "como": "lente"
+                }
               ]
             },
             {
@@ -669,12 +645,22 @@ window.PROYECTOS = [
             },
             {
               "id": "datos",
-              "etiqueta": "Datos",
+              "etiqueta": "Datos y reglas",
               "seccion": "datos",
               "fuente": "docs/datos.json",
               "grupos": [
                 "lista-larga",
                 "Lista larga"
+              ],
+              "junta": [
+                {
+                  "id": "reglas",
+                  "seccion": "tecnica",
+                  "fuente": "docs/tecnica.json",
+                  "comunes": false,
+                  "titulo": "Reglas de la fase",
+                  "sub": "Cómo calcula y valida la demo en esta fase, qué se decidió y qué falta confirmar. La arquitectura, el almacenamiento y el contrato con el back están en «Base técnica»."
+                }
               ]
             },
             {
@@ -682,40 +668,27 @@ window.PROYECTOS = [
               "etiqueta": "Base técnica",
               "seccion": "tecnica",
               "fuente": "docs/tecnica.json",
-              "grupos": [
-                "lista-larga",
-                "Lista larga"
-              ]
+              "comunes": "solo",
+              "final": true
+            },
+            {
+              "id": "sdk-app",
+              "etiqueta": "Demo → SDK App",
+              "url": "../../../demo-sdk-app.html",
+              "final": true
             },
             {
               "id": "anexos",
               "etiqueta": "Anexos",
               "seccion": "anexos",
-              "fuente": "docs/anexos.json"
-            },
-            {
-              "id": "responsive",
-              "etiqueta": "Responsive",
-              "seccion": "responsive",
-              "fuente": "docs/responsive.json",
-              "grupos": [
-                "lista-larga",
-                "Lista larga"
-              ]
+              "fuente": "docs/anexos.json",
+              "final": true
             },
             {
               "id": "cambios",
-              "etiqueta": "Cambios",
-              "seccion": "cambios"
-            },
-            {
-              "id": "casos",
-              "etiqueta": "Casos",
-              "seccion": "casos",
-              "grupos": [
-                "lista-larga",
-                "Lista larga"
-              ]
+              "etiqueta": "Changelog",
+              "seccion": "cambios",
+              "final": true
             }
           ]
         },
@@ -732,6 +705,11 @@ window.PROYECTOS = [
               "grupos": [
                 "nominal",
                 "Inscripción nominal"
+              ],
+              "junta": [
+                {
+                  "seccion": "roles"
+                }
               ]
             },
             {
@@ -741,15 +719,11 @@ window.PROYECTOS = [
               "grupos": [
                 "nominal",
                 "Inscripción nominal"
-              ]
-            },
-            {
-              "id": "roles",
-              "etiqueta": "Roles",
-              "seccion": "roles",
-              "grupos": [
-                "nominal",
-                "Inscripción nominal"
+              ],
+              "junta": [
+                {
+                  "seccion": "casos"
+                }
               ]
             },
             {
@@ -759,6 +733,15 @@ window.PROYECTOS = [
               "grupos": [
                 "nominal",
                 "Inscripción nominal"
+              ],
+              "lente": "Catálogo",
+              "junta": [
+                {
+                  "seccion": "responsive",
+                  "fuente": "docs/responsive.json",
+                  "etiqueta": "Responsive",
+                  "como": "lente"
+                }
               ]
             },
             {
@@ -769,12 +752,22 @@ window.PROYECTOS = [
             },
             {
               "id": "datos",
-              "etiqueta": "Datos",
+              "etiqueta": "Datos y reglas",
               "seccion": "datos",
               "fuente": "docs/datos.json",
               "grupos": [
                 "nominal",
                 "Inscripción nominal"
+              ],
+              "junta": [
+                {
+                  "id": "reglas",
+                  "seccion": "tecnica",
+                  "fuente": "docs/tecnica.json",
+                  "comunes": false,
+                  "titulo": "Reglas de la fase",
+                  "sub": "Cómo calcula y valida la demo en esta fase, qué se decidió y qué falta confirmar. La arquitectura, el almacenamiento y el contrato con el back están en «Base técnica»."
+                }
               ]
             },
             {
@@ -782,40 +775,27 @@ window.PROYECTOS = [
               "etiqueta": "Base técnica",
               "seccion": "tecnica",
               "fuente": "docs/tecnica.json",
-              "grupos": [
-                "nominal",
-                "Inscripción nominal"
-              ]
+              "comunes": "solo",
+              "final": true
+            },
+            {
+              "id": "sdk-app",
+              "etiqueta": "Demo → SDK App",
+              "url": "../../../demo-sdk-app.html",
+              "final": true
             },
             {
               "id": "anexos",
               "etiqueta": "Anexos",
               "seccion": "anexos",
-              "fuente": "docs/anexos.json"
-            },
-            {
-              "id": "responsive",
-              "etiqueta": "Responsive",
-              "seccion": "responsive",
-              "fuente": "docs/responsive.json",
-              "grupos": [
-                "nominal",
-                "Inscripción nominal"
-              ]
+              "fuente": "docs/anexos.json",
+              "final": true
             },
             {
               "id": "cambios",
-              "etiqueta": "Cambios",
-              "seccion": "cambios"
-            },
-            {
-              "id": "casos",
-              "etiqueta": "Casos",
-              "seccion": "casos",
-              "grupos": [
-                "nominal",
-                "Inscripción nominal"
-              ]
+              "etiqueta": "Changelog",
+              "seccion": "cambios",
+              "final": true
             }
           ]
         }
@@ -824,6 +804,53 @@ window.PROYECTOS = [
     },
     "cambios": {
       "pendiente": [
+        {
+          "id": "CH-024",
+          "tipo": "nuevo",
+          "texto": "Flujos completos: las tres fases con cada rol en Aún no abre, Abierta y Cerrada (y Lista para cerrar en la nominal)",
+          "ambito": "documentacion",
+          "detalle": "Lista larga: detalle de una delegación para Admin y Comité, revisión del archivo importado, quitar de la lista y los momentos del ciclo. Numérica: Comité antes de abrir y al cierre, cupos y límites congelados del Admin. Nominal: Admin en cada momento y el cierre del Comité. Las vistas abren el momento en memoria y el stepper lo acompaña; el mapa aparte (flujos.html) ahora lleva a esta sección.",
+          "donde": "Documentación › Numérica, Lista larga y Nominal › Flujos",
+          "hu": [
+            "HU-IN-03",
+            "HU-IN-05",
+            "HU-IN-P09",
+            "HU-LL-P01",
+            "HU-LL-P04",
+            "HU-LL-P06",
+            "HU-NO-P04",
+            "HU-NO-P06"
+          ],
+          "fecha": "2026-12-02",
+          "ver": "../../proyecto/?p=inscripcion-numerica&v=docs&f=f2&d=flujos"
+        },
+        {
+          "id": "CH-025",
+          "tipo": "nuevo",
+          "texto": "Pestaña «Demo → SDK App»: mapa para llevar la demo a un micro-frontend real con el SDK",
+          "ambito": "documentacion",
+          "detalle": "Equivalencias por capa, piedra Rosetta de componentes (Stencil, sdk-react-components y envoltorios React), el camino del dato hasta model, factory y repository, la lista larga descompuesta, lo que no viaja y dónde viven las reglas. Hecha con foundations y componentes nwt-*.",
+          "donde": "Documentación › Demo → SDK App",
+          "fecha": "2026-12-02",
+          "ver": "../../proyecto/?p=inscripcion-numerica&v=docs&d=sdk-app"
+        },
+        {
+          "id": "CH-026",
+          "tipo": "nuevo",
+          "texto": "La demo usa el SDK oficial: componentes Stencil nwt-* y foundations en las tres apps",
+          "ambito": "demo",
+          "detalle": "Sidebar, toolbar, botones, insignias, avisos, buscadores, selects, pestañas, paginación, modales y tablas planas son componentes del SDK; lo que no tiene componente usa clases y tokens de foundations, y lo que no cabe en ninguno quedó como hueco para el SDK. El sidebar sigue al SDK al 100 % (reemplaza DC-076 y DC-078). Tipografía Inter.",
+          "donde": "Toda la demo",
+          "fecha": "2026-12-02",
+          "doc": "../../../MIGRACION-SDK.md",
+          "commits": [
+            "5e10f46",
+            "227164c",
+            "2da996a",
+            "ba85b73",
+            "7e4c0bc"
+          ]
+        },
         {
           "id": "CH-027",
           "tipo": "nuevo",
@@ -841,6 +868,16 @@ window.PROYECTOS = [
             "57defb2",
             "ca6d3dd"
           ]
+        },
+        {
+          "id": "CH-028",
+          "tipo": "ajuste",
+          "texto": "Documentación compacta: 9 pestañas en vez de 14, sin perder contenido",
+          "ambito": "documentacion",
+          "detalle": "Cada fase queda en Para qué existe (con el recorrido de cupos y los roles con su matriz), Historias (cada una con su recorrido para correr en la demo), Superficie (Catálogo · Responsive), Flujos y Datos y reglas (entidades + reglas, decisiones y pendientes de la fase). A la derecha, sin número, lo del proyecto: Base técnica común, Demo → SDK App, Anexos (con Archivos generables) y Cambios. Los enlaces viejos (?d=casos, roles, responsive) abren la pestaña que los junta.",
+          "donde": "Documentación › barra de pestañas",
+          "fecha": "2026-12-02",
+          "ver": "../../proyecto/?p=inscripcion-numerica&v=docs&f=f1&d=para"
         }
       ],
       "versiones": [

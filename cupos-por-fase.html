@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo se mueven los cupos</title>
+<meta name="description" content="Cómo sube y baja el cupo de atletas entre la inscripción numérica, la lista larga y la nominal, y qué pasa con los suplentes.">
+<!-- Solo tokens y fuente de foundations; cada var() trae su valor de respaldo para abrir la página suelta. -->
+<link rel="stylesheet" href="shared/vendor/foundations/styles.css">
+<style>
+/* Los tokens semánticos de foundations viven en body, no en :root: los alias van aquí. */
+body{
+  --ink:var(--naotech-app-color-900,#282834);--ink-2:var(--naotech-app-color-800,#434565);
+  --mut:var(--naotech-app-color-700,#646587);--mut-2:var(--naotech-app-color-600,#8788ab);
+  --no:var(--naotech-app-color-400,#b5b9d4);--line-2:var(--naotech-app-color-300,#d0d4e6);
+  --line:var(--naotech-app-color-200,#e7e9f3);--bg:var(--naotech-app-color-100,#f4f5f9);
+  --bg-2:var(--naotech-app-color-050,#fafbff);--card:var(--naotech-app-background,#fff);
+  --sob:var(--naotech-primary-color-700,#d74009);--sob-2:var(--naotech-primary-color-500,#ff7b24);
+  --sob-3:var(--naotech-primary-color-300,#ffbf75);
+  --ok:var(--naotech-positive-color-700,#1f8923);--ok-2:var(--naotech-positive-color-500,#28bf2d);
+  --ok-bg:var(--naotech-positive-color-050,#f0fdf0);
+  --sup:var(--naotech-informative-color-700,#006aff);--sup-2:var(--naotech-informative-color-500,#45a8ff);
+  --sup-bg:var(--naotech-informative-color-050,#f0fdff);
+  --sh-s:var(--naotech-shadow-small,0 1px 4px rgba(0,0,0,.08));
+  --sh-m:var(--naotech-shadow-medium,0 4px 16px rgba(0,0,0,.12));
+  --sh-l:var(--naotech-shadow-large,0 20px 60px rgba(0,0,0,.25));
+  --font:var(--naotech-sdk-font-family,Inter,-apple-system,BlinkMacSystemFont,sans-serif);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--sup);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.muted{color:var(--mut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ─── Portada ─── */
+.hero{position:relative;overflow:hidden;color:#fff;padding:22px 0 44px;
+  background:radial-gradient(900px 420px at 88% -12%,color-mix(in srgb,var(--sob) 55%,transparent),transparent 62%),
+             radial-gradient(700px 380px at -10% 120%,color-mix(in srgb,var(--sup) 30%,transparent),transparent 60%),var(--ink)}
+.hero::before{content:'';position:absolute;inset:0;opacity:.07;pointer-events:none;
+  background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:44px 44px;
+  mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.hero .wrap{position:relative}
+.h-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:38px}
+.back{display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.75);text-decoration:none;font-size:13px;font-weight:500}
+.back:hover{color:#fff}
+.chip-d{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
+.hero h1{margin:0 0 12px;font-size:clamp(34px,5.4vw,60px);line-height:1.04;letter-spacing:-.025em;font-weight:800;max-width:820px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--sob-3),var(--sob-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:0;max-width:640px;font-size:17px;color:rgba(255,255,255,.78)}
+.rail{display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr 28px 1fr;align-items:stretch;margin-top:40px}
+.stn{position:relative;padding:18px 18px 16px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px);
+  opacity:0;transform:translateY(14px);animation:up .7s var(--ease) forwards}
+.stn:nth-child(3){animation-delay:.15s}.stn:nth-child(5){animation-delay:.3s}.stn:nth-child(7){animation-delay:.45s}
+@keyframes up{to{opacity:1;transform:none}}
+.stn-k{font-size:12px;font-weight:600;color:rgba(255,255,255,.6);display:flex;justify-content:space-between;gap:8px}
+.stn-n{font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:1;margin:10px 0 6px;font-variant-numeric:tabular-nums}
+.stn--sob{background:color-mix(in srgb,var(--sob) 22%,transparent);border-color:color-mix(in srgb,var(--sob-2) 55%,transparent)}
+.stn--sob .stn-n{color:var(--sob-3)}
+.stn-t{font-size:14px;color:rgba(255,255,255,.85);min-height:42px}
+.stn-b{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--sob);color:#fff;vertical-align:middle;margin-left:6px;letter-spacing:0}
+.stn-s{display:flex;align-items:center;gap:6px;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.18);font-size:12.5px;color:rgba(255,255,255,.7)}
+.stn-s b{color:#fff;font-weight:700}
+.stn-s svg{width:14px;height:14px;color:var(--sup-2)}
+.arr{display:grid;place-items:center;color:rgba(255,255,255,.4)}
+.arr svg{width:22px;height:22px}
+.h-foot{margin-top:18px;font-size:13px;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:8px}
+.h-foot svg{width:15px;height:15px;color:var(--sup-2)}
+@media (max-width:860px){.rail{grid-template-columns:1fr 1fr;gap:12px}.arr{display:none}.stn-n{font-size:52px}.stn-s .nc{display:none}}
+
+/* ─── Índice ─── */
+.toc{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--card) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.toc a{flex:none;text-decoration:none;font-size:13px;font-weight:600;color:var(--mut);padding:7px 12px;border-radius:999px;transition:background .2s,color .2s}
+.toc a:hover{color:var(--ink);background:var(--bg)}
+.toc a.on{background:var(--ink);color:#fff}
+
+/* ─── Secciones ─── */
+.sec{padding:60px 0 4px}
+.sec-h{display:flex;gap:16px;align-items:flex-start;margin-bottom:24px}
+.sec-n{flex:none;width:40px;height:40px;border-radius:13px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px}
+.sec-h h2{margin:0;font-size:clamp(22px,2.6vw,30px);letter-spacing:-.02em;line-height:1.15}
+.sec-h p{margin:6px 0 0;color:var(--mut);max-width:720px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh-s)}
+
+/* ─── Recorrido: etapa actual («Estás aquí», igual que el mapa de Para qué existe) ─── */
+.fbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 12px}
+.fb{position:relative;padding:12px 14px 10px;border-radius:14px;background:var(--card);border:1px solid var(--line);transition:border-color .3s,box-shadow .3s,opacity .3s}
+.fb b{display:block;font-size:13px;line-height:1.25}
+.fb small{display:block;font-size:11.5px;color:var(--mut);min-height:17px}
+.fb.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.fb.on small{color:var(--ink);font-weight:600}
+.fb.done{opacity:.55}
+.fb-pin{position:absolute;top:-10px;left:12px;padding:2px 9px;border-radius:999px;background:var(--naotech-negative-color-700,#c62828);color:#fff;font-size:11px;font-weight:700;animation:pin .4s var(--ease)}
+@keyframes pin{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.1)}}
+@media (max-width:640px){.fb{padding:12px 10px 8px}.fb b{font-size:12px}}
+
+/* ─── Embebida en «Para qué existe» (?embed=1): todo, menos el título, el índice y los enlaces de salida ─── */
+/* Dentro de una pestaña del marco, «Volver a la demo» abriría el marco dentro de sí mismo. */
+.enmarco .back,.enmarco .f-back{display:none}
+.embed body{background:transparent}
+.embed .h-top,.embed .hero h1,.embed .toc,.embed .f-back{display:none}
+.embed .hero{border-radius:24px;padding:26px 0 30px}
+.embed .lead{font-size:15px}
+.embed .wrap{max-width:none;padding:0 2px}
+.embed .hero .wrap{padding:0 24px}
+.embed .sec{padding-top:44px}
+.embed footer{padding:28px 0 6px}
+
+/* ─── «Estás aquí» en cada bloque: data-aqui lista los pasos del recorrido en que aplica ─── */
+[data-aqui]{position:relative}
+[data-aqui].here::before{content:attr(data-pin);position:absolute;top:-10px;left:14px;z-index:3;padding:2px 9px;border-radius:999px;background:var(--ink);color:#fff;
+  font-size:11px;font-weight:700;line-height:1.5;white-space:nowrap;letter-spacing:0;animation:pin .4s var(--ease)}
+.stn.here{border-color:#fff;box-shadow:0 0 0 1px #fff,0 14px 34px rgba(0,0,0,.35)}
+.stn.here::before{background:#fff;color:var(--ink)}
+.ev.here,.strip.here,.big.here{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px;background:var(--bg-2);border-radius:14px;box-shadow:inset 3px 0 0 var(--ink)}
+.big.here{padding-top:16px}
+.grp.here::before{left:0}
+.grp.here .grp-h{color:var(--ink)}
+.fx-c.here,.round-card.here{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.op.here{border-style:solid;border-color:var(--ink)}
+.toc .toc-here{margin-left:auto;display:inline-flex;align-items:center;gap:7px;background:var(--bg);color:var(--ink);font-weight:600}
+.toc .toc-here::before{content:'';flex:none;width:7px;height:7px;border-radius:50%;background:var(--sob-2);box-shadow:0 0 0 3px color-mix(in srgb,var(--sob-2) 25%,transparent)}
+
+/* ─── Recorrido: pasos ─── */
+.steps{display:flex;align-items:stretch;gap:8px;overflow-x:auto;padding:2px 2px 12px;margin-bottom:6px;scrollbar-width:thin}
+.st{flex:1 0 118px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);transition:background .25s,border-color .25s,transform .25s,box-shadow .25s}
+.st:hover{border-color:var(--line-2);transform:translateY(-1px)}
+.st-n{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--bg);font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px;transition:background .25s,color .25s}
+.st-t{font-size:13px;font-weight:700;line-height:1.2}
+.st-r{font-size:11.5px;color:var(--mut)}
+.st.done .st-n{background:color-mix(in srgb,var(--ok) 14%,var(--card));color:var(--ok)}
+.st.on{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:var(--sh-m)}
+.st.on .st-n{background:rgba(255,255,255,.16);color:#fff}
+.st.on .st-r{color:rgba(255,255,255,.7)}
+
+.rec{display:grid;grid-template-columns:1fr;gap:16px}
+.stage-card{padding:18px 20px 16px;overflow:hidden}
+.stage-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.ex{font-size:13px;color:var(--mut)}.ex b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11.5px;color:var(--mut)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.lg{width:12px;height:12px;border-radius:4px;border:1.5px solid var(--line-2);background:var(--bg-2)}
+.lg--gh{border-style:dashed;border-color:var(--sob)}
+.lg--a{border-radius:50%;border:2.5px solid var(--ink-2)}
+.lg--s{border-radius:50%;border:2.5px solid var(--sup)}
+.lg--p{border-radius:50%;border:2.5px solid var(--ok)}
+.lg--d{border-radius:50%;border:1.5px dashed var(--sob);background:var(--card)}
+.lg--n{border-radius:50%;border:2.5px solid var(--no);background:var(--line)}
+
+.stage{position:relative;--seat:40px;--gap:8px;--cols:14;padding:8px 10px 4px}
+.stage.no-anim *{transition:none!important}
+.lane{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:12px}
+.lane--a{padding-top:78px}
+.lane--s{padding-top:40px}
+.lane-h{font-size:13px;font-weight:700;line-height:1.25}
+.lane-h small{display:block;font-size:11.5px;font-weight:500;color:var(--mut);margin-top:2px}
+.lane-h .lk{display:inline-flex;align-items:center;gap:3px;color:var(--sup)}
+.lane-h .lk svg{width:12px;height:12px}
+.seats{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--gap);max-width:calc(var(--cols) * 68px)}
+.seat{aspect-ratio:1;border-radius:12px;border:2px solid var(--line-2);background:var(--bg-2);display:grid;place-items:center;
+  transition:opacity .5s var(--ease),transform .5s var(--ease),border-color .35s,background-color .35s}
+.seat-n{font-size:11px;font-weight:600;color:var(--no);transition:color .3s}
+.seat.hid{opacity:0;transform:scale(.55)}
+.seat.gh{border-style:dashed;border-color:var(--sob);background:color-mix(in srgb,var(--sob) 7%,var(--card))}
+.seat.gh .seat-n{color:var(--sob)}
+.seat.un{border-style:dashed;border-color:color-mix(in srgb,var(--sob) 45%,var(--card));background:var(--card);opacity:.55}
+.seat.amp{border-style:dashed;border-color:var(--ok);background:color-mix(in srgb,var(--ok) 7%,var(--card))}
+.seat.amp .seat-n{color:var(--ok)}
+.seat.amp.un{opacity:.5;border-color:color-mix(in srgb,var(--ok) 45%,var(--card));background:var(--card)}
+.seat.s{border-color:color-mix(in srgb,var(--sup) 35%,var(--line-2))}
+.lane--t{padding-top:34px}
+.trays{display:flex;gap:12px;flex-wrap:wrap}
+.tray{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 14px;border-radius:16px;border:1.5px dashed var(--line-2);opacity:.18;transition:opacity .45s,border-color .45s,background-color .45s}
+.tray.on{opacity:1}
+.tray--dec.on{border-color:var(--sob);background:color-mix(in srgb,var(--sob) 4%,var(--card))}
+.tray--no.on{border-color:var(--no);background:var(--bg-2)}
+.tray-t{font-size:12px;font-weight:700;line-height:1.2;min-width:62px}
+.tray-t small{display:block;font-weight:500;color:var(--mut)}
+.slots{display:flex;gap:var(--gap)}
+.slot{width:var(--seat);height:var(--seat)}
+
+.ofline{position:absolute;width:0;border-left:2px dashed var(--ink);pointer-events:none;transition:left .6s var(--ease),top .6s var(--ease),height .6s var(--ease)}
+.ofline span{position:absolute;top:100%;left:0;transform:translateX(-50%);margin-top:6px;white-space:nowrap;font-size:11px;font-weight:700;background:var(--ink);color:#fff;padding:2px 9px;border-radius:999px}
+.flag{position:absolute;left:0;top:0;pointer-events:none;transform:translate(calc(-100% + 18px),-100%);display:flex;align-items:baseline;gap:5px;white-space:nowrap;
+  padding:4px 11px;border-radius:999px;background:var(--ink-2);color:#fff;font-size:11.5px;font-weight:600;box-shadow:var(--sh-m);
+  transition:left .75s var(--ease),top .75s var(--ease),background-color .4s}
+.flag b{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.flag::after{content:'';position:absolute;right:17px;top:100%;width:2px;height:36px;background:inherit}
+.flag.k-sob,.flag.k-decl{background:var(--sob)}
+.flag.k-amp{background:var(--ok)}
+
+.tokens{position:absolute;inset:0;pointer-events:none}
+.tk{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--mut-2);font-weight:700;letter-spacing:-.02em;
+  border:2px solid transparent;opacity:0;
+  transition:transform .8s var(--ease),opacity .45s,background-color .45s,border-color .45s,box-shadow .45s,color .45s,width .3s,height .3s}
+.tk .ini{display:none}.tk .ic{position:absolute;inset:0;display:grid;place-items:center}
+.tk .ic svg{width:58%;height:58%}
+.tk img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;display:none}
+.tk.named img{display:block}.tk.named .ic{display:none}
+.tk.qty{background:var(--mut-2)}
+.tk.qty.s{background:var(--sup-2)}
+.tk.named{background:var(--bg-2);border:3px solid var(--ink-2)}
+.tk.named.s{border-color:var(--sup)}
+.tk.over{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--sob)}
+.tk.prom{border-color:var(--ok)}
+.tk.prom.s{border-color:var(--sup)}
+.tk.amp{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--ok)}
+.tk.dec{border:3px dashed var(--sob);animation:pulse 1.6s ease-in-out infinite}
+.tk.no{border-color:var(--no)}
+.tk.no img{filter:grayscale(1);opacity:.5}
+.tk.named.no{border-color:var(--no)}
+.links{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ln{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;animation:draw .8s var(--ease) forwards}
+.ln.sw{stroke:var(--sup)}.ln.ok{stroke:var(--ok)}
+.ln.soft{stroke-width:2;stroke-opacity:.55}
+.links.still .ln{animation:none;stroke-dashoffset:0;opacity:1}
+@keyframes draw{0%{opacity:0}15%{opacity:1}100%{opacity:1;stroke-dashoffset:0}}
+.evt{position:absolute;top:10px;left:10px;z-index:4;display:inline-flex;align-items:center;gap:8px;max-width:calc(100% - 20px);padding:6px 12px 6px 7px;border-radius:12px;
+  font-size:12.5px;font-weight:600;background:var(--card);border:1.5px solid var(--line-2);box-shadow:var(--sh-m);opacity:0;transform:translateY(-6px);pointer-events:none;
+  transition:opacity .35s,transform .35s var(--ease),border-color .3s}
+.evt.on{opacity:1;transform:none}
+.evt i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:8px;color:#fff;background:var(--ink-2)}
+.evt i svg{width:15px;height:15px}
+.evt--sw{border-color:var(--sup)}.evt--sw i{background:var(--sup)}
+.evt--ok{border-color:var(--ok)}.evt--ok i{background:var(--ok)}
+@keyframes pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--sob) 18%,transparent)}}
+.tk .bd{position:absolute;right:-5px;bottom:-5px;width:40%;height:40%;min-width:13px;min-height:13px;border-radius:50%;display:none;place-items:center;border:2px solid var(--card)}
+.tk .bd svg{width:70%;height:70%}
+.tk.prom .bd,.tk.no .bd,.tk.psup .bd{display:grid}
+.tk.prom .bd{background:var(--ok);color:#fff}
+.tk.prom.s .bd{background:var(--sup)}
+.tk.no .bd{background:var(--mut-2);color:#fff}
+.tk .lbl{position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%) translateY(4px);white-space:nowrap;font-size:11.5px;font-weight:700;color:#fff;background:var(--ink);
+  padding:3px 9px;border-radius:999px;opacity:0;transition:opacity .35s,transform .35s;letter-spacing:0}
+.tk .lbl::after{content:'';position:absolute;left:50%;top:100%;border:5px solid transparent;border-top-color:var(--ink);transform:translateX(-50%)}
+.tk.me{outline:2.5px solid var(--ink);outline-offset:3px;z-index:2}
+.tk.me .lbl{opacity:1;transform:translateX(-50%)}
+/* En cantidades todavía no hay nombres: la etiqueta solo sale cuando la ficha ya es nominal (DC-162). */
+.tk:not(.named) .lbl{display:none}
+
+.ctrl{display:flex;justify-content:space-between;align-items:center;gap:12px 18px;flex-wrap:wrap;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.ctrl-p{display:flex;align-items:center;gap:6px}
+.ib{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.ib:hover{background:var(--bg)}
+.ib svg{width:18px;height:18px}
+.pb{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px 0 12px;border-radius:10px;border:0;background:var(--ink);color:#fff;font-size:13.5px;font-weight:700}
+.pb svg{width:16px;height:16px}
+.pb i{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--sob-2)}
+.pb.run i{animation:prog var(--dur,3.8s) linear forwards}
+@keyframes prog{to{width:100%}}
+.ctrl-o{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut)}
+.seg{display:inline-flex;align-items:center;gap:8px}
+.seg-b{display:inline-flex;background:var(--bg);border-radius:10px;padding:3px}
+.seg-b button{border:0;background:none;padding:5px 10px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.seg-b button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:var(--sh-s)}
+.sw{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+.sw input{appearance:none;width:34px;height:20px;border-radius:999px;background:var(--line-2);position:relative;margin:0;cursor:pointer;transition:background .25s}
+.sw input::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:var(--sh-s);transition:transform .25s var(--ease)}
+.sw input:checked{background:var(--ink)}
+.sw input:checked::after{transform:translateX(14px)}
+
+.narr{padding:22px 24px 20px}
+.narr-g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:4px 28px;align-items:start}
+@media (max-width:860px){.narr-g{grid-template-columns:1fr}}
+.narr-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.narr-n{font-size:12px;font-weight:700;color:var(--mut);white-space:nowrap}
+.role{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:3px 9px 3px 7px;border-radius:999px;background:var(--bg);color:var(--ink-2)}
+.role svg{width:13px;height:13px}
+.narr-b{transition:opacity .25s,transform .25s}
+.narr-b.swap{opacity:0;transform:translateY(6px)}
+.narr h3{margin:0 0 8px;font-size:21px;letter-spacing:-.015em;line-height:1.2}
+.narr p{margin:0 0 14px;color:var(--ink-2);font-size:14.5px}
+.narr p b{color:var(--ink)}
+.rule{display:flex;gap:10px;font-size:13px;color:var(--ink-2);background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:14px}
+.rule svg{flex:none;width:16px;height:16px;margin-top:2px;color:var(--mut)}
+.fx{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.kpi{border-radius:14px;padding:10px 12px;background:var(--bg-2);border:1px solid var(--line)}
+.kpi-l{font-size:11.5px;color:var(--mut);line-height:1.25}
+.kpi-v{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums;transition:color .3s}
+.kpi-v small{font-size:12px;font-weight:600;color:var(--mut);letter-spacing:0;margin-left:3px}
+.kpi-v.k-sob,.kpi-v.k-decl{color:var(--sob)}.kpi-v.k-amp{color:var(--ok)}.kpi-v.k-sup{color:var(--sup)}
+.persona{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;border:1px solid var(--line);transition:opacity .3s}
+.persona[hidden]{display:none}
+.persona+.persona{margin-top:8px}
+.roles{display:inline-flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.av{position:relative;flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--bg-2);border:3px solid var(--ink-2);transition:border-color .4s,background .4s}
+.av img{width:100%;height:100%;border-radius:50%}
+.av svg{width:55%;height:55%}
+.av.k-prom{border-color:var(--ok)}.av.k-sup{border-color:var(--sup)}.av.k-no{border-color:var(--no)}.av.k-no img{filter:grayscale(1);opacity:.5}.av.k-dec{border-style:dashed;border-color:var(--sob)}
+.av.k-qty{background:var(--mut-2);border-color:var(--mut-2)}.av.k-none{background:var(--bg);border:2px dashed var(--line-2);color:var(--no)}
+.persona b{display:block;font-size:13.5px}
+.persona .pt{font-size:13px;color:var(--mut)}
+.abierto{display:flex;gap:10px;margin-top:12px;padding:10px 12px;border-radius:14px;border:1.5px dashed var(--mut-2);font-size:13px;color:var(--ink-2)}
+.abierto[hidden]{display:none}
+.tag-ab{flex:none;align-self:flex-start;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--ink);color:#fff}
+
+/* ─── Línea del tiempo ─── */
+.chart-card{padding:18px 18px 12px}
+.chart-scroll{overflow-x:auto;position:relative}
+.chart-scroll svg{display:block;width:100%;min-width:760px;height:auto}
+.chart-foot{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 6px 4px;font-size:12px;color:var(--mut)}
+.chart-foot span{display:inline-flex;align-items:center;gap:6px}
+.sw-l{width:22px;height:0;border-top:2.5px solid var(--sob)}
+.sw-l--of{border-top:2px dashed var(--ink)}
+.sw-l--ex{border-top:2.5px dashed var(--ok)}
+.sw-l--su{border-top:2.5px dotted var(--sup)}
+.sw-a{width:14px;height:12px;border-radius:3px}
+.mk{cursor:pointer;opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.4);transition:opacity .35s,transform .45s var(--ease)}
+.mk.on{opacity:1;transform:none}
+.mk .halo{opacity:0;transition:opacity .3s}
+.mk.cur .halo{opacity:1}
+.tl-here{transition:transform .6s var(--ease)}
+.tl-here .pulse{transform-box:fill-box;transform-origin:center;animation:ring 1.8s ease-out infinite}
+@keyframes ring{0%{transform:scale(.7);opacity:.8}100%{transform:scale(2.4);opacity:0}}
+.mk circle.r{transition:r .2s}
+.mk:hover circle.r,.mk:focus-visible circle.r{r:15}
+.mk:focus{outline:none}
+.tip{position:absolute;z-index:5;max-width:260px;padding:10px 12px;border-radius:14px;background:var(--ink);color:#fff;font-size:12.5px;line-height:1.4;box-shadow:var(--sh-l);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s}
+.tip.on{opacity:1;transform:none}
+.tip b{display:block;font-size:13px;margin-bottom:3px}
+.tip em{display:block;font-style:normal;color:var(--sob-3);margin-top:6px;font-weight:600}
+
+/* ─── Calculadora ─── */
+.calc{display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:980px){.calc{grid-template-columns:1fr}}
+.ctl{padding:18px 20px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.pre{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:var(--ink-2);transition:background .2s,border-color .2s}
+.pre:hover{border-color:var(--line-2);background:var(--bg)}
+.pre[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grp{padding-top:14px;margin-top:14px;border-top:1px solid var(--line)}
+.grp-h{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:8px}
+.grp-h svg{width:14px;height:14px}
+.rg{margin-bottom:12px}
+.rg-l{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:600}
+.rg-v{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;min-width:40px;text-align:right}
+.rg-v.k-sob{color:var(--sob)}
+.rg small{display:block;font-size:11.5px;color:var(--mut);font-weight:500}
+.rg input[type=range]{width:100%;margin:6px 0 0;accent-color:var(--ink)}
+.rg input.k-sob{accent-color:var(--sob)}
+.ctl .sw{font-size:13px;font-weight:600;color:var(--ink)}
+.out{padding:20px 22px}
+.big{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.big-n{font-size:54px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.big-n.k-sob{color:var(--sob)}
+.big-a svg{width:28px;height:28px;color:var(--mut-2)}
+.big-t{font-size:13.5px;color:var(--mut);line-height:1.45}
+.big-t b{color:var(--ink)}
+.strip{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.strip-h{font-size:13px;font-weight:700;line-height:1.25}
+.strip-h small{display:block;font-size:11.5px;color:var(--mut);font-weight:500}
+.dots{display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-height:18px}
+.dots+.dots{margin-top:7px}
+.dots .rl{font-size:11px;color:var(--mut);width:64px;flex:none}
+.d{width:16px;height:16px;border-radius:5px;border:1.5px solid var(--line-2);background:var(--bg-2);flex:none;transition:all .3s}
+.d.gh{border-style:dashed;border-color:var(--sob);background:color-mix(in srgb,var(--sob) 7%,var(--card))}
+.d.amp{border-style:dashed;border-color:var(--ok)}
+.d.f{border-radius:50%;border-color:transparent;background:var(--ink-2)}
+.d.q{border-radius:50%;border-color:transparent;background:var(--mut-2)}
+.d.ov{box-shadow:0 0 0 1.5px var(--card),0 0 0 3px var(--sob)}
+.d.pr{border-radius:50%;border-color:transparent;background:var(--ok)}
+.d.su{border-radius:50%;border-color:transparent;background:var(--sup)}
+.d.ps{box-shadow:0 0 0 1.5px var(--card),0 0 0 3px var(--sup-2)}
+.d.no{border-radius:50%;border-color:transparent;background:var(--no)}
+.d.sp{width:1px;height:18px;border:0;background:var(--line-2);margin:0 6px;border-radius:0}
+.res{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+@media (max-width:640px){.res{grid-template-columns:1fr 1fr}}
+.res .kpi-v{font-size:28px}
+.say{margin:14px 0 0;font-size:14px;color:var(--ink-2);background:var(--bg-2);border-radius:14px;padding:12px 14px;border:1px solid var(--line)}
+.round-card{margin-top:16px;padding:18px 18px 10px}
+.round-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-end;margin:0 4px 6px}
+.round-h h3{margin:0;font-size:17px;letter-spacing:-.01em}
+.round-h p{margin:2px 0 0;font-size:13px;color:var(--mut);max-width:620px}
+.bar{cursor:pointer}
+.bar rect{transition:fill .3s,height .45s var(--ease),y .45s var(--ease)}
+.bar:hover rect.b{opacity:.85}
+
+/* ─── Sube y baja ─── */
+.ud{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:860px){.ud{grid-template-columns:1fr}}
+.ud-c{padding:20px 22px}
+.ud-h{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.ud-i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff}
+.ud-i svg{width:20px;height:20px}
+.ud-i--up{background:var(--sob)}.ud-i--dn{background:var(--ink-2)}
+.ud-h h3{margin:0;font-size:18px}
+.ud-h small{display:block;font-size:12.5px;color:var(--mut);font-weight:500}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:14px 0;border-top:1px solid var(--line)}
+.ev-w{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.ph{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.ev p{margin:0;font-size:13.5px;color:var(--ink-2)}
+.ev p b{color:var(--ink)}
+.mini{align-self:center;display:flex;align-items:center;gap:6px;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mini i{font-style:normal;color:var(--mut-2);font-weight:500}
+.mini .u{color:var(--sob)}.mini .x{color:var(--ok)}
+
+/* ─── Lo que no se mueve ─── */
+.fixed{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:980px){.fixed{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.fixed{grid-template-columns:1fr}}
+.fx-c{padding:18px 18px 16px;transition:transform .25s,box-shadow .25s}
+.fx-c:hover{transform:translateY(-2px);box-shadow:var(--sh-m)}
+.fx-i{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--bg);color:var(--ink-2);margin-bottom:12px}
+.fx-i svg{width:19px;height:19px}
+.fx-i--s{background:var(--sup-bg);color:var(--sup)}
+.fx-c h3{margin:0 0 4px;font-size:15px}
+.fx-c p{margin:0;font-size:13.5px;color:var(--mut)}
+
+/* ─── Abiertos ─── */
+.open{display:grid;gap:10px}
+.op{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:16px 18px;border-radius:18px;border:1.5px dashed var(--line-2);background:var(--card)}
+.op h3{margin:0 0 3px;font-size:15px}
+.op p{margin:0;font-size:13.5px;color:var(--mut)}
+.op a{color:var(--sup);font-weight:600}
+
+footer{padding:48px 0 56px;font-size:12.5px;color:var(--mut)}
+footer .wrap{border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--mut)}
+
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .stage-card{padding:14px 12px 14px}
+  .stage{--cols:7;padding:6px 2px 2px}
+  .lane{grid-template-columns:1fr;gap:8px}
+  .lane--a{padding-top:70px}
+  .evt{font-size:12px;top:6px;left:6px;max-width:calc(100% - 12px)}
+  .lane--s{padding-top:34px}
+  .embed .hero .wrap{padding:0 16px}
+  .flag{display:none}
+  .tk .lbl{display:none}
+  .kpis{grid-template-columns:1fr 1fr 1fr}
+  .kpi-v{font-size:20px}
+  .strip{grid-template-columns:1fr;gap:6px}
+  .narr{padding:18px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.stn{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="h-top">
+      <a class="back" href="marco/index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Volver a la demo</a>
+      <span class="chip-d">XXIII Juegos Deportivos Nacionales · Córdoba–Sucre 2027</span>
+    </div>
+    <h1>Cómo se mueven <em>los cupos</em> de fase a fase</h1>
+    <p class="lead">El tope de atletas sube con la sobreestimación, se ajusta a lo que declara cada delegación y vuelve al cupo oficial en la nominal. Los suplentes no se sobreestiman: su cupo no cambia en ninguna fase.</p>
+    <div class="rail" aria-label="Resumen del recorrido del cupo de atletas">
+      <div class="stn" data-aqui="0" data-pin="Estás aquí"><div class="stn-k"><span>Reglamento</span><span>Admin</span></div><div class="stn-n" data-to="10">0</div><div class="stn-t">Cupo oficial de atletas de la modalidad</div><div class="stn-s" data-sup></div></div>
+      <div class="arr" aria-hidden="true"></div>
+      <div class="stn stn--sob" data-aqui="1 2" data-pin="Estás aquí"><div class="stn-k"><span>1 · Numérica</span><span>Delegado</span></div><div class="stn-n" data-to="14">0</div><div class="stn-t">Máximo que puede declarar<span class="stn-b">+40 %</span></div><div class="stn-s" data-sup></div></div>
+      <div class="arr" aria-hidden="true"></div>
+      <div class="stn" data-aqui="3" data-pin="Estás aquí"><div class="stn-k"><span>2 · Lista larga</span><span>Delegado</span></div><div class="stn-n" data-to="12">0</div><div class="stn-t">Lo que declaró: hasta ahí inscribe con nombre</div><div class="stn-s" data-sup></div></div>
+      <div class="arr" aria-hidden="true"></div>
+      <div class="stn" data-aqui="4 5 6 7" data-pin="Estás aquí"><div class="stn-k"><span>3 · Nominal</span><span>Comité</span></div><div class="stn-n" data-to="10">0</div><div class="stn-t">Vuelve el oficial: el comité escoge entre los 12</div><div class="stn-s" data-sup></div></div>
+    </div>
+    <p class="h-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Ejemplo ilustrativo: una modalidad femenina con cupo oficial de 10 atletas y 2 suplentes, con la sobreestimación de la demo (40 %).</p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Secciones">
+  <div class="wrap">
+    <a href="#recorrido">El recorrido</a>
+    <a href="#tiempo">En el tiempo</a>
+    <a href="#numeros">Juega con los números</a>
+    <a href="#sube-baja">Cuándo sube y cuándo baja</a>
+    <a href="#fijo">Lo que no se mueve</a>
+    <a href="#abiertos">Abiertos</a>
+    <a class="toc-here" id="tocHere" href="#recorrido"></a>
+  </div>
+</nav>
+
+<main>
+  <section class="sec" id="recorrido">
+    <div class="wrap">
+      <div class="sec-h"><span class="sec-n">1</span><div><h2>Una modalidad, de punta a punta</h2><p>Cada casilla es un puesto. Avance paso a paso o reproduzca el recorrido completo, y siga a Valentina, la atleta que entra por la sobreestimación, y a María Paulina, la suplente que sale y vuelve.</p></div></div>
+      <div class="fbar" id="fbar" aria-label="Etapa del recorrido"></div>
+      <div class="steps" id="steps" role="tablist" aria-label="Pasos del recorrido"></div>
+      <div class="rec">
+        <div class="card stage-card">
+          <div class="stage-top">
+            <div class="ex">Ejemplo: <b>una modalidad femenina con cupo oficial de 10 atletas y 2 suplentes</b></div>
+            <div class="legend" aria-hidden="true">
+              <span><i class="lg"></i>Cupo oficial</span><span><i class="lg lg--gh"></i>Sobreestimación</span><span><i class="lg lg--a"></i>Atleta</span><span><i class="lg lg--s"></i>Suplente</span>
+              <span><i class="lg lg--p"></i>Promovido</span><span><i class="lg lg--d"></i>Por decidir</span><span><i class="lg lg--n"></i>No promovido</span>
+            </div>
+          </div>
+          <div class="stage" id="stage">
+            <div class="evt" id="evt" aria-hidden="true"></div>
+            <div class="lane lane--a"><div class="lane-h">Atletas<small id="laneA">Cupo oficial 10</small></div><div class="seats" id="seatsA"></div></div>
+            <div class="lane lane--s"><div class="lane-h">Suplentes<small><span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>no se sobreestima</span></small></div><div class="seats" id="seatsS"></div></div>
+            <div class="lane lane--t"><div class="lane-h">Fuera del cupo<small>solo en la nominal</small></div>
+              <div class="trays">
+                <div class="tray tray--dec" id="trDec"><div class="tray-t">Sin puesto<small>10 puestos para 12</small></div><div class="slots"><div class="slot"></div><div class="slot"></div></div></div>
+                <div class="tray tray--no" id="trNo"><div class="tray-t">No promovido<small>no viaja</small></div><div class="slots"><div class="slot"></div><div class="slot"></div></div></div>
+              </div>
+            </div>
+            <div class="ofline" id="ofline" aria-hidden="true"><span>Cupo oficial · 10</span></div>
+            <div class="flag" id="flag" aria-hidden="true"><b id="flagN">10</b><span id="flagT">tope</span></div>
+            <svg class="links" id="links" aria-hidden="true"></svg>
+            <div class="tokens" id="tokens" aria-hidden="true"></div>
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-p">
+              <button class="ib" id="bPrev" type="button" aria-label="Paso anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+              <button class="pb" id="bPlay" type="button"><span id="bPlayI"></span><span id="bPlayT">Reproducir</span><i></i></button>
+              <button class="ib" id="bNext" type="button" aria-label="Paso siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+            </div>
+            <div class="ctrl-o">
+              <label class="sw"><input type="checkbox" id="follow" checked>Seguir a Valentina y María Paulina</label>
+            </div>
+          </div>
+        </div>
+        <aside class="card narr" aria-live="polite">
+          <div class="narr-b" id="narr"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="tiempo">
+    <div class="wrap">
+      <div class="sec-h"><span class="sec-n">2</span><div><h2>La línea del tope en el tiempo</h2><p>El mismo ejemplo sobre el calendario de la demo. La franja naranja es el margen que da la sobreestimación; la línea punteada, el cupo oficial, que no se mueve. Toque cada marca para ver ese momento en el recorrido.</p></div></div>
+      <div class="card chart-card">
+        <div class="chart-scroll" id="chartWrap"><div class="tip" id="tip" role="tooltip"></div></div>
+        <div class="chart-foot" aria-hidden="true">
+          <span><i class="sw-l"></i>Tope de atletas</span><span><i class="sw-l sw-l--of"></i>Cupo oficial</span><span><i class="sw-l sw-l--ex"></i>Cupo ampliado</span><span><i class="sw-l sw-l--su"></i>Suplentes</span>
+          <span><i class="sw-a" style="background:color-mix(in srgb,var(--mut-2) 45%,transparent)"></i>Cantidades declaradas</span><span><i class="sw-a" style="background:color-mix(in srgb,var(--ink-2) 30%,transparent)"></i>Personas inscritas</span><span><i class="sw-a" style="background:color-mix(in srgb,var(--ok) 35%,transparent)"></i>Promovidos</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="numeros">
+    <div class="wrap">
+      <div class="sec-h"><span class="sec-n">3</span><div><h2>Juegue con los números</h2><p>Mueva el cupo, el porcentaje y lo que hace la delegación, y vea el resultado en cada fase. Los atajos cargan topes que existen en la demo.</p></div></div>
+      <div class="calc">
+        <div class="card ctl" id="ctl"></div>
+        <div class="card out" id="out"></div>
+      </div>
+      <div class="card round-card" data-aqui="1" data-pin="Aplica en este paso">
+        <div class="round-h"><div><h3>El porcentaje no sube lo mismo en todos los cupos</h3><p>Como el máximo se redondea hacia arriba, los cupos chicos suben proporcionalmente más que lo que dice la regla. Toque una barra para cargar ese cupo.</p></div></div>
+        <div class="chart-scroll" id="roundWrap"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sube-baja">
+    <div class="wrap">
+      <div class="sec-h"><span class="sec-n">4</span><div><h2>Cuándo sube y cuándo baja</h2><p>Todo lo que mueve el tope de atletas, en orden. Ninguna de estas acciones cambia el cupo de suplentes.</p></div></div>
+      <div class="ud">
+        <div class="card ud-c">
+          <div class="ud-h"><span class="ud-i ud-i--up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg></span><h3>Sube<small>dos momentos</small></h3></div>
+          <div class="ev" data-aqui="1" data-pin="Estás aquí"><div><div class="ev-w"><span class="role" data-role="admin"></span><span class="ph">Antes de abrir la numérica</span></div><p><b>El admin fija el % de sobreestimación.</b> Uno solo para todos los juegos. Suben el máximo de atletas de cada modalidad, los topes de delegación, el límite conjunto hombres + mujeres y los topes que cruzan modalidades (Esgrima: 12 + 3 entre armas).</p></div><div class="mini">10 <i>→</i> <span class="u">14</span></div></div>
+          <div class="ev" data-aqui="7" data-pin="Estás aquí"><div><div class="ev-w"><span class="role" data-role="comite"></span><span class="role" data-role="admin"></span><span class="ph">Nominal</span><span class="ph">Oculta hoy en la demo (DC-118)</span></div><p><b>Cupo ampliado por deporte.</b> El comité lo pide con justificación para una delegación y un deporte completo; mientras está pendiente no puede finalizar esa delegación. Si el admin lo aprueba, el cupo de atletas sube con el mismo % y, si el comité había cambiado un suplente por un atleta, el cambio se deshace y el suplente vuelve.</p></div><div class="mini">10 <i>→</i> <span class="x">14</span></div></div>
+        </div>
+        <div class="card ud-c">
+          <div class="ud-h"><span class="ud-i ud-i--dn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m0 0 6-6m-6 6-6-6"/></svg></span><h3>Baja<small>tres momentos</small></h3></div>
+          <div class="ev" data-aqui="2" data-pin="Estás aquí"><div><div class="ev-w"><span class="role" data-role="admin"></span><span class="ph">Numérica abierta</span></div><p><b>El admin baja un cupo con declaraciones.</b> Rige para todas las delegaciones. Lo declarado no se borra: queda marcado como excedido hasta que la delegación lo corrija, se avisa a las afectadas y queda en el registro de cambios.</p></div><div class="mini">10 <i>→</i> 8</div></div>
+          <div class="ev" data-aqui="2 3" data-pin="Estás aquí"><div><div class="ev-w"><span class="role" data-role="delegado"></span><span class="ph">Numérica</span></div><p><b>La delegación declara menos que el máximo.</b> Lo que declara pasa a ser su tope en la lista larga: ni el 14 ni el 10.</p></div><div class="mini">14 <i>→</i> 12</div></div>
+          <div class="ev" data-aqui="4 5 6" data-pin="Estás aquí"><div><div class="ev-w"><span class="role" data-role="comite"></span><span class="ph">Abre la nominal</span></div><p><b>Vuelve el cupo oficial.</b> Si la modalidad cabe, se promueve sola. Si pasa, todos sus atletas quedan por decidir y el comité escoge. El exceso solo puede estar en atletas.</p></div><div class="mini">12 <i>→</i> 10</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="fijo">
+    <div class="wrap">
+      <div class="sec-h"><span class="sec-n">5</span><div><h2>Lo que no se mueve</h2><p>Reglas que se mantienen en las tres fases.</p></div></div>
+      <div class="fixed">
+        <div class="card fx-c" data-aqui="1 6 7" data-pin="Aplica en este paso"><div class="fx-i fx-i--s" data-ic="lock"></div><h3>Los suplentes</h3><p>Su cupo no se sobreestima, incluido 1 suplente por arma: nunca llegan pasados a la nominal. El comité puede cambiar un suplente por un atleta que quedó fuera, pero el total no cambia.</p></div>
+        <div class="card fx-c" data-aqui="1" data-pin="Aplica en este paso"><div class="fx-i" data-ic="equal"></div><h3>Mínimos y composición</h3><p>La sobreestimación no toca los mínimos ni la composición de los equipos.</p></div>
+        <div class="card fx-c" data-aqui="1 2" data-pin="Aplica en este paso"><div class="fx-i" data-ic="percent"></div><h3>Un solo porcentaje</h3><p>El mismo para todos los juegos. Se edita hasta la apertura; con la numérica abierta queda bloqueado.</p></div>
+        <div class="card fx-c" data-aqui="2" data-pin="Aplica en este paso"><div class="fx-i" data-ic="eye"></div><h3>La delegación no ve el cálculo</h3><p>Ve el máximo ya elevado (14), sin el cupo oficial ni el porcentaje.</p></div>
+        <div class="card fx-c" data-aqui="0" data-pin="Aplica en este paso"><div class="fx-i" data-ic="zero"></div><h3>Cupo en 0</h3><p>Si el admin deja una modalidad en 0, no le aparece a la delegación.</p></div>
+        <div class="card fx-c" data-aqui="3" data-pin="Aplica en este paso"><div class="fx-i" data-ic="list"></div><h3>Solo lo declarado</h3><p>En la lista larga solo aparecen las modalidades que la delegación declaró en la numérica.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="abiertos">
+    <div class="wrap">
+      <div class="sec-h"><span class="sec-n">6</span><div><h2>Abiertos</h2><p>Puntos sin decisión de producto. La demo no les inventa comportamiento.</p></div></div>
+      <div class="open">
+        <div class="op" data-aqui="6 7" data-pin="Aplica en este paso"><span class="tag-ab">Por alinear</span><div><h3>Deshacer el cambio de suplente al aprobar el cupo ampliado</h3><p>Decisión del 2-12-2026: si el comité cambió un suplente por un atleta no promovido y después se aprueba el cupo ampliado, el cambio se deshace y el suplente vuelve. La demo y la HU-NO-P08 (decisión del 1-12) todavía dicen lo contrario: lo ya decidido no cambia solo. Falta confirmar si el atleta que había entrado pasa solo a atleta o vuelve a no promovido para que el comité decida. <a href="#recorrido" data-go="7">Verlo en el recorrido</a></p></div></div>
+        <div class="op" data-aqui="1" data-pin="Aplica en este paso"><span class="tag-ab">Abierto</span><div><h3>Redondeo en los cupos chicos</h3><p>Con 40 %, un cupo de 1 sube a 2 (+100 %) y uno de 3 a 5 (+67 %). ¿Es lo esperado o hay que acotarlo? <a href="#numeros">Ver la curva</a></p></div></div>
+        <div class="op" data-aqui="5" data-pin="Aplica en este paso"><span class="tag-ab">Abierto</span><div><h3>Cierre de la nominal por fecha</h3><p>Si llega el 30-09-2027 con delegaciones sin finalizar, ¿qué pasa con ellas? Hoy la nominal la cierra el comité a mano.</p></div></div>
+        <div class="op" data-aqui="7" data-pin="Aplica en este paso"><span class="tag-ab">Abierto</span><div><h3>El cupo ampliado</h3><p>¿Se puede revocar uno aprobado? ¿Hay un límite de solicitudes o una fecha tope? ¿La delegación ve la marca? (supuesto actual: sí).</p></div></div>
+        <div class="op" data-aqui="3" data-pin="Aplica en este paso"><span class="tag-ab">Abierto</span><div><h3>Topes por prueba</h3><p>Se aplazaron desde la numérica (D14). La lista larga ya registra las pruebas de cada persona, pero la nominal todavía no valida esos topes.</p></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>Reglas al 2-12-2026: historias de la lista larga y la nominal, y <code>shared/sobreestimacion.js</code>. Ejemplo ilustrativo de 10 + 2. Avatares: Avataaars de Pablo Stanley, de uso libre.</span><a class="f-back" href="marco/index.html">Volver a la demo</a></div></footer>
+
+<script>
+(function () {
+  'use strict';
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var Q = new URLSearchParams(location.search), EMBED = Q.get('embed') === '1', HIJA = window.parent !== window;
+  var ORIG = location.origin && location.origin !== 'null' ? location.origin : '*';
+  if (EMBED) document.documentElement.classList.add('embed');
+  if (HIJA && !EMBED) document.documentElement.classList.add('enmarco');
+  function $(s, c) { return (c || document).querySelector(s); }
+  function $$(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
+  function svg(d, sw) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
+  var IC = {
+    user: svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>', 2.4),
+    admin: svg('<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>'),
+    delegado: svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'),
+    comite: svg('<circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M2.5 20c0-3.6 3-5.5 6.5-5.5s6.5 1.9 6.5 5.5M16 14.6c3 .1 5.5 1.8 5.5 5.4"/>'),
+    check: svg('<path d="m5 12 4 4 10-10"/>', 3.2), x: svg('<path d="M7 7l10 10M17 7 7 17"/>', 3.2),
+    play: svg('<path d="M7 5v14l12-7z" fill="currentColor"/>'), pause: svg('<path d="M8 5v14M16 5v14"/>', 3),
+    replay: svg('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>', 2.4),
+    info: svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'),
+    lock: svg('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
+    arrow: svg('<path d="M5 12h14m0 0-5-5m5 5-5 5"/>'), equal: svg('<path d="M5 9h14M5 15h14"/>', 2.4),
+    percent: svg('<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>'),
+    eye: svg('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/>'),
+    zero: svg('<rect x="7" y="4" width="10" height="16" rx="5"/>'), list: svg('<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>', 2.4)
+  };
+  var ROLES = { admin: ['Admin de plataforma', IC.admin], delegado: ['Delegado', IC.delegado], comite: ['Comité organizador', IC.comite] };
+  function roleChip(k) { return '<span class="role">' + ROLES[k][1] + ROLES[k][0] + '</span>'; }
+  $$('[data-role]').forEach(function (e) { var r = ROLES[e.getAttribute('data-role')]; e.innerHTML = r[1] + r[0]; });
+  $$('[data-ic]').forEach(function (e) { e.innerHTML = IC[e.getAttribute('data-ic')]; });
+  $$('.arr').forEach(function (e) { e.innerHTML = IC.arrow; });
+  $$('[data-sup]').forEach(function (e) { if (e.classList.contains('stn-s')) e.innerHTML = IC.lock + 'Suplentes <b>2</b><span class="nc"> · no cambia</span>'; });
+
+  /* Mismo cálculo que shared/sobreestimacion.js: producto entero antes de dividir. */
+  function maxDe(c, p) { return Math.ceil(c * (100 + p) / 100); }
+  function countUp(el, to, dur) {
+    var from = +el.getAttribute('data-v') || 0; el.setAttribute('data-v', to);
+    if (RM || from === to) { el.textContent = to; return; }
+    var t0 = performance.now(); dur = dur || 600;
+    (function f(t) { var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(from + (to - from) * e); if (k < 1) requestAnimationFrame(f); })(t0);
+  }
+  setTimeout(function () { $$('.stn-n').forEach(function (e, i) { setTimeout(function () { countUp(e, +e.getAttribute('data-to'), 900); }, 150 * i); }); }, 250);
+
+  /* ═══════════ 1 · Recorrido ═══════════ */
+  var NA = ['Mariana Gómez', 'Daniela Polo', 'Sara Mejía', 'Laura Gil', 'Camila Torres', 'Isabella Ríos', 'Sofía Ortiz', 'Juliana Vélez', 'Gabriela Arenas', 'Salomé Rada', 'Luciana Osorio', 'Valentina Herrera'];
+  var NS = ['Antonella Correa', 'María Paulina Barrios'];
+  // Avataaars (Pablo Stanley) guardados en shared/avatares: a01–a12 atletas, s01–s02 suplentes.
+  function avatar(s, i) { return 'shared/avatares/' + (s ? 's' : 'a') + (i < 10 ? '0' : '') + i + '.svg'; }
+  function ini(n) { var p = n.split(' '); return p[0][0] + p[p.length - 1][0]; }
+  var STEPS = [
+    { t: 'Cupo oficial', r: ['admin'], short: 'Admin' },
+    { t: 'Sobreestimación', r: ['admin'], short: 'Admin' },
+    { t: 'Numérica', r: ['delegado'], short: 'Delegado declara' },
+    { t: 'Lista larga', r: ['delegado'], short: 'Delegado inscribe' },
+    { t: 'Vuelve el oficial', r: ['comite'], short: 'Abre la nominal' },
+    { t: 'El comité escoge', r: ['comite'], short: 'Comité' },
+    { t: 'Cambio de suplente', r: ['comite'], short: 'Comité' },
+    { t: 'Cupo ampliado', r: ['comite', 'admin'], short: 'Comité pide, admin aprueba' }
+  ];
+  var N = STEPS.length, FIN = N - 1;
+  var TOPE = [10, 14, 12, 12, 10, 10, 10, 14], TK = ['of', 'sob', 'decl', 'decl', 'of', 'of', 'of', 'amp'];
+  var FLAGT = ['cupo oficial', 'máximo declarable', 'lo declarado', 'tope de la lista larga', 'cupo oficial', 'cupo oficial', 'cupo oficial', 'cupo ampliado'];
+  var S = { step: 0, prev: 0, follow: true, play: false, timer: null, evT: null };
+  /* Etapa y estado del ciclo de cada paso, con los id del mapa de trabajos.json. */
+  var ETAPA = [['numerica', 'antes'], ['numerica', 'antes'], ['numerica', 'abierta'], ['lista-larga', 'abierta'], ['nominal', 'abierta'], ['nominal', 'abierta'], ['nominal', 'abierta'], ['nominal', 'abierta']];
+  var FASES = [['numerica', '1 · Inscripción numérica'], ['lista-larga', '2 · Lista larga'], ['nominal', '3 · Inscripción nominal']];
+  var CICLO = { antes: 'Aún no abre', abierta: 'Abierta' }, INI = { 'numerica': 0, 'lista-larga': 3, 'nominal': 4 };
+  var fbarEl = $('#fbar'), etapaAnt = '';
+  function etapa() {
+    var e = ETAPA[S.step], k = FASES.map(function (f) { return f[0]; }).indexOf(e[0]);
+    fbarEl.innerHTML = FASES.map(function (f, i) {
+      var on = i === k;
+      return '<div class="fb' + (on ? ' on' : i < k ? ' done' : '') + '"' + (on ? ' aria-current="step"' : '') + '>' + (on ? '<span class="fb-pin"' + (e[0] === etapaAnt ? ' style="animation:none"' : '') + '>Estás aquí</span>' : '') +
+        '<b>' + f[1] + '</b><small>' + (on ? CICLO[e[1]] : '') + '</small></div>';
+    }).join('');
+    etapaAnt = e[0];
+    // El mapa de «Para qué existe» mueve su «Estás aquí» con este aviso (motor 1.9.0).
+    if (HIJA) try { parent.postMessage({ marco: 'etapa', etapa: e[0], ciclo: e[1] }, ORIG); } catch (_) { }
+  }
+
+  /* «Estás aquí» en el resto de la página: los bloques con data-aqui y los que se registran en hereFns. */
+  var hereFns = [];
+  function marcar() {
+    var s = ' ' + S.step + ' ';
+    $$('[data-aqui]').forEach(function (e) { e.classList.toggle('here', (' ' + e.getAttribute('data-aqui') + ' ').indexOf(s) > -1); });
+    hereFns.forEach(function (f) { f(S.step); });
+  }
+  var tocHere = $('#tocHere');
+  if (tocHere) hereFns.push(function (k) { tocHere.innerHTML = 'Estás en el paso <b>' + (k + 1) + '</b> de ' + N + ' · ' + STEPS[k].t; });
+
+  var stepsEl = $('#steps');
+  stepsEl.innerHTML = STEPS.map(function (s, i) {
+    return '<button type="button" role="tab" class="st" data-step="' + i + '"><span class="st-n">' + (i + 1) + '</span><span class="st-t">' + s.t + '</span><span class="st-r">' + s.short + '</span></button>';
+  }).join('');
+
+  var seatsA = $('#seatsA'), seatsS = $('#seatsS'), stage = $('#stage'), tokensEl = $('#tokens');
+  var h = ''; for (var i = 1; i <= 14; i++) h += '<div class="seat" data-i="' + i + '"><span class="seat-n">' + i + '</span></div>'; seatsA.innerHTML = h;
+  seatsS.innerHTML = '<div class="seat s" data-i="1"><span class="seat-n">S1</span></div><div class="seat s" data-i="2"><span class="seat-n">S2</span></div>';
+  var SA = $$('.seat', seatsA), SS = $$('.seat', seatsS), DEC = $$('#trDec .slot'), NO = $$('#trNo .slot');
+
+  var TOK = [], LBL = { A12: 'Valentina', S2: 'María Paulina' };
+  NA.forEach(function (n, k) { TOK.push({ id: 'A' + (k + 1), n: n, s: false, i: k + 1 }); });
+  NS.forEach(function (n, k) { TOK.push({ id: 'S' + (k + 1), n: n, s: true, i: k + 1 }); });
+  tokensEl.innerHTML = TOK.map(function (t) {
+    return '<div class="tk' + (t.s ? ' s' : '') + '" data-id="' + t.id + '" title="' + t.n + '"><img src="' + avatar(t.s, t.i) + '" alt=""><span class="ini">' + ini(t.n) + '</span><span class="ic">' + IC.user + '</span><span class="bd"></span>' + (LBL[t.id] ? '<span class="lbl">' + LBL[t.id] + '</span>' : '') + '</div>';
+  }).join('');
+  TOK.forEach(function (t) { t.el = $('[data-id="' + t.id + '"]', tokensEl); });
+
+  /* Dónde va cada persona y con qué estado en cada paso; d es el retraso (ms) que escalona el cambio y la vuelta. */
+  function plan(step) {
+    var p = { seatA: [], tk: {}, dec: step === 4, no: step === 5 || step === 6 };
+    for (var i = 1; i <= 14; i++) {
+      var c = '';
+      if (i > 10) {
+        if (step === 0 || (step >= 4 && step <= 6)) c = 'hid';
+        else if (step === 1) c = 'gh';
+        else if (step === 7) c = 'amp' + (i > 12 ? ' un' : '');
+        else c = i <= 12 ? 'gh' : 'un';
+      }
+      p.seatA[i] = c;
+    }
+    TOK.forEach(function (t) {
+      var o = { to: t.s ? SS[t.i - 1] : SA[t.i - 1], c: '', vis: step >= 2, d: null };
+      if (!t.s) {
+        if (step === 2) o.c = 'qty';
+        else if (step === 3) o.c = 'named' + (t.i > 10 ? ' over' : '');
+        else if (step === 4) { o.c = 'named dec'; if (t.i > 10) o.to = DEC[t.i - 11]; }
+        else if (step === 5 || step === 6) {
+          o.c = 'named prom';
+          if (t.i > 10) { o.to = NO[t.i - 11]; o.c = 'named no'; }
+          if (step === 6 && t.i === 12) { o.to = SS[1]; o.c = 'named s prom psup'; o.d = 450; }
+        } else if (step === 7) { o.c = 'named prom' + (t.i > 10 ? ' amp' : ''); if (t.i > 10) o.d = t.i === 11 ? 2300 : 650; }
+      } else {
+        if (step === 2) o.c = 'qty';
+        else if (step === 3) o.c = 'named';
+        else if (step >= 4) o.c = 'named prom';
+        if (step === 6 && t.i === 2) { o.to = NO[1]; o.c = 'named no'; o.d = 0; }
+        if (step === 7 && t.i === 2) o.d = 1150;
+      }
+      p.tk[t.id] = o;
+    });
+    return p;
+  }
+
+  function rel(el) { var r = el.getBoundingClientRect(), s = stage.getBoundingClientRect(); return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height }; }
+  var BD = { prom: IC.check, no: IC.x }, linksEl = $('#links'), evtEl = $('#evt');
+  function render(anim) {
+    var p = plan(S.step), fwd = anim && S.step === S.prev + 1;
+    SA.forEach(function (e, k) { e.className = 'seat' + (p.seatA[k + 1] ? ' ' + p.seatA[k + 1] : ''); });
+    $('#trDec').classList.toggle('on', p.dec); $('#trNo').classList.toggle('on', p.no);
+    var sw = SA[0].getBoundingClientRect().width; stage.style.setProperty('--seat', sw + 'px');
+    var tw = Math.round(sw * .9);
+    TOK.forEach(function (t, k) {
+      var o = p.tk[t.id], r = rel(o.to), x = r.x + (r.w - tw) / 2, y = r.y + (r.h - tw) / 2;
+      var el = t.el, me = S.follow && ((t.id === 'A12' && S.step >= 2) || (t.id === 'S2' && S.step >= 5));
+      el.className = 'tk' + (t.s ? ' s' : '') + (o.c ? ' ' + o.c : '') + (me ? ' me' : '');
+      el.style.width = el.style.height = tw + 'px'; el.style.fontSize = Math.max(10, Math.round(tw * .36)) + 'px';
+      el.style.transitionDelay = !anim ? '0ms' : (fwd && o.d != null ? o.d : k * 28) + 'ms';
+      el.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + (o.vis ? 1 : .35) + ')';
+      el.style.opacity = o.vis ? 1 : 0;
+      $('.bd', el).innerHTML = /\bno\b/.test(o.c) ? BD.no : /\bprom\b/.test(o.c) ? BD.prom : '';
+    });
+    var a10 = rel(SA[9]), gap = parseFloat(getComputedStyle(seatsA).columnGap) || 8, ol = $('#ofline');
+    ol.style.left = (a10.x + a10.w + gap / 2) + 'px'; ol.style.top = (a10.y - 6) + 'px'; ol.style.height = (a10.h + 12) + 'px';
+    var n = TOPE[S.step], aN = rel(SA[n - 1]), fl = $('#flag');
+    fl.style.left = (aN.x + aN.w + gap / 2) + 'px'; fl.style.top = (aN.y - 36) + 'px';
+    fl.className = 'flag k-' + TK[S.step]; countUp($('#flagN'), n, 500); $('#flagT').textContent = FLAGT[S.step];
+    $('#laneA').textContent = 'Tope ' + n + ' · oficial 10';
+    flechas(anim, tw);
+  }
+
+  /* Flechas del cambio de suplente (paso 7) y de la vuelta con el cupo ampliado (paso 8). */
+  function flechas(anim, tw) {
+    var L = [];
+    if (S.step === 6) L = [[NO[1], SS[1], 'sw', 0, true]];
+    if (S.step === 7) L = [[SS[1], SA[11], 'ok soft', 450, false, -1], [NO[1], SS[1], 'ok', 950]];
+    var r = tw / 2 + 7;
+    linksEl.classList.toggle('still', !anim || RM);
+    linksEl.innerHTML = '<defs>' + ['sw', 'ok'].map(function (c) { return '<marker id="ah-' + c + '" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--' + (c === 'sw' ? 'sup' : 'ok') + ')"/></marker>'; }).join('') + '</defs>' +
+      L.map(function (l) {
+        var a = rel(l[0]), b = rel(l[1]), ax = a.x + a.w / 2, ay = a.y + a.h / 2, bx = b.x + b.w / 2, by = b.y + b.h / 2;
+        var dx = bx - ax, dy = by - ay, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+        ax += ux * r; ay += uy * r; bx -= ux * r; by -= uy * r;
+        var sg = l[5] || 1, mx = (ax + bx) / 2 + sg * uy * d * .2, my = (ay + by) / 2 - sg * ux * d * .2, mk = l[2].split(' ')[0];
+        return '<path class="ln ' + l[2] + '" pathLength="1" style="animation-delay:' + l[3] + 'ms" d="M' + ax.toFixed(1) + ' ' + ay.toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + bx.toFixed(1) + ' ' + by.toFixed(1) + '" marker-end="url(#ah-' + mk + ')"' + (l[4] ? ' marker-start="url(#ah-' + mk + ')"' : '') + '/>';
+      }).join('');
+  }
+
+  /* Aviso sobre el escenario en los dos pasos nuevos; el del cupo ampliado cambia a mitad de la animación. */
+  var EVT = {
+    6: [['sw', IC.comite, 'El comité cambia: sale <b>María Paulina</b>, entra <b>Valentina</b>']],
+    7: [['', IC.admin, 'El admin aprueba el <b>cupo ampliado</b>: el tope vuelve a 14'], ['ok', IC.check, 'Se deshace el cambio: <b>María Paulina vuelve</b> como suplente'],
+      ['', IC.comite, 'Luciana ya cabe: el comité <b>la promueve a mano</b>']]
+  };
+  var EVT_T = [0, 1150, 2150];
+  function evento(anim) {
+    clearTimeout(S.evT);
+    var e = EVT[S.step];
+    function pon(x) { evtEl.className = 'evt on' + (x[0] ? ' evt--' + x[0] : ''); evtEl.innerHTML = '<i>' + x[1] + '</i><span>' + x[2] + '</span>'; }
+    if (!e) { evtEl.classList.remove('on'); return; }
+    if (!anim || RM) { pon(e[e.length - 1]); return; }
+    pon(e[0]);
+    (function sig(k) { if (k < e.length) S.evT = setTimeout(function () { pon(e[k]); sig(k + 1); }, EVT_T[k] - EVT_T[k - 1]); })(1);
+  }
+
+  var PER = {
+    A12: { n: 'Valentina Herrera', s: false, i: 12, t: [
+      ['k-none', 'Todavía no está en el sistema.'], ['k-none', 'Todavía no está en el sistema.'], ['k-qty', 'Es una de las 12 cantidades que declaró la delegación.'],
+      ['k-a', 'Inscrita como atleta en el puesto 12, por encima del oficial.'], ['k-dec', 'Por decidir, como las otras 11: la modalidad pasa del oficial.'],
+      ['k-no', 'No promovida: los puestos de suplente están llenos.'], ['k-sup', 'Promovida como suplente, en el puesto de María Paulina.'],
+      ['k-prom', 'Pasa a atleta al deshacerse el cambio (por confirmar: ¿sola o la decide el comité?).']] },
+    S2: { n: 'María Paulina Barrios', s: true, i: 2, t: [null, null, null,
+      ['k-sup', 'Inscrita como suplente.'], ['k-sup', 'Promovida sola: los suplentes caben en su cupo.'], ['k-sup', 'Promovida como suplente. Los dos puestos están ocupados.'],
+      ['k-no', 'El comité la saca para darle su puesto a Valentina: no viaja.'], ['k-sup', 'Vuelve como suplente: con el cupo ampliado el cambio se deshace.']] }
+  };
+  function persona(id, step) {
+    var P = PER[id], x = P.t[step]; if (!x) return '';
+    return '<div class="persona"><span class="av ' + x[0] + '">' + (/k-none|k-qty/.test(x[0]) ? IC.user : '<img src="' + avatar(P.s, P.i) + '" alt="">') + '</span><div><b>' + P.n + '</b><span class="pt">' + x[1] + '</span></div></div>';
+  }
+
+  function narr(step) {
+    var s = STEPS[step];
+    var T = [
+      ['El admin carga el cupo oficial del reglamento por modalidad y género: en el ejemplo, <b>10 atletas y 2 suplentes</b> por delegación.',
+        'Si deja una modalidad en 0, no le aparece a la delegación.'],
+      ['Antes de abrir la numérica fija <b>un solo porcentaje para todos los juegos</b>. Los atletas suben redondeando hacia arriba; los suplentes y los mínimos se quedan como están.',
+        '<span class="fx">ceil(10 × 1,4) = 14</span> · Al abrir la numérica el porcentaje queda bloqueado. También suben los topes de delegación, el límite hombres + mujeres y los que cruzan modalidades.'],
+      ['La delegación ve <b>14 como máximo</b>, sin el cálculo, y declara cuántos lleva: <b>12 atletas y 2 suplentes</b>. Todavía son cantidades, no personas.',
+        'Con la fase abierta el admin puede bajar un cupo: lo declarado no se borra, queda marcado como excedido y se avisa a las delegaciones.'],
+      ['El tope ya no es el 14 ni el 10: es <b>lo que declaró</b>. Inscribe con nombre a sus <b>12 atletas y sus 2 suplentes</b>, cada rol contra su máximo.',
+        'Los puestos 11 y 12 están por encima del cupo oficial: existen por la sobreestimación. Los suplentes no tienen puestos extra.'],
+      ['Abre la nominal y <b>el tope vuelve a 10</b>. Hay 12 atletas para 10 puestos, así que <b>las 12 quedan por decidir</b>: el comité escoge a quiénes promueve. Los suplentes caben y quedan promovidos solos.',
+        'Si una modalidad cabe en el cupo, se promueve sola; si pasa, todos sus atletas quedan por decidir. El exceso solo puede estar en atletas: los suplentes nunca subieron.'],
+      ['El comité promueve a 10 de las 12, con criterio libre. Los <b>2 puestos de suplente ya están ocupados</b>, así que Luciana y Valentina quedan <b>no promovidas</b>.',
+        'No hay un puesto de suplente libre al que bajar. Al finalizar la delegación, el delegado ve promovidos y no promovidos con nombre.'],
+      ['El comité prefiere a Valentina como suplente: <b>saca a María Paulina</b>, que ya estaba inscrita y promovida, y <b>le da su puesto</b>. María Paulina queda no promovida.',
+        'El cambio es uno por uno: siguen siendo 10 atletas y 2 suplentes, y quien entra es alguien que quedó por fuera del cupo oficial.'],
+      ['El comité pide el cupo ampliado para <b>ese deporte de esa delegación</b> y el admin lo aprueba: el tope vuelve a <b>14</b>. El cambio se deshace: <b>María Paulina vuelve</b> a su puesto de suplente y Valentina pasa a atleta. Luciana ya cabe y el comité la promueve a mano.',
+        'Solo se deshace el cambio de suplente: lo demás que el comité ya decidió no cambia solo (HU-NO-P08). Mientras la solicitud está pendiente no se puede finalizar la delegación. <b>Hoy la solicitud está oculta en la demo (DC-118)</b> y la demo no deshace el cambio sola: está en Abiertos.']
+    ][step];
+    var k3 = [['Personas', '—', ''], ['Personas', '—', ''], ['Declarados', '12', '+ 2 sup.'], ['Inscritos', '12', '+ 2 sup.'],
+      ['Por decidir', '12', 'para 10 puestos'], ['Promovidos', '10', '2 no viajan'], ['Cambios', '1', 'suplente por atleta'], ['Promovidos', '12', 'Luciana, a mano']][step];
+    var tope = TOPE[step], tk = TK[step];
+    return '<div class="narr-g"><div><div class="narr-top"><span class="narr-n">Paso ' + (step + 1) + ' de ' + N + '</span><span class="roles">' + s.r.map(roleChip).join('') + '</span></div>' +
+      '<h3>' + s.t + '</h3><p>' + T[0] + '</p><div class="rule">' + IC.info + '<span>' + T[1] + '</span></div></div>' +
+      '<div><div class="kpis"><div class="kpi"><div class="kpi-l">Tope de atletas</div><div class="kpi-v k-' + tk + '">' + tope + '</div></div>' +
+      '<div class="kpi"><div class="kpi-l">Suplentes</div><div class="kpi-v k-sup">2<small>no cambia</small></div></div>' +
+      '<div class="kpi"><div class="kpi-l">' + k3[0] + '</div><div class="kpi-v">' + k3[1] + '<small>' + k3[2] + '</small></div></div></div>' +
+      (S.follow ? persona('A12', step) + persona('S2', step) : '') + '</div></div>';
+  }
+
+  var narrEl = $('#narr');
+  function go(step, anim) {
+    S.prev = S.step; S.step = Math.max(0, Math.min(FIN, step));
+    $$('.st', stepsEl).forEach(function (b) {
+      var k = +b.getAttribute('data-step'), on = k === S.step;
+      b.classList.toggle('on', on); b.setAttribute('aria-selected', on); b.classList.toggle('done', k < S.step);
+    });
+    // Centra el paso en la barra sin mover la página (embebida, scrollIntoView movería el marco).
+    var onB = $('.st.on', stepsEl);
+    if (onB) { var dx = onB.getBoundingClientRect().left - stepsEl.getBoundingClientRect().left - (stepsEl.clientWidth - onB.offsetWidth) / 2; stepsEl.scrollTo({ left: stepsEl.scrollLeft + dx, behavior: anim === false || RM ? 'auto' : 'smooth' }); }
+    render(anim !== false); etapa(); evento(anim !== false); marcar();
+    if (RM || anim === false) narrEl.innerHTML = narr(S.step);
+    else { narrEl.classList.add('swap'); setTimeout(function () { narrEl.innerHTML = narr(S.step); narrEl.classList.remove('swap'); }, 180); }
+    $('#bPrev').disabled = S.step === 0;
+    if (!S.play && typeof setPlay === 'function') setPlay(false);
+  }
+
+  var DUR = 3800;
+  function setPlay(on) {
+    S.play = on; clearTimeout(S.timer);
+    var b = $('#bPlay'), d = S.step >= 5 ? 5200 : DUR; b.classList.remove('run'); void b.offsetWidth;
+    $('#bPlayI').innerHTML = on ? IC.pause : (S.step >= FIN ? IC.replay : IC.play);
+    $('#bPlayT').textContent = on ? 'Pausar' : (S.step >= FIN ? 'Repetir' : 'Reproducir');
+    if (on) { b.style.setProperty('--dur', d + 'ms'); b.classList.add('run'); S.timer = setTimeout(tick, d); }
+  }
+  function tick() { if (S.step >= FIN) { setPlay(false); return; } go(S.step + 1); setPlay(S.step < FIN); }
+  $('#bPlay').addEventListener('click', function () {
+    if (S.play) { setPlay(false); return; }
+    if (S.step >= FIN) go(0);
+    setPlay(true);
+  });
+  $('#bPrev').addEventListener('click', function () { setPlay(false); go(S.step - 1); });
+  $('#bNext').addEventListener('click', function () { setPlay(false); go(S.step + 1); setPlay(false); });
+  stepsEl.addEventListener('click', function (e) { var b = e.target.closest('.st'); if (!b) return; setPlay(false); go(+b.getAttribute('data-step')); setPlay(false); });
+  $('#follow').addEventListener('change', function (e) { S.follow = e.target.checked; render(false); narrEl.innerHTML = narr(S.step); });
+  $('#recorrido').addEventListener('keydown', function (e) {
+    if (/input|select|textarea/i.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight') { setPlay(false); go(S.step + 1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { setPlay(false); go(S.step - 1); e.preventDefault(); }
+  });
+
+  stage.classList.add('no-anim'); go(INI[Q.get('etapa')] || 0, false);
+  requestAnimationFrame(function () { stage.classList.remove('no-anim'); });
+  var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { stage.classList.add('no-anim'); render(false); requestAnimationFrame(function () { stage.classList.remove('no-anim'); }); }, 80); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { render(false); });
+  /* El recorrido arranca en pausa: se reproduce solo cuando la persona pulsa «Reproducir» (DC-170). */
+
+
+  /* ═══════════ 2 · Línea del tiempo ═══════════ */
+  (function chart() {
+    var W = 980, H = 420, L = 46, R = 132, T = 54, B = 64, PW = W - L - R, PH = H - T - B, VMAX = 16;
+    var SEG = [
+      { k: 'prep', w: .11, t: 'Preparación', d: 'febrero' }, { k: 'num', w: .23, t: '1 · Numérica', d: '01-03 → 30-03' },
+      { k: 'll', w: .25, t: '2 · Lista larga', d: '01-04 → 30-05' }, { k: 'gap', w: .06, t: '', d: '' },
+      { k: 'nom', w: .35, t: '3 · Nominal', d: '01-09 → 30-09' }];
+    var x0 = L; SEG.forEach(function (s) { s.x = x0; s.px = s.w * PW; x0 += s.px; });
+    var SG = {}; SEG.forEach(function (s) { SG[s.k] = s; });
+    function X(k, t) { return +(SG[k].x + t * SG[k].px).toFixed(1); }
+    function Y(v) { return +(T + (1 - v / VMAX) * PH).toFixed(1); }
+    function stepArea(k, pts, top) {
+      var d = 'M' + X(k, pts[0][0]) + ' ' + Y(0);
+      pts.forEach(function (p) { d += ' H' + X(k, p[0]) + ' V' + Y(p[1]); });
+      return d + ' H' + X(k, top == null ? 1 : top) + ' V' + Y(0) + ' Z';
+    }
+    var o = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="chT chD"><title id="chT">Tope de atletas por fase</title><desc id="chD">El tope sube de 10 a 14 con la sobreestimación, baja a 12 con lo declarado y vuelve a 10 en la nominal; el comité cambia un suplente por un atleta y, con el cupo ampliado, el tope sube otra vez a 14 y el suplente vuelve. Los suplentes se quedan en 2.</desc>';
+    o += '<defs><pattern id="hz" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="color-mix(in srgb,var(--sob) 7%,transparent)"/><line x1="0" y1="0" x2="0" y2="8" stroke="var(--sob)" stroke-opacity=".35" stroke-width="2"/></pattern>' +
+      '<pattern id="hd" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--sob)" stroke-opacity=".6" stroke-width="2.4"/></pattern>' +
+      '<pattern id="hp" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="9" height="9" fill="color-mix(in srgb,var(--sob) 6%,transparent)"/><line x1="0" y1="0" x2="0" y2="9" stroke="var(--sob)" stroke-opacity=".4" stroke-width="2.4"/></pattern>' +
+      '<pattern id="hg" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="var(--line-2)" stroke-width="2"/></pattern>' +
+      '<clipPath id="rv"><rect id="rvR" x="0" y="0" width="' + (RM ? W : 0) + '" height="' + H + '"/></clipPath></defs>';
+    SEG.forEach(function (s, i) {
+      o += '<rect x="' + s.x + '" y="' + (T - 30) + '" width="' + s.px + '" height="' + (PH + 30) + '" fill="' + (s.k === 'gap' ? 'url(#hg)' : i % 2 ? 'var(--bg-2)' : 'var(--card)') + '"' + (s.k === 'gap' ? ' opacity=".5"' : '') + '/>';
+      o += '<text x="' + (s.x + 10) + '" y="' + (T - 12) + '" font-size="12.5" font-weight="700" fill="' + (s.k === 'gap' ? 'var(--mut-2)' : 'var(--ink)') + '">' + s.t + '</text>';
+      if (s.d) o += '<text x="' + (s.x + 10) + '" y="' + (T + PH + 22) + '" font-size="11.5" fill="var(--mut)">' + s.d + ' · 2027</text>';
+      if (s.k === 'gap') o += '<text x="' + (s.x + s.px / 2) + '" y="' + (T - 12) + '" font-size="11" font-weight="600" fill="var(--mut-2)" text-anchor="middle">jun–ago</text>';
+      if (i) o += '<line x1="' + s.x + '" x2="' + s.x + '" y1="' + (T - 30) + '" y2="' + (T + PH) + '" stroke="var(--line)"/>';
+    });
+    o += '<rect id="hSeg" y="' + (T - 30) + '" height="' + (PH + 30) + '" fill="var(--ink)" opacity=".05"/>';
+    for (var v = 0; v <= VMAX; v += 2) {
+      o += '<line x1="' + L + '" x2="' + (L + PW) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(--line)" stroke-width="1" ' + (v ? 'stroke-dasharray="2 4"' : '') + '/>';
+      o += '<text x="' + (L - 10) + '" y="' + (Y(v) + 4) + '" font-size="11" fill="var(--mut-2)" text-anchor="end">' + v + '</text>';
+    }
+    o += '<text x="' + (L - 10) + '" y="' + (T - 34) + '" font-size="11" fill="var(--mut)" text-anchor="end" font-weight="600">atletas</text>';
+    o += '<g clip-path="url(#rv)">';
+    o += '<path d="M' + X('prep', .45) + ' ' + Y(10) + ' V' + Y(14) + ' H' + X('ll', 0) + ' V' + Y(12) + ' H' + X('nom', 0) + ' V' + Y(10) + ' Z" fill="url(#hz)"/>';
+    o += '<path d="' + stepArea('num', [[0, 0], [.1, 5], [.3, 9], [.55, 12]]) + '" fill="color-mix(in srgb,var(--mut-2) 40%,transparent)"/>';
+    o += '<path d="' + stepArea('ll', [[0, 0], [.12, 3], [.3, 6], [.5, 9], [.72, 11], [.86, 12]]) + '" fill="color-mix(in srgb,var(--ink-2) 26%,transparent)"/>';
+    o += '<path d="' + stepArea('gap', [[0, 12]]) + '" fill="color-mix(in srgb,var(--ink-2) 12%,transparent)"/>';
+    o += '<path d="' + stepArea('nom', [[.45, 10]]) + '" fill="color-mix(in srgb,var(--ok) 30%,transparent)"/>';
+    o += '<rect x="' + X('nom', 0) + '" y="' + Y(12) + '" width="' + (X('nom', .45) - X('nom', 0)) + '" height="' + (Y(0) - Y(12)) + '" fill="url(#hp)"/>';
+    o += '<rect x="' + X('nom', .7) + '" y="' + Y(12) + '" width="' + (X('nom', 1) - X('nom', .7)) + '" height="' + (Y(10) - Y(12)) + '" fill="color-mix(in srgb,var(--ok) 14%,transparent)" stroke="var(--ok)" stroke-dasharray="4 3"/>';
+    function lbl(x, y, t, c, a, w) { return '<text x="' + x + '" y="' + y + '" font-size="11.5" font-weight="' + (w || 600) + '" fill="' + c + '" text-anchor="' + (a || 'middle') + '">' + t + '</text>'; }
+    o += lbl(X('num', .78), Y(5), 'cantidades', 'var(--ink-2)');
+    o += lbl(X('ll', .55), Y(4), 'personas inscritas', 'var(--ink)');
+    o += lbl(X('nom', .74), Y(5.6), 'promovidos', 'var(--ok)', 0, 700);
+    o += lbl(X('nom', .225), Y(6), 'las 12 por decidir', 'var(--sob)', 0, 700);
+    o += lbl(X('nom', .85), Y(11) + 4, '+2 ampliado', 'var(--ok)', 0, 700);
+    o += '<text x="' + X('nom', .58) + '" y="' + (Y(2) + 26) + '" font-size="10.5" font-weight="700" fill="var(--sup)" text-anchor="middle">cambio de suplente</text>';
+    o += '<path d="M' + L + ' ' + Y(10) + ' H' + (L + PW) + '" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5" fill="none"/>';
+    o += '<path d="M' + X('num', 0) + ' ' + Y(2) + ' H' + (L + PW) + '" stroke="var(--sup)" stroke-width="2.5" stroke-dasharray="1.5 5" stroke-linecap="round" fill="none"/>';
+    o += '<path d="M' + X('nom', .7) + ' ' + Y(10) + ' V' + Y(14) + ' H' + X('nom', 1) + '" stroke="var(--ok)" stroke-width="3" stroke-dasharray="7 5" fill="none" stroke-linejoin="round"/>';
+    o += '<path d="M' + L + ' ' + Y(10) + ' H' + X('prep', .45) + ' V' + Y(14) + ' H' + X('ll', 0) + ' V' + Y(12) + ' H' + X('nom', 0) + ' V' + Y(10) + ' H' + X('nom', 1) + '" stroke="var(--sob)" stroke-width="3.5" fill="none" stroke-linejoin="round"/>';
+    o += lbl(X('num', .5), Y(14) - 9, 'máximo declarable · 14', 'var(--sob)', 0, 700);
+    o += lbl(X('ll', .5), Y(12) - 9, 'tope = lo declarado · 12', 'var(--sob)', 0, 700);
+    o += lbl(X('nom', .7) + 24, Y(14) - 8, 'cupo ampliado · 14', 'var(--ok)', 'start', 700);
+    o += '</g>';
+    o += lbl(L + PW + 10, Y(10) + 4, 'cupo oficial · 10', 'var(--ink)', 'start', 700);
+    o += lbl(L + PW + 10, Y(2) + 4, 'suplentes · 2', 'var(--sup)', 'start', 700);
+    o += lbl(L + PW + 10, Y(2) + 19, 'en todas las fases', 'var(--mut)', 'start', 500);
+    var HERE = [['prep', .18, 10], ['prep', .45, 14], ['num', .4, 14], ['ll', .35, 12], ['nom', 0, 10], ['nom', .45, 10], ['nom', .58, 2], ['nom', .7, 14]];
+    var SEGK = ['prep', 'prep', 'num', 'll', 'nom', 'nom', 'nom', 'nom'];
+    o += '<g id="hLine" class="tl-here"><line x1="0" x2="0" y1="' + (T - 30) + '" y2="' + (T + PH + 28) + '" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 3"/>' +
+      '<rect x="-40" y="' + (T + PH + 28) + '" width="80" height="22" rx="11" fill="var(--ink)"/><text x="0" y="' + (T + PH + 43) + '" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">Estás aquí</text></g>';
+    o += '<g id="hDot" class="tl-here"><circle class="pulse" r="9" fill="none" stroke="var(--ink)" stroke-width="2"/><circle r="5" fill="var(--ink)" stroke="var(--card)" stroke-width="2"/></g>';
+    o += '<line id="ph" x1="' + L + '" x2="' + L + '" y1="' + (T - 30) + '" y2="' + (T + PH) + '" stroke="var(--ink)" stroke-width="1.5" opacity="0"/>';
+    var MK = [
+      { s: 'prep', t: .45, v: 14, n: 1, c: 1, ti: 'El admin fija el 40 %', tx: 'El máximo de atletas sube de 10 a 14. Los suplentes no se mueven.', go: 1 },
+      { s: 'num', t: 0, v: 14, n: 2, c: -1, ti: 'Abre la numérica', tx: 'El porcentaje queda bloqueado. La delegación ve 14 como máximo, sin el cálculo.', go: 2 },
+      { s: 'num', t: .78, v: 14, n: 3, c: -1, ti: 'El admin puede bajar un cupo', tx: 'Rige para todas. Lo declarado no se borra: queda excedido, se avisa y se registra.', go: 2 },
+      { s: 'll', t: 0, v: 12, n: 4, c: -1, ti: 'Lo declarado es el tope', tx: 'Declaró 12: en la lista larga inscribe hasta 12 con nombre.', go: 3 },
+      { s: 'nom', t: 0, v: 10, n: 5, c: 4, ti: 'Vuelve el cupo oficial', tx: 'Hay 12 para 10 puestos: las 12 quedan por decidir hasta que el comité escoja.', go: 4 },
+      { s: 'nom', t: .45, v: 10, n: 6, c: 5, ti: 'El comité escoge', tx: 'Promueve a 10. Los suplentes están llenos: Luciana y Valentina quedan fuera.', go: 5 },
+      { s: 'nom', t: .58, v: 2, n: 7, c: 6, k: 'sup', ti: 'Cambio de suplente', tx: 'Sale María Paulina, suplente inscrita, y entra Valentina. Siguen siendo 2 suplentes.', go: 6 },
+      { s: 'nom', t: .7, v: 14, n: 8, c: 7, k: 'ok', ti: 'Cupo ampliado aprobado', tx: 'El tope vuelve a 14 y el cambio se deshace: María Paulina vuelve como suplente y Valentina pasa a atleta. Luciana ya cabe y el comité la promueve a mano. Hoy la solicitud está oculta en la demo (DC-118).', go: 7 }];
+    MK.forEach(function (m, i) {
+      var cx = X(m.s, m.t), cy = Y(m.v), fill = m.k ? 'var(--' + m.k + ')' : 'var(--ink)';
+      o += '<g class="mk" tabindex="0" role="button" data-i="' + i + '" data-x="' + cx + '" aria-label="' + m.ti + ': ' + m.tx + '"><circle class="halo" cx="' + cx + '" cy="' + cy + '" r="19" fill="none" stroke="' + fill + '" stroke-width="2" stroke-dasharray="3 3"/><circle class="r" cx="' + cx + '" cy="' + cy + '" r="12" fill="' + fill + '" stroke="var(--card)" stroke-width="3"/><text x="' + cx + '" y="' + (cy + 4) + '" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">' + m.n + '</text></g>';
+    });
+    o += '</svg>';
+    var wrap = $('#chartWrap'); wrap.insertAdjacentHTML('beforeend', o);
+    var tip = $('#tip'), sv = $('svg', wrap);
+    function showTip(g) {
+      var m = MK[+g.getAttribute('data-i')], r = g.getBoundingClientRect(), w = wrap.getBoundingClientRect();
+      tip.innerHTML = '<b>' + m.ti + '</b>' + m.tx + '<em>Verlo en el recorrido →</em>';
+      var x = r.left - w.left + wrap.scrollLeft + r.width / 2, y = r.top - w.top;
+      tip.style.left = Math.max(8, Math.min(x - 130, wrap.scrollWidth - 268)) + 'px'; tip.style.top = Math.max(0, y - tip.offsetHeight - 10) + 'px';
+      if (y - tip.offsetHeight - 10 < 0) tip.style.top = (y + r.height + 10) + 'px';
+      tip.classList.add('on');
+    }
+    $$('.mk', sv).forEach(function (g) {
+      g.addEventListener('mouseenter', function () { showTip(g); }); g.addEventListener('focus', function () { showTip(g); });
+      g.addEventListener('mouseleave', function () { tip.classList.remove('on'); }); g.addEventListener('blur', function () { tip.classList.remove('on'); });
+      function jump() { tip.classList.remove('on'); setPlay(false); go(MK[+g.getAttribute('data-i')].go); $('#recorrido').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); }
+      g.addEventListener('click', jump); g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jump(); } });
+    });
+    function tlHere(k) {
+      var hh = HERE[k], x = X(hh[0], hh[1]), sg = SG[SEGK[k]], r = $('#hSeg', sv);
+      $('#hLine', sv).style.transform = 'translate(' + x + 'px,0)';
+      $('#hDot', sv).style.transform = 'translate(' + x + 'px,' + Y(hh[2]) + 'px)';
+      r.setAttribute('x', sg.x); r.setAttribute('width', sg.px);
+      $$('.mk', sv).forEach(function (g) { g.classList.toggle('cur', MK[+g.getAttribute('data-i')].c === k); });
+    }
+    hereFns.push(tlHere); tlHere(S.step);
+    function reveal() {
+      var rr = $('#rvR', sv), ph = $('#ph', sv), mks = $$('.mk', sv);
+      if (RM) { mks.forEach(function (g) { g.classList.add('on'); }); return; }
+      var t0 = performance.now(), D = 2600; ph.setAttribute('opacity', '.35');
+      (function f(t) {
+        var k = Math.min(1, (t - t0) / D), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, xx = L + e * PW;
+        rr.setAttribute('width', xx + 2); ph.setAttribute('x1', xx); ph.setAttribute('x2', xx);
+        mks.forEach(function (g) { if (+g.getAttribute('data-x') <= xx + 1) g.classList.add('on'); });
+        if (k < 1) requestAnimationFrame(f); else { rr.setAttribute('width', W); ph.setAttribute('opacity', '0'); }
+      })(t0);
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en, ob) { if (en[0].isIntersecting) { ob.disconnect(); reveal(); } }, { threshold: .35 }).observe(wrap);
+    else reveal();
+  })();
+
+  /* ═══════════ 3 · Calculadora ═══════════ */
+  var C = { c: 10, s: 2, p: 40, d: 12, i: 12, si: 2, exc: false };
+  var PRE = [
+    ['Ejemplo · 10 + 2', { c: 10, s: 2, d: 12, i: 12, si: 2 }],
+    ['Billar · 2 + 1', { c: 2, s: 1, d: 3, i: 3, si: 0 }],
+    ['Ajedrez clásico H · 5 + 1', { c: 5, s: 1, d: 7, i: 7, si: 1 }],
+    ['Lucha · 10 + 0', { c: 10, s: 0, d: 14, i: 14, si: 0 }],
+    ['Subacuáticas cortas · 18 + 2', { c: 18, s: 2, d: 24, i: 24, si: 1 }],
+    ['Esgrima H, entre armas · 12 + 3', { c: 12, s: 3, d: 17, i: 16, si: 2 }]];
+  var ctl = $('#ctl');
+  ctl.innerHTML = '<div class="grp-h" style="margin-top:0">Atajos</div><div class="presets">' + PRE.map(function (p, k) { return '<button type="button" class="pre" data-p="' + k + '" aria-pressed="' + (k === 0) + '">' + p[0] + '</button>'; }).join('') + '</div>' +
+    '<div class="grp" data-aqui="0 1" data-pin="Estás aquí"><div class="grp-h">' + IC.admin + 'Admin · antes de abrir</div>' + rg('c', 'Cupo oficial de atletas', 1, 30, 1) + rg('s', 'Cupo oficial de suplentes', 0, 5, 1) + rg('p', 'Sobreestimación', 0, 100, 5, '%', 'k-sob') + '</div>' +
+    '<div class="grp" data-aqui="2 3" data-pin="Estás aquí"><div class="grp-h">' + IC.delegado + 'Delegado</div>' + rg('d', 'Atletas declarados en la numérica', 0, 14, 1) + rg('i', 'Atletas inscritos en la lista larga', 0, 12, 1) + rg('si', 'Suplentes inscritos en la lista larga', 0, 2, 1) + '</div>' +
+    '<div class="grp" data-aqui="4 5 6 7" data-pin="Estás aquí"><div class="grp-h">' + IC.comite + 'Nominal</div><label class="sw"><input type="checkbox" id="cExc">Cupo ampliado aprobado</label></div>';
+  function rg(k, l, mn, mx, st, u, cls) {
+    return '<div class="rg"><label class="rg-l" for="r-' + k + '"><span>' + l + '<small id="h-' + k + '"></small></span><span class="rg-v' + (cls ? ' ' + cls : '') + '" id="v-' + k + '"></span></label>' +
+      '<input type="range" id="r-' + k + '" data-k="' + k + '" min="' + mn + '" max="' + mx + '" step="' + st + '"' + (cls ? ' class="' + cls + '"' : '') + ' data-u="' + (u || '') + '"></div>';
+  }
+  function dots(n, cls) { var o = ''; for (var j = 0; j < n; j++) o += '<i class="d ' + (typeof cls === 'function' ? cls(j) : cls) + '"></i>'; return o; }
+  function calc() {
+    var M = maxDe(C.c, C.p);
+    C.d = Math.min(C.d, M); C.i = Math.min(C.i, C.d); C.si = Math.min(C.si, C.s);
+    var lim = { d: M, i: C.d, si: C.s };
+    Object.keys(lim).forEach(function (k) { $('#r-' + k).max = lim[k]; });
+    ['c', 's', 'p', 'd', 'i', 'si'].forEach(function (k) { var r = $('#r-' + k); r.value = C[k]; $('#v-' + k).textContent = C[k] + (r.getAttribute('data-u') ? ' ' + r.getAttribute('data-u') : ''); });
+    $('#h-d').textContent = 'máximo ' + M + ' (lo que ve la delegación)';
+    $('#h-i').textContent = 'hasta lo declarado: ' + C.d;
+    $('#h-si').textContent = C.s ? 'hasta su cupo oficial: ' + C.s : 'esta modalidad no tiene suplentes';
+    $('#cExc').checked = C.exc;
+    var Tn = C.exc ? M : C.c, P = Math.min(C.i, Tn), E = C.i - P, free = C.s - C.si, toS = Math.min(E, free), no = E - toS;
+    var up = M - C.c, eff = C.c ? Math.round(up / C.c * 100) : 0;
+    var o = '<div class="big" data-aqui="0 1" data-pin="Estás aquí"><span class="big-n">' + C.c + '</span><span class="big-a">' + IC.arrow + '</span><span class="big-n' + (up ? ' k-sob' : '') + '">' + M + '</span>' +
+      '<span class="big-t"><span class="fx">ceil(' + C.c + ' × ' + (1 + C.p / 100).toFixed(2).replace('.', ',') + ') = ' + M + '</span><br>Sube <b>' + up + '</b> ' + (up === 1 ? 'puesto' : 'puestos') + ': <b>+' + eff + ' %</b> real' + (eff > C.p ? ' (la regla dice ' + C.p + ' %)' : '') + '. Suplentes: <b>' + C.s + '</b>, no cambian.</span></div>';
+    o += '<div class="strip" data-aqui="2" data-pin="Estás aquí"><div class="strip-h">1 · Numérica<small>declara cantidades</small></div><div><div class="dots"><span class="rl">Atletas</span>' + dots(M, function (j) { return (j < C.c ? '' : 'gh') + (j < C.d ? ' q' + (j >= C.c ? ' ov' : '') : ''); }) + '</div>' +
+      '<div class="dots"><span class="rl">Suplentes</span>' + (C.s ? dots(C.s, 'q su') : '<span class="muted" style="font-size:12px">sin suplentes</span>') + '</div></div></div>';
+    o += '<div class="strip" data-aqui="3" data-pin="Estás aquí"><div class="strip-h">2 · Lista larga<small>tope = lo declarado</small></div><div><div class="dots"><span class="rl">Atletas</span>' + (C.d ? dots(C.d, function (j) { return j < C.i ? 'f' + (j >= C.c ? ' ov' : '') : ''; }) : '<span class="muted" style="font-size:12px">no declaró</span>') + '</div>' +
+      '<div class="dots"><span class="rl">Suplentes</span>' + (C.s ? dots(C.s, function (j) { return j < C.si ? 'su' : ''; }) : '<span class="muted" style="font-size:12px">sin suplentes</span>') + '</div></div></div>';
+    o += '<div class="strip" data-aqui="4 5 6 7" data-pin="Estás aquí" style="border-bottom:0"><div class="strip-h">3 · Nominal<small>' + (C.exc ? 'cupo ampliado: ' + M : 'vuelve el oficial: ' + C.c) + '</small></div><div><div class="dots"><span class="rl">Atletas</span>' +
+      dots(Tn, function (j) { return (j >= C.c ? 'amp ' : '') + (j < P ? 'pr' : ''); }) + (E ? '<i class="d sp"></i>' + dots(toS, 'su ps') + dots(no, 'no') : '') + '</div>' +
+      '<div class="dots"><span class="rl">Suplentes</span>' + (C.s ? dots(C.s, function (j) { return j < C.si ? 'su' : j < C.si + toS ? 'su ps' : ''; }) : '<span class="muted" style="font-size:12px">sin suplentes</span>') + '</div></div></div>';
+    o += '<div class="res"><div class="kpi"><div class="kpi-l">Máximo declarable</div><div class="kpi-v' + (up ? ' k-sob' : '') + '">' + M + '</div></div>' +
+      '<div class="kpi"><div class="kpi-l">Promovidos como atletas</div><div class="kpi-v" style="color:var(--ok)">' + P + '</div></div>' +
+      '<div class="kpi"><div class="kpi-l">A un puesto libre de suplente</div><div class="kpi-v k-sup">' + toS + '</div></div>' +
+      '<div class="kpi"><div class="kpi-l">No promovidos</div><div class="kpi-v" style="color:var(--mut)">' + no + '</div></div></div>';
+    var say = 'Con un cupo de ' + C.c + ' y ' + C.p + ' %, la delegación puede declarar hasta ' + M + '. Declaró ' + C.d + ' e inscribió ' + C.i + '. ';
+    if (!E) say += C.exc ? 'Con el cupo ampliado el tope es ' + M + ': todos caben y se promueven solos.' + (C.s ? ' Si el comité había cambiado un suplente por un atleta, el cambio se deshace y el suplente vuelve.' : '') : 'En la nominal vuelve el ' + C.c + ' y todos caben: se promueven solos y el comité no tiene nada que decidir.';
+    else {
+      say += 'En la nominal ' + (C.exc ? 'el tope ampliado es ' + M : 'vuelve el ' + C.c) + ' y ' + C.i + ' no caben en ' + Tn + ': los ' + C.i + ' quedan por decidir. Si el comité promueve a ' + P + ', ';
+      say += !C.s ? 'la modalidad no tiene suplentes, así que ' + (E === 1 ? 'no viaja' : 'los ' + E + ' no viajan') + '.' :
+        free <= 0 ? 'los suplentes están llenos, así que ' + (E === 1 ? 'no viaja' : 'los ' + E + ' no viajan') + ', salvo que el comité cambie un suplente inscrito por ' + (E === 1 ? 'él' : 'uno de ellos') + ': el total de suplentes no cambia.' :
+        toS + ' puede' + (toS > 1 ? 'n' : '') + ' pasar a suplente' + (no ? ' y ' + no + ' no viaja' + (no > 1 ? 'n' : '') : '') + '.';
+    }
+    o += '<p class="say">' + say + '</p>';
+    $('#out').innerHTML = o;
+    $('#r-p').className = 'k-sob';
+    roundChart(); marcar();
+  }
+  ctl.addEventListener('input', function (e) {
+    var k = e.target.getAttribute('data-k'); if (!k) return;
+    var v = +e.target.value, M0 = maxDe(C.c, C.p), wasFullD = C.d === M0, wasFullI = C.i === C.d;
+    C[k] = v;
+    if ((k === 'c' || k === 'p') && wasFullD) C.d = maxDe(C.c, C.p);
+    if ((k === 'c' || k === 'p' || k === 'd') && wasFullI) C.i = Math.min(C.d, k === 'd' ? v : C.d);
+    if (k === 's' && C.si > v) C.si = v;
+    $$('.pre', ctl).forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    calc();
+  });
+  ctl.addEventListener('change', function (e) { if (e.target.id === 'cExc') { C.exc = e.target.checked; calc(); } });
+  ctl.addEventListener('click', function (e) {
+    var b = e.target.closest('.pre'); if (!b) return; var p = PRE[+b.getAttribute('data-p')][1];
+    Object.keys(p).forEach(function (k) { C[k] = p[k]; }); C.exc = false;
+    $$('.pre', ctl).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); calc();
+  });
+
+  function roundChart() {
+    var W = 980, H = 250, L = 46, R = 150, T = 34, B = 46, PW = W - L - R, PH = H - T - B, N = 20, p = C.p;
+    var data = []; for (var c = 1; c <= N; c++) { var m = maxDe(c, p); data.push({ c: c, m: m, e: (m - c) / c * 100 }); }
+    var ymax = Math.max(20, Math.ceil(Math.max.apply(null, data.map(function (d) { return d.e; }).concat([p])) / 20) * 20 + 10);
+    function Y(v) { return T + (1 - v / ymax) * PH; }
+    var bw = PW / N, o = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Aumento real por cupo con ' + p + ' % de sobreestimación">';
+    for (var g = 0; g <= ymax; g += 20) o += '<line x1="' + L + '" x2="' + (L + PW) + '" y1="' + Y(g) + '" y2="' + Y(g) + '" stroke="var(--line)" ' + (g ? 'stroke-dasharray="2 4"' : '') + '/><text x="' + (L - 8) + '" y="' + (Y(g) + 4) + '" font-size="11" fill="var(--mut-2)" text-anchor="end">' + g + ' %</text>';
+    data.forEach(function (d, k) {
+      var x = L + k * bw + bw * .18, w = bw * .64, y = Y(d.e), hgt = Math.max(0, Y(0) - y), hot = d.e - p >= 9.5, cur = d.c === C.c;
+      o += '<g class="bar" data-c="' + d.c + '" tabindex="0" role="button" aria-label="Cupo ' + d.c + ': sube a ' + d.m + ', +' + Math.round(d.e) + ' %">' +
+        '<rect x="' + (L + k * bw) + '" y="' + T + '" width="' + bw + '" height="' + PH + '" fill="' + (cur ? 'var(--bg)' : 'transparent') + '" rx="8"/>' +
+        '<rect class="b" x="' + x + '" y="' + y + '" width="' + w + '" height="' + hgt + '" rx="5" fill="' + (hot ? 'var(--sob)' : 'var(--mut-2)') + '"' + (cur ? ' stroke="var(--ink)" stroke-width="2"' : '') + '/>' +
+        '<text x="' + (x + w / 2) + '" y="' + (y - 6) + '" font-size="10.5" font-weight="700" fill="' + (hot ? 'var(--sob)' : 'var(--mut)') + '" text-anchor="middle">+' + Math.round(d.e) + '</text>' +
+        '<text x="' + (x + w / 2) + '" y="' + (T + PH + 18) + '" font-size="11.5" font-weight="' + (cur ? 800 : 600) + '" fill="var(--ink)" text-anchor="middle">' + d.c + '</text>' +
+        '<text x="' + (x + w / 2) + '" y="' + (T + PH + 33) + '" font-size="10.5" fill="var(--mut)" text-anchor="middle">→' + d.m + '</text></g>';
+    });
+    o += '<line x1="' + L + '" x2="' + (L + PW) + '" y1="' + Y(p) + '" y2="' + Y(p) + '" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>';
+    o += '<text x="' + (L + PW + 10) + '" y="' + (Y(p) + 4) + '" font-size="12" font-weight="700" fill="var(--ink)">la regla: +' + p + ' %</text>';
+    o += '<text x="' + (L + PW + 10) + '" y="' + (Y(p) + 20) + '" font-size="11" fill="var(--mut)">naranja: 10 puntos o más</text>';
+    o += '<text x="' + (L + PW + 10) + '" y="' + (T + PH + 18) + '" font-size="11" fill="var(--mut)">cupo oficial</text><text x="' + (L + PW + 10) + '" y="' + (T + PH + 33) + '" font-size="11" fill="var(--mut)">máximo declarable</text>';
+    $('#roundWrap').innerHTML = o + '</svg>';
+  }
+  $('#roundWrap').addEventListener('click', function (e) { var g = e.target.closest('.bar'); if (!g) return; setC(+g.getAttribute('data-c')); });
+  $('#roundWrap').addEventListener('keydown', function (e) { var g = e.target.closest('.bar'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setC(+g.getAttribute('data-c')); } });
+  function setC(c) { C.c = c; C.d = maxDe(c, C.p); C.i = C.d; $$('.pre', ctl).forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); calc(); }
+  calc();
+
+  /* Embebida: avisa su alto para que el marco ajuste el iframe sin barra de scroll. */
+  if (EMBED && HIJA && 'ResizeObserver' in window) {
+    var altoAnt = 0, finEl = $('footer');
+    var ro = new ResizeObserver(function () { var a = Math.ceil(finEl.getBoundingClientRect().bottom + window.scrollY) + 4; if (Math.abs(a - altoAnt) > 2) { altoAnt = a; try { parent.postMessage({ marco: 'alto', alto: a }, ORIG); } catch (_) { } } });
+    [$('.hero'), $('main'), finEl].forEach(function (e) { ro.observe(e); });
+  }
+
+  /* Índice: resalta la sección visible. */
+  /* Anclas por scrollIntoView: embebida, el iframe no tiene scroll propio y así se mueve la página del marco. */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]'); if (!a) return;
+    var t = document.getElementById(a.getAttribute('href').slice(1)); if (!t) return;
+    e.preventDefault();
+    var g = a.getAttribute('data-go'); if (g != null) { setPlay(false); go(+g); }
+    t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+  });
+  var links = $$('.toc a:not(.toc-here)');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { if (x.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + x.target.id); }); });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    $$('main .sec').forEach(function (s) { io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

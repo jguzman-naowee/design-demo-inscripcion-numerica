@@ -52,15 +52,23 @@
         },
         {
           "titulo": "Inscripción_Numérica_V3.xlsx",
-          "desc": "Reglas por deporte y volumen de referencia: 3.467 combinaciones, 33 delegaciones, 40 deportes."
+          "desc": "Reglas por deporte y volumen de referencia: 3.467 combinaciones, 33 delegaciones, 40 deportes. Copia en CSV de la hoja «Intención de participación», sin la columna de correos.",
+          "url": "anexos/insumos/Inscripcion-Numerica-V3_Intencion-de-participacion.csv"
         },
         {
-          "titulo": "DEPORTES MODALIDADES JN 2027.xlsx",
-          "desc": "Matriz oficial de deportes, modalidades y pruebas."
+          "titulo": "DEPORTES MODALIDADES JN 2027.xlsx · Matriz",
+          "desc": "Matriz oficial de deportes, modalidades y pruebas. Copia en CSV de la hoja «Matriz».",
+          "url": "anexos/insumos/Deportes-Modalidades-JN-2027_Matriz.csv"
+        },
+        {
+          "titulo": "DEPORTES MODALIDADES JN 2027.xlsx · Deportes y modalidades",
+          "url": "anexos/insumos/Deportes-Modalidades-JN-2027_Deportes-y-modalidades.csv",
+          "desc": "Copia en CSV de la hoja «Deportes y modalidades»."
         },
         {
           "titulo": "Levantamiento Inscripción Numérica.docx",
-          "desc": "Boceto a mano del levantamiento; adjunto de HU-IN-04."
+          "desc": "Boceto a mano del levantamiento; adjunto de HU-IN-04. Copia en HTML con sus imágenes.",
+          "url": "anexos/insumos/levantamiento/Levantamiento-Inscripcion-Numerica.html"
         }
       ]
     },
@@ -69,9 +77,9 @@
       "titulo": "Material de apoyo",
       "items": [
         {
-          "titulo": "Comparativo de descargas por rol",
+          "titulo": "Archivos generables · comparativo de descargas",
           "url": "../../../comparativo-descargas.html",
-          "desc": "Qué archivo puede generar cada rol en la numérica y con qué contenido."
+          "desc": "Reporte consolidado (.xlsx) y certificado PDF de la numérica (HU-IN-14, 16 y 17): cómo quedaría, cómo sale hoy, qué falta y quién lo resuelve."
         }
       ]
     }

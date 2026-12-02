@@ -77,6 +77,23 @@
           ]
         },
         {
+          "id": "a1-cerrada",
+          "carril": "admin",
+          "de": "a1",
+          "et": "Después del 30-03",
+          "t": "Cerrada · cupos congelados",
+          "vista": "a1",
+          "query": {
+            "v": "hoy:2027-04-05T12:00"
+          },
+          "d": "Aviso «Cupos y límites congelados» e Importar desde Excel deshabilitado: ya no se importa ni se edita.",
+          "tec": "faseSync() con winSt()=Cerrada",
+          "hu": [
+            "HU-IN-01",
+            "HU-IN-03"
+          ]
+        },
+        {
           "id": "a2",
           "carril": "admin",
           "de": "a1",
@@ -209,6 +226,23 @@
           "tec": "limites-conjuntos.js",
           "hu": [
             "HU-IN-02"
+          ]
+        },
+        {
+          "id": "a4-cerrada",
+          "carril": "admin",
+          "de": "a4",
+          "et": "Después del 30-03",
+          "t": "Cerrada · límites congelados",
+          "vista": "a4",
+          "query": {
+            "v": "hoy:2027-04-05T12:00"
+          },
+          "d": "Los límites conjuntos quedan en solo lectura con el mismo aviso de congelado.",
+          "tec": "faseSync() con winSt()=Cerrada",
+          "hu": [
+            "HU-IN-02",
+            "HU-IN-03"
           ]
         },
         {
@@ -502,6 +536,39 @@
           ]
         },
         {
+          "id": "c1-antes",
+          "carril": "comite",
+          "de": "c1",
+          "et": "Antes del 01-03",
+          "t": "Aún no abre",
+          "vista": "c1",
+          "query": {
+            "v": "fase:antes"
+          },
+          "d": "Estado vacío con la fecha de apertura: «Abre el 01-03-2027 a las 08:00», sin consolidado en ceros.",
+          "tec": "wCfg().st=antes",
+          "hu": [
+            "HU-IN-05"
+          ]
+        },
+        {
+          "id": "c1-cerrada",
+          "carril": "comite",
+          "de": "c1",
+          "et": "Después del 30-03",
+          "t": "Cerrada · cifras finales",
+          "vista": "c1",
+          "query": {
+            "v": "fase:cerrada"
+          },
+          "d": "Lo que declararon las delegaciones al cierre; la pestaña de seguimiento pasa a «Quién no completó».",
+          "tec": "wCfg().st=cerrada",
+          "hu": [
+            "HU-IN-05",
+            "HU-IN-P08"
+          ]
+        },
+        {
           "id": "c1-org",
           "carril": "comite",
           "de": "c1",
@@ -601,6 +668,22 @@
           "tec": "S.c3.sent"
         },
         {
+          "id": "c3-cerrada",
+          "carril": "comite",
+          "de": "c3",
+          "et": "Después del 30-03",
+          "t": "Quién no completó",
+          "vista": "c3",
+          "query": {
+            "v": "fase:cerrada"
+          },
+          "d": "Resultado final de cada delegación al cierre, sin recordatorios: ya no hay a quién avisar.",
+          "tec": "wCfg().st=cerrada",
+          "hu": [
+            "HU-IN-P09"
+          ]
+        },
+        {
           "id": "c4",
           "carril": "comite",
           "de": "c3",
@@ -682,6 +765,16 @@
           "de": "delegado:n7-cert",
           "a": "comite:c5",
           "et": "Cierre: reporte de la fase"
+        },
+        {
+          "de": "admin:a5-antes",
+          "a": "comite:c1-antes",
+          "et": "El comité ve cuándo abre"
+        },
+        {
+          "de": "admin:a5-cerrada",
+          "a": "comite:c1-cerrada",
+          "et": "Cifras finales del cierre"
         }
       ]
     }

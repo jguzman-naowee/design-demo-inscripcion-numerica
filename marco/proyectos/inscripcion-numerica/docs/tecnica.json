@@ -1,7 +1,7 @@
 {
   "$schema": "../../../motor/schema/docs/tecnica.schema.json",
   "titulo": "Base técnica",
-  "sub": "Cómo está hecha la demo, qué reglas calcula, dónde guarda y qué contrato necesitaría el back. La demo es estática: todo vive en el navegador.",
+  "sub": "Cómo está hecha la demo, dónde guarda y qué contrato necesitaría el back: lo común a las tres fases. Las reglas, decisiones y pendientes de cada fase están en su pestaña «Datos y reglas». La demo es estática: todo vive en el navegador.",
   "alcance": {
     "entra": [
       "Tres apps por rol (admin, delegado, comité) montadas en el marco de demos.",

@@ -38,17 +38,102 @@
           ]
         },
         {
+          "id": "ll-det",
+          "carril": "admin",
+          "de": "ll",
+          "rel": "accion",
+          "et": "Ver detalle",
+          "t": "Detalle · Atlántico",
+          "vista": "ll-admin",
+          "query": {
+            "v": "ll:detalle"
+          },
+          "d": "Inscritos por modalidad y la lista de la delegación en solo lectura: inscribe el delegado.",
+          "tec": "vistaDelegacion() con S.ro",
+          "hu": [
+            "HU-LL-P06"
+          ]
+        },
+        {
+          "id": "ll-antes",
+          "carril": "admin",
+          "de": "ll",
+          "et": "Antes del 01-04",
+          "t": "Aún no abre",
+          "vista": "ll-admin",
+          "query": {
+            "v": "ciclo:antes"
+          },
+          "d": "La etapa muestra cuántos días faltan para abrir y la fecha de apertura.",
+          "tec": "InscNumCiclo.cfg('lista-larga').st=antes",
+          "hu": [
+            "HU-LL-P06"
+          ]
+        },
+        {
+          "id": "ll-cerrada",
+          "carril": "admin",
+          "de": "ll",
+          "et": "Después del 30-05",
+          "t": "Cerrada",
+          "vista": "ll-admin",
+          "query": {
+            "v": "ciclo:cerrada"
+          },
+          "d": "Lo inscrito queda en firme y la etapa muestra la fecha de cierre.",
+          "tec": "InscNumCiclo.cfg('lista-larga').st=cerrada",
+          "hu": [
+            "HU-LL-P06"
+          ]
+        },
+        {
           "id": "ll",
           "carril": "delegado",
           "camino": "principal",
           "t": "Lista larga",
           "vista": "ll-delegado",
-          "d": "Inscribe atletas y suplentes, cada rol hasta su máximo declarado en la numérica.",
+          "d": "Inscribe atletas y suplentes, cada rol hasta su máximo declarado en la numérica, y descarga su lista en CSV.",
           "tec": "naowee-inscnum-lista-larga",
           "hu": [
             "HU-LL-P01",
             "HU-LL-P02",
+            "HU-LL-P05",
+            "HU-LL-P07"
+          ]
+        },
+        {
+          "id": "ll-antes",
+          "carril": "delegado",
+          "de": "ll",
+          "et": "Antes del 01-04",
+          "t": "Aún no abre",
+          "vista": "ll-delegado",
+          "query": {
+            "v": "ciclo:antes"
+          },
+          "d": "Revisa sus cupos; inscribir, importar y quitar abren con la etapa el 01-04-2027.",
+          "tec": "edita()=false · motivo()",
+          "hu": [
+            "HU-LL-P01",
             "HU-LL-P05"
+          ]
+        },
+        {
+          "id": "ll-cerrada",
+          "carril": "delegado",
+          "de": "ll",
+          "camino": "principal",
+          "et": "Después del 30-05",
+          "t": "Cerrada · lista en firme",
+          "vista": "ll-delegado",
+          "query": {
+            "v": "ciclo:cerrada"
+          },
+          "d": "Su lista quedó en firme y pasa a la nominal; solo puede consultarla y descargarla.",
+          "tec": "edita()=false · motivo()",
+          "hu": [
+            "HU-LL-P01",
+            "HU-LL-P07"
           ]
         },
         {
@@ -84,6 +169,21 @@
           ]
         },
         {
+          "id": "ll-rev",
+          "carril": "delegado",
+          "de": "ll-imp",
+          "t": "Revisar validación",
+          "vista": "ll-delegado",
+          "query": {
+            "v": "ll:revision"
+          },
+          "d": "Antes de inscribir a nadie: filas listas, filas con error y qué corregir en cada una (cupo lleno, sin suplentes, sexo, duplicado, pruebas).",
+          "tec": "validarArchivo() con el archivo de ejemplo",
+          "hu": [
+            "HU-LL-P04"
+          ]
+        },
+        {
           "id": "ll-cup",
           "carril": "delegado",
           "de": "ll",
@@ -99,6 +199,21 @@
           ]
         },
         {
+          "id": "ll-quitar",
+          "carril": "delegado",
+          "de": "ll",
+          "t": "Quitar de la lista",
+          "vista": "ll-delegado",
+          "query": {
+            "v": "ll:quitar"
+          },
+          "d": "Confirma antes de sacar a un deportista; al quitarlo se libera su cupo.",
+          "tec": "S.dlg={quitar}",
+          "hu": [
+            "HU-LL-P01"
+          ]
+        },
+        {
           "id": "ll",
           "carril": "comite",
           "camino": "principal",
@@ -111,15 +226,52 @@
           ]
         },
         {
-          "id": "ll-desc",
-          "carril": "delegado",
+          "id": "ll-det",
+          "carril": "comite",
           "de": "ll",
-          "t": "Descargar la lista",
-          "vista": "ll-delegado",
-          "d": "CSV con nombre, documento, sexo, fechas, deporte, modalidad, pruebas y rol.",
-          "tec": "lista-larga-<delegación>.csv",
+          "rel": "accion",
+          "et": "Ver detalle",
+          "t": "Detalle · Atlántico",
+          "vista": "ll-comite",
+          "query": {
+            "v": "ll:detalle"
+          },
+          "d": "Inscritos por modalidad y la lista de la delegación en solo lectura.",
+          "tec": "vistaDelegacion() con S.ro",
           "hu": [
-            "HU-LL-P07"
+            "HU-LL-P06"
+          ]
+        },
+        {
+          "id": "ll-antes",
+          "carril": "comite",
+          "de": "ll",
+          "et": "Antes del 01-04",
+          "t": "Aún no abre",
+          "vista": "ll-comite",
+          "query": {
+            "v": "ciclo:antes"
+          },
+          "d": "La etapa muestra cuántos días faltan para abrir y la fecha de apertura.",
+          "tec": "InscNumCiclo.cfg('lista-larga').st=antes",
+          "hu": [
+            "HU-LL-P06"
+          ]
+        },
+        {
+          "id": "ll-cerrada",
+          "carril": "comite",
+          "de": "ll",
+          "et": "Después del 30-05",
+          "t": "Cerrada",
+          "vista": "ll-comite",
+          "query": {
+            "v": "ciclo:cerrada"
+          },
+          "d": "Lo inscrito por cada delegación queda en firme para la nominal.",
+          "tec": "InscNumCiclo.cfg('lista-larga').st=cerrada",
+          "hu": [
+            "HU-LL-P06"
           ]
         }
       ],
@@ -133,6 +285,16 @@
           "de": "delegado:ll",
           "a": "admin:ll",
           "et": "Lo inscrito se consulta"
+        },
+        {
+          "de": "delegado:ll-ins",
+          "a": "comite:ll-det",
+          "et": "Cada inscrito aparece en el detalle"
+        },
+        {
+          "de": "delegado:ll-cerrada",
+          "a": "comite:ll-cerrada",
+          "et": "La lista en firme pasa a la nominal"
         }
       ]
     }

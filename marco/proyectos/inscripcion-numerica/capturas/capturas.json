@@ -1,0 +1,543 @@
+{
+  "fecha": "2026-12-02",
+  "escala": 0.5,
+  "items": {
+    "../admin.html?rol=admin&p=a1&preview=1&marco=1 @1280x1182": {
+      "img": "fd4c4b4cabff.jpg"
+    },
+    "../admin.html?rol=admin&p=a1&preview=1&marco=1 @1280x800": {
+      "img": "c690125d8def.jpg"
+    },
+    "../admin.html?rol=admin&p=a1&preview=1&marco=1 @1440x900": {
+      "img": "13fbcd7a2724.jpg"
+    },
+    "../admin.html?rol=admin&p=a1&preview=1&marco=1 @375x1182": {
+      "img": "902a1a8a4b99.jpg"
+    },
+    "../admin.html?rol=admin&p=a1&preview=1&marco=1 @768x1182": {
+      "img": "1c82d5838c49.jpg"
+    },
+    "../admin.html?rol=admin&p=a1&v=hoy%3A2027-04-05T12%3A00&preview=1&marco=1 @1440x900": {
+      "img": "260156077d9e.jpg"
+    },
+    "../admin.html?rol=admin&p=a2&preview=1&marco=1 @1280x1182": {
+      "img": "602067b8b171.jpg"
+    },
+    "../admin.html?rol=admin&p=a2&preview=1&marco=1 @1280x800": {
+      "img": "d448b73dade5.jpg"
+    },
+    "../admin.html?rol=admin&p=a2&preview=1&marco=1 @1440x900": {
+      "img": "4a1c73927d35.jpg"
+    },
+    "../admin.html?rol=admin&p=a2&preview=1&marco=1 @375x1182": {
+      "img": "35b079af5701.jpg"
+    },
+    "../admin.html?rol=admin&p=a2&preview=1&marco=1 @768x1182": {
+      "img": "4d04119180eb.jpg"
+    },
+    "../admin.html?rol=admin&p=a2&v=archivo%3Aerrores&preview=1&marco=1 @1440x900": {
+      "img": "f7c7be72b2a8.jpg"
+    },
+    "../admin.html?rol=admin&p=a2&v=archivo%3Aexito&preview=1&marco=1 @1440x900": {
+      "img": "a1e8fa4f0f6c.jpg"
+    },
+    "../admin.html?rol=admin&p=a3&preview=1&marco=1 @1280x1182": {
+      "img": "7d1eba0b4379.jpg"
+    },
+    "../admin.html?rol=admin&p=a3&preview=1&marco=1 @1280x800": {
+      "img": "45d75f196775.jpg"
+    },
+    "../admin.html?rol=admin&p=a3&preview=1&marco=1 @1440x900": {
+      "img": "c45ca1ded233.jpg"
+    },
+    "../admin.html?rol=admin&p=a3&preview=1&marco=1 @375x1182": {
+      "img": "5cf1413a92c1.jpg"
+    },
+    "../admin.html?rol=admin&p=a3&preview=1&marco=1 @768x1182": {
+      "img": "511dee07162a.jpg"
+    },
+    "../admin.html?rol=admin&p=a3&v=ejemplo%3Abox&preview=1&marco=1 @1440x900": {
+      "img": "aea65dc9a325.jpg"
+    },
+    "../admin.html?rol=admin&p=a3&v=ejemplo%3Aecu&preview=1&marco=1 @1440x900": {
+      "img": "f2e89f55f3ae.jpg"
+    },
+    "../admin.html?rol=admin&p=a3&v=ejemplo%3Alc&preview=1&marco=1 @1440x900": {
+      "img": "d9a64014e9ff.jpg"
+    },
+    "../admin.html?rol=admin&p=a3&v=ejemplo%3Asub&preview=1&marco=1 @1440x900": {
+      "img": "8a44521dffac.jpg"
+    },
+    "../admin.html?rol=admin&p=a3&v=ejemplo%3Atiro&preview=1&marco=1 @1440x900": {
+      "img": "071825d5c6c7.jpg"
+    },
+    "../admin.html?rol=admin&p=a4&preview=1&marco=1 @1280x1182": {
+      "img": "6a8a61639ee5.jpg"
+    },
+    "../admin.html?rol=admin&p=a4&preview=1&marco=1 @1280x800": {
+      "img": "e230c4329493.jpg"
+    },
+    "../admin.html?rol=admin&p=a4&preview=1&marco=1 @1440x900": {
+      "img": "85fa465ad38d.jpg"
+    },
+    "../admin.html?rol=admin&p=a4&preview=1&marco=1 @375x1182": {
+      "img": "c292b6da1e81.jpg"
+    },
+    "../admin.html?rol=admin&p=a4&preview=1&marco=1 @768x1182": {
+      "img": "0ea44249b7fe.jpg"
+    },
+    "../admin.html?rol=admin&p=a4&v=hoy%3A2027-04-05T12%3A00&preview=1&marco=1 @1440x900": {
+      "img": "3930446747bd.jpg"
+    },
+    "../admin.html?rol=admin&p=a5&preview=1&marco=1 @1280x1182": {
+      "img": "76fa86b8ee6b.jpg"
+    },
+    "../admin.html?rol=admin&p=a5&preview=1&marco=1 @1280x800": {
+      "img": "3fc239adc833.jpg"
+    },
+    "../admin.html?rol=admin&p=a5&preview=1&marco=1 @1440x900": {
+      "img": "794629e8255e.jpg"
+    },
+    "../admin.html?rol=admin&p=a5&preview=1&marco=1 @375x1182": {
+      "img": "921e68be8862.jpg"
+    },
+    "../admin.html?rol=admin&p=a5&preview=1&marco=1 @768x1182": {
+      "img": "a35700aefa10.jpg"
+    },
+    "../admin.html?rol=admin&p=a5&v=hoy%3A2027-02-15T12%3A00&preview=1&marco=1 @1440x900": {
+      "img": "c35941b2ce38.jpg"
+    },
+    "../admin.html?rol=admin&p=a5&v=hoy%3A2027-04-05T12%3A00&preview=1&marco=1 @1440x900": {
+      "img": "0dc86d7ab71e.jpg"
+    },
+    "../admin.html?rol=admin&p=a6&preview=1&marco=1 @1280x1182": {
+      "img": "38ba0a638260.jpg"
+    },
+    "../admin.html?rol=admin&p=a6&preview=1&marco=1 @1280x800": {
+      "img": "af1dd790e10d.jpg"
+    },
+    "../admin.html?rol=admin&p=a6&preview=1&marco=1 @1440x900": {
+      "img": "e7f938bd6813.jpg"
+    },
+    "../admin.html?rol=admin&p=a6&preview=1&marco=1 @375x1182": {
+      "img": "28718007f12a.jpg"
+    },
+    "../admin.html?rol=admin&p=a6&preview=1&marco=1 @768x1182": {
+      "img": "7bb6efaaca4d.jpg"
+    },
+    "../admin.html?rol=admin&p=a6&v=cambio%3Aaplicado&preview=1&marco=1 @1440x900": {
+      "img": "44c0756a0e16.jpg"
+    },
+    "../admin.html?rol=admin&preview=1&marco=1#lista-larga @1280x1182": {
+      "img": "f70d87ee5ccc.jpg"
+    },
+    "../admin.html?rol=admin&preview=1&marco=1#lista-larga @1280x800": {
+      "img": "30134ea0331f.jpg"
+    },
+    "../admin.html?rol=admin&preview=1&marco=1#lista-larga @1440x900": {
+      "img": "6f8b6f225c2e.jpg"
+    },
+    "../admin.html?rol=admin&preview=1&marco=1#lista-larga @375x1182": {
+      "img": "be0c676a4a1f.jpg"
+    },
+    "../admin.html?rol=admin&preview=1&marco=1#lista-larga @768x1182": {
+      "img": "970ffd1999ad.jpg"
+    },
+    "../admin.html?rol=admin&preview=1&marco=1#nominal @1280x1182": {
+      "img": "f187d1631bd1.jpg"
+    },
+    "../admin.html?rol=admin&preview=1&marco=1#nominal @1280x800": {
+      "img": "3b62976a1354.jpg"
+    },
+    "../admin.html?rol=admin&preview=1&marco=1#nominal @1440x900": {
+      "img": "214580911859.jpg"
+    },
+    "../admin.html?rol=admin&preview=1&marco=1#nominal @375x1182": {
+      "img": "4c3a86540029.jpg"
+    },
+    "../admin.html?rol=admin&preview=1&marco=1#nominal @768x1182": {
+      "img": "69f12a35e9de.jpg"
+    },
+    "../admin.html?rol=admin&v=ciclo%3Aantes&preview=1&marco=1#lista-larga @1440x900": {
+      "img": "d248a589c3eb.jpg"
+    },
+    "../admin.html?rol=admin&v=ciclo%3Aantes&preview=1&marco=1#nominal @1440x900": {
+      "img": "a7ed57fbb708.jpg"
+    },
+    "../admin.html?rol=admin&v=ciclo%3Acerrada&preview=1&marco=1#lista-larga @1440x900": {
+      "img": "28445896e9ce.jpg"
+    },
+    "../admin.html?rol=admin&v=ciclo%3Acerrada&preview=1&marco=1#nominal @1440x900": {
+      "img": "429ae299f9fc.jpg"
+    },
+    "../admin.html?rol=admin&v=ciclo%3Alista&preview=1&marco=1#nominal @1440x900": {
+      "img": "8e55cebb7987.jpg"
+    },
+    "../admin.html?rol=admin&v=ll%3Adetalle&preview=1&marco=1#lista-larga @1440x900": {
+      "img": "96c8c6cbbbf3.jpg"
+    },
+    "../admin.html?rol=admin&v=nom%3Adetalle&preview=1&marco=1#nominal @1440x900": {
+      "img": "d0a72c35471a.jpg"
+    },
+    "../comite.html?rol=comite&p=c1&preview=1&marco=1 @1280x1182": {
+      "img": "b765acaa33f7.jpg"
+    },
+    "../comite.html?rol=comite&p=c1&preview=1&marco=1 @1280x800": {
+      "img": "1b6c68dd13e2.jpg"
+    },
+    "../comite.html?rol=comite&p=c1&preview=1&marco=1 @1440x900": {
+      "img": "d85590dc4a35.jpg"
+    },
+    "../comite.html?rol=comite&p=c1&preview=1&marco=1 @375x1182": {
+      "img": "dccd084e7aa8.jpg"
+    },
+    "../comite.html?rol=comite&p=c1&preview=1&marco=1 @768x1182": {
+      "img": "c9cba3614cd8.jpg"
+    },
+    "../comite.html?rol=comite&p=c1&v=fase%3Aantes&preview=1&marco=1 @1440x900": {
+      "img": "6678cf579c11.jpg"
+    },
+    "../comite.html?rol=comite&p=c1&v=fase%3Acerrada&preview=1&marco=1 @1440x900": {
+      "img": "63ab32366f47.jpg"
+    },
+    "../comite.html?rol=comite&p=c1&v=filtros%3A1&preview=1&marco=1 @1440x900": {
+      "img": "1342f96c3c9d.jpg"
+    },
+    "../comite.html?rol=comite&p=c1&v=vista%3AbyOrg&preview=1&marco=1 @1440x900": {
+      "img": "93658717e469.jpg"
+    },
+    "../comite.html?rol=comite&p=c3&preview=1&marco=1 @1280x1182": {
+      "img": "b1988923ede1.jpg"
+    },
+    "../comite.html?rol=comite&p=c3&preview=1&marco=1 @1280x800": {
+      "img": "42d82873bc7e.jpg"
+    },
+    "../comite.html?rol=comite&p=c3&preview=1&marco=1 @1440x900": {
+      "img": "6100f9ae4847.jpg"
+    },
+    "../comite.html?rol=comite&p=c3&preview=1&marco=1 @375x1182": {
+      "img": "dc0f554ed687.jpg"
+    },
+    "../comite.html?rol=comite&p=c3&preview=1&marco=1 @768x1182": {
+      "img": "2fa48e409136.jpg"
+    },
+    "../comite.html?rol=comite&p=c3&v=falta%3ACompleto&preview=1&marco=1 @1440x900": {
+      "img": "d49175b2ee46.jpg"
+    },
+    "../comite.html?rol=comite&p=c3&v=falta%3AHabilitada&preview=1&marco=1 @1440x900": {
+      "img": "595fa2a02623.jpg"
+    },
+    "../comite.html?rol=comite&p=c3&v=falta%3AParcial&preview=1&marco=1 @1440x900": {
+      "img": "6015a1ae12bc.jpg"
+    },
+    "../comite.html?rol=comite&p=c3&v=falta%3ASin+declarar&preview=1&marco=1 @1440x900": {
+      "img": "72faa2c7d525.jpg"
+    },
+    "../comite.html?rol=comite&p=c3&v=fase%3Acerrada&preview=1&marco=1 @1440x900": {
+      "img": "7039116d2eb8.jpg"
+    },
+    "../comite.html?rol=comite&p=c3&v=recordatorio%3A1&preview=1&marco=1 @1440x900": {
+      "img": "6f4a1cb27c26.jpg"
+    },
+    "../comite.html?rol=comite&p=c4&preview=1&marco=1 @1280x1182": {
+      "img": "283b181869e0.jpg"
+    },
+    "../comite.html?rol=comite&p=c4&preview=1&marco=1 @1280x800": {
+      "img": "e58b1ea9d5da.jpg"
+    },
+    "../comite.html?rol=comite&p=c4&preview=1&marco=1 @1440x900": {
+      "img": "55d4b3fca0e5.jpg"
+    },
+    "../comite.html?rol=comite&p=c4&preview=1&marco=1 @375x1182": {
+      "img": "9d6b0f49e05d.jpg"
+    },
+    "../comite.html?rol=comite&p=c4&preview=1&marco=1 @768x1182": {
+      "img": "b42d60a02b93.jpg"
+    },
+    "../comite.html?rol=comite&p=c4&v=exportar%3Acompleto&preview=1&marco=1 @1440x900": {
+      "img": "89ab145256be.jpg"
+    },
+    "../comite.html?rol=comite&p=c5&preview=1&marco=1 @1280x1182": {
+      "img": "1b0f5055bad0.jpg"
+    },
+    "../comite.html?rol=comite&p=c5&preview=1&marco=1 @1280x800": {
+      "img": "da1e7482e170.jpg"
+    },
+    "../comite.html?rol=comite&p=c5&preview=1&marco=1 @1440x900": {
+      "img": "593cdbd1b6b4.jpg"
+    },
+    "../comite.html?rol=comite&p=c5&preview=1&marco=1 @375x1182": {
+      "img": "27ac357ae272.jpg"
+    },
+    "../comite.html?rol=comite&p=c5&preview=1&marco=1 @768x1182": {
+      "img": "8ab30d3672eb.jpg"
+    },
+    "../comite.html?rol=comite&preview=1&marco=1#lista-larga @1280x1182": {
+      "img": "5e3c92324683.jpg"
+    },
+    "../comite.html?rol=comite&preview=1&marco=1#lista-larga @1280x800": {
+      "img": "a40b061cc9d8.jpg"
+    },
+    "../comite.html?rol=comite&preview=1&marco=1#lista-larga @1440x900": {
+      "img": "e891279efe2b.jpg"
+    },
+    "../comite.html?rol=comite&preview=1&marco=1#lista-larga @375x1182": {
+      "img": "6fbdbdaa7838.jpg"
+    },
+    "../comite.html?rol=comite&preview=1&marco=1#lista-larga @768x1182": {
+      "img": "bbf9e76bc0e9.jpg"
+    },
+    "../comite.html?rol=comite&preview=1&marco=1#nominal @1280x1182": {
+      "img": "1c1849494f4a.jpg"
+    },
+    "../comite.html?rol=comite&preview=1&marco=1#nominal @1280x800": {
+      "img": "0911f00eacbb.jpg"
+    },
+    "../comite.html?rol=comite&preview=1&marco=1#nominal @1440x900": {
+      "img": "1ce4efb5265b.jpg"
+    },
+    "../comite.html?rol=comite&preview=1&marco=1#nominal @375x1182": {
+      "img": "407bc73875f0.jpg"
+    },
+    "../comite.html?rol=comite&preview=1&marco=1#nominal @768x1182": {
+      "img": "107dc1b88122.jpg"
+    },
+    "../comite.html?rol=comite&v=ciclo%3Aantes&preview=1&marco=1#lista-larga @1440x900": {
+      "img": "9e026e5ccd37.jpg"
+    },
+    "../comite.html?rol=comite&v=ciclo%3Aantes&preview=1&marco=1#nominal @1440x900": {
+      "img": "1a8adf9d1afe.jpg"
+    },
+    "../comite.html?rol=comite&v=ciclo%3Acerrada&preview=1&marco=1#lista-larga @1440x900": {
+      "img": "563510cdaf17.jpg"
+    },
+    "../comite.html?rol=comite&v=ciclo%3Acerrada&preview=1&marco=1#nominal @1440x900": {
+      "img": "0fc17738793e.jpg"
+    },
+    "../comite.html?rol=comite&v=ciclo%3Alista%2Cdlg%3Acerrar&preview=1&marco=1#nominal @1440x900": {
+      "img": "285214bfa429.jpg"
+    },
+    "../comite.html?rol=comite&v=ciclo%3Alista&preview=1&marco=1#nominal @1440x900": {
+      "img": "206fe7384fb4.jpg"
+    },
+    "../comite.html?rol=comite&v=dlg%3Afin&preview=1&marco=1#nominal @1440x900": {
+      "img": "456b9a815e71.jpg"
+    },
+    "../comite.html?rol=comite&v=dlg%3Aresolver&preview=1&marco=1#nominal @1440x900": {
+      "img": "b97282732ce6.jpg"
+    },
+    "../comite.html?rol=comite&v=dlg%3Asol&preview=1&marco=1#nominal @1440x900": {
+      "img": "b182beafa99c.jpg"
+    },
+    "../comite.html?rol=comite&v=est%3Apend&preview=1&marco=1#nominal @1440x900": {
+      "img": "f3e7b0fea499.jpg"
+    },
+    "../comite.html?rol=comite&v=ll%3Adetalle&preview=1&marco=1#lista-larga @1440x900": {
+      "img": "2908479cc7e1.jpg"
+    },
+    "../comite.html?rol=comite&v=nom%3Adetalle&preview=1&marco=1#nominal @1440x900": {
+      "img": "fa6e505151f0.jpg"
+    },
+    "../delegado.html?rol=delegado&p=estados&preview=1&marco=1 @1280x1182": {
+      "img": "0dd45efefea3.jpg"
+    },
+    "../delegado.html?rol=delegado&p=estados&preview=1&marco=1 @1280x800": {
+      "img": "fe5a1c074bab.jpg"
+    },
+    "../delegado.html?rol=delegado&p=estados&preview=1&marco=1 @1440x900": {
+      "img": "6f45e2c7b306.jpg"
+    },
+    "../delegado.html?rol=delegado&p=estados&preview=1&marco=1 @375x1182": {
+      "img": "ca9b4c51e27e.jpg"
+    },
+    "../delegado.html?rol=delegado&p=estados&preview=1&marco=1 @768x1182": {
+      "img": "ba322a4b63c5.jpg"
+    },
+    "../delegado.html?rol=delegado&p=estados&v=vista%3Aabre&preview=1&marco=1 @1440x900": {
+      "img": "0be17f384a0d.jpg"
+    },
+    "../delegado.html?rol=delegado&p=estados&v=vista%3Acerrada&preview=1&marco=1 @1440x900": {
+      "img": "b2b27246f871.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n2&preview=1&marco=1 @1280x1182": {
+      "img": "7d39f0fc1e1d.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n2&preview=1&marco=1 @1280x800": {
+      "img": "93ba9c571bed.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n2&preview=1&marco=1 @1440x900": {
+      "img": "41c9206dbc73.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n2&preview=1&marco=1 @375x1182": {
+      "img": "be99c48e5d39.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n2&preview=1&marco=1 @768x1182": {
+      "img": "8f5f4903190e.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n2&v=accion%3Aavance&preview=1&marco=1 @1440x900": {
+      "img": "eca96e8b817f.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n2&v=accion%3Asave&preview=1&marco=1 @1440x900": {
+      "img": "0ebdac4372cd.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n2&v=confirmada%3A1%2Caccion%3Amodify&preview=1&marco=1 @1440x900": {
+      "img": "b82f181debf7.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n2&v=confirmada%3A1&preview=1&marco=1 @1440x900": {
+      "img": "db4c674a1dce.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n2&v=rol%3Aauxiliar&preview=1&marco=1 @1440x900": {
+      "img": "8cd90a1ed94a.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n2&v=ventana%3Aabre&preview=1&marco=1 @1440x900": {
+      "img": "5e6d9cb7964d.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n3&preview=1&marco=1 @1280x1182": {
+      "img": "be7eea5e29d5.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n3&preview=1&marco=1 @1280x800": {
+      "img": "db05f38064b9.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n3&preview=1&marco=1 @1440x900": {
+      "img": "5fedc6c3dec5.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n3&preview=1&marco=1 @375x1182": {
+      "img": "1e65939d4903.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n3&preview=1&marco=1 @768x1182": {
+      "img": "8cf29d6026de.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n4&preview=1&marco=1 @1280x1182": {
+      "img": "87c1c800a756.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n4&preview=1&marco=1 @1280x800": {
+      "img": "ff87aed6d61c.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n4&preview=1&marco=1 @1440x900": {
+      "img": "e94969473b54.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n4&preview=1&marco=1 @375x1182": {
+      "img": "63705cfafe1d.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n4&preview=1&marco=1 @768x1182": {
+      "img": "fb9e9efa2a99.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n4&v=vista%3Aconf&preview=1&marco=1 @1440x900": {
+      "img": "76308c949dff.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n5&preview=1&marco=1 @1280x1182": {
+      "img": "c1d686c45409.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n5&preview=1&marco=1 @1280x800": {
+      "img": "550dd2496812.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n5&preview=1&marco=1 @1440x900": {
+      "img": "f7a899637a49.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n5&preview=1&marco=1 @375x1182": {
+      "img": "c595f2d8d2cb.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n5&preview=1&marco=1 @768x1182": {
+      "img": "d561d6bff1e2.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n6&preview=1&marco=1 @1280x1182": {
+      "img": "2f6cfc106a35.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n6&preview=1&marco=1 @1280x800": {
+      "img": "b30db54de52a.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n6&preview=1&marco=1 @1440x900": {
+      "img": "69aa6d917f2d.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n6&preview=1&marco=1 @375x1182": {
+      "img": "b710c1a5c7b3.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n6&preview=1&marco=1 @768x1182": {
+      "img": "c0b091a93063.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n6&v=vista%3Aerr&preview=1&marco=1 @1440x900": {
+      "img": "b1fa17dfcdce.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n6&v=vista%3Aok&preview=1&marco=1 @1440x900": {
+      "img": "c6dde4f36ee4.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n7&v=ventana%3Acerrada%2Caccion%3Acert&preview=1&marco=1 @1440x900": {
+      "img": "4a7a11ab05c0.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n7&v=ventana%3Acerrada&preview=1&marco=1 @1280x1182": {
+      "img": "31241e30eb99.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n7&v=ventana%3Acerrada&preview=1&marco=1 @1280x800": {
+      "img": "a534ba380046.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n7&v=ventana%3Acerrada&preview=1&marco=1 @1440x900": {
+      "img": "2ba985fc020d.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n7&v=ventana%3Acerrada&preview=1&marco=1 @375x1182": {
+      "img": "eb58976de8db.jpg"
+    },
+    "../delegado.html?rol=delegado&p=n7&v=ventana%3Acerrada&preview=1&marco=1 @768x1182": {
+      "img": "ba13702f731c.jpg"
+    },
+    "../delegado.html?rol=delegado&preview=1&marco=1#lista-larga @1280x1182": {
+      "img": "bd171ae0898b.jpg"
+    },
+    "../delegado.html?rol=delegado&preview=1&marco=1#lista-larga @1280x800": {
+      "img": "431720c6a92d.jpg"
+    },
+    "../delegado.html?rol=delegado&preview=1&marco=1#lista-larga @1440x900": {
+      "img": "1f7f051f213e.jpg"
+    },
+    "../delegado.html?rol=delegado&preview=1&marco=1#lista-larga @375x1182": {
+      "img": "f3d4ed05b65a.jpg"
+    },
+    "../delegado.html?rol=delegado&preview=1&marco=1#lista-larga @768x1182": {
+      "img": "61c065591c82.jpg"
+    },
+    "../delegado.html?rol=delegado&preview=1&marco=1#nominal @1280x1182": {
+      "img": "193a8ab408e1.jpg"
+    },
+    "../delegado.html?rol=delegado&preview=1&marco=1#nominal @1280x800": {
+      "img": "23a2c2a07abf.jpg"
+    },
+    "../delegado.html?rol=delegado&preview=1&marco=1#nominal @1440x900": {
+      "img": "7e11753bebe2.jpg"
+    },
+    "../delegado.html?rol=delegado&preview=1&marco=1#nominal @375x1182": {
+      "img": "e0a98c3665ba.jpg"
+    },
+    "../delegado.html?rol=delegado&preview=1&marco=1#nominal @768x1182": {
+      "img": "07a35fd10e6b.jpg"
+    },
+    "../delegado.html?rol=delegado&v=ciclo%3Aantes&preview=1&marco=1#lista-larga @1440x900": {
+      "img": "25b4b9268cac.jpg"
+    },
+    "../delegado.html?rol=delegado&v=ciclo%3Aantes&preview=1&marco=1#nominal @1440x900": {
+      "img": "9a109e4a65ae.jpg"
+    },
+    "../delegado.html?rol=delegado&v=ciclo%3Acerrada&preview=1&marco=1#lista-larga @1440x900": {
+      "img": "5fd7368e5db6.jpg"
+    },
+    "../delegado.html?rol=delegado&v=ciclo%3Acerrada&preview=1&marco=1#nominal @1440x900": {
+      "img": "3221ad9586b0.jpg"
+    },
+    "../delegado.html?rol=delegado&v=ciclo%3Alista&preview=1&marco=1#nominal @1440x900": {
+      "img": "a540dbfaaee7.jpg"
+    },
+    "../delegado.html?rol=delegado&v=ll%3Aimportar&preview=1&marco=1#lista-larga @1440x900": {
+      "img": "a9a2c402cecc.jpg"
+    },
+    "../delegado.html?rol=delegado&v=ll%3Ainscribir&preview=1&marco=1#lista-larga @1440x900": {
+      "img": "1ec53c34f285.jpg"
+    },
+    "../delegado.html?rol=delegado&v=ll%3Aquitar&preview=1&marco=1#lista-larga @1440x900": {
+      "img": "0fcfa37f6de1.jpg"
+    },
+    "../delegado.html?rol=delegado&v=ll%3Arevision&preview=1&marco=1#lista-larga @1440x900": {
+      "img": "52c66a65600b.jpg"
+    },
+    "../delegado.html?rol=delegado&v=ll%3Aver-cupos&preview=1&marco=1#lista-larga @1440x900": {
+      "img": "4dcb71031904.jpg"
+    }
+  }
+}

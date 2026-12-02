@@ -184,6 +184,12 @@
       }
     ]
   },
+  "recorrido": {
+    "titulo": "Cómo se mueven los cupos",
+    "sub": "El tope de atletas sube con la sobreestimación, se ajusta a lo que declara cada delegación y vuelve al cupo oficial en la nominal. Los suplentes no se sobreestiman. Arranca en la etapa de esta fase.",
+    "url": "../../../cupos-por-fase.html",
+    "alto": 900
+  },
   "trabajos": [
     {
       "grupo": "Inscripción numérica",
