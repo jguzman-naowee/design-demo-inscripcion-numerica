@@ -185,6 +185,9 @@
     "../admin.html?rol=admin&v=nom%3Adetalle&preview=1&marco=1#nominal @1440x900": {
       "img": "d0a72c35471a.jpg"
     },
+    "../admin.html?rol=admin&v=perfil%3Apromociones&preview=1&marco=1#nominal @1440x900": {
+      "img": "53d99af96de3.jpg"
+    },
     "../comite.html?rol=comite&p=c1&preview=1&marco=1 @1280x1182": {
       "img": "b765acaa33f7.jpg"
     },
@@ -343,6 +346,21 @@
     },
     "../comite.html?rol=comite&v=nom%3Adetalle&preview=1&marco=1#nominal @1440x900": {
       "img": "fa6e505151f0.jpg"
+    },
+    "../comite.html?rol=comite&v=perfil%3Apromociones&preview=1&marco=1#nominal @1280x1182": {
+      "img": "ac698bccfcc7.jpg"
+    },
+    "../comite.html?rol=comite&v=perfil%3Apromociones&preview=1&marco=1#nominal @1280x800": {
+      "img": "5d0778a54270.jpg"
+    },
+    "../comite.html?rol=comite&v=perfil%3Apromociones&preview=1&marco=1#nominal @1440x900": {
+      "img": "2521d50f7042.jpg"
+    },
+    "../comite.html?rol=comite&v=perfil%3Apromociones&preview=1&marco=1#nominal @375x1182": {
+      "img": "868b715eb56f.jpg"
+    },
+    "../comite.html?rol=comite&v=perfil%3Apromociones&preview=1&marco=1#nominal @768x1182": {
+      "img": "86a54c1db977.jpg"
     },
     "../delegado.html?rol=delegado&p=estados&preview=1&marco=1 @1280x1182": {
       "img": "0dd45efefea3.jpg"
@@ -544,6 +562,21 @@
     },
     "../delegado.html?rol=delegado&v=ll%3Aver-cupos&preview=1&marco=1#lista-larga @1440x900": {
       "img": "4dcb71031904.jpg"
+    },
+    "../delegado.html?rol=delegado&v=perfil%3Adatos%2Cciclo%3Acerrada&preview=1&marco=1#nominal @1280x1182": {
+      "img": "7c7b8724d43e.jpg"
+    },
+    "../delegado.html?rol=delegado&v=perfil%3Adatos%2Cciclo%3Acerrada&preview=1&marco=1#nominal @1280x800": {
+      "img": "94e65682fafd.jpg"
+    },
+    "../delegado.html?rol=delegado&v=perfil%3Adatos%2Cciclo%3Acerrada&preview=1&marco=1#nominal @1440x900": {
+      "img": "47893b74133f.jpg"
+    },
+    "../delegado.html?rol=delegado&v=perfil%3Adatos%2Cciclo%3Acerrada&preview=1&marco=1#nominal @375x1182": {
+      "img": "7772fe7a2b71.jpg"
+    },
+    "../delegado.html?rol=delegado&v=perfil%3Adatos%2Cciclo%3Acerrada&preview=1&marco=1#nominal @768x1182": {
+      "img": "9425570a857c.jpg"
     }
   }
 }

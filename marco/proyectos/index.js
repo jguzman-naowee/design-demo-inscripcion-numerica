@@ -926,6 +926,33 @@ window.PROYECTOS = [
             "HU-IN-P11"
           ],
           "fecha": "2026-12-02"
+        },
+        {
+          "id": "CH-032",
+          "tipo": "nuevo",
+          "texto": "Nominal: «Ver perfil» abre el perfil del deportista, igual al de SUID",
+          "ambito": "demo",
+          "detalle": "Va en su propia columna, después del estado, en las tablas del comité, el admin y el delegado. El delegado ve solo la última versión finalizada y la pestaña Promociones queda para quien gestiona la promoción.",
+          "donde": "Comité, Admin y Delegado › Inscripciones › Nominal",
+          "hu": [
+            "HU-NO-P10",
+            "HU-NO-P05"
+          ],
+          "fecha": "2026-12-02"
+        },
+        {
+          "id": "CH-033",
+          "tipo": "arreglo",
+          "texto": "Cupos, Límites conjuntos y Delegaciones de la lista larga caben en su tarjeta sin scroll lateral",
+          "ambito": "demo",
+          "detalle": "En Cupos cada género va en su propia línea y en Límites conjuntos el número no se separa de su unidad.",
+          "donde": "Admin › Numérica › Cupos y Límites conjuntos; Admin y Comité › Lista larga",
+          "hu": [
+            "HU-IN-01",
+            "HU-IN-02",
+            "HU-LL-P06"
+          ],
+          "fecha": "2026-12-02"
         }
       ],
       "versiones": [

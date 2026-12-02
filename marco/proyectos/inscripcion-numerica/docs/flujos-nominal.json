@@ -139,6 +139,24 @@
           ]
         },
         {
+          "id": "no-perfil",
+          "carril": "comite",
+          "de": "no-det",
+          "camino": "aparte",
+          "rel": "accion",
+          "et": "Ver perfil",
+          "t": "Perfil del deportista",
+          "vista": "no-perfil",
+          "query": {
+            "v": "perfil:promociones"
+          },
+          "d": "Datos, deporte y pestaña Promociones con la decisión tomada. El comité promueve o cambia desde aquí con las mismas validaciones; «Volver» regresa a la tabla.",
+          "tec": "vistaPerfil() · S.perfil · ?v=perfil:datos|promociones",
+          "hu": [
+            "HU-NO-P10"
+          ]
+        },
+        {
           "id": "no-fin",
           "carril": "comite",
           "de": "no-det",
@@ -235,6 +253,24 @@
           "tec": "vistaDetalle() solo lectura",
           "hu": [
             "HU-NO-P06"
+          ]
+        },
+        {
+          "id": "no-perfil",
+          "carril": "admin",
+          "de": "no-det",
+          "camino": "aparte",
+          "rel": "accion",
+          "et": "Ver perfil",
+          "t": "Perfil del deportista",
+          "vista": "no-admin",
+          "query": {
+            "v": "perfil:promociones"
+          },
+          "d": "El mismo perfil en solo lectura, con la pestaña Promociones.",
+          "tec": "vistaPerfil(): ro() para el admin",
+          "hu": [
+            "HU-NO-P10"
           ]
         },
         {
@@ -357,6 +393,25 @@
           "tec": "st.cerrada",
           "hu": [
             "HU-NO-P05"
+          ]
+        },
+        {
+          "id": "nd-perfil",
+          "carril": "delegado",
+          "de": "nd-cerrada",
+          "camino": "aparte",
+          "rel": "accion",
+          "et": "Ver perfil",
+          "t": "Perfil del deportista",
+          "vista": "no-perfil-delegado",
+          "query": {
+            "v": "perfil:datos,ciclo:cerrada"
+          },
+          "d": "El perfil con el resultado finalizado por el comité, sin la pestaña Promociones.",
+          "tec": "vistaPerfil(): el delegado lee r.fin (HU-NO-P05)",
+          "hu": [
+            "HU-NO-P05",
+            "HU-NO-P10"
           ]
         }
       ],

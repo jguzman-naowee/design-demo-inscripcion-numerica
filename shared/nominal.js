@@ -272,6 +272,11 @@ window.InscNumNom = (function () {
     if (code === 'comite' && /^(fin|sol|cerrar|resolver)$/.test(V.dlg || '')) { if (V.dlg !== 'cerrar' && LL()) S.deleg = LL().ATL; S.dlg = V.dlg; }
     if (/^(pend|borr|fin)$/.test(V.est || '')) S.est = V.est;
     OVER = /^(antes|abierta|lista|cerrada)$/.test(V.ciclo || '') ? { v: V.ciclo } : null;
+    // perfil:datos|promociones abre el perfil de la primera persona de Atlántico (HU-NO-P10).
+    if (/^(datos|promociones)$/.test(V.perfil || '') && LL()) {
+      if (code !== 'delegado') S.deleg = LL().ATL;
+      var f0 = modelo(S.deleg).filas[0]; S.perfil = f0 && f0.todos[0] ? f0.todos[0].id : null; S.ptab = V.perfil;
+    }
     el.addEventListener('click', onClick); el.addEventListener('input', onInput); el.addEventListener('change', onCampo); el.addEventListener('nwtChange', onNwt);
     render(); simLocal();
   }

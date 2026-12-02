@@ -102,7 +102,9 @@
       "vistas": [
         "no-comite",
         "no-delegado",
-        "no-admin"
+        "no-admin",
+        "no-perfil",
+        "no-perfil-delegado"
       ]
     },
     {
@@ -136,10 +138,12 @@
     "c4": "375: el menú de exportar se abre dentro de la pantalla. Sin desborde.",
     "c5": "El reporte de 1318 px se desplaza en todos los anchos, también en 1280 (R-05).",
     "ll-delegado": "375: tabla de inscritos en una ventana de 229 px (R-06). 768: se desplaza. 1280: sin desborde.",
-    "ll-comite": "375 y 768: la lista de delegaciones se desplaza (R-06); los nombres largos se recortan (R-08). 1280: se desplaza poco (892 de 937).",
+    "ll-comite": "375 y 768: la lista de delegaciones se desplaza (R-06); los nombres largos se recortan (R-08). 1280: sin desborde.",
     "ll-admin": "Igual que la lista del comité, en solo lectura (R-06).",
     "no-comite": "375: lista de 34 delegaciones en una ventana de 229 px (R-07). 768: se desplaza. 1280: sin desborde.",
     "no-delegado": "375: tabla de deportistas en una ventana de 229 px (R-07). 768: se desplaza. 1280: sin desborde.",
-    "no-admin": "375 y 768: la bandeja de solicitudes y la lista se desplazan (R-07). 1280: sin desborde."
+    "no-admin": "375 y 768: la bandeja de solicitudes y la lista se desplazan (R-07). 1280: sin desborde.",
+    "no-perfil": "375: el perfil queda en una ventana de 69 px porque el menú lateral no se pliega (R-07). 768: sin desborde; Métricas pasa debajo de la tarjeta. 1280: sin desborde.",
+    "no-perfil-delegado": "375: el perfil queda en una ventana de 69 px porque el menú lateral no se pliega (R-07). 768: sin desborde; Métricas pasa debajo de la tarjeta. 1280: sin desborde. Sin la pestaña Promociones."
   }
 }

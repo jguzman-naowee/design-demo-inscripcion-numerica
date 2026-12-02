@@ -365,7 +365,8 @@
         "HU-NO-P03",
         "HU-NO-P04",
         "HU-NO-P07",
-        "HU-NO-P09"
+        "HU-NO-P09",
+        "HU-NO-P10"
       ]
     },
     "no-delegado": {
@@ -377,7 +378,8 @@
       "pantalla": "nominal",
       "para": "El delegado consulta quién quedó promovido y quién no, al finalizar.",
       "hu": [
-        "HU-NO-P05"
+        "HU-NO-P05",
+        "HU-NO-P10"
       ],
       "estados": [
         "Aún no abre",
@@ -397,13 +399,60 @@
       "para": "Seguimiento del avance y aprobación de las solicitudes de sobreestimación.",
       "hu": [
         "HU-NO-P06",
-        "HU-NO-P08"
+        "HU-NO-P08",
+        "HU-NO-P10"
       ],
       "estados": [
         "Aún no abre",
         "Abierta",
         "Lista para cerrar",
         "Cerrada"
+      ]
+    },
+    "no-perfil": {
+      "grupo": "nominal",
+      "titulo": "Nominal · perfil del deportista",
+      "app": "comite",
+      "plataforma": "web",
+      "rol": "comite",
+      "pantalla": "nominal",
+      "query": {
+        "v": "perfil:promociones"
+      },
+      "para": "Datos, deporte y decisión de un deportista; el comité promueve o cambia la decisión desde aquí.",
+      "acciones": [
+        "Promover o cambiar la decisión",
+        "Volver a la tabla"
+      ],
+      "estados": [
+        "Por decidir",
+        "Decisión aplicada",
+        "Solo lectura: admin, fase sin abrir o cerrada, delegación finalizada"
+      ],
+      "hu": [
+        "HU-NO-P10"
+      ]
+    },
+    "no-perfil-delegado": {
+      "grupo": "nominal",
+      "titulo": "Nominal · perfil del deportista (delegado)",
+      "app": "delegado",
+      "plataforma": "web",
+      "rol": "delegado",
+      "pantalla": "nominal",
+      "query": {
+        "v": "perfil:datos,ciclo:cerrada"
+      },
+      "para": "El delegado consulta el perfil con el resultado finalizado, sin la pestaña Promociones.",
+      "estados": [
+        "Por revisar",
+        "En revisión",
+        "Finalizada",
+        "Cerrada"
+      ],
+      "hu": [
+        "HU-NO-P05",
+        "HU-NO-P10"
       ]
     },
     "ll-admin": {

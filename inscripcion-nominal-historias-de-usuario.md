@@ -15,6 +15,7 @@
 - **HU-NO-P07** · Comité · Solicitar la sobreestimación para un deporte de una delegación
 - **HU-NO-P08** · Admin · Aprobar o rechazar la solicitud de sobreestimación
 - **HU-NO-P09** · Comité · Promover o no promover en lote y completar cupos
+- **HU-NO-P10** · Comité, admin y delegado · Consultar el perfil del deportista
 
 ---
 
@@ -241,6 +242,41 @@ cupos con un clic, para resolver a última hora sin saltarme las validaciones de
   tabla y no en su encabezado, porque en modo tarjetas el encabezado no se ve.
 - **Vocabulario de la demo:** en la reunión se dijo «aprobar/rechazar»; acá son Promovido, Promovido
   como suplente y No promovido.
+
+## HU-NO-P10 — Consultar el perfil del deportista (comité, admin y delegado)
+
+> Origen: réplica de athlete-detail de SUID (Eventos › Deportistas › «Ver perfil»), 2-dic-2026.
+
+**Historia:** Como comité organizador, admin o delegado, quiero abrir el perfil de un deportista desde
+la tabla de la nominal, para ver sus datos y su deporte antes de decidir o al consultar el resultado.
+
+**Criterios de aceptación:**
+
+- Cada fila de las tablas de la nominal tiene «Ver perfil» en su propia columna, después del estado: en
+  la decisión del comité, en la consulta del admin y en el resultado del delegado. En la tabla del
+  delegado es un ícono de ojo con la misma etiqueta para lectores de pantalla.
+- El perfil replica el detalle del deportista de SUID: tarjeta con nombre, documento, delegación,
+  deporte, modalidad e «Inscrito como», el estado de la decisión y la fecha de inscripción.
+- Pestañas: **Datos** (personales, adicionales, lugar de nacimiento, ubicación y contacto de
+  emergencia; lo que no se tiene va con «-», como en SUID), **Deportes** (el deporte inscrito con sus
+  pruebas), **Personal de apoyo** y, solo para quien gestiona la promoción, **Promociones**.
+- **Promociones** muestra la decisión tomada (promovido como atleta, como suplente o no promovido), que
+  la tomó el comité organizador y si la delegación ya está finalizada. Sin decisión dice «Aún no hay
+  registros de una promoción».
+- Con la fase abierta y la delegación en revisión, el comité decide desde el perfil con el mismo
+  «Promover» o «Cambiar» de la tabla y las mismas validaciones de cupo.
+- El admin, y el comité con la fase sin abrir o cerrada o con la delegación finalizada, ven el perfil
+  en solo lectura.
+- El delegado ve solo la última versión finalizada por el comité (HU-NO-P05): antes de finalizar, el
+  estado dice «En revisión» (o «Por revisar» si la fase aún no abre) y no ve la pestaña Promociones.
+- «Volver» regresa a la tabla de donde se abrió.
+
+**Decisiones de implementación (2-dic-2026):**
+
+- «Ver perfil» es un botón con texto y no un ícono suelto, porque se lee antes de decidir (DC-180). En
+  la tabla del delegado, que se pinta sin hidratar por rendimiento, va el ícono.
+- La pestaña Promociones sigue el permiso `canManagePromotions` de SUID: la ve quien gestiona la
+  promoción (comité y admin), no el delegado.
 
 ## Preguntas abiertas
 
