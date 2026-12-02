@@ -823,7 +823,26 @@ window.PROYECTOS = [
       "vistas": "docs/vistas.json"
     },
     "cambios": {
-      "pendiente": [],
+      "pendiente": [
+        {
+          "id": "CH-027",
+          "tipo": "nuevo",
+          "texto": "Nominal: el comité decide en lote, completa el cupo de una modalidad y resuelve los pendientes de una delegación",
+          "ambito": "demo",
+          "detalle": "Casillas en la tabla de la modalidad y una barra con Promover como atleta, Promover como suplente y No promover (este último con una sola confirmación). Si la selección no cabe o choca con un tope, la acción queda bloqueada y dice por qué. «Completar cupo» por modalidad y «Resolver pendientes» por delegación muestran antes cuántos quedan como atleta, suplente y no promovido, siguen el orden de inscripción y no cambian lo ya decidido. Aplican las mismas validaciones de la promoción uno a uno: grupos entre modalidades, tope conjunto H+M y cupo ampliado por excepción aprobada.",
+          "donde": "Comité › Inscripciones › Nominal",
+          "hu": [
+            "HU-NO-P09"
+          ],
+          "fecha": "2026-12-02",
+          "app": "comite",
+          "ver": "../../proyecto/?p=inscripcion-numerica&app=comite&rol=comite",
+          "commits": [
+            "57defb2",
+            "ca6d3dd"
+          ]
+        }
+      ],
       "versiones": [
         {
           "version": "0.6.0",

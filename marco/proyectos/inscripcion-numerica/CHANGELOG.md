@@ -2,6 +2,12 @@
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
 
+## Sin publicar
+
+### Demo
+
+- `CH-027` **Nuevo**: Nominal: el comité decide en lote, completa el cupo de una modalidad y resuelve los pendientes de una delegación — Casillas en la tabla de la modalidad y una barra con Promover como atleta, Promover como suplente y No promover (este último con una sola confirmación). Si la selección no cabe o choca con un tope, la acción queda bloqueada y dice por qué. «Completar cupo» por modalidad y «Resolver pendientes» por delegación muestran antes cuántos quedan como atleta, suplente y no promovido, siguen el orden de inscripción y no cambian lo ya decidido. Aplican las mismas validaciones de la promoción uno a uno: grupos entre modalidades, tope conjunto H+M y cupo ampliado por excepción aprobada. _(comite)_ · **Dónde:** Comité › Inscripciones › Nominal · **Documentado en:** HU-NO-P09 · 2026-12-02 · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&app=comite&rol=comite) · código en GitHub: [57defb2](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/57defb2), [ca6d3dd](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/ca6d3dd)
+
 ## v0.6.0 · 2026-12-01 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/compare/76ecf34...d67fa01)
 
 ### Documentación
