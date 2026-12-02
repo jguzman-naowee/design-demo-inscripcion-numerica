@@ -2,6 +2,16 @@
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
 
+## Sin publicar
+
+### Demo
+
+- `CH-026` **Nuevo**: La demo usa el SDK oficial: componentes Stencil nwt-* y foundations en las tres apps — Sidebar, toolbar, botones, insignias, avisos, buscadores, selects, pestañas, paginación, modales y tablas planas son componentes del SDK; lo que no tiene componente usa clases y tokens de foundations, y lo que no cabe en ninguno quedó como hueco para el SDK. El sidebar sigue al SDK al 100 % (reemplaza DC-076 y DC-078). Tipografía Inter. · **Dónde:** Toda la demo · 2026-12-02 · [.md de contexto](../../../MIGRACION-SDK.md) · código en GitHub: [5e10f46](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/5e10f46), [227164c](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/227164c), [2da996a](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/2da996a), [ba85b73](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/ba85b73), [7e4c0bc](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/7e4c0bc)
+
+### Documentación
+
+- `CH-025` **Nuevo**: Pestaña «Demo → SDK App»: mapa para llevar la demo a un micro-frontend real con el SDK — Equivalencias por capa, piedra Rosetta de componentes (Stencil, sdk-react-components y envoltorios React), el camino del dato hasta model, factory y repository, la lista larga descompuesta, lo que no viaja y dónde viven las reglas. Hecha con foundations y componentes nwt-*. · **Dónde:** Documentación › Demo → SDK App · 2026-12-02 · [abrir en la demo](../../proyecto/?p=inscripcion-numerica&v=docs&d=sdk-app)
+
 ## v0.6.0 · 2026-12-01 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/compare/76ecf34...d67fa01)
 
 ### Documentación

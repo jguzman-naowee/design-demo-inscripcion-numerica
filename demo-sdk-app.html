@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo → SDK App</title>
+<script type="importmap">{"imports":{"@naowee-tech/sdk-frontend-web":"./shared/vendor/sdk-frontend-web/index.js"}}</script>
+<!-- SDK: foundations (estilos y tokens) + Stencil (componentes nwt-*) -->
+<link rel="stylesheet" href="shared/vendor/foundations/styles.css">
+<link rel="stylesheet" href="shared/vendor/foundations/components.css">
+<link rel="stylesheet" href="shared/vendor/foundations/icons.css">
+<script type="module" src="shared/vendor/stencil/nwt.esm.js"></script>
+<link rel="stylesheet" href="shared/sdk-ajustes.css">
+<style>
+/* Solo tokens de foundations: la página es también una muestra de la demo hecha con el SDK. */
+body {
+  --tr-ink: var(--naotech-app-color-900);
+  --tr-mut: var(--naotech-app-color-700);
+  --tr-line: var(--naotech-app-color-200);
+  --tr-soft: var(--naotech-app-color-050);
+  --tr-card: var(--naotech-app-background);
+  --tr-uno: var(--naotech-positive-color-700);
+  --tr-uno-bg: var(--naotech-positive-color-050);
+  --tr-cambia: var(--naotech-caution-color-700);
+  --tr-cambia-bg: var(--naotech-caution-color-050);
+  --tr-no: var(--naotech-app-color-500);
+  --tr-no-bg: var(--naotech-app-color-100);
+  --tr-demo: var(--naotech-primary-color-700);
+  --tr-demo-bg: var(--naotech-primary-color-050);
+  --tr-app: var(--naotech-informative-color-700);
+  --tr-app-bg: var(--naotech-informative-color-050);
+  margin: 0; background: var(--naotech-app-color-100); color: var(--tr-ink);
+  font-family: var(--naotech-sdk-font-family); font-size: var(--naotech-sizing-14); line-height: 1.55;
+}
+* { box-sizing: border-box; }
+.pg { max-width: 1160px; margin: 0 auto; padding: var(--naotech-sizing-32) var(--naotech-sizing-24) var(--naotech-sizing-64); display: flex; flex-direction: column; gap: var(--naotech-sizing-24); }
+.hero h1 { margin: 0 0 var(--naotech-sizing-8); font-size: var(--naotech-heading2-font-size); line-height: var(--naotech-heading2-line-height); font-weight: var(--naotech-font-weight-semibold); letter-spacing: -.01em; }
+.hero h1 .fl { color: var(--tr-demo); }
+.hero p { margin: 0; max-width: 820px; color: var(--tr-mut); font-size: var(--naotech-sizing-16); }
+.leyenda { display: flex; flex-wrap: wrap; gap: var(--naotech-sizing-8) var(--naotech-sizing-16); align-items: center; margin-top: var(--naotech-sizing-16); color: var(--tr-mut); font-size: var(--naotech-sizing-12); }
+.sec { background: var(--tr-card); border: 1px solid var(--tr-line); border-radius: var(--naotech-radius-xl); padding: var(--naotech-sizing-28); display: flex; flex-direction: column; gap: var(--naotech-sizing-16); min-width: 0; }
+.sec header { display: flex; gap: var(--naotech-sizing-12); align-items: baseline; }
+.sec .n { flex: none; display: inline-grid; place-items: center; width: var(--naotech-sizing-28); height: var(--naotech-sizing-28); border-radius: var(--naotech-radius-circle); background: var(--tr-demo-bg); color: var(--tr-demo); font-weight: var(--naotech-font-weight-bold); font-size: var(--naotech-sizing-14); }
+.sec h2 { margin: 0; font-size: var(--naotech-heading4-font-size); line-height: var(--naotech-heading4-line-height); font-weight: var(--naotech-font-weight-semibold); }
+.sec .lead { margin: 0; color: var(--tr-mut); max-width: 860px; }
+.sec h3 { margin: var(--naotech-sizing-8) 0 0; font-size: var(--naotech-sizing-16); font-weight: var(--naotech-font-weight-semibold); }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .86em; background: var(--naotech-app-color-100); border-radius: var(--naotech-radius-sm); padding: 1px 5px; color: var(--tr-ink); white-space: nowrap; }
+.fig { width: 100%; overflow-x: auto; }
+.fig svg { display: block; width: 100%; min-width: 760px; height: auto; }
+svg text { font-family: var(--naotech-sdk-font-family); }
+.t-h { font-size: 15px; font-weight: 600; fill: var(--tr-ink); }
+.t-s { font-size: 12px; fill: var(--tr-mut); }
+.t-c { font-size: 11.5px; fill: var(--tr-ink); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.t-tag { font-size: 10.5px; font-weight: 700; }
+.b-demo { fill: var(--tr-demo-bg); stroke: var(--tr-demo); }
+.b-app { fill: var(--tr-app-bg); stroke: var(--tr-app); }
+.b-neu { fill: var(--tr-card); stroke: var(--naotech-app-color-300); }
+.b-no { fill: var(--tr-no-bg); stroke: var(--naotech-app-color-300); stroke-dasharray: 4 4; }
+.l-uno { stroke: var(--tr-uno); }
+.l-cambia { stroke: var(--tr-cambia); stroke-dasharray: 6 4; }
+.l-no { stroke: var(--tr-no); stroke-dasharray: 2 4; }
+.f-uno { fill: var(--tr-uno); } .f-cambia { fill: var(--tr-cambia); } .f-no { fill: var(--tr-no); }
+.f-demo { fill: var(--tr-demo); } .f-app { fill: var(--tr-app); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--naotech-sizing-16); }
+.trampa { border: 1px solid var(--tr-line); border-radius: var(--naotech-radius-lg); padding: var(--naotech-sizing-16); background: var(--tr-soft); }
+.trampa b { display: block; margin-bottom: var(--naotech-sizing-4); }
+.trampa p { margin: 0; color: var(--tr-mut); }
+nwt-datatable { width: 100%; }
+/* Celda en bloque: la celda del datatable es flex y partía texto y code en columnas. */
+.dtc { display: block; min-width: 0; }
+.dtc code { white-space: normal; overflow-wrap: anywhere; }
+.nota { color: var(--tr-mut); font-size: var(--naotech-sizing-12); }
+@media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } .pg { padding: var(--naotech-sizing-16); } .sec { padding: var(--naotech-sizing-16); } }
+</style>
+</head>
+<body>
+<main class="pg">
+
+<section class="hero">
+  <h1>Demo <span class="fl">→</span> SDK App</h1>
+  <p>Mapa de equivalencias para llevar esta demo a un micro-frontend real de Naowee Suite. No es una receta: dice qué pieza de la demo corresponde a qué pieza de la app, qué cambia de forma en el camino y qué se queda atrás. La demo ya usa el SDK (componentes <code>nwt-*</code> de Stencil y foundations), así que la traducción es de <b>arquitectura</b>, no de diseño.</p>
+  <div class="leyenda">
+    <nwt-badge nwt-theme="positive" nwt-variant="quiet">Se traduce 1:1</nwt-badge>
+    <nwt-badge nwt-theme="caution" nwt-variant="quiet">Cambia de forma</nwt-badge>
+    <nwt-badge nwt-theme="neutral" nwt-variant="quiet">No viaja</nwt-badge>
+    <span>Destino de hoy: <code>@naowee-tech/sdk-react-components</code> (<code>Nwt*</code> en React). Destino de mañana: los envoltorios React de <code>sdk-stencil-components</code>.</span>
+  </div>
+</section>
+
+<!-- 1 · Dos mundos -->
+<section class="sec" id="capas">
+  <header><span class="n">1</span><h2>Dos mundos, mismas capas</h2></header>
+  <p class="lead">La demo es HTML estático: cada rol es una página con un sidebar propio y la fase vive en un iframe. En producto, la misma funcionalidad es un <b>remote de Native Federation</b> que monta un anfitrión (<code>suite-web-v2</code>, IVC). Las capas son las mismas; lo que cambia es quién es dueño de cada una.</p>
+  <div class="fig">
+  <svg viewBox="0 0 1000 560" role="img" aria-labelledby="d1t d1d">
+    <title id="d1t">Capas de la demo y de la app</title>
+    <desc id="d1d">Seis capas a cada lado conectadas por líneas: presentación 1:1, estado y eventos cambia, reglas cambia, datos cambia, caparazón no viaja, SDK cambia.</desc>
+    <text x="150" y="28" text-anchor="middle" class="t-h" style="fill:var(--tr-demo)">DEMO · HTML estático</text>
+    <text x="850" y="28" text-anchor="middle" class="t-h" style="fill:var(--tr-app)">APP · suite-mf-* (React)</text>
+    <g stroke-width="1.5">
+      <!-- filas: y = 50 + i*84 -->
+      <rect class="b-demo" x="20" y="50" width="260" height="66" rx="10"/><text x="36" y="76" class="t-h">Presentación</text><text x="36" y="98" class="t-c">&lt;nwt-*&gt; en HTML / JS</text>
+      <rect class="b-app" x="720" y="50" width="260" height="66" rx="10"/><text x="736" y="76" class="t-h">Presentación</text><text x="736" y="98" class="t-c">&lt;Feature&gt;App · Nwt* React</text>
+      <path class="l-uno" d="M280 83 H720" fill="none"/>
+
+      <rect class="b-demo" x="20" y="134" width="260" height="66" rx="10"/><text x="36" y="160" class="t-h">Estado y eventos</text><text x="36" y="182" class="t-c">innerHTML + data-act</text>
+      <rect class="b-app" x="720" y="134" width="260" height="66" rx="10"/><text x="736" y="160" class="t-h">Estado y eventos</text><text x="736" y="182" class="t-c">useState · formControl · props</text>
+      <path class="l-cambia" d="M280 167 H720" fill="none"/>
+
+      <rect class="b-demo" x="20" y="218" width="260" height="66" rx="10"/><text x="36" y="244" class="t-h">Reglas de negocio</text><text x="36" y="266" class="t-c">InscNumSobre · límites · ciclo</text>
+      <rect class="b-app" x="720" y="218" width="260" height="66" rx="10"/><text x="736" y="244" class="t-h">Dominio</text><text x="736" y="266" class="t-c">commons/domain + back</text>
+      <path class="l-cambia" d="M280 251 H720" fill="none"/>
+
+      <rect class="b-demo" x="20" y="302" width="260" height="66" rx="10"/><text x="36" y="328" class="t-h">Datos</text><text x="36" y="350" class="t-c">INSCNUM_DATA · localStorage</text>
+      <rect class="b-app" x="720" y="302" width="260" height="66" rx="10"/><text x="736" y="328" class="t-h">Datos</text><text x="736" y="350" class="t-c">model → factory → repository</text>
+      <path class="l-cambia" d="M280 335 H720" fill="none"/>
+
+      <rect class="b-demo" x="20" y="386" width="260" height="66" rx="10"/><text x="36" y="412" class="t-h">Caparazón</text><text x="36" y="434" class="t-c">sidebar.js · roles · iframe</text>
+      <rect class="b-app" x="720" y="386" width="260" height="66" rx="10"/><text x="736" y="412" class="t-h">Anfitrión</text><text x="736" y="434" class="t-c">suite-web-v2: navbar, sesión</text>
+      <path class="l-no" d="M280 419 H720" fill="none"/>
+
+      <rect class="b-demo" x="20" y="470" width="260" height="66" rx="10"/><text x="36" y="496" class="t-h">SDK</text><text x="36" y="518" class="t-c">shared/vendor/ (copiado)</text>
+      <rect class="b-app" x="720" y="470" width="260" height="66" rx="10"/><text x="736" y="496" class="t-h">SDK</text><text x="736" y="518" class="t-c">@naowee-tech/* por npm</text>
+      <path class="l-cambia" d="M280 503 H720" fill="none"/>
+    </g>
+    <g class="t-tag" text-anchor="middle">
+      <rect x="440" y="72" width="120" height="22" rx="11" style="fill:var(--tr-uno-bg)"/><text x="500" y="87" class="f-uno">1:1</text>
+      <rect x="425" y="156" width="150" height="22" rx="11" style="fill:var(--tr-cambia-bg)"/><text x="500" y="171" class="f-cambia">imperativo → declarativo</text>
+      <rect x="425" y="240" width="150" height="22" rx="11" style="fill:var(--tr-cambia-bg)"/><text x="500" y="255" class="f-cambia">funciones → dominio</text>
+      <rect x="425" y="324" width="150" height="22" rx="11" style="fill:var(--tr-cambia-bg)"/><text x="500" y="339" class="f-cambia">mock → API</text>
+      <rect x="425" y="408" width="150" height="22" rx="11" style="fill:var(--tr-no-bg)"/><text x="500" y="423" class="f-no">lo pone el anfitrión</text>
+      <rect x="425" y="492" width="150" height="22" rx="11" style="fill:var(--tr-cambia-bg)"/><text x="500" y="507" class="f-cambia">vendor → paquetes</text>
+    </g>
+  </svg>
+  </div>
+  <div class="grid2">
+    <div class="trampa"><b>El micro-frontend no trae caparazón</b><p><code>&lt;Feature&gt;App.tsx</code> solo llena el área de contenido: <code>SessionContext</code> + <code>NwtMicrofrontend</code> (o <code>NwtApplication</code> si corre solo) + <code>BrowserRouter basename</code> + rutas. El sidebar, la toolbar y la píldora de roles de la demo equivalen al arnés de <code>bootstrap.tsx</code>, que nunca entra en <code>&lt;Feature&gt;Module.tsx</code>.</p></div>
+    <div class="trampa"><b>Cada página de rol es una ruta, no una app</b><p><code>admin.html</code>, <code>comite.html</code> y <code>delegado.html</code> no son tres productos: es uno solo cuya vista depende del rol de la sesión. Las pantallas que hoy van en <code>fase.html?embed=1</code> pasan a rutas bajo el <code>basename</code> que da el anfitrión.</p></div>
+  </div>
+</section>
+
+<!-- 2 · Piedra Rosetta -->
+<section class="sec" id="rosetta">
+  <header><span class="n">2</span><h2>Piedra Rosetta de componentes</h2></header>
+  <p class="lead">En la demo, los componentes son custom elements de Stencil escritos como HTML. En React se usan las mismas piezas con otra sintaxis: los atributos pasan a props en camelCase y los eventos <code>nwt*</code>, a callbacks. Cambia la forma de escribirlos, no lo que se ve.</p>
+  <nwt-datatable mobile-cards min-column-width="140px">
+    <nwt-datatable-header slot="header">
+      <nwt-datatable-title size="1.1fr">En la demo (Stencil)</nwt-datatable-title>
+      <nwt-datatable-title size="1.2fr">sdk-react-components (hoy)</nwt-datatable-title>
+      <nwt-datatable-title size="1.1fr">Stencil + React (mañana)</nwt-datatable-title>
+      <nwt-datatable-title size="1.4fr">Ojo</nwt-datatable-title>
+    </nwt-datatable-header>
+    <nwt-datatable-record>
+      <nwt-datatable-cell label="Demo" size="1.1fr"><div class="dtc"><code>&lt;nwt-button nwt-variant="loud"&gt;</code></div></nwt-datatable-cell>
+      <nwt-datatable-cell label="Hoy" size="1.2fr"><div class="dtc"><code>&lt;NwtButton nwtVariant="loud" onClick&gt;</code></div></nwt-datatable-cell>
+      <nwt-datatable-cell label="Mañana" size="1.1fr"><div class="dtc"><code>&lt;NwtButton nwtVariant onClick&gt;</code></div></nwt-datatable-cell>
+      <nwt-datatable-cell label="Ojo" size="1.4fr"><div class="dtc">Los <code>data-act</code> que la demo delega en un listener global pasan a un <code>onClick</code> por botón.</div></nwt-datatable-cell>
+    </nwt-datatable-record>
+    <nwt-datatable-record>
+      <nwt-datatable-cell label="Demo" size="1.1fr"><div class="dtc"><code>&lt;nwt-searchbox&gt;</code> + <code>nwtChange</code></div></nwt-datatable-cell>
+      <nwt-datatable-cell label="Hoy" size="1.2fr"><div class="dtc"><code>&lt;NwtSearchbox onChange={v ⇒ …}&gt;</code></div></nwt-datatable-cell>
+      <nwt-datatable-cell label="Mañana" size="1.1fr"><div class="dtc"><code>onNwtChange={e ⇒ e.detail}</code></div></nwt-datatable-cell>
+      <nwt-datatable-cell label="Ojo" size="1.4fr"><div class="dtc">En React hoy el callback recibe el valor; en el envoltorio Stencil recibe un <code>CustomEvent</code> con el valor en <code>detail</code>.</div></nwt-datatable-cell>
+    </nwt-datatable-record>
+    <nwt-datatable-record>
+      <nwt-datatable-cell label="Demo" size="1.1fr"><div class="dtc"><code>&lt;nwt-datatable&gt;</code> + <code>slot="header"</code></div></nwt-datatable-cell>
+      <nwt-datatable-cell label="Hoy" size="1.2fr"><div class="dtc"><code>&lt;NwtDatatable header={…}&gt;</code></div></nwt-datatable-cell>
+      <nwt-datatable-cell label="Mañana" size="1.1fr"><div class="dtc"><code>&lt;NwtDatatable native mobileCards&gt;</code></div></nwt-datatable-cell>
+      <nwt-datatable-cell label="Ojo" size="1.4fr"><div class="dtc">Los slots pasan a props <code>ReactNode</code>. <code>size</code> y <code>label</code> por celda solo existen en Stencil; en React el ancho va por estilo.</div></nwt-datatable-cell>
+    </nwt-datatable-record>
+    <nwt-datatable-record>
+      <nwt-datatable-cell label="Demo" size="1.1fr"><div class="dtc"><code>&lt;nwt-modal visible heading&gt;</code></div></nwt-datatable-cell>
+      <nwt-datatable-cell label="Hoy" size="1.2fr"><div class="dtc"><code>&lt;NwtModal&gt;</code> (molecule)</div></nwt-datatable-cell>
+      <nwt-datatable-cell label="Mañana" size="1.1fr"><div class="dtc"><code>&lt;NwtModal heading onNwtClose&gt;</code></div></nwt-datatable-cell>
+      <nwt-datatable-cell label="Ojo" size="1.4fr"><div class="dtc">Al pasar a Stencil, <code>title</code> → <code>heading</code> y <code>closabled</code> → <code>closable</code>. Los diálogos de la demo que siguen en <code>&lt;dialog&gt;</code> nativo tienen que pasar a <code>NwtModal</code>.</div></nwt-datatable-cell>
+    </nwt-datatable-record>
+    <nwt-datatable-record>
+      <nwt-datatable-cell label="Demo" size="1.1fr"><div class="dtc"><code>&lt;nwt-toast&gt;</code> en el DOM</div></nwt-datatable-cell>
+      <nwt-datatable-cell label="Hoy" size="1.2fr"><div class="dtc"><code>useToast()</code> · <code>useConfirmation()</code></div></nwt-datatable-cell>
+      <nwt-datatable-cell label="Mañana" size="1.1fr"><div class="dtc"><code>&lt;NwtToast&gt;</code> o servicio del shell</div></nwt-datatable-cell>
+      <nwt-datatable-cell label="Ojo" size="1.4fr"><div class="dtc">En React el toast es un servicio global de <code>NwtApplication</code>. Dentro de un anfitrión se usa <code>NwtMicrofrontend</code>, que no lo duplica: elegir mal el envoltorio da dos toasts o ninguno.</div></nwt-datatable-cell>
+    </nwt-datatable-record>
+    <nwt-datatable-record>
+      <nwt-datatable-cell label="Demo" size="1.1fr"><div class="dtc"><code>&lt;input&gt;</code> / <code>&lt;select&gt;</code> nativos en diálogos</div></nwt-datatable-cell>
+      <nwt-datatable-cell label="Hoy" size="1.2fr"><div class="dtc"><code>NwtTextField</code> · <code>NwtSelect</code> + <code>formControl</code></div></nwt-datatable-cell>
+      <nwt-datatable-cell label="Mañana" size="1.1fr"><div class="dtc">Mismo <code>formControl</code> (<code>NwtFormControl</code>)</div></nwt-datatable-cell>
+      <nwt-datatable-cell label="Ojo" size="1.4fr"><div class="dtc">La demo los dejó nativos porque los campos Stencil no participan de <code>form.elements</code>. En React no hace falta <code>&lt;form&gt;</code>: manda <code>@rolster/react-forms</code>, y <code>useFieldComputed</code> arbitra la precedencia.</div></nwt-datatable-cell>
+    </nwt-datatable-record>
+    <nwt-datatable-record>
+      <nwt-datatable-cell label="Demo" size="1.1fr"><div class="dtc"><code>&lt;nwt-tabs&gt;</code> · <code>&lt;nwt-pagination&gt;</code></div></nwt-datatable-cell>
+      <nwt-datatable-cell label="Hoy" size="1.2fr"><div class="dtc"><code>NwtTabs items onChange</code> · <code>NwtPagination onChange(page)</code></div></nwt-datatable-cell>
+      <nwt-datatable-cell label="Mañana" size="1.1fr"><div class="dtc"><code>onNwtChange</code></div></nwt-datatable-cell>
+      <nwt-datatable-cell label="Ojo" size="1.4fr"><div class="dtc"><code>items</code> es un arreglo por propiedad en los dos lados. La demo lo asigna desde JS después de pintar; en React es una prop.</div></nwt-datatable-cell>
+    </nwt-datatable-record>
+    <nwt-datatable-record>
+      <nwt-datatable-cell label="Demo" size="1.1fr"><div class="dtc"><code>&lt;nwt-sidebar&gt;</code> · <code>&lt;nwt-toolbar&gt;</code></div></nwt-datatable-cell>
+      <nwt-datatable-cell label="Hoy" size="1.2fr"><div class="dtc">Los pone el anfitrión</div></nwt-datatable-cell>
+      <nwt-datatable-cell label="Mañana" size="1.1fr"><div class="dtc">Los pone el anfitrión</div></nwt-datatable-cell>
+      <nwt-datatable-cell label="Ojo" size="1.4fr"><div class="dtc">No viaja. En el micro-frontend solo existen dentro del arnés de <code>bootstrap.tsx</code>.</div></nwt-datatable-cell>
+    </nwt-datatable-record>
+  </nwt-datatable>
+  <div class="grid2">
+    <div class="trampa"><b>Tamaño explícito en nueve componentes</b><p>En <code>sdk-react-components</code>, <code>NwtTextField</code>, <code>NwtTextArea</code>, <code>NwtSearchbox</code>, <code>NwtPagination</code>, <code>NwtFileField</code>, <code>NwtSelect</code>, <code>NwtDropdown</code>, <code>NwtTextSplitField</code> y <code>NwtButtonDropdown</code> no tienen tamaño por defecto: siempre llevan <code>nwtSize</code>.</p></div>
+    <div class="trampa"><b>La variación va por atributo</b><p><code>nwtVariant</code> (loud, quiet, mute) × <code>nwtTheme</code> (positive, caution, negative…) son dos props. Nada de clases de modificador escritas a mano: las clases salen de <code>renderClassStatus</code>.</p></div>
+  </div>
+</section>
+
+<!-- 3 · El camino del dato -->
+<section class="sec" id="datos">
+  <header><span class="n">3</span><h2>El camino del dato</h2></header>
+  <p class="lead">Es la traducción más profunda. En la demo, el dato sale de un archivo generado desde los CSV oficiales, se transforma en memoria y se guarda en el navegador. En la app, el mismo recorrido pasa por la cadena canónica de capas de <code>commons/</code>, y el mock deja de ser la fuente para pasar a ser una opción del registro.</p>
+  <div class="fig">
+  <svg viewBox="0 0 1000 330" role="img" aria-labelledby="d2t d2d">
+    <title id="d2t">Flujo de datos en la demo y en la app</title>
+    <desc id="d2d">Demo: datos-inscnum.js, objetos en memoria, localStorage, render. App: API public-gateway, model, factory, entidad, repository, invertly, componente; con un registro de mocks que puede reemplazar a la API.</desc>
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--tr-mut)"/></marker></defs>
+    <text x="20" y="26" class="t-h" style="fill:var(--tr-demo)">DEMO</text>
+    <g stroke-width="1.5">
+      <rect class="b-demo" x="20" y="40" width="200" height="58" rx="10"/><text x="34" y="64" class="t-h">datos-inscnum.js</text><text x="34" y="84" class="t-s">window.INSCNUM_DATA</text>
+      <rect class="b-demo" x="270" y="40" width="200" height="58" rx="10"/><text x="284" y="64" class="t-h">Objetos en memoria</text><text x="284" y="84" class="t-s">cálculo en cada render</text>
+      <rect class="b-demo" x="520" y="40" width="200" height="58" rx="10"/><text x="534" y="64" class="t-h">localStorage</text><text x="534" y="84" class="t-c">naowee-inscnum-*</text>
+      <rect class="b-demo" x="770" y="40" width="200" height="58" rx="10"/><text x="784" y="64" class="t-h">render()</text><text x="784" y="84" class="t-s">innerHTML completo</text>
+    </g>
+    <g stroke-width="1.5" style="stroke:var(--tr-mut)" fill="none" marker-end="url(#ar)">
+      <path d="M220 69 H266"/><path d="M470 69 H516"/><path d="M720 69 H766"/>
+    </g>
+    <text x="20" y="150" class="t-h" style="fill:var(--tr-app)">APP</text>
+    <g stroke-width="1.5">
+      <rect class="b-app" x="20" y="164" width="130" height="64" rx="10"/><text x="32" y="190" class="t-h">API</text><text x="32" y="210" class="t-c">public-gateway</text>
+      <rect class="b-app" x="172" y="164" width="130" height="64" rx="10"/><text x="184" y="190" class="t-h">*.model.ts</text><text x="184" y="210" class="t-s">contrato, snake_case</text>
+      <rect class="b-app" x="324" y="164" width="130" height="64" rx="10"/><text x="336" y="190" class="t-h">*.factory.ts</text><text x="336" y="210" class="t-c">responseToX</text>
+      <rect class="b-app" x="476" y="164" width="130" height="64" rx="10"/><text x="488" y="190" class="t-h">Entidad</text><text x="488" y="210" class="t-s">dominio, camelCase</text>
+      <rect class="b-app" x="628" y="164" width="150" height="64" rx="10"/><text x="640" y="190" class="t-h">*.repository.ts</text><text x="640" y="210" class="t-c">registerDependency</text>
+      <rect class="b-app" x="800" y="164" width="170" height="64" rx="10"/><text x="812" y="190" class="t-h">Presentación</text><text x="812" y="210" class="t-c">invertly(XRepository)</text>
+      <rect class="b-neu" x="476" y="262" width="302" height="50" rx="10"/><text x="490" y="284" class="t-h">Registro de mocks</text><text x="490" y="302" class="t-s">mismas URLs de api-config.ts; los datos de la demo viven acá</text>
+    </g>
+    <g stroke-width="1.5" style="stroke:var(--tr-mut)" fill="none" marker-end="url(#ar)">
+      <path d="M150 196 H168"/><path d="M302 196 H320"/><path d="M454 196 H472"/><path d="M606 196 H624"/><path d="M778 196 H796"/>
+      <path d="M703 262 V232" style="stroke-dasharray:4 3"/>
+    </g>
+    <g stroke-width="1.5" fill="none" class="l-cambia" marker-end="url(#ar)"><path d="M120 98 V128 H990 V287 H782"/></g>
+    <text x="560" y="150" class="t-tag f-cambia">INSCNUM_DATA pasa a fixtures del registro de mocks</text>
+  </svg>
+  </div>
+  <nwt-datatable mobile-cards min-column-width="140px">
+    <nwt-datatable-header slot="header">
+      <nwt-datatable-title size="1fr">Clave en la demo</nwt-datatable-title>
+      <nwt-datatable-title size="1.2fr">Qué guarda</nwt-datatable-title>
+      <nwt-datatable-title size="1.4fr">En la app</nwt-datatable-title>
+    </nwt-datatable-header>
+    <nwt-datatable-record><nwt-datatable-cell label="Clave" size="1fr"><div class="dtc"><code>naowee-inscnum-declaracion</code></div></nwt-datatable-cell><nwt-datatable-cell label="Guarda" size="1.2fr"><div class="dtc">Cantidades declaradas por deporte, modalidad y género</div></nwt-datatable-cell><nwt-datatable-cell label="App" size="1.4fr"><div class="dtc">Repositorio de declaración numérica (guardar borrador, confirmar)</div></nwt-datatable-cell></nwt-datatable-record>
+    <nwt-datatable-record><nwt-datatable-cell label="Clave" size="1fr"><div class="dtc"><code>naowee-inscnum-ventana</code> · <code>-ll-ventana</code> · <code>-nom-ventana</code></div></nwt-datatable-cell><nwt-datatable-cell label="Guarda" size="1.2fr"><div class="dtc">Apertura y cierre de cada fase</div></nwt-datatable-cell><nwt-datatable-cell label="App" size="1.4fr"><div class="dtc">Configuración de la fase en el back; la presentación solo lee el estado</div></nwt-datatable-cell></nwt-datatable-record>
+    <nwt-datatable-record><nwt-datatable-cell label="Clave" size="1fr"><div class="dtc"><code>naowee-inscnum-sobreestimacion</code></div></nwt-datatable-cell><nwt-datatable-cell label="Guarda" size="1.2fr"><div class="dtc">% global que fija el Admin</div></nwt-datatable-cell><nwt-datatable-cell label="App" size="1.4fr"><div class="dtc">Parámetro del evento; viaja con la configuración de cupos</div></nwt-datatable-cell></nwt-datatable-record>
+    <nwt-datatable-record><nwt-datatable-cell label="Clave" size="1fr"><div class="dtc"><code>naowee-inscnum-lista-larga</code></div></nwt-datatable-cell><nwt-datatable-cell label="Guarda" size="1.2fr"><div class="dtc">Deportistas inscritos, pruebas, importaciones</div></nwt-datatable-cell><nwt-datatable-cell label="App" size="1.4fr"><div class="dtc">Repositorio de inscripción; la importación por plantilla se valida también en el back</div></nwt-datatable-cell></nwt-datatable-record>
+    <nwt-datatable-record><nwt-datatable-cell label="Clave" size="1fr"><div class="dtc"><code>naowee-inscnum-nominal</code></div></nwt-datatable-cell><nwt-datatable-cell label="Guarda" size="1.2fr"><div class="dtc">Decisiones del comité, finalización, solicitudes</div></nwt-datatable-cell><nwt-datatable-cell label="App" size="1.4fr"><div class="dtc">Repositorio de la nominal; el cierre global es una transición de estado del back</div></nwt-datatable-cell></nwt-datatable-record>
+    <nwt-datatable-record><nwt-datatable-cell label="Clave" size="1fr"><div class="dtc"><code>naowee-inscnum-rol-ver</code> · <code>-tour-hechos</code></div></nwt-datatable-cell><nwt-datatable-cell label="Guarda" size="1.2fr"><div class="dtc">Rol simulado y recorridos vistos</div></nwt-datatable-cell><nwt-datatable-cell label="App" size="1.4fr"><div class="dtc">No viaja: el rol sale de la sesión y el recorrido es de la demo</div></nwt-datatable-cell></nwt-datatable-record>
+  </nwt-datatable>
+  <div class="grid2">
+    <div class="trampa"><b>Las URLs viven en <code>api-config.ts</code></b><p>No en cada repositorio. El registro de mocks también las necesita, e importarlas desde los repositorios arma un ciclo (registro → repositorio → cliente → registro) que deja la inyección a medio inicializar.</p></div>
+    <div class="trampa"><b>Los repositorios no leen React</b><p>Son singletons. El usuario actual se les pasa con <code>setCurrentUser(session?.name)</code> desde <code>&lt;Feature&gt;App</code>. En el bundle federado <code>import.meta.env</code> no existe: va <code>getRuntimeValue('api-url.v1')</code> primero y un default relativo al final.</p></div>
+  </div>
+</section>
+
+<!-- 4 · Ejemplo trabajado -->
+<section class="sec" id="ejemplo">
+  <header><span class="n">4</span><h2>Ejemplo trabajado: la lista larga del delegado</h2></header>
+  <p class="lead">Una pantalla real descompuesta. Cada número es una pieza; el color dice cómo cruza.</p>
+  <div class="fig">
+  <svg viewBox="0 0 1000 470" role="img" aria-labelledby="d3t d3d">
+    <title id="d3t">Anatomía de la lista larga</title>
+    <desc id="d3d">Siete piezas: caparazón no viaja, aviso de datos de ejemplo no viaja, indicadores cambia, buscador y paginación 1:1, tabla 1:1, diálogo de inscripción cambia, reglas pasan al dominio.</desc>
+    <g stroke-width="1.5">
+      <rect class="b-no" x="20" y="20" width="150" height="430" rx="12"/>
+      <rect class="b-neu" x="186" y="20" width="560" height="430" rx="12"/>
+      <rect class="b-no" x="204" y="38" width="524" height="38" rx="8"/>
+      <rect class="b-neu" x="204" y="92" width="166" height="70" rx="8" style="stroke:var(--tr-cambia)"/>
+      <rect class="b-neu" x="383" y="92" width="166" height="70" rx="8" style="stroke:var(--tr-cambia)"/>
+      <rect class="b-neu" x="562" y="92" width="166" height="70" rx="8" style="stroke:var(--tr-cambia)"/>
+      <rect class="b-neu" x="204" y="178" width="250" height="34" rx="17" style="stroke:var(--tr-uno)"/>
+      <rect class="b-neu" x="610" y="178" width="118" height="34" rx="8" style="stroke:var(--tr-uno)"/>
+      <rect class="b-neu" x="204" y="226" width="524" height="206" rx="8" style="stroke:var(--tr-uno)"/>
+      <rect x="204" y="226" width="524" height="32" rx="8" style="fill:var(--naotech-app-color-100)"/>
+      <g style="stroke:var(--tr-line)"><path d="M204 292 H728"/><path d="M204 326 H728"/><path d="M204 360 H728"/><path d="M204 394 H728"/></g>
+      <rect class="b-neu" x="520" y="300" width="250" height="140" rx="12" style="stroke:var(--tr-cambia);stroke-width:2"/>
+    </g>
+    <g class="t-s">
+      <text x="40" y="60">sidebar</text><text x="40" y="80">toolbar</text>
+      <text x="220" y="62">Datos de ejemplo de la demo…</text>
+      <text x="218" y="120">Inscritos</text><text x="397" y="120">Avance</text><text x="576" y="120">Cierre</text>
+      <text x="222" y="200">Buscar…</text><text x="628" y="200">‹ 1 de 9 ›</text>
+      <text x="218" y="247">Nombre · Documento · Modalidad · Pruebas</text>
+      <text x="536" y="324" class="t-h">Inscribir deportista</text>
+      <text x="536" y="346">tipo de documento · sexo · rol</text><text x="536" y="364">modalidad · pruebas (mín. 1)</text>
+    </g>
+    <g class="t-tag" text-anchor="middle">
+      <circle cx="95" cy="235" r="13" class="f-no"/><text x="95" y="239" style="fill:var(--tr-card)">1</text>
+      <circle cx="740" cy="57" r="13" class="f-no"/><text x="740" y="61" style="fill:var(--tr-card)">2</text>
+      <circle cx="740" cy="127" r="13" class="f-cambia"/><text x="740" y="131" style="fill:var(--tr-card)">3</text>
+      <circle cx="466" cy="195" r="13" class="f-uno"/><text x="466" y="199" style="fill:var(--tr-card)">4</text>
+      <circle cx="490" cy="275" r="13" class="f-uno"/><text x="490" y="279" style="fill:var(--tr-card)">5</text>
+      <circle cx="770" cy="310" r="13" class="f-cambia"/><text x="770" y="314" style="fill:var(--tr-card)">6</text>
+      <circle cx="770" cy="420" r="13" class="f-demo"/><text x="770" y="424" style="fill:var(--tr-card)">7</text>
+    </g>
+    <g class="t-s">
+      <text x="800" y="62"><tspan class="t-h">1 · 2</tspan> No viajan</text>
+      <text x="800" y="80">anfitrión y demo</text>
+      <text x="800" y="132"><tspan class="t-h">3</tspan> NwtStatCard</text>
+      <text x="800" y="150">o composición</text>
+      <text x="800" y="200"><tspan class="t-h">4</tspan> NwtSearchbox</text>
+      <text x="800" y="218">+ NwtPagination</text>
+      <text x="800" y="280"><tspan class="t-h">5</tspan> NwtDatatable</text>
+      <text x="800" y="298">paginada en el back</text>
+      <text x="800" y="340"><tspan class="t-h">6</tspan> NwtModal +</text>
+      <text x="800" y="358">campos con formControl</text>
+      <text x="800" y="424"><tspan class="t-h">7</tspan> Reglas → dominio</text>
+      <text x="800" y="442">cupo, pruebas, ventana</text>
+    </g>
+  </svg>
+  </div>
+  <div class="grid2">
+    <div class="trampa"><b>5 · Paginar en el back, no en el navegador</b><p>La demo pinta 1.445 filas de una vez y <code>nwt-datatable</code> no escala a eso: en Stencil tuvo que bajar a las clases de foundations para no tardar un segundo por tecla. En la app, el repositorio pide páginas y el buscador consulta al back.</p></div>
+    <div class="trampa"><b>6 · El diálogo se vuelve controlado</b><p>Hoy es un <code>&lt;dialog&gt;</code> nativo que lee <code>form.elements</code>. En la app, cada campo es un <code>Nwt*</code> con su <code>formControl</code>; la validación (pruebas mínimas, cupo disponible) se calcula en el dominio y el mensaje lo sintetiza <code>useFieldComputed</code>.</p></div>
+  </div>
+</section>
+
+<!-- 5 · Lo que no viaja -->
+<section class="sec" id="no-viaja">
+  <header><span class="n">5</span><h2>Lo que no viaja</h2></header>
+  <p class="lead">Lo que la demo necesita para contar la historia no forma parte del producto. Algunas piezas tienen un equivalente en el mundo de la app; otras simplemente se descartan.</p>
+  <nwt-datatable mobile-cards min-column-width="140px">
+    <nwt-datatable-header slot="header">
+      <nwt-datatable-title size="1fr">Pieza de la demo</nwt-datatable-title>
+      <nwt-datatable-title size="1.3fr">Para qué está</nwt-datatable-title>
+      <nwt-datatable-title size="1.3fr">Equivalente en la app</nwt-datatable-title>
+    </nwt-datatable-header>
+    <nwt-datatable-record><nwt-datatable-cell label="Pieza" size="1fr"><div class="dtc"><code>sidebar.js</code> · <code>bootRole()</code></div></nwt-datatable-cell><nwt-datatable-cell label="Para qué" size="1.3fr"><div class="dtc">Simular SUID y cambiar de rol</div></nwt-datatable-cell><nwt-datatable-cell label="App" size="1.3fr"><div class="dtc">Anfitrión + sesión; en desarrollo, el arnés de <code>bootstrap.tsx</code></div></nwt-datatable-cell></nwt-datatable-record>
+    <nwt-datatable-record><nwt-datatable-cell label="Pieza" size="1fr"><div class="dtc">Panel Simular · <code>ciclo.js</code> (<code>simular</code>)</div></nwt-datatable-cell><nwt-datatable-cell label="Para qué" size="1.3fr"><div class="dtc">Forzar «aún no abre», «abierta» o «cerrada»</div></nwt-datatable-cell><nwt-datatable-cell label="App" size="1.3fr"><div class="dtc">Estado real de la fase desde el back; para pruebas, fixtures del registro de mocks</div></nwt-datatable-cell></nwt-datatable-record>
+    <nwt-datatable-record><nwt-datatable-cell label="Pieza" size="1fr"><div class="dtc"><code>tour.js</code> · <code>hu-launcher.js</code> · casos del marco</div></nwt-datatable-cell><nwt-datatable-cell label="Para qué" size="1.3fr"><div class="dtc">Recorrer las historias de usuario en vivo</div></nwt-datatable-cell><nwt-datatable-cell label="App" size="1.3fr"><div class="dtc">Pruebas E2E por historia; los <code>data-*</code> de los casos son candidatos a <code>data-testid</code></div></nwt-datatable-cell></nwt-datatable-record>
+    <nwt-datatable-record><nwt-datatable-cell label="Pieza" size="1fr"><div class="dtc"><code>devnotes</code> · <code>preview.js</code> · <code>config-demo.js</code></div></nwt-datatable-cell><nwt-datatable-cell label="Para qué" size="1.3fr"><div class="dtc">Notas para devs y banderas de la demo</div></nwt-datatable-cell><nwt-datatable-cell label="App" size="1.3fr"><div class="dtc">Nada; las banderas de negocio pasan a configuración del evento</div></nwt-datatable-cell></nwt-datatable-record>
+    <nwt-datatable-record><nwt-datatable-cell label="Pieza" size="1fr"><div class="dtc"><code>shared/tokens.css</code> (alias)</div></nwt-datatable-cell><nwt-datatable-cell label="Para qué" size="1.3fr"><div class="dtc">Traducir nombres viejos a <code>--naotech-*</code></div></nwt-datatable-cell><nwt-datatable-cell label="App" size="1.3fr"><div class="dtc">Nada: se usan los <code>--naotech-*</code> directos y no se escribe CSS para lo que ya es <code>Nwt*</code></div></nwt-datatable-cell></nwt-datatable-record>
+    <nwt-datatable-record><nwt-datatable-cell label="Pieza" size="1fr"><div class="dtc"><code>shared/sdk-ajustes.css</code></div></nwt-datatable-cell><nwt-datatable-cell label="Para qué" size="1.3fr"><div class="dtc">Parches a huecos del SDK</div></nwt-datatable-cell><nwt-datatable-cell label="App" size="1.3fr"><div class="dtc">Nada: cada parche es un pedido al SDK en <code>MIGRACION-SDK.md</code>; no se copian a la app</div></nwt-datatable-cell></nwt-datatable-record>
+    <nwt-datatable-record><nwt-datatable-cell label="Pieza" size="1fr"><div class="dtc"><code>table.nt</code> de dos pisos</div></nwt-datatable-cell><nwt-datatable-cell label="Para qué" size="1.3fr"><div class="dtc">Encabezado Hombres/Mujeres × Atletas/Suplentes</div></nwt-datatable-cell><nwt-datatable-cell label="App" size="1.3fr"><div class="dtc"><code>NwtDatatable native</code> cuando foundations le dé estilos; hasta entonces, un pedido abierto</div></nwt-datatable-cell></nwt-datatable-record>
+  </nwt-datatable>
+</section>
+
+<!-- 6 · Reglas -->
+<section class="sec" id="reglas">
+  <header><span class="n">6</span><h2>Dónde viven las reglas</h2></header>
+  <p class="lead">Lo que la demo calcula en el navegador es la especificación ejecutable de las reglas. En la app, la autoridad es el back; el front repite la regla solo para dar respuesta inmediata. El detalle de cada regla está en <b>Base técnica</b>.</p>
+  <nwt-datatable mobile-cards min-column-width="140px">
+    <nwt-datatable-header slot="header">
+      <nwt-datatable-title size="1fr">Regla</nwt-datatable-title>
+      <nwt-datatable-title size="1fr">En la demo</nwt-datatable-title>
+      <nwt-datatable-title size="1.4fr">Destino</nwt-datatable-title>
+    </nwt-datatable-header>
+    <nwt-datatable-record><nwt-datatable-cell label="Regla" size="1fr"><div class="dtc">Máximo con sobreestimación</div></nwt-datatable-cell><nwt-datatable-cell label="Demo" size="1fr"><div class="dtc"><code>InscNumSobre.max()</code></div></nwt-datatable-cell><nwt-datatable-cell label="Destino" size="1.4fr"><div class="dtc">Dominio y back. Solo atletas; <code>⌈cupo × (100 + %) / 100⌉</code> con producto entero antes de dividir (evita el 10 × 1,4 = 15 por coma flotante).</div></nwt-datatable-cell></nwt-datatable-record>
+    <nwt-datatable-record><nwt-datatable-cell label="Regla" size="1fr"><div class="dtc">Límite conjunto H + M</div></nwt-datatable-cell><nwt-datatable-cell label="Demo" size="1fr"><div class="dtc"><code>limites-conjuntos.js</code></div></nwt-datatable-cell><nwt-datatable-cell label="Destino" size="1.4fr"><div class="dtc">Dominio y back. Cada género conserva su cupo y además aplica el total.</div></nwt-datatable-cell></nwt-datatable-record>
+    <nwt-datatable-record><nwt-datatable-cell label="Regla" size="1fr"><div class="dtc">Ciclo de vida de la fase</div></nwt-datatable-cell><nwt-datatable-cell label="Demo" size="1fr"><div class="dtc"><code>InscNumCiclo.momento()</code></div></nwt-datatable-cell><nwt-datatable-cell label="Destino" size="1.4fr"><div class="dtc">Back. La presentación recibe el estado (aún no abre, abierta, cerrada) y decide solo qué se bloquea por rol.</div></nwt-datatable-cell></nwt-datatable-record>
+    <nwt-datatable-record><nwt-datatable-cell label="Regla" size="1fr"><div class="dtc">Pruebas en la lista larga</div></nwt-datatable-cell><nwt-datatable-cell label="Demo" size="1fr"><div class="dtc"><code>lista-larga.js</code></div></nwt-datatable-cell><nwt-datatable-cell label="Destino" size="1.4fr"><div class="dtc">Dominio y back. Al menos una prueba por deportista, si la matriz de la modalidad las trae.</div></nwt-datatable-cell></nwt-datatable-record>
+    <nwt-datatable-record><nwt-datatable-cell label="Regla" size="1fr"><div class="dtc">Nominal: decide solo el comité</div></nwt-datatable-cell><nwt-datatable-cell label="Demo" size="1fr"><div class="dtc"><code>nominal.js</code> (<code>S.code</code>)</div></nwt-datatable-cell><nwt-datatable-cell label="Destino" size="1.4fr"><div class="dtc">Permisos del back según el rol de la sesión. En la demo el rol es un parámetro de la página; en la app, nunca.</div></nwt-datatable-cell></nwt-datatable-record>
+  </nwt-datatable>
+  <nwt-alert visible closable="false" nwt-variant="quiet" nwt-theme="informative">Los huecos del SDK que afectan esta traducción (rendimiento del datatable, modal sobre &lt;dialog&gt;, mayúsculas fijas, encabezados de dos pisos) están priorizados en <code>MIGRACION-SDK.md</code>, en la raíz del repositorio de la demo.</nwt-alert>
+</section>
+
+</main>
+</body>
+</html>

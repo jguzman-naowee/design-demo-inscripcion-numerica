@@ -2,6 +2,6 @@
   "nombre": "Inscripción numérica",
   "cliente": "Juegos Deportivos Nacionales 2027",
   "iniciales": "IN",
-  "sdk": "original",
+  "sdk": "stencil",
   "logo": "demo-logo.png"
 }

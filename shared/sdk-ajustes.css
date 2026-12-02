@@ -12,3 +12,6 @@ nwt-button { display: inline-flex !important; }
 
 /* F2: títulos y rótulos móviles de nwt-datatable en mayúsculas fijas, sin hook; la demo no usa mayúsculas en tablas. */
 .nwt-datatable__title, .nwt-datatable__cell[data-label]::before, .nwt-table__mobile-label { text-transform: none; letter-spacing: normal; }
+
+/* Hueco 7: en modo tarjeta (móvil) nwt-datatable-cell no pinta su «label»; se muestra desde data-label. */
+.nwt-datatable--cards .nwt-datatable__cell[data-label]::before { content: attr(data-label); display: block; margin-bottom: var(--naotech-sizing-2); font-size: var(--naotech-caption-font-size); font-weight: var(--naotech-font-weight-semibold); color: var(--naotech-app-color-700); }

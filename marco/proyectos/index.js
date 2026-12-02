@@ -3,7 +3,7 @@ window.DEMO = {
   "nombre": "Inscripción numérica",
   "cliente": "Juegos Deportivos Nacionales 2027",
   "iniciales": "IN",
-  "sdk": "original",
+  "sdk": "stencil",
   "logo": "demo-logo.png"
 };
 window.PROYECTOS = [
@@ -219,7 +219,7 @@ window.PROYECTOS = [
       {
         "id": "admin",
         "nombre": "Admin de plataforma",
-        "sdk": "original",
+        "sdk": "stencil",
         "rolInicial": "admin",
         "almacen": "naowee-inscnum-",
         "pantallas": [
@@ -295,7 +295,7 @@ window.PROYECTOS = [
       {
         "id": "delegado",
         "nombre": "Delegado",
-        "sdk": "original",
+        "sdk": "stencil",
         "rolInicial": "delegado",
         "almacen": "naowee-inscnum-",
         "pantallas": [
@@ -380,7 +380,7 @@ window.PROYECTOS = [
       {
         "id": "comite",
         "nombre": "Comité organizador",
-        "sdk": "original",
+        "sdk": "stencil",
         "rolInicial": "comite",
         "almacen": "naowee-inscnum-",
         "pantallas": [
@@ -565,6 +565,11 @@ window.PROYECTOS = [
               ]
             },
             {
+              "id": "sdk-app",
+              "etiqueta": "Demo → SDK App",
+              "url": "../../../demo-sdk-app.html"
+            },
+            {
               "id": "anexos",
               "etiqueta": "Anexos",
               "seccion": "anexos",
@@ -688,6 +693,11 @@ window.PROYECTOS = [
               ]
             },
             {
+              "id": "sdk-app",
+              "etiqueta": "Demo → SDK App",
+              "url": "../../../demo-sdk-app.html"
+            },
+            {
               "id": "anexos",
               "etiqueta": "Anexos",
               "seccion": "anexos",
@@ -788,6 +798,11 @@ window.PROYECTOS = [
               ]
             },
             {
+              "id": "sdk-app",
+              "etiqueta": "Demo → SDK App",
+              "url": "../../../demo-sdk-app.html"
+            },
+            {
               "id": "anexos",
               "etiqueta": "Anexos",
               "seccion": "anexos",
@@ -823,7 +838,35 @@ window.PROYECTOS = [
       "vistas": "docs/vistas.json"
     },
     "cambios": {
-      "pendiente": [],
+      "pendiente": [
+        {
+          "id": "CH-025",
+          "tipo": "nuevo",
+          "texto": "Pestaña «Demo → SDK App»: mapa para llevar la demo a un micro-frontend real con el SDK",
+          "ambito": "documentacion",
+          "detalle": "Equivalencias por capa, piedra Rosetta de componentes (Stencil, sdk-react-components y envoltorios React), el camino del dato hasta model, factory y repository, la lista larga descompuesta, lo que no viaja y dónde viven las reglas. Hecha con foundations y componentes nwt-*.",
+          "donde": "Documentación › Demo → SDK App",
+          "fecha": "2026-12-02",
+          "ver": "../../proyecto/?p=inscripcion-numerica&v=docs&d=sdk-app"
+        },
+        {
+          "id": "CH-026",
+          "tipo": "nuevo",
+          "texto": "La demo usa el SDK oficial: componentes Stencil nwt-* y foundations en las tres apps",
+          "ambito": "demo",
+          "detalle": "Sidebar, toolbar, botones, insignias, avisos, buscadores, selects, pestañas, paginación, modales y tablas planas son componentes del SDK; lo que no tiene componente usa clases y tokens de foundations, y lo que no cabe en ninguno quedó como hueco para el SDK. El sidebar sigue al SDK al 100 % (reemplaza DC-076 y DC-078). Tipografía Inter.",
+          "donde": "Toda la demo",
+          "fecha": "2026-12-02",
+          "doc": "../../../MIGRACION-SDK.md",
+          "commits": [
+            "5e10f46",
+            "227164c",
+            "2da996a",
+            "ba85b73",
+            "7e4c0bc"
+          ]
+        }
+      ],
       "versiones": [
         {
           "version": "0.6.0",
