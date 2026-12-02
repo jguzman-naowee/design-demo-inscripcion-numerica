@@ -53,6 +53,62 @@
       "fuente": "Decisión del 1-dic-2026"
     },
     {
+      "grupo": "Inscripción numérica",
+      "id": "P1",
+      "titulo": "Apertura presunta",
+      "texto": "La apertura del 01-03-2027 se muestra como presunta en A5 y en la barra de etapas hasta que haya fecha oficial.",
+      "fuente": "Jorge, 2-dic-2026"
+    },
+    {
+      "grupo": "Inscripción numérica",
+      "id": "P3",
+      "titulo": "Valen las intenciones tardías",
+      "texto": "Cuentan las intenciones registradas hasta el 01-09-2026, aunque el cierre era el 30-08-2026.",
+      "fuente": "Jorge, 2-dic-2026"
+    },
+    {
+      "grupo": "Inscripción numérica",
+      "id": "P4",
+      "titulo": "Manda la hoja de reglas",
+      "texto": "Ante un choque con las historias, manda la hoja de reglas y las historias se nivelan a ella: Ajedrez solo mujeres (5 + 1), Boxeo 13 + 3 hombres y 12 + 3 mujeres, Esgrima 12 + 3 entre Espada, Florete y Sable, y el tope de 2 de Patinaje solo en Velocidad.",
+      "fuente": "Jorge, 2-dic-2026"
+    },
+    {
+      "grupo": "Inscripción numérica",
+      "id": "P5",
+      "titulo": "La edad se valida desde la lista larga",
+      "texto": "Las reglas de edad se aplican cuando se pide la fecha de nacimiento, en la lista larga; la numérica no las mira.",
+      "fuente": "Jorge, 2-dic-2026"
+    },
+    {
+      "grupo": "Inscripción numérica",
+      "id": "P6",
+      "titulo": "Se corrige la intención",
+      "texto": "Las filas con un género que el instructivo no habilita salen de la intención: Ajedrez Hombres y el Mixto de Gimnasia Trampolín, Natación Carreras y Squash. Ecuestre conserva su Mixto (D19).",
+      "fuente": "Jorge, 2-dic-2026"
+    },
+    {
+      "grupo": "Inscripción numérica",
+      "id": "P7",
+      "titulo": "El límite conjunto no baja de la suma",
+      "texto": "Si la hoja trae un límite H+M menor que el cupo de un género, cada género conserva su cupo y el límite es la suma: Subacuáticas Cortas y Largas 36, Arquería Recurvo 8, Hapkido Combate 16, Tiro Rifle y Pistola 48, Triatlón y Duatlón 14. Sin cifra mixta en la hoja no se valida límite general.",
+      "fuente": "Jorge, 2-dic-2026"
+    },
+    {
+      "grupo": "Inscripción numérica",
+      "id": "Nivel",
+      "titulo": "Nivel del cupo por deporte",
+      "texto": "El Admin decide antes de abrir si el cupo de cada deporte va por deporte, modalidad o prueba. Canotaje va por deporte (Slalom y Kayak Cross comparten 6 + 2), Vela y Porrismo por prueba y el resto por modalidad. Solo se ofrece un nivel que la hoja sostiene.",
+      "fuente": "Daniel, correo del 2-dic-2026 · HU-IN-P11"
+    },
+    {
+      "grupo": "Inscripción numérica",
+      "id": "Canotaje",
+      "titulo": "Canotaje Velocidad es un deporte aparte",
+      "texto": "Canotaje Velocidad queda con modalidad Única y Canotaje con Slalom y Kayak Cross.",
+      "fuente": "Daniel, correo del 2-dic-2026"
+    },
+    {
       "grupo": "Inscripción nominal",
       "id": "Ciclo de la nominal",
       "titulo": "La nominal tiene cuatro momentos y el cierre es del comité",
@@ -72,6 +128,13 @@
       "titulo": "Catálogo desde la matriz oficial",
       "texto": "`scripts/gen-pruebas.py` genera `shared/pruebas-catalogo.js` desde la matriz; no se inventan pruebas.",
       "fuente": "Jorge, 1-dic-2026"
+    },
+    {
+      "grupo": "Lista larga",
+      "id": "Matriz",
+      "titulo": "Matriz de pruebas JDN 2027",
+      "texto": "Se recargó la matriz oficial: suma las categorías de peso de Lucha Grecorromana (6) y Libre (11).",
+      "fuente": "Daniel, correo del 2-dic-2026"
     },
     {
       "grupo": "Inscripción nominal",
@@ -98,38 +161,13 @@
   "abiertos": [
     {
       "grupo": "Inscripción numérica",
-      "titulo": "Fecha de apertura",
-      "texto": "Presuntamente el 01-03-2027, sin confirmación oficial. La demo la muestra como presunta en A5 y en la barra de etapas."
-    },
-    {
-      "grupo": "Inscripción numérica",
       "titulo": "Cupos que no coinciden entre archivos",
       "texto": "En 312 de 756 filas comparables, la hoja de declaraciones de la intención trae un cupo menor que la hoja de reglas (ej. Actividades Subacuáticas hombres 9 + 1 contra 18 + 2). La demo usa el máximo del instructivo; falta saber si el menor es un cupo por delegación, un cálculo previo o un error."
     },
     {
       "grupo": "Inscripción numérica",
-      "titulo": "Intenciones registradas después del cierre",
-      "texto": "Hay intenciones con fecha hasta el 01-09-2026 y el cierre era el 30-08-2026. La demo las toma como válidas."
-    },
-    {
-      "grupo": "Inscripción numérica",
-      "titulo": "Choques entre la hoja de reglas y las historias",
-      "texto": "Boxeo 13 + 3 masculino y 12 + 3 femenino; Esgrima 12 + 3 sumado entre Espada, Florete y Sable; Ajedrez masculino Blitz y Clásico en blanco en la hoja (la historia dice 5 + 1); tope de 2 en Patinaje solo para Velocidad. La demo aplica la hoja de reglas y, si está en blanco, la historia."
-    },
-    {
-      "grupo": "Inscripción numérica",
-      "titulo": "Edad",
-      "texto": "Se asume que las reglas de edad aplican desde la lista larga, cuando se pide la fecha de nacimiento, y no en la numérica."
-    },
-    {
-      "grupo": "Inscripción numérica",
-      "titulo": "Géneros que el instructivo no habilita",
-      "texto": "Nueve combinaciones declaradas por Atlántico (Ajedrez con Hombres; Ecuestre, Gimnasia Trampolín, Natación Carreras y Squash con Mixto). La demo las muestra apagadas; falta decidir si se corrige la intención o se habilita el género."
-    },
-    {
-      "grupo": "Inscripción numérica",
-      "titulo": "Límite conjunto menor que el cupo de un género",
-      "texto": "En 8 modalidades (ej. Actividades Subacuáticas Cortas: 18 + 2 por género y un mixto de 4) la demo aplica el 4 y marca «Por revisar». En 12 modalidades sin cifra mixta no se valida límite conjunto. En Vela Bote y Porrismo se declara hasta el mayor y el comité ve el rango."
+      "titulo": "Cupo por prueba donde la hoja no lo trae",
+      "texto": "La demo ofrece el nivel Prueba solo donde la hoja trae cupo por prueba (Vela, Porrismo y Patinaje Skateboarding). Para el resto falta saber de dónde sale ese cupo: en 0, el deporte quedaría oculto para el Delegado."
     },
     {
       "grupo": "Inscripción numérica",
@@ -299,6 +337,11 @@
           "Qué pasa si no se cumple"
         ],
         "filas": [
+          [
+            "Nivel del cupo",
+            "Una fila de cupo por deporte, modalidad o prueba, según lo fijado antes de abrir",
+            "Cada rol declara y consolida contra esas filas; cambiar el nivel reinicia lo guardado."
+          ],
           [
             "Máximo declarable de atletas",
             "⌈cupo oficial × (1 + %)⌉",

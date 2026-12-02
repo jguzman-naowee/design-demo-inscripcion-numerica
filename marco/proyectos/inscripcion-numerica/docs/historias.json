@@ -144,7 +144,7 @@
       "texto": "Como comité organizador, quiero ver el cupo máximo de atletas y suplentes de cada deporte y modalidad en la pantalla de consolidado de intenciones, para contrastar de un vistazo lo declarado contra el tope reglamentario.",
       "criterios": [
         "En la pantalla «Consolidado de intenciones» se agregan cuatro columnas entre Modalidad y los indicadores de género: bajo MASC «Cupos» y «Suplentes», y bajo FEM «Cupos» y «Suplentes».",
-        "Los valores anotados a mano por Daniel en el mockup son: Actividades Subacuáticas Cortas-Piscina y Largas-Aguas Abiertas = 18 y 2 en ambos géneros; Ajedrez Blitz, Clásico y Rápido = 5 y 1 en ambos géneros; Arquería Compuesto y Recurvo = 4 y 1 en ambos géneros.",
+        "Los valores anotados a mano por Daniel en el mockup son: Actividades Subacuáticas Cortas-Piscina y Largas-Aguas Abiertas = 18 y 2 en ambos géneros; Ajedrez Blitz, Clásico y Rápido = 5 y 1 solo en mujeres (la hoja de reglas no habilita hombres); Arquería Compuesto y Recurvo = 4 y 1 en ambos géneros.",
         "Se conserva lo existente en la pantalla: pestañas «Por deporte» / «Por delegación», filtros, selector de delegación, paginación, conteo de delegaciones por fila y botón Exportar."
       ],
       "adjuntos": [
@@ -228,7 +228,7 @@
       "titulo": "Validación de topes agregados de la delegación",
       "texto": "Como sistema, quiero validar los topes que aplican al conjunto de la delegación y no a una fila individual, para que el total declarado respete los límites del evento.",
       "criterios": [
-        "Las reglas oficiales traen topes por delegación en varias modalidades: Patinaje «hasta 2 atletas por delegación» por prueba, Tenis «2 atletas por delegación», Triatlón «máx 4 atletas por delegación y género», Tiro Deportivo «máx 2 equipos mixtos por delegación», Tejo «1 atleta por delegación» en individual."
+        "Las reglas oficiales traen topes por delegación en varias modalidades: Patinaje Velocidad «hasta 2 atletas por delegación» por prueba (3 en las de fondo), Tenis «2 atletas por delegación», Triatlón «máx 4 atletas por delegación y género», Tiro Deportivo «máx 2 equipos mixtos por delegación», Tejo «1 atleta por delegación» en individual."
       ],
       "adjuntos": [
         "DEPORTES MODALIDADES JN 2027.xlsx"
@@ -482,6 +482,31 @@
       "recorrido": false,
       "vistas": [
         "a6"
+      ]
+    },
+    {
+      "id": "HU-IN-P11",
+      "grupo": "parametrizacion-de-cupos",
+      "rol": "admin",
+      "titulo": "Nivel del cupo: por deporte, modalidad o prueba",
+      "texto": "Como administrador de la plataforma, quiero decidir por cada deporte si el cupo se asigna al deporte completo, a cada modalidad o a cada prueba, para que la numérica refleje cómo lo define cada reglamento.",
+      "criterios": [
+        "El nivel se elige por deporte: Deporte, Modalidad o Prueba. Por defecto es Modalidad; Canotaje va por deporte (Slalom y Kayak Cross comparten 6 + 2 por género) y Vela y Porrismo por prueba.",
+        "Solo se ofrecen los niveles que la hoja sostiene: Deporte cuando sus modalidades tienen el mismo cupo y Prueba cuando la hoja trae cupo por prueba. Un nivel no disponible dice por qué.",
+        "Antes de aplicar se ven las filas de cupo que quedarían, con el cupo de cada una.",
+        "El nivel se fija antes de abrir la numérica: con la fase abierta o cerrada queda bloqueado y dice por qué, porque cambia las filas que declaran las delegaciones.",
+        "Al aplicar, Delegado, Comité, lista larga y nominal leen las mismas filas, y el cambio queda en el registro con quién y cuándo.",
+        "Canotaje Velocidad es un deporte aparte, con modalidad Única."
+      ],
+      "adjuntos": [
+        "Correo de Daniel López «Parametrización Cupos y Pruebas» (2-dic-2026)",
+        "MATRIZ_PRUEBAS_JDN2027.csv"
+      ],
+      "pantallas": [
+        "a1"
+      ],
+      "vistas": [
+        "a1"
       ]
     },
     {

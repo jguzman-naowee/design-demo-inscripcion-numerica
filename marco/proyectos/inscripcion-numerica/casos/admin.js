@@ -158,6 +158,54 @@ window.CASOS = [
     "grupo": "Inscripción numérica"
   },
   {
+    "id": "HU-IN-P11",
+    "titulo": "Nivel del cupo: por deporte, modalidad o prueba",
+    "plataforma": "web",
+    "steps": [
+      {
+        "t": "goto",
+        "url": "../../../admin.html?p=a1&v=hoy:2027-02-15T12:00,nivel:Canotaje",
+        "body": "Antes de abrir la numérica, el Admin decide por cada deporte si el cupo va al deporte completo, a cada modalidad o a cada prueba."
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #a1-nv-n",
+        "body": "Canotaje va por deporte: Slalom y Kayak Cross comparten un solo cupo de 6 + 2 por género (correo de Daniel, 2-dic)."
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #a1-nv-no",
+        "body": "Un nivel que la hoja no sostiene no se ofrece y dice por qué: en 0, el deporte quedaría oculto para el Delegado."
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #a1-nv-u",
+        "body": "Antes de aplicar se ven las filas de cupo que quedarían, con el cupo de cada una."
+      },
+      {
+        "t": "goto",
+        "url": "../../../admin.html?p=a1&v=hoy:2027-02-15T12:00,nivel:Vela",
+        "body": "Vela va por prueba: cada bote y cada tabla con su cupo, sin el rango 2–3 de antes."
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #a1-nv-u",
+        "body": "ILCA 7, Optimist, Sunfish, Snipe… La prueba mixta sin suplentes en la hoja queda «sin suplentes»."
+      },
+      {
+        "t": "goto",
+        "url": "../../../admin.html?p=a1&v=nivel:Canotaje",
+        "body": "Con la numérica abierta, el nivel queda fijo."
+      },
+      {
+        "t": "note",
+        "sel": "iframe[name=\"maqueta\"] >> #a1-nv-lk",
+        "body": "Cambiar el nivel cambia las filas que declaran las delegaciones, por eso se bloquea al abrir y el aviso dice cómo probarlo."
+      }
+    ],
+    "grupo": "Inscripción numérica"
+  },
+  {
     "id": "NO-1",
     "hu": ["HU-NO-P08"],
     "titulo": "Revisar solicitudes de sobreestimación",

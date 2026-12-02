@@ -19,7 +19,7 @@ window.CASOS = [
       {
         "t": "note",
         "sel": "iframe[name=\"maqueta\"] >> #c1 .rw",
-        "body": "Mira estos casos: Subacuáticas tiene 18 y 2 en ambos géneros; Ajedrez, 5 y 1; Arquería, 4 y 1.",
+        "body": "Mira estos casos: Subacuáticas tiene 18 y 2 en ambos géneros; Ajedrez, 5 y 1 solo en mujeres; Arquería, 4 y 1.",
         "abrir": "iframe[name=\"maqueta\"] >> #c1 [data-a=\"fv:bySport\"]"
       },
       {

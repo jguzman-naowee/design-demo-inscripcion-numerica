@@ -94,6 +94,38 @@
           ]
         },
         {
+          "id": "a1-nivel",
+          "carril": "admin",
+          "de": "a1",
+          "rel": "accion",
+          "et": "Nivel del cupo",
+          "t": "Nivel del cupo · Canotaje",
+          "vista": "a1",
+          "query": {
+            "v": "hoy:2027-02-15T12:00,nivel:Canotaje"
+          },
+          "d": "Antes de abrir, el Admin elige por deporte si el cupo va por deporte, modalidad o prueba, y ve las filas que quedarían.",
+          "tec": "InscNumNivel.opciones · unidadesDe · fijar (shared/nivel-cupo.js); recarga el shell del rol.",
+          "hu": [
+            "HU-IN-P11"
+          ]
+        },
+        {
+          "id": "a1-nivel-fijo",
+          "carril": "admin",
+          "de": "a1-nivel",
+          "t": "Abierta · nivel fijo",
+          "vista": "a1",
+          "query": {
+            "v": "nivel:Canotaje"
+          },
+          "d": "Con la fase abierta el nivel queda bloqueado y dice cómo probarlo.",
+          "tec": "winSt() distinto de «Aún no abre»",
+          "hu": [
+            "HU-IN-P11"
+          ]
+        },
+        {
           "id": "a2",
           "carril": "admin",
           "de": "a1",
@@ -178,12 +210,12 @@
           "id": "a3-sub",
           "carril": "admin",
           "de": "a3",
-          "t": "Subacuáticas · total 4",
+          "t": "Subacuáticas · límite 36",
           "vista": "a3",
           "query": {
             "v": "ejemplo:sub"
           },
-          "d": "Cupo total compartido entre pruebas.",
+          "d": "18 + 2 por género; el límite conjunto es la suma de los dos (P7, 2-dic).",
           "tec": "a3Draw('sub')"
         },
         {

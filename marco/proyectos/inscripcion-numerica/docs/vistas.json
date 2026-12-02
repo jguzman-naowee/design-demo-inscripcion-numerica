@@ -188,7 +188,18 @@
       "pantalla": "a1",
       "para": "Cupos oficiales por deporte, modalidad y género.",
       "hu": [
-        "HU-IN-01"
+        "HU-IN-01",
+        "HU-IN-P11"
+      ],
+      "acciones": [
+        "Editar cupo",
+        "Elegir el nivel del cupo por deporte",
+        "Importar desde Excel"
+      ],
+      "estados": [
+        "Aún no abre: el nivel del cupo se puede cambiar",
+        "Abierta: nivel fijo",
+        "Cerrada: cupos congelados"
       ]
     },
     "a2": {

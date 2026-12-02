@@ -18,6 +18,7 @@
         "ventana",
         "sobreestimacion",
         "cambios-cupo",
+        "nivel-cupo",
         "ll-consultar",
         "ll-descargar",
         "no-aprobar",
@@ -93,6 +94,12 @@
       "etiqueta": "Cambiar cupos a mitad de fase",
       "grupo": "Inscripción numérica",
       "origen": "HU-IN-P07"
+    },
+    {
+      "id": "nivel-cupo",
+      "etiqueta": "Fijar el nivel del cupo por deporte",
+      "grupo": "Inscripción numérica",
+      "origen": "HU-IN-P11"
     },
     {
       "id": "declarar",
@@ -869,6 +876,47 @@
         "donde": "Documentación › barra de pestañas",
         "fecha": "2026-12-02",
         "ver": "../../proyecto/?p=inscripcion-numerica&v=docs&f=f1&d=para"
+      },
+      {
+        "id": "CH-029",
+        "tipo": "nuevo",
+        "texto": "Admin: el cupo de cada deporte se asigna por deporte, modalidad o prueba",
+        "ambito": "demo",
+        "detalle": "Botón «Nivel del cupo» en Cupos: se elige el nivel por deporte, se ven las filas que quedarían con su cupo y se bloquea al abrir la numérica. Canotaje va por deporte (Slalom y Kayak Cross comparten 6 + 2) y Canotaje Velocidad es un deporte aparte; Vela y Porrismo van por prueba, sin el rango 2–3. Delegado, Comité, lista larga y nominal leen las mismas filas.",
+        "donde": "Admin › Numérica › Cupos",
+        "hu": [
+          "HU-IN-P11"
+        ],
+        "fecha": "2026-12-02"
+      },
+      {
+        "id": "CH-030",
+        "tipo": "ajuste",
+        "texto": "Cupos según las respuestas del 2-dic: Ajedrez solo mujeres, límite H+M que no baja de la suma y matriz de pruebas recargada",
+        "ambito": "demo",
+        "detalle": "Salen de la intención Ajedrez Hombres y el Mixto de Gimnasia Trampolín, Natación Carreras y Squash; Ecuestre conserva su Mixto. En 8 modalidades el límite conjunto pasa a la suma de los géneros (Subacuáticas 36, Arquería Recurvo 8, Hapkido 16, Tiro 48, Triatlón y Duatlón 14) y ya no queda nada «Por revisar». Lucha suma sus categorías de peso en la lista larga.",
+        "donde": "Admin › Numérica › Límites conjuntos",
+        "hu": [
+          "HU-IN-02",
+          "HU-IN-05"
+        ],
+        "fecha": "2026-12-02",
+        "commits": [
+          "b11d1ae"
+        ]
+      },
+      {
+        "id": "CH-031",
+        "tipo": "ajuste",
+        "texto": "Historias niveladas a la hoja de reglas y respuestas del 2-dic como decisiones",
+        "ambito": "documentacion",
+        "detalle": "HU-IN-05 (Ajedrez solo mujeres) y HU-IN-09 (tope de 2 de Patinaje solo en Velocidad) siguen la hoja. Seis pendientes pasan a decisiones en Datos y reglas (apertura presunta, intenciones tardías, manda la hoja, edad desde la lista larga, se corrige la intención, límite H+M por suma) junto con el nivel del cupo; queda abierto el cupo menor de la hoja de declaraciones. HU-IN-P11 nueva, con su recorrido y su nodo en Flujos.",
+        "hu": [
+          "HU-IN-05",
+          "HU-IN-09",
+          "HU-IN-P11"
+        ],
+        "fecha": "2026-12-02"
       }
     ],
     "versiones": [

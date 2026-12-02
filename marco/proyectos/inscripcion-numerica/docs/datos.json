@@ -114,6 +114,12 @@
           "reglas": "Una sola fila por combinación."
         },
         {
+          "nombre": "Nivel del cupo",
+          "tipo": "Deporte · Modalidad · Prueba",
+          "obligatorio": "req",
+          "reglas": "Uno por deporte, fijado antes de abrir. Define las filas de cupo que leen las tres fases."
+        },
+        {
           "nombre": "Cupo de atletas",
           "tipo": "Entero ≥ 0",
           "obligatorio": "req",
@@ -146,7 +152,8 @@
       ],
       "hu": [
         "HU-IN-01",
-        "HU-IN-02"
+        "HU-IN-02",
+        "HU-IN-P11"
       ]
     },
     {
