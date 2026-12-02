@@ -13,13 +13,13 @@
 
   /* ─── Datos (copiados de indice-anterior.html) ─── */
   var ROLES = {
-    delegado: { code: 'delegado', page: 'delegado.html', label: 'Delegado', avatar: 'DE', color: '#1f78d1',
+    delegado: { code: 'delegado', page: 'delegado.html', label: 'Delegado', avatar: 'DE', color: 'var(--naotech-informative-color-700)',
       d: 'Gestor de una delegación: declara la cantidad de atletas y suplentes de su delegación y descarga su certificado.',
       dir: 'inscripcion-numerica-rol-delegado', usuario: 'AT' },
-    admin: { code: 'admin', page: 'admin.html', label: 'Admin de plataforma', avatar: 'AP', color: '#d74009',
+    admin: { code: 'admin', page: 'admin.html', label: 'Admin de plataforma', avatar: 'AP', color: 'var(--naotech-primary-color-700)',
       d: 'Carga y mantiene los cupos oficiales y la ventana de la fase. El delegado solo los ve como tope y como estado.',
-      dir: 'inscripcion-numerica-rol-admin' },
-    comite: { code: 'comite', page: 'comite.html', label: 'Comité organizador', avatar: 'CO', color: '#1f8923',
+      dir: 'inscripcion-numerica-rol-admin', sesion: 'AD' },
+    comite: { code: 'comite', page: 'comite.html', label: 'Comité organizador', avatar: 'CO', color: 'var(--naotech-positive-color-700)',
       d: 'Sigue el avance del evento: consolidado' + (TABLERO ? ', tablero' : '') + ' y reportes.' + (TABLERO ? ' El tablero vive en un dashboard externo, no en este repo.' : ''),
       dir: 'inscripcion-numerica-rol-comite' }
   };
@@ -72,13 +72,14 @@
     return '#';
   }
 
-  /* ─── Header: marca y el usuario de la maqueta (el rol se cambia desde el flotante) ─── */
-  var BELL = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg>';
-  var CHEV = '<svg viewBox="0 0 12 12" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l4 4 4-4"/></svg>';
+  /* ─── Header (nwt-toolbar): a la derecha la campana y el avatar del usuario de la maqueta ─── */
+  /* nwt-user-menu no tiene estilos en foundations 4.7.0: el avatar va con nwt-avatar (ver huecos). */
   function headerHtml(role) {
-    /* SUID va en el menú lateral; la cabecera no repite logo (DC-041). El div vacío mantiene al usuario a la derecha. */
-    return '<div class="header-brand"></div>' +
-      (role.usuario ? '<div class="hdr-user">' + BELL + '<span class="hdr-me"><span class="hdr-av">' + esc(role.usuario) + '</span>' + CHEV + '</span></div>' : '');
+    var ini = role.usuario || role.sesion;
+    return '<nwt-toolbar class="hdr-tb">' + (ini ? '<div slot="actions" class="hdr-user">' +
+      (role.usuario ? '<nwt-icon class="hdr-bell" value="notification" aria-hidden="true"></nwt-icon>' : '') +
+      '<span class="hdr-me" title="' + esc(role.label) + '"><nwt-avatar class="hdr-av" nwt-size="small" nwt-variant="quiet" nwt-theme="primary">' + esc(ini) + '</nwt-avatar>' +
+      (role.usuario ? '<nwt-icon class="hdr-chev" value="chevron-down" aria-hidden="true"></nwt-icon>' : '') + '</span></div>' : '') + '</nwt-toolbar>';
   }
 
   /* «Reiniciar demo»: borra solo las claves del prefijo del demo; el panel ya pidió la confirmación. */
@@ -102,20 +103,10 @@
     if (frame) frame.src = urlFor(code, kind, id);
   }
 
-  /* ─── Menú lateral (forma de NwtSidebar): Inscripciones → fases, solo icono + label ─── */
-  var SVG = function (d, extra) { return '<svg class="nsb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' + (extra || '') + '>' + d + '</svg>'; };
-  var IC = {
-    grid: SVG('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
-    cal: SVG('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
-    insc: SVG('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>'),
-    user: SVG('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'),
-    users: SVG('<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2.4.6 4 2.3 4 5.2"/>'),
-    out: SVG('<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/>'),
-    check: SVG('<path d="M5 12l4 4 10-10"/>', ' stroke-width="2"'),
-    dot: '<svg class="nsb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>',
-    chev: '<svg class="nsb-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
-    back: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>'
-  };
+  /* ─── Menú lateral: nwt-sidebar del SDK. Inscripciones → fases, solo icono + label ─── */
+  var IC = { grid: 'view-grid', cal: 'calendar', insc: 'file', user: 'user', users: 'avatar', check: 'positive' };
+  var CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+  var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>';
 
   /* Fases del proceso; fechas oficiales (PREGUNTAS-PARA-DANIEL.md). done = ya pasó. */
   var FASES = [
@@ -134,26 +125,24 @@
   };
   var SB_KEY = P + 'sb-colapsado';
 
-  function itemHtml(id, label, icon, active) {
-    return '<li class="nsb-item' + (active ? ' nsb-item--active' : '') + '">' + (active ? '<span class="nsb-ind" aria-hidden="true"></span>' : '') +
-      '<a class="nsb-link" href="#' + id + '" data-nav="' + id + '"' + (active ? ' aria-current="page"' : '') + ' title="' + esc(label) + '">' + icon + '<span class="nsb-label">' + esc(label) + '</span></a></li>';
+  /* Fuera de Inscripciones los ítems solo dan contexto de SUID (DC-076): sin ruta, el clic no navega. */
+  function menusFor(code, cur) {
+    var out = [];
+    MENUS[code].forEach(function (sec) {
+      sec[1].forEach(function (it, i) {
+        var m = it !== 'insc' ? { id: it[0], label: it[1], icon: IC[it[2]] } : {
+          id: 'insc', label: 'Inscripciones', icon: IC.insc, expanded: true,
+          childrens: FASES.map(function (f) { return { id: f.id, label: f.label, icon: f.done ? IC.check : undefined, route: '#' + f.id, active: cur === f.id }; })
+        };
+        if (i === 0) m.section = sec[0];
+        out.push(m);
+      });
+    });
+    return out;
   }
-
-  function sidebarHtml(code, cur) {
-    var inFase = FASES.some(function (f) { return f.id === cur; });
-    var nav = MENUS[code].map(function (sec) {
-      return '<li class="nsb-section"><span>' + sec[0] + '</span></li>' + sec[1].map(function (it) {
-        // Fuera de Inscripciones el menú es solo contexto de SUID: sin clic ni ruta (DC-076).
-        if (it !== 'insc') return '<li class="nsb-item nsb-item--muda"><span class="nsb-link" aria-disabled="true" title="' + esc(it[1]) + '">' + IC[it[2]] + '<span class="nsb-label">' + esc(it[1]) + '</span></span></li>';
-        return '<li class="nsb-item nsb-item--parent nsb-item--expanded' + (inFase ? ' nsb-item--has-active' : '') + '">' +
-          '<button type="button" class="nsb-link" data-toggle="insc" aria-expanded="true" title="Inscripciones">' + IC.insc + '<span class="nsb-label">Inscripciones</span>' + IC.chev + '</button>' +
-          '<ul class="nsb-children">' + FASES.map(function (f) { return itemHtml(f.id, f.label, f.done ? IC.check : IC.dot, cur === f.id); }).join('') + '</ul></li>';
-      }).join('');
-    }).join('');
-    return '<div class="nsb-toolbar"><button type="button" class="nsb-toggle" aria-label="Colapsar menú">' + IC.back + '</button>' +
-      '<img src="shared/logos/suid.png" alt="SUID" class="nsb-logo"></div>' +
-      '<div class="nsb-content"><nav aria-label="Menú principal"><ul class="nsb-list">' + nav + '</ul></nav>' +
-      '<div class="nsb-footer"><a class="nsb-link" href="index.html" title="Cerrar sesión">' + IC.out + '<span class="nsb-label">Cerrar sesión</span></a></div></div>';
+  function menuLabel(id) {
+    var l = ''; MENUS[current.code].forEach(function (sec) { sec[1].forEach(function (it) { if (it[0] === id) l = it[1]; }); });
+    return l;
   }
 
   /* Mismo hero que la numérica (fase.html): etapas arriba y la card de la fase debajo. */
@@ -210,7 +199,7 @@
     return '<nav class="ph-card ph-et" aria-label="Etapas de inscripción"><ol class="ph-rail' + (back ? ' is-back' : '') + '">' + items.map(function (it) {
       var f = it.f, i = it.i, k = it.k, sub = it.sub;
       return '<li class="' + k + (f.id === view ? ' is-view' : '') + (back && i > vi ? ' after' : '') + '"' + (k === 'cur' ? ' aria-current="step"' : '') + '>' +
-        '<span class="ph-bar" aria-hidden="true"' + (it.pct !== null ? ' style="background:linear-gradient(90deg,#d74009 ' + it.pct + '%,#ffd2b8 ' + it.pct + '%)"' : '') + '></span><span class="ph-x"><span class="ph-nd" aria-hidden="true">' + (k === 'done' ? IC.check : i + 1) + '</span>' +
+        '<span class="ph-bar" aria-hidden="true"' + (it.pct !== null ? ' style="--ph-pct:' + it.pct + '%"' : '') + '></span><span class="ph-x"><span class="ph-nd" aria-hidden="true">' + (k === 'done' ? CHECK : i + 1) + '</span>' +
         '<span class="ph-t"><b title="' + esc(RAIL_LBL[f.id] || f.label) + '"><span class="ph-sr">Etapa ' + (i + 1) + ' de 5: </span>' + esc(RAIL_LBL[f.id] || f.label) + '</b><span>' + esc(sub) + '</span></span></span></li>';
     }).join('') + '</ol></nav>';
   }
@@ -220,7 +209,7 @@
     return '<div class="ph">' + railHtml(f.id) +
       '<section class="ph-card ph-dc" aria-labelledby="ph-h1"><div class="ph-tt"><h1 id="ph-h1">' + esc(f.label) + '</h1><span class="ph-st ' + est[0] + '">' + est[1] + '</span></div>' +
       '<p>' + esc(FASE_TXT[f.id] || '') + '</p>' +
-      '<div class="ph-k"><div class="cz"><span class="ph-kl">' + (f.done ? 'Etapa cerrada' : 'Cierre de la etapa') + '</span><span class="ph-d">' + IC.cal + esc(f.nota) + '</span></div>' +
+      '<div class="ph-k"><div class="cz"><span class="ph-kl">' + (f.done ? 'Etapa cerrada' : 'Cierre de la etapa') + '</span><span class="ph-d">' + CAL + esc(f.nota) + '</span></div>' +
       '</div></section></div>';
   }
 
@@ -228,7 +217,7 @@
   function stubHtml(id) {
     var f = FASES.filter(function (x) { return x.id === id; })[0];
     if (f) return faseHero(f);
-    var label = f ? f.label : (document.querySelector('[data-nav="' + id + '"] .nsb-label') || {}).textContent || '';
+    var label = menuLabel(id);
     var estado = f ? (f.done ? 'Cerrada' : 'Próximamente') : 'Fuera del alcance de la demo';
     return '<section class="nsb-stub"><span class="nsb-stub__eyebrow">' + (f ? 'Inscripciones' : 'SUID') + '</span>' +
       '<h1>' + esc(label) + '</h1><p class="nsb-stub__estado"><b>' + estado + '</b>' + (f ? ' · ' + esc(f.nota) : '') + '</p>' +
@@ -264,8 +253,7 @@
     current.view = view;
     var sub = ''; try { if (view === 'numerica' && frame) sub = frame.contentWindow.location.hash; } catch (_) { }
     reportar(view, sub);
-    var sb = document.getElementById('nsb');
-    sb.innerHTML = sidebarHtml(code, view);
+    document.getElementById('nsb').menus = menusFor(code, view);
     // Cada vista vuelve a registrar su simulador local (la lista larga lo hace al montarse).
     window.__inscnumLocalSim = null; try { window.dispatchEvent(new CustomEvent('inscnum-local-sim')); } catch (_) { }
     var page = document.getElementById('page'), stage = document.getElementById('stage');
@@ -310,29 +298,20 @@
     if (window.parent !== window) { try { parent.postMessage({ type: 'demo-ruta', hash: h }, '*'); } catch (_) { } }
   }
 
+  /* El nwt-sidebar se crea una sola vez (el logo va en su slot); cada vista solo cambia sus menús.
+     Colapso, riel en angosto y su memoria los decide el SDK; la clave lleva el prefijo para que «Reiniciar demo» la borre. */
   function bootSidebar() {
     var shell = document.querySelector('.shell');
-    var aside = document.createElement('aside');
+    var aside = document.createElement('nwt-sidebar');
     aside.id = 'nsb'; aside.className = 'nsb';
+    aside.persistKey = SB_KEY;
+    aside.innerHTML = '<img src="shared/logos/suid.png" alt="SUID" class="nsb-logo">';
     shell.insertBefore(aside, shell.firstChild);
-    if (lsGet(SB_KEY) === '1') shell.classList.add('shell--sb-collapsed');
-    aside.addEventListener('click', function (e) {
-      var t = e.target.closest('.nsb-toggle, [data-toggle], [data-nav]');
-      if (!t) return;
-      if (t.classList.contains('nsb-toggle')) {
-        var c = shell.classList.toggle('shell--sb-collapsed');
-        lsSet(SB_KEY, c ? '1' : '0');
-        return;
-      }
-      if (t.hasAttribute('data-toggle')) {
-        if (shell.classList.contains('shell--sb-collapsed')) { shell.classList.remove('shell--sb-collapsed'); lsSet(SB_KEY, '0'); return; }
-        var li = t.parentNode, open = li.classList.toggle('nsb-item--expanded');
-        t.setAttribute('aria-expanded', open ? 'true' : 'false');
-        return;
-      }
-      e.preventDefault();
-      render(t.getAttribute('data-nav'));
+    aside.addEventListener('nwtMenuClick', function (e) {
+      var id = e.detail && e.detail.id;
+      if (FASES.some(function (f) { return f.id === id; })) render(id);
     });
+    document.addEventListener('nwtLogout', function () { window.location.href = 'index.html'; });
   }
 
   /* Si la numérica (en otra pestaña) cambia el avance, la barra en curso se repinta al momento. */

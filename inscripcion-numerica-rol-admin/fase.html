@@ -1,265 +1,194 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fase de inscripción numérica, rol admin</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Code:wght@400;500;600&display=swap">
+<script type="importmap">{"imports":{"@naowee-tech/sdk-frontend-web":"../shared/vendor/sdk-frontend-web/index.js"}}</script>
+<!-- SDK: foundations (estilos y tokens) + Stencil (componentes nwt-*) -->
+<link rel="stylesheet" href="../shared/vendor/foundations/styles.css">
+<link rel="stylesheet" href="../shared/vendor/foundations/components.css">
+<link rel="stylesheet" href="../shared/vendor/foundations/icons.css">
+<script type="module" src="../shared/vendor/stencil/nwt.esm.js"></script>
+<link rel="stylesheet" href="../shared/sdk-ajustes.css">
 <style>
-/* Prototipo de una sola pantalla, siempre en claro desde el primer pintado (sin tema oscuro ni modo galería). */
-:root{--panel:#fff;--fg:#1f2330;--muted:#5d6272;--line:#dcdbd5;--accent:#d74009;--font:'Google Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--font-mono:'Google Sans Code',ui-monospace,SFMono-Regular,Menlo,monospace;color-scheme:light}
+/* Prototipo de una sola pantalla, siempre en claro. Estilos del SDK (foundations + nwt-*); aquí solo layout y tokens --naotech-*. */
 *{box-sizing:border-box}
-body{margin:0;background:#f5f6fa;color:var(--fg);font-family:var(--font);line-height:1.5}
+body{margin:0;background:var(--naotech-app-color-100);color:var(--naotech-app-color-900);font-family:var(--naotech-sdk-font-family);line-height:1.5;color-scheme:light}
 [hidden]{display:none!important}
 .board{display:none}.board.cur{display:block}
 .board>.app{min-height:100vh}
-/* ---------- Artboard: la app, siempre clara ---------- */
-.app{
-  --n-050:#fff3e6;--n-100:#ffedc7;--n-500:#ff7b24;--n-600:#f05705;--n-700:#d74009;--n-900:#942700;
-  --g-050:#fafbff;--g-100:#f4f5f9;--g-200:#e8e9f2;--g-300:#d4d5e4;--g-500:#9c9ebf;--g-600:#8788ab;--g-700:#646587;--g-900:#282834;
-  --ok-100:#defade;--ok-700:#1f8923;--info-100:#cef4ff;--info-700:#0a55a8;--warn-100:#fef3c7;--warn-700:#b45309;--err-100:#ffe5e9;--err-700:#da1630;
-  background:#f5f6fa;color:var(--g-900);font-family:'Google Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px;position:relative;color-scheme:light;-webkit-font-smoothing:antialiased
-}
-.app *{font-family:inherit}
+.app{background:var(--naotech-app-color-100);color:var(--naotech-app-color-900);font-size:14px;position:relative;-webkit-font-smoothing:antialiased}
 .page{max-width:1200px;margin:0 auto;padding:24px 32px 48px;display:flex;flex-direction:column;gap:24px}
-.card{border:1px solid #e7e9f3;border-radius:12px;box-shadow:0 0 2px rgba(145,158,171,.2),0 12px 24px -4px rgba(145,158,171,.12);background:#fff;padding:32px;overflow-x:auto}
+.card{border:1px solid var(--naotech-app-color-200);border-radius:var(--naotech-radius-xl);box-shadow:var(--naotech-shadow-small);background:var(--naotech-app-background);padding:32px;overflow-x:auto}
 .page>*{min-width:0}
-.info{margin-top:28px;background:var(--g-100);border-radius:16px;display:grid;grid-template-columns:1fr 1fr;padding:22px 0;text-align:center}
-.info>div+div{border-left:1px solid var(--g-300)}
-.info small{display:block;color:var(--g-700);font-size:14px;margin-bottom:6px}
-.info b{font-weight:600;font-size:16px}
-.card-h{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;margin-bottom:20px;flex-wrap:wrap}
+.card-h{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px 16px;margin-bottom:20px;flex-wrap:wrap}
 .card-h h2{font-size:18px;line-height:1.2;font-weight:600;letter-spacing:-.02em;margin:0}
-.search{display:flex;align-items:center;gap:10px;border:1px solid var(--g-700);border-radius:99px;height:42px;padding:0 16px;min-width:230px;color:var(--g-700);font-size:13px}
-.search svg{width:18px;height:18px;stroke:var(--g-900);fill:none;stroke-width:1.8}
-.pager{display:flex;align-items:center;gap:10px;color:var(--g-700);font-size:14px}
-.pager .box{border:1px solid var(--g-700);border-radius:8px;height:42px;width:62px;display:grid;place-items:center;color:var(--g-900)}
-.pager svg{width:16px;height:16px;fill:none;stroke-width:2}
-.tbl{width:100%;border-collapse:separate;border-spacing:0}
-.tbl td .ev{font-weight:600;font-size:17px}
 /* Hero oficial de fase (DC-023): una card con título, estado, acciones, descripción de una línea e indicadores. */
 .ph{display:flex;flex-direction:column;gap:6px;min-width:0}
-.ph :focus-visible{outline:2px solid var(--n-700);outline-offset:2px;border-radius:6px}
-.ph-back{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-12px 0 -4px -10px;padding:0 10px;color:var(--n-700);font-weight:600;font-size:15px;text-decoration:none}
+.ph :focus-visible{outline:2px solid var(--naotech-primary-color-700);outline-offset:2px;border-radius:var(--naotech-radius-md)}
+.ph-back{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-12px 0 -4px -10px;padding:0 10px;color:var(--naotech-primary-color-700);font-weight:600;font-size:15px;text-decoration:none}
 .ph-back:hover{text-decoration:underline}
-.ph-card{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid #e7e9f3;border-radius:12px;box-shadow:0 0 2px rgba(145,158,171,.2),0 12px 24px -4px rgba(145,158,171,.12);padding:28px 32px}
+.ph-card{display:flex;flex-direction:column;gap:8px;background:var(--naotech-app-background);border:1px solid var(--naotech-app-color-200);border-radius:var(--naotech-radius-xl);box-shadow:var(--naotech-shadow-small);padding:28px 32px}
 .ph-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-width:0}
-.ph h1{flex:0 1 auto;min-width:0;margin:0;font-size:24px;line-height:1.15;font-weight:600;letter-spacing:-.02em;color:#282834}
-.ph-st{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:99px;font-size:13px;font-weight:700}
-.ph-st::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
-.ph-st.wa{background:#ffedc7;color:#942700}.ph-st.ok{background:#defade;color:#17641a}.ph-st.gr{background:#f4f5f9;color:#282834}.ph-st.inf{background:#cef4ff;color:#002b5b}
+.ph h1{flex:0 1 auto;min-width:0;margin:0;font-size:24px;line-height:1.15;font-weight:600;letter-spacing:-.02em;color:var(--naotech-app-color-900)}
+/* Píldora de estado del hero: par de .ph-st en shell.css (la etapa y la fase se leen igual). */
+.ph-st{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:var(--naotech-radius-pill);font-size:13px;font-weight:700}
+.ph-st::before{content:'';width:6px;height:6px;border-radius:var(--naotech-radius-circle);background:currentColor}
+.ph-st.wa{background:var(--naotech-caution-color-100);color:var(--naotech-caution-color-900)}.ph-st.ok{background:var(--naotech-positive-color-100);color:var(--naotech-positive-color-800)}.ph-st.gr{background:var(--naotech-app-color-100);color:var(--naotech-app-color-900)}.ph-st.inf{background:var(--naotech-informative-color-100);color:var(--naotech-informative-color-900)}
 .ph-act{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
-.ph-act .btn{min-height:44px}
-.ph-sub{margin:0;color:#646587;font-size:15px;line-height:1.5}
+.ph-sub{margin:0;color:var(--naotech-app-color-700);font-size:15px;line-height:1.5}
 /* Indicadores sin cards: solo divisores verticales entre ellos. */
 .ph-k{margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px 0}
 .ph-k>div{padding:4px 24px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .ph-k>div:first-child{padding-left:0}
-.ph-k>div+div{border-left:1px solid #e7e9f3}
-.ph-k dt{font-size:13px;font-weight:600;color:#646587}
+.ph-k>div+div{border-left:1px solid var(--naotech-app-color-200)}
+.ph-k dt{font-size:13px;font-weight:600;color:var(--naotech-app-color-700)}
 .ph-k dd{margin:0;display:flex;flex-direction:column;gap:4px;min-width:0}
-.ph-v{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;font-size:15px;font-weight:600;color:#646587}
-.ph-v b{font-size:24px;line-height:1;font-weight:700;color:#282834}
+.ph-v{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;font-size:15px;font-weight:600;color:var(--naotech-app-color-700)}
+.ph-v b{font-size:24px;line-height:1;font-weight:700;color:var(--naotech-app-color-900)}
 .ph-v b.t{font-size:16px;line-height:1.3;font-weight:600}.ph-v .nw{white-space:nowrap}
-.ph-v .lk{font-size:15px;text-align:left}
-.ph-n{font-size:13px;color:#646587}
-/* Las pestañas y el texto de cada vista van sueltos, debajo de la card del hero. */
-.ph-lead{margin:0;color:#646587;font-size:15px;line-height:1.5}
-/* Título suelto a la izquierda y los chips de filtro a la derecha, sobre la card de la tabla. */
-.card.mm{width:100%;max-width:760px;margin-block:auto;background:#fff;overflow-y:auto;max-height:calc(100vh - 48px)}
-.card-h{position:relative}.mm-x{all:unset;box-sizing:border-box;margin-left:auto;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;cursor:pointer;font-size:24px;line-height:1;color:var(--g-700)}.mm-x:hover{background:var(--g-100)}.mm-x:focus-visible{outline:2px solid var(--n-700);outline-offset:1px}
-.a1-tb{margin-bottom:20px}.gt{white-space:nowrap}.gt b{font-weight:600;color:var(--g-700)}.gtabs{display:flex;gap:8px;flex-wrap:wrap}.gtabs button{font:inherit;font-size:14px;border:1px solid var(--g-300);background:#fff;border-radius:99px;padding:7px 16px;cursor:pointer;color:var(--g-700);min-height:36px}.gtabs button[aria-selected=true]{border-color:var(--n-700);color:var(--g-900);font-weight:600}.gtabs button.bad{border-color:var(--err-700)}.gtabs button:focus-visible{outline:2px solid var(--n-700);outline-offset:2px}
-.card.flush{padding:0;overflow:clip!important;background:#fff}
-.sec-row{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;margin-bottom:-8px}
+.ph-n{font-size:13px;color:var(--naotech-app-color-700)}
+.ph-lead{margin:0;color:var(--naotech-app-color-700);font-size:15px;line-height:1.5}
 /* El texto de la vista a la izquierda y su acción a la derecha, bajo las pestañas. */
 .ph-leadrow{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin:8px 0}
-@media (max-width:640px){.ph h1{font-size:22px;flex-basis:100%}.ph-act{width:100%;margin-left:0}.ph-act .btn{flex:1;justify-content:center}}
-.seg button.on{border-color:var(--n-700);color:var(--g-900);background:#fff}
-.seg.sm button{padding:9px 20px;font-size:15px}
+@media (max-width:640px){.ph h1{font-size:22px;flex-basis:100%}.ph-act{width:100%;margin-left:0}.ph-act nwt-button .nwt-button{flex:1;justify-content:center}}
+.a1-tb{margin-bottom:20px}.gt{white-space:nowrap}.gt b{font-weight:600;color:var(--naotech-app-color-700)}
 .toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.toolbar .search{width:380px;border-color:var(--g-700)}
-.toolbar .sp{flex:1}
-.btn{border-radius:99px;height:50px;padding:0 26px;font-size:16px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;white-space:nowrap}
-.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
-.btn.pend{box-shadow:0 0 0 3px #f5b73d}.btn.pend::after{content:' · sin guardar';font-weight:400}
-.btn.pri{background:var(--n-700);color:#fff}.btn.pri:hover{background:var(--n-900)}
-.btn.sec{background:#fff;color:var(--n-700);border-color:var(--g-300)}
-.btn.ter{background:none;color:var(--n-700);padding:0 12px;height:36px;font-size:15px}
-.btn.ter.dis{color:var(--g-500)}
-.btn.dng{background:var(--err-700);color:#fff}
-.btn.sm{height:40px;font-size:14px;padding:0 20px}
-.btn[disabled]{opacity:.5;cursor:not-allowed}
-.closed-n{border:1px solid #f2d27a;background:var(--warn-100);color:#6b3c06;border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:2px}
-.closed-n b{font-weight:700}
-/* Fase cerrada: lo congelado se ve deshabilitado y la nota va bajo las pestañas. */
-.fz-n{margin:0 0 16px}.fz-n[hidden],#w-wb[hidden]{display:none}
-[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
-.in:disabled{background:var(--g-100);color:var(--g-700);cursor:not-allowed}
-.modal-bg{position:fixed;inset:0;background:rgba(40,40,52,.45);display:flex;align-items:center;justify-content:center;padding:24px}
-.modal{background:#fff;border-radius:20px;padding:28px;width:480px;max-width:100%;box-shadow:0 24px 60px rgba(0,0,0,.25)}
-.modal h3{margin:0 0 6px;font-size:22px;font-weight:700}.modal p{margin:0 0 18px;color:var(--g-700);font-size:15px}
-.modal .foot{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
-.fld{margin-bottom:14px}.fld label{display:block;font-size:13px;font-weight:600;color:var(--g-700);margin-bottom:6px}
-.fld div{border:1px solid var(--g-300);border-radius:10px;height:44px;display:flex;align-items:center;padding:0 14px;color:var(--g-500);font-size:15px}
-.fld div.val{color:var(--g-900)}
-.toast{position:fixed;right:24px;top:24px;background:#fff;border:1px solid var(--g-200);border-left:5px solid #28bf2d;border-radius:12px;padding:14px 18px;box-shadow:0 10px 30px rgba(0,0,0,.14);min-width:300px}
-.toast.err{border-left-color:var(--err-700)}.toast b{display:block;font-size:15px}.toast span{font-size:13px;color:var(--g-700)}
-.empty{text-align:center;padding:60px 20px;color:var(--g-700)}
-.empty b{display:block;font-size:20px;color:var(--g-900);margin-bottom:6px}
-.sel-sum{border:1px solid var(--g-200);border-radius:12px;max-height:200px;overflow:auto;margin-bottom:6px}
-.sel-sum div{padding:10px 14px;border-bottom:1px solid var(--g-200);font-size:14px}.sel-sum div:last-child{border:0}
-.sel-sum em{font-style:normal;color:var(--g-700)}
-.dim{color:var(--g-500)}
-.tabs{display:flex;flex-wrap:nowrap;gap:4px;border-bottom:1px solid var(--g-200);overflow-x:auto;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:0 0 auto;white-space:nowrap;min-height:44px;font:inherit;font-size:16px;font-weight:500;color:var(--g-700);background:none;border:0;border-bottom:3px solid transparent;padding:8px 20px;cursor:pointer;position:relative}
-.tabs button:focus-visible{outline-offset:-3px}
-.tabs button.on{color:var(--g-900);border-bottom-color:var(--n-700)}
 /* Filtros de A1 en una fila: el buscador toma el sobrante y los selectores van a su ancho. */
-@media(min-width:900px){#a1-app .toolbar{flex-wrap:nowrap}#a1-app .toolbar .sel{flex:0 0 auto;min-width:0;max-width:170px;text-overflow:ellipsis}#a1-app .toolbar .search{flex:1 1 auto;min-width:200px}}
-/* Selectores con flecha propia, a 12 px del borde derecho. */
-#a1-app .toolbar select.sel{appearance:none;-webkit-appearance:none;padding-right:36px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%23282834' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 12px center}
-.sel{border:1px solid var(--g-300);border-radius:99px;height:42px;padding:0 14px;font-size:14px;background:#fff;color:var(--g-900)}
-/* Cabecera fija: al pegarse lleva detrás una banda fija de borde a borde del viewport, que proyecta la sombra. */
-.tbl.c thead th{position:sticky;top:0;z-index:5;border-radius:0}
-.tbl.c.is-pin thead th:first-child::before{content:'';position:fixed;left:0;right:0;top:0;height:var(--ph,52px);z-index:-1;background:var(--nt-head-bg);box-shadow:0 10px 12px -10px rgba(40,40,52,.32)}
-@media(min-width:1160px){.card:has(>.tbl.c){overflow:visible;background:#fff}}
+.toolbar nwt-searchbox{flex:1 1 280px;min-width:200px;--naotech-searchbox-width:100%}
+.toolbar nwt-select{flex:0 0 170px;min-width:0}
+/* nwt-button es display:contents: el congelado (aria-disabled en el host) se pinta en el botón interno. */
+nwt-button[aria-disabled="true"] .nwt-button{opacity:.5;cursor:not-allowed}
+.lk-row{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.fz-n{margin:0 0 16px}
+.mini{font-size:13px;color:var(--naotech-app-color-700)}
+.dim{color:var(--naotech-app-color-500)}
+.msg{color:var(--naotech-negative-color-700);font-size:13px}
+.stack{display:flex;flex-direction:column;gap:24px;min-width:0}
+.foot{display:flex;justify-content:flex-end;gap:10px;margin-top:22px;align-items:center}
+/* Chips de los estados de la demo (Simular) y del filtro de A2: sin componente con estilos en foundations 4.7.0. */
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{font:inherit;font-size:13px;border:1px solid var(--naotech-app-color-300);background:var(--naotech-app-background);border-radius:var(--naotech-radius-pill);padding:6px 14px;cursor:pointer;color:var(--naotech-app-color-700)}
+.chips button.on{border-color:var(--naotech-primary-color-700);color:var(--naotech-app-color-900);font-weight:600}
+.chips button:focus-visible{outline:2px solid var(--naotech-primary-color-700);outline-offset:2px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+/* ---------- Tablas: nwt-datatable ---------- */
+.dt-wrap{min-width:0}
+.dt-wrap .nwt-datatable__cell .dtc{min-width:0;overflow-wrap:anywhere}
+.dt-wrap .nwt-datatable__cell .dtc .sub,.dt-wrap .sub{display:block;font-size:12px;line-height:16px;color:var(--naotech-app-color-700);margin-top:2px}
+.dt-wrap .act{--naotech-datatable-justify-content:flex-end}
+/* foundations 4.7.0 no oculta la fila de medida de nwt-tabs (Stencil 4.8.0): se oculta aquí (ver huecos). */
+.dt-wrap .num{--naotech-datatable-justify-content:flex-end;text-align:right;font-variant-numeric:tabular-nums}
+.dt-wrap nwt-datatable-cell{padding-block:var(--naotech-sizing-8)}
 /* Fila destacada: gris azulado neutro; la identifica la insignia, no un tinte cálido. */
-.tbl tr.hl td{background:var(--nt-open)}
-/* A5: cards con 16px de padding y separaciones internas acordes; A1/A4 conservan el suyo. */
+.dt-wrap nwt-datatable-record.hl,.dt-wrap nwt-datatable-record.sel-r{background:var(--naotech-app-color-050)}
+.lcn{display:block}
+#a1-card{overflow:visible}
+/* ---------- Formularios ---------- */
+.fl{margin-bottom:14px}.fl>label{display:block;font-size:13px;font-weight:600;color:var(--naotech-app-color-700);margin-bottom:6px}
+.fl small{display:block;font-size:12px;color:var(--naotech-app-color-700);margin-top:4px}.fl small.e{color:var(--naotech-negative-color-700)}
+.fl small.w{color:var(--naotech-caution-color-900)}.fl small.cap{color:var(--naotech-app-color-700)}
+/* Aviso (no error) en el campo del mínimo: borde de advertencia sobre el nwt-input-box. */
+nwt-text-field.warn .nwt-input-box{--pvt-control-border:1px solid var(--naotech-warning-color-700)}
+/* Editar cupo: Hombres y Mujeres a la vez, en grilla que apila sola en ancho angosto. */
+.gx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.gx.n1{grid-template-columns:minmax(0,1fr)}.gx.n3{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:560px){.gx.n3{grid-template-columns:repeat(2,minmax(0,1fr))}}.gx .fl{min-width:0;margin-bottom:10px}
+.blk{border-top:1px solid var(--naotech-app-color-200);padding:16px 0 4px;margin:0;min-width:0}.blk h4{margin:0 0 12px;font-size:15px;font-weight:600}.blk .bh{margin:-6px 0 12px;font-size:13px;color:var(--naotech-app-color-700)}.gx.rmm .fl{margin-bottom:14px}@media(max-width:480px){.gx.rmm{grid-template-columns:minmax(0,1fr)}}
+.blk .tp{margin:-2px 0 12px;font-size:13px;color:var(--naotech-app-color-700)}
+.armc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+/* ---------- Modales ---------- */
+nwt-modal.mw,.a3-modal{--naotech-modal-max-width:40rem}
+nwt-modal.mw2{--naotech-modal-max-width:35rem}
+.mbody{padding:0 var(--naotech-sizing-16);display:flex;flex-direction:column;gap:12px}
+.mbody>p{margin:0;color:var(--naotech-app-color-700);font-size:15px}
+/* A3 es una pantalla con el diálogo ya abierto: maqueta estática con las clases de nwt-modal (sin popover, para que el recorrido quede encima). */
+.a3-modal .nwt-modal__content{width:min(40rem,calc(100vw - 32px))}
+.a3-modal .nwt-modal__component{overflow-y:auto;max-height:calc(100vh - 96px)}
+#a3-m{padding:0 var(--naotech-sizing-16)}
+#a3-m .ed-h{position:sticky;top:0;z-index:3;background:var(--naotech-app-background);margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--naotech-app-color-200)}
+#a3-m .ed-h h3{margin:0 0 6px;font-size:22px;font-weight:700}#a3-m .ed-h p{margin:0;color:var(--naotech-app-color-700);font-size:15px}
+#a3-m .foot{flex-wrap:wrap}#a3-m .foot .msg{flex:1 1 100%;margin-right:0!important}
+.sel-sum{border:1px solid var(--naotech-app-color-200);border-radius:var(--naotech-radius-xl);max-height:200px;overflow:auto;margin-bottom:6px}
+.sel-sum div{padding:10px 14px;border-bottom:1px solid var(--naotech-app-color-200);font-size:14px}.sel-sum div:last-child{border:0}
+.ul{margin:0;padding:0;list-style:none;border:1px solid var(--naotech-app-color-200);border-radius:var(--naotech-radius-xl)}
+.ul li{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--naotech-app-color-200);font-size:14px}.ul li:last-child{border:0}
+/* ---------- A2 ---------- */
+.drop{border:2px dashed var(--naotech-app-color-300);border-radius:var(--naotech-radius-xxl);padding:40px 20px;text-align:center;color:var(--naotech-app-color-700);background:var(--naotech-app-color-050)}
+.drop b{display:block;color:var(--naotech-app-color-900);font-size:17px;margin-bottom:4px}
+.file{display:flex;gap:12px;align-items:center;border:1px solid var(--naotech-app-color-200);border-radius:var(--naotech-radius-xl);padding:12px 16px;margin-top:12px}
+.file .bd{width:36px;height:36px;border-radius:var(--naotech-radius-lg);background:var(--naotech-positive-color-100);color:var(--naotech-positive-color-700);font-size:11px;font-weight:700;display:grid;place-items:center}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--naotech-app-color-200);border:1px solid var(--naotech-app-color-200);border-radius:var(--naotech-radius-lg);overflow:hidden;margin-bottom:16px}
+.sum.s4{grid-template-columns:repeat(4,1fr)}
+.sum div{background:var(--naotech-app-background);padding:20px 24px}.sum b{display:block;font-size:32px;line-height:1;font-weight:700;letter-spacing:-.02em;margin-bottom:8px}.sum span{font-size:13px;font-weight:600;color:var(--naotech-app-color-700)}
+.sum .e b{color:var(--naotech-negative-color-700)}.sum .v b{color:var(--naotech-positive-color-700)}.sum .w b{color:var(--naotech-warning-color-800)}
+.steps-c{padding-block:20px}
+.alert-ul{margin:4px 0 0;padding-left:20px}
+/* ---------- A5 ---------- */
+.wiz{width:100%}
+.win{border:1px solid var(--naotech-app-color-200);border-radius:var(--naotech-radius-xl);padding:16px;background:var(--naotech-app-background)}
+.win h4{margin:0 0 12px;font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.win.new{border-color:var(--naotech-primary-color-700);background:var(--naotech-primary-color-050)}
 #a5-app .card{padding:16px}
 #a5-app .card-h{margin-bottom:12px}
 #a5-app .ini-row,#a5-app .ini-col{gap:16px}
 #a5-app .wiz .win+.win{margin-top:12px!important}
-/* A4: «Editar límite» en una línea; la tabla scrollea dentro de su card solo si no cabe. */
-#a4-limites .tbl .lk{white-space:nowrap}
-#a4-limites .tbl td:last-child{width:1%;white-space:nowrap}
-/* A1: «Editar cupo» sin saltos y Notas con ancho fijo. */
-#a1-card .tbl .lk{white-space:nowrap}
-#a1-card .tbl{table-layout:fixed;min-width:1040px}#a1-card .tbl th{white-space:normal}
-#a1-card .tbl th:nth-child(1){width:130px}#a1-card .tbl th:nth-child(2){width:130px}#a1-card .tbl th:nth-child(3){width:170px}#a1-card .tbl th:nth-child(4){width:90px}#a1-card .tbl th:nth-child(5){width:110px}#a1-card .tbl th:nth-child(6){width:300px}#a1-card .tbl th:nth-child(7){width:110px}
-#a1-b tr.hl>td{background:var(--nt-open)}
-.tbl td.num,.tbl th.num{text-align:right}
-.badge{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:3px 10px;background:var(--g-100);color:var(--g-700)}
-.badge.mx{background:#efe6ff;color:#4b2a99}.badge.ok{background:var(--ok-100);color:var(--ok-700)}.badge.er{background:var(--err-100);color:var(--err-700)}.badge.wa{background:var(--warn-100);color:var(--warn-700)}.badge.inf{background:var(--info-100);color:var(--info-700)}
-.lk{color:var(--n-700);font-weight:600;font-size:14px;background:none;border:0;cursor:pointer;padding:0}
-.in{border:1px solid var(--g-300);border-radius:10px;height:44px;padding:0 14px;font-size:15px;color:var(--g-900);background:#fff;width:100%;font-family:inherit}
-.in.bad{border-color:var(--err-700)}.in[readonly]{background:var(--g-100);color:var(--g-700)}
-.fl{margin-bottom:14px}.fl>label{display:block;font-size:13px;font-weight:600;color:var(--g-700);margin-bottom:6px}
-.fl small{display:block;font-size:12px;color:var(--g-700);margin-top:4px}.fl small.e{color:var(--err-700)}
-/* Editar cupo: Hombres y Mujeres a la vez, en grilla que apila sola en ancho angosto. */
-.gx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.gx.n1{grid-template-columns:minmax(0,1fr)}.gx.n3{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:560px){.gx.n3{grid-template-columns:repeat(2,minmax(0,1fr))}}.gx .fl{min-width:0;margin-bottom:10px}.gx .gc.all{grid-column:1/-1}
-.blk{border-top:1px solid #e7e9f3;padding:16px 0 4px;margin:0;min-width:0}.blk h4{margin:0 0 12px;font-size:15px;font-weight:600}.blk .bh{margin:-6px 0 12px;font-size:13px;color:var(--g-700)}.gx.rmm .fl{margin-bottom:14px}@media(max-width:480px){.gx.rmm{grid-template-columns:minmax(0,1fr)}}.in.warn{border-color:#f2d27a;background:var(--warn-100)}.fl small.w{color:#6b3c06}
-.blk .tp{margin:-2px 0 12px;font-size:13px;color:var(--g-700)}
-.fl small.cap{color:var(--g-700)}.in.tot{display:flex;align-items:center;font-weight:600;background:var(--g-100)}
-.armc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.armc span{font-size:13px;border:1px solid var(--g-300);border-radius:99px;padding:5px 12px;color:var(--g-700);background:#fff}.armc span.on{border-color:var(--n-700);color:var(--g-900);font-weight:600}
-#a3-m .foot{flex-wrap:wrap}#a3-m .foot .msg{flex:1 1 100%;margin-right:0!important}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
-.modal.w{width:640px}.modal.w2{width:560px}
-.modal-bg{z-index:50;align-items:flex-start;overflow:auto}
-.modal{margin-block:auto}
-/* Editar cupo: alto máx. 90vh, scroll interno y encabezado fijo. */
-#a3-m{max-height:90vh;overflow-y:auto;padding-top:0}
-#a3-m .ed-h{position:sticky;top:0;z-index:3;background:#fff;margin:0 -28px 12px;padding:24px 28px 12px;border-bottom:1px solid #e7e9f3}
-#a3-m .ed-h h3{margin:0 0 6px}#a3-m .ed-h p{margin:0}
-@media(max-width:560px){#a3-m .ed-h{margin:0 -16px 12px;padding:20px 16px 12px}}
-.ck{display:flex;gap:10px;align-items:center;font-size:14px;cursor:pointer}.ck input{width:18px;height:18px;accent-color:#d74009}
-.steps{display:flex;gap:0;margin-bottom:22px}
-.steps div{flex:1;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--g-700);font-weight:500}
-.steps div:not(:last-child):after{content:"";flex:1;height:2px;background:var(--g-200);margin-inline:12px}
-.steps b{width:30px;height:30px;border-radius:50%;border:2px solid var(--g-300);display:grid;place-items:center;font-size:13px}
-.steps .on{color:var(--g-900)}.steps .on b{background:var(--n-700);border-color:var(--n-700);color:#fff}
-.steps .dn b{background:var(--ok-700);border-color:var(--ok-700);color:#fff}
-.drop{border:2px dashed var(--g-300);border-radius:16px;padding:40px 20px;text-align:center;color:var(--g-700);background:var(--g-050)}
-.drop b{display:block;color:var(--g-900);font-size:17px;margin-bottom:4px}
-.file{display:flex;gap:12px;align-items:center;border:1px solid var(--g-200);border-radius:12px;padding:12px 16px;margin-top:12px}
-.file .bd{width:36px;height:36px;border-radius:8px;background:var(--ok-100);color:var(--ok-700);font-size:11px;font-weight:700;display:grid;place-items:center}
-.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#e7e9f3;border:1px solid #e7e9f3;border-radius:8px;overflow:hidden;margin-bottom:16px}
-.sum.s4{grid-template-columns:repeat(4,1fr)}
-.sum div{background:#fff;padding:20px 24px}.sum b{display:block;font-size:32px;line-height:1;font-weight:700;letter-spacing:-.02em;margin-bottom:8px}.sum span{font-size:13px;font-weight:600;color:var(--g-700)}
-.sum .e b{color:var(--err-700)}.sum .v b{color:var(--ok-700)}
-.msg{color:var(--err-700);font-size:13px}
-.okbox{border:1px solid #a9e3ac;background:var(--ok-100);border-radius:14px;padding:20px 22px;color:#124515}
-.okbox b{display:block;font-size:18px;margin-bottom:4px}
-.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{font:inherit;font-size:13px;border:1px solid var(--g-300);background:#fff;border-radius:99px;padding:6px 14px;cursor:pointer;color:var(--g-700)}
-.chips button.on{border-color:var(--n-700);color:var(--g-900);font-weight:600}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.comp{background:#fff}
-.comp .r{display:grid;grid-template-columns:200px 1fr 1fr;gap:12px;align-items:center;margin-bottom:12px}
-.comp .r span.l{font-weight:600;font-size:14px}.comp .r label{font-size:12px;color:var(--g-700);display:block;margin-bottom:3px}
-.comp .tot{font-size:14px;color:var(--g-700);padding-top:8px;border-top:1px solid var(--g-200)}.comp .tot b{color:var(--g-900)}
-tr.sel-r td{background:var(--nt-h-band)}tr[data-m]{cursor:pointer}
-.wiz{width:100%}
-.wiz .sec{font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--g-700);margin:22px 0 10px;padding-top:18px;border-top:1px solid var(--g-200)}
-.win{border:1px solid var(--g-200);border-radius:14px;padding:16px;background:#fff}
-.win h4{margin:0 0 12px;font-size:15px}
+.in{border:1px solid var(--naotech-app-color-300);border-radius:var(--naotech-radius-xl);height:44px;padding:0 14px;font-size:15px;color:var(--naotech-app-color-900);background:var(--naotech-app-background);width:100%;font-family:inherit}
+.in:disabled{background:var(--naotech-app-color-100);color:var(--naotech-app-color-700);cursor:not-allowed}
+.in:focus-visible{outline:2px solid var(--naotech-primary-color-700);outline-offset:1px}
 /* La explicación larga de la sobreestimación vive en un tooltip para no cargar la card (DC-029). */
 #w-sob{position:relative}#w-sob h4{padding-right:36px}
 /* El porcentaje es el protagonista de la card: grande, editable en el lugar, con el ejemplo al lado (DC-096). */
 #w-sob .sob-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:16px 24px;margin-top:4px}
 #w-sob .sob-v{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
-#w-sob .sob-v label{font-size:13px;font-weight:600;color:var(--g-700)}
-#w-sob .sob-big{display:inline-flex;align-items:baseline;gap:2px;padding:4px 10px 6px;border:1px solid var(--g-200);border-radius:12px;background:#fff}
-#w-sob .sob-big:focus-within{border-color:var(--n-700);box-shadow:0 0 0 3px rgba(215,64,9,.15)}
-#w-sob .sob-big input{width:2.6ch;height:auto;padding:0;border:0;background:none;box-shadow:none;font-size:44px;line-height:1.1;font-weight:700;color:var(--g-900);text-align:right;font-variant-numeric:tabular-nums}
+#w-sob .sob-v label{font-size:13px;font-weight:600;color:var(--naotech-app-color-700)}
+#w-sob .sob-big{display:inline-flex;align-items:baseline;gap:2px;padding:4px 10px 6px;border:1px solid var(--naotech-app-color-200);border-radius:var(--naotech-radius-xl);background:var(--naotech-app-background)}
+#w-sob .sob-big:focus-within{border-color:var(--naotech-primary-color-700);box-shadow:var(--naotech-theme-focus-shadow)}
+#w-sob .sob-big input{width:2.6ch;height:auto;padding:0;border:0;background:none;box-shadow:none;font-size:44px;line-height:1.1;font-weight:700;color:var(--naotech-app-color-900);text-align:right;font-variant-numeric:tabular-nums}
 #w-sob .sob-big input:focus{outline:none}
-#w-sob .sob-big input:disabled{color:var(--g-900);-webkit-text-fill-color:var(--g-900);opacity:1}
-#w-sob .sob-big .pc{font-size:26px;font-weight:700;color:var(--g-700)}
-#w-sob .sob-ej{flex:1 1 220px;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:12px 16px;border-radius:12px;background:var(--g-050)}
-#w-sob .sob-ej-l{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--g-700)}
-#w-sob .sob-ej .mini{margin:0;font-size:14px;color:var(--g-900)}
+#w-sob .sob-big input:disabled{color:var(--naotech-app-color-900);-webkit-text-fill-color:var(--naotech-app-color-900);opacity:1}
+#w-sob .sob-big .pc{font-size:26px;font-weight:700;color:var(--naotech-app-color-700)}
+#w-sob .sob-ej{flex:1 1 220px;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:12px 16px;border-radius:var(--naotech-radius-xl);background:var(--naotech-app-color-050)}
+#w-sob .sob-ej-l{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--naotech-app-color-700)}
+#w-sob .sob-ej .mini{margin:0;font-size:14px;color:var(--naotech-app-color-900)}
 /* El estado del porcentaje va dentro de «Así queda», como nota del ejemplo (DC-099). */
-#w-sob .sob-ej .sob-n{font-size:13px;color:var(--g-700)}#w-sob .sob-ej .sob-n:empty{display:none}
+#w-sob .sob-ej .sob-n{font-size:13px;color:var(--naotech-app-color-700)}#w-sob .sob-ej .sob-n:empty{display:none}
 .w-tip{position:absolute;top:10px;right:10px;display:inline-flex}
-.w-tip button{all:unset;cursor:help;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:var(--g-700)}
-.w-tip button:hover{background:var(--g-100)}.w-tip button:focus-visible{outline:2px solid var(--n-700)}
-.w-tip svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.w-tip [role=tooltip]{display:none;position:absolute;top:calc(100% + 6px);right:0;z-index:20;width:320px;padding:10px 12px;border-radius:8px;background:#282834;color:#fff;font-size:13px;line-height:1.45;box-shadow:0 8px 20px rgba(40,40,52,.25)}
-.w-tip:hover [role=tooltip],.w-tip:focus-within [role=tooltip]{display:block}
-.win.new{border-color:var(--n-700);background:#fffaf5}
-.prev{background:#fff}
-.tl{position:relative;height:8px;border-radius:99px;background:var(--g-200);margin:14px 0 8px}
-.tl i{position:absolute;top:0;height:8px;border-radius:99px;background:var(--n-500)}
-.tl u{position:absolute;top:-5px;width:2px;height:18px;background:var(--g-900);text-decoration:none}
-.lg{display:flex;justify-content:space-between;font-size:12px;color:var(--g-700)}
-.a6r{list-style:none;margin:0 0 4px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.a6r li{border:1px solid var(--g-200);border-radius:12px;padding:12px 14px;background:var(--g-050);font-size:14px}.a6r b{display:block;margin-bottom:4px;color:var(--g-900)}.a6r span{color:var(--g-700)}
-.warnb{border:1px solid #f2d27a;background:var(--warn-100);color:#6b3c06;border-radius:12px;padding:14px 18px;font-size:14px}
-.ul{margin:0;padding:0;list-style:none;border:1px solid var(--g-200);border-radius:12px}
-.ul li{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--g-200);font-size:14px}.ul li:last-child{border:0}
-.mini{font-size:13px;color:var(--g-700)}
-.tbl td .sub{max-width:340px}
-.tbl td .badge,.tbl td .nt-badge{white-space:nowrap}
+.w-tip nwt-tooltip{display:inline-flex}
+.w-tip button{all:unset;cursor:help;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--naotech-radius-circle);color:var(--naotech-app-color-700)}
+.w-tip button:hover{background:var(--naotech-app-color-100)}.w-tip button:focus-visible{outline:2px solid var(--naotech-primary-color-700)}
+.w-tip nwt-icon{font-size:20px}
+.tl{position:relative;height:8px;border-radius:var(--naotech-radius-pill);background:var(--naotech-app-color-200);margin:14px 0 8px}
+.tl i{position:absolute;top:0;height:8px;border-radius:var(--naotech-radius-pill);background:var(--naotech-primary-color-500)}
+.tl u{position:absolute;top:-5px;width:2px;height:18px;background:var(--naotech-app-color-900);text-decoration:none}
+.lg{display:flex;justify-content:space-between;font-size:12px;color:var(--naotech-app-color-700)}
+.sel{border:1px solid var(--naotech-app-color-300);border-radius:var(--naotech-radius-pill);height:42px;padding:0 14px;font-size:14px;background:var(--naotech-app-background);color:var(--naotech-app-color-900)}
+.cert{border:1px solid var(--naotech-app-color-200);border-radius:var(--naotech-radius-xl);overflow:hidden}
+.cert-b{text-align:center;padding:18px 16px}
+/* Verde del membrete oficial del Ministerio (marca institucional, no del SDK). */
+.cert-b>b{color:var(--cert-verde, var(--naotech-positive-color-900));font-size:16px}
+.cert-f{margin-top:16px;padding-top:14px;border-top:1px solid var(--naotech-app-color-200)}
+/* ---------- A6 ---------- */
+.a6r{list-style:none;margin:0 0 4px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.a6r li{border:1px solid var(--naotech-app-color-200);border-radius:var(--naotech-radius-xl);padding:12px 14px;background:var(--naotech-app-color-050);font-size:14px}.a6r b{display:block;margin-bottom:4px;color:var(--naotech-app-color-900)}.a6r span{color:var(--naotech-app-color-700)}
+#g-v{display:inline-block;width:96px;vertical-align:middle}
+/* Barra «Simular» (la muestra el flotante del shell). */
 #pbar{position:fixed;top:16px;right:16px;z-index:30;font-size:13px}
-#pbar .sim-panel{width:min(320px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.18);display:grid;gap:12px}
+#pbar .sim-panel{width:min(320px,calc(100vw - 32px));background:var(--naotech-app-background);border:1px solid var(--naotech-app-color-200);border-radius:var(--naotech-radius-xl);padding:12px 14px;box-shadow:var(--naotech-shadow-medium);display:grid;gap:12px}
 #pbar .sim-hd{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:14px}
-#pbar .sim-x{font:inherit;font-size:13px;min-height:44px;padding:0 12px;color:var(--n-700);background:none;border:0;cursor:pointer;font-weight:600}
-#pbar .sim-cap{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:6px}
-.ptoast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:40;background:#fff;color:#282834;border:1px solid #e8e9f2;border-left:5px solid #28bf2d;border-radius:12px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.14);font-size:14px;max-width:340px}
-/* Patrones del rol delegado: KPIs en rejilla con divisores, avisos y filas de cards. */
-.ini-k{margin:0;font-size:18px;line-height:1.2;font-weight:600;color:#282834;letter-spacing:-.02em}
+#pbar .sim-x{font:inherit;font-size:13px;min-height:44px;padding:0 12px;color:var(--naotech-primary-color-700);background:none;border:0;cursor:pointer;font-weight:600}
+/* Botones del arnés «Simular»: nativos porque el panel del shell los lee por tagName (BUTTON). */
+.sim-btn{font:inherit;font-size:13px;font-weight:600;min-height:36px;padding:0 14px;border:1px solid var(--naotech-app-color-300);border-radius:var(--naotech-radius-pill);background:var(--naotech-app-background);color:var(--naotech-primary-color-700);cursor:pointer}
+.sim-btn:hover{background:var(--naotech-primary-color-050)}.sim-btn:focus-visible{outline:2px solid var(--naotech-primary-color-700);outline-offset:2px}
+#pbar .sim-cap{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--naotech-app-color-700);font-weight:600;margin-bottom:6px}
+/* Patrones del rol delegado: títulos de card, filas y columnas de cards. */
+.ini-k{margin:0;font-size:18px;line-height:1.2;font-weight:600;color:var(--naotech-app-color-900);letter-spacing:-.02em}
 .ini-row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
 .ini-row>.card,.ini-row>.ini-col{min-width:0}
 .ini-col{display:flex;flex-direction:column;gap:24px}
-.ini-dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#e7e9f3;border:1px solid #e7e9f3;border-radius:8px;overflow:hidden}
-.ini-dl>div{background:#fff;padding:20px 24px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.ini-dl dt{font-size:13px;font-weight:600;color:#646587}
-.ini-dl dd{margin:0;display:flex;flex-direction:column;gap:6px}
-.ini-v{display:flex;align-items:baseline;gap:6px;font-size:15px;font-weight:600;color:#646587;flex-wrap:wrap}
-.ini-v b{font-size:32px;line-height:1;font-weight:700;letter-spacing:-.02em;color:#282834}
-.ini-dl .lk{font-size:15px;text-align:left}
-.pre-n{border:1px solid #9fc9ee;background:var(--info-100);color:#073a7a;border-radius:12px;padding:14px 18px}
-.card-h .lk{font-size:15px}
-.steps-c{padding-block:20px}.steps-c .steps{margin:0}
-.stack{display:flex;flex-direction:column;gap:24px;min-width:0}
+.card-h nwt-button{flex:none}
 /* Móvil: la página no desborda; lo ancho scrollea dentro de su caja y el resto se apila. */
-.card,.wiz,.sel-sum,.win,.comp,.prev{max-width:100%;min-width:0}
-.card,.wiz,.sel-sum{background:linear-gradient(to right,#fff 30%,rgba(255,255,255,0)) left/24px 100% no-repeat local,linear-gradient(to left,#fff 30%,rgba(255,255,255,0)) right/24px 100% no-repeat local,linear-gradient(to right,rgba(40,40,52,.14),rgba(40,40,52,0)) left/10px 100% no-repeat scroll,linear-gradient(to left,rgba(40,40,52,.14),rgba(40,40,52,0)) right/10px 100% no-repeat scroll #fff}
-.modal{max-width:100%}.modal-bg{max-width:100vw}
+.card,.wiz,.win,.prev{max-width:100%;min-width:0}
 @media (max-width:640px){
  .page{padding:16px 16px 32px;gap:20px}
- .ph-card{padding:20px}.ph-k>div{padding:4px 0}.ph-k>div+div{border-left:0;border-top:1px solid #e7e9f3;padding-top:12px}.ini-dl,.sum,.sum.s4{grid-template-columns:1fr}
- .card{padding:20px 16px}.modal{padding:20px 16px}
- .g2,.g3,.info{grid-template-columns:1fr}.info>div+div{border-left:0;border-top:1px solid var(--g-300);padding-top:14px;margin-top:14px}
- .steps{flex-wrap:wrap;gap:10px 16px}.steps div{flex:0 1 auto}.steps div:not(:last-child):after{display:none}
- .comp .r{grid-template-columns:1fr 1fr}.comp .r span.l{grid-column:1/-1}
- .toolbar .search,.toolbar .sel,.search{width:100%!important;min-width:0}.toolbar .sel{flex:1 1 100%}
+ .ph-card{padding:20px}.ph-k>div{padding:4px 0}.ph-k>div+div{border-left:0;border-top:1px solid var(--naotech-app-color-200);padding-top:12px}.sum,.sum.s4{grid-template-columns:1fr}
+ .card{padding:20px 16px}
+ .g2{grid-template-columns:1fr}
+ .toolbar nwt-searchbox,.toolbar nwt-select{flex:1 1 100%}
  .card-h,.bar{align-items:flex-start}
- .ptoast,.toast{max-width:calc(100vw - 32px);min-width:0;left:16px;right:16px;transform:none}
 }
 </style>
 <link rel="stylesheet" href="../shared/tablas.css?v=0.1.1">
@@ -282,7 +211,33 @@ tr.sel-r td{background:var(--nt-h-band)}tr[data-m]{cursor:pointer}
 (function(){
 var $=function(s,r){return (r||document).querySelector(s)};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-var SEARCH='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
+/* ---------- Piezas del SDK (nwt-*) ----------
+   Este script corre antes de que el módulo de Stencil defina los nwt-*: los valores se leen con V()
+   (prop si ya está, si no el atributo) y las props que no van por atributo se asignan después de insertar. */
+function V(el){if(!el)return '';var v=el.value;return v==null?(el.getAttribute('value')||''):String(v)}
+function at(o){var r='';for(var k in o)if(o[k]!=null&&o[k]!==false)r+=' '+k+(o[k]===true?'':'="'+String(o[k]).replace(/"/g,'&quot;')+'"');return r}
+/* Botón: t = 'pri'|'sec'|'ter'|'lk'; sm = un tamaño menos. */
+var BT={pri:{},sec:{'nwt-variant':'quiet'},ter:{'nwt-variant':'mute'},lk:{'nwt-variant':'mute','class':'lk'}};
+function btn(t,label,a,sm){var o=Object.assign({},BT[t],a||{});o['nwt-size']=t==='lk'?'small':sm?'medium':'large';return '<nwt-button'+at(o)+'>'+label+'</nwt-button>'}
+/* Insignia: el texto va en .bt para poder cambiarlo sin pisar el render del componente. */
+var BG={'':'neutral',inf:'informative',mx:'secondary',ok:'positive',er:'negative',wa:'warning'};
+function badge(k,txt,a){return '<nwt-badge'+at(Object.assign({'nwt-variant':'quiet','nwt-theme':BG[k||'']},a||{}))+'><span class="bt">'+(txt||'')+'</span></nwt-badge>'}
+var NB={pos:'positive',warn:'warning',neg:'negative',info:'informative'};
+function nbadge(k,txt,title){return '<nwt-badge'+at({'nwt-theme':NB[k]||'neutral','nwt-variant':k==='off'?'quiet':null,bordered:k==='off',title:title})+'><span class="bt">'+txt+'</span></nwt-badge>'}
+function bt(el,t){if(!el)return;var l=el.querySelector('.bt');if(l)l.textContent=t;else el.innerHTML='<span class="bt">'+esc(t)+'</span>'}
+/* Aviso: k = 'warning'|'informative'|'positive'|'negative'. */
+var AIC={warning:'attention',informative:'info',positive:'positive',negative:'negative'};
+function alertB(k,html,a){return '<nwt-alert'+at(Object.assign({visible:true,closable:'false','nwt-theme':k,icon:AIC[k]},a||{}))+'><span class="bt">'+html+'</span></nwt-alert>'}
+/* Tabla plana: cols = [[título, ancho, {num, act}]]; cada celda lleva su label para la vista móvil. */
+/* La columna de acción va con ancho propio: --actions de la celda no iguala el ancho del título (ver huecos). */
+function cAt(c){var o=c[2]||{};return (c[1]?' size="'+c[1]+'"':'')+(o.num?' class="num"':o.act?' class="act"':'')}
+function DT(cols,rows,a){return '<nwt-datatable'+at(Object.assign({'min-column-width':'64px'},a||{}))+'><nwt-datatable-header slot="header">'+cols.map(function(c){return '<nwt-datatable-title'+cAt(c)+'>'+c[0]+'</nwt-datatable-title>'}).join('')+'</nwt-datatable-header>'+rows.join('')+'</nwt-datatable>'}
+function TR(cols,cells,a){return '<nwt-datatable-record'+at(a||{})+'>'+cells.map(function(v,i){var c=cols[i];return '<nwt-datatable-cell label="'+esc(String(c[0]).replace(/<[^>]*>/g,''))+'"'+cAt(c)+'><div class="dtc">'+v+'</div></nwt-datatable-cell>'}).join('')+'</nwt-datatable-record>'}
+function emptyS(h,d){return '<nwt-empty-state heading="'+esc(h)+'" description="'+esc(d)+'" show-action="false"></nwt-empty-state>'}
+/* Las pestañas (nwt-tabs) reciben sus items al insertarse; cada pestaña navega a su pantalla. */
+function tabsUp(){$$('nwt-tabs.ph-tabs').forEach(function(t){if(t._w)return;t._w=1;
+ t.items=TABS.map(function(x){return {id:x[0],label:x[1],value:x[0]}});t.value=t.getAttribute('data-tab');
+ t.addEventListener('nwtChange',function(e){if(e.detail&&e.detail!==cur)go(e.detail)})})}
 /* Hero único de las 6 pantallas. o: {title, sub, actions, tab:'a1'|'a4'|'a5' (pestañas), back (enlace a Cupos), ind (indicadores)}. */
 var TABS=[['a5','Ventana de la fase'],['a1','Cupos'],['a4','Límites conjuntos']];
 /* Con pestañas, título, bajada y estado son los de la fase; el texto y la acción de cada vista van bajo las pestañas. */
@@ -296,10 +251,10 @@ function winSt(){var o=VDEF.ao+'T'+VDEF.ho,c=VDEF.ac+'T'+VDEF.hc,n=nowLocal();
  return n<o?'Aún no abre':n<=c?'Abierta':'Cerrada'}
 function header(o){
  var fijo=!!o.tab,st=fijo?winSt():'';
- var tabs=o.tab?'<div class="tabs" role="tablist" aria-label="Secciones de la fase">'+TABS.map(function(t){var on=t[0]===o.tab;return '<button type="button" role="tab" data-go="'+t[0]+'" aria-selected="'+on+'" tabindex="'+(on?0:-1)+'"'+(on?' class="on"':'')+'>'+t[1]+'</button>'}).join('')+'</div>':'';
+ var tabs=o.tab?'<nwt-tabs class="ph-tabs" data-tab="'+o.tab+'" aria-label="Secciones de la fase"></nwt-tabs>':'';
  return (window.parent!==window?'<inscnum-rail></inscnum-rail>':'')+'<header class="ph"><div class="ph-card">'+(o.back?'<a class="ph-back" href="#a1" data-go="a1"><span aria-hidden="true">‹</span> Volver a Cupos</a>':'')+
  '<div class="ph-row"><h1>'+(fijo?HTIT:o.title)+'</h1>'+(fijo?'<span class="ph-st '+PILL[st]+'" data-hst>'+st+'</span>':'')+(!fijo&&o.actions?'<div class="ph-act">'+o.actions+'</div>':'')+'</div>'+
- '<p class="ph-sub">'+(fijo?HSUB:(o.sub||''))+'</p>'+(fijo?(o.ind||EVT):'')+'</div></header>'+tabs+(o.tab&&o.tab!=='a5'?'<div class="closed-n fz-n" role="status" hidden><b>Cupos y límites congelados</b><span>La fase cerró: ya no se pueden importar ni editar.</span></div>':'')+
+ '<p class="ph-sub">'+(fijo?HSUB:(o.sub||''))+'</p>'+(fijo?(o.ind||EVT):'')+'</div></header>'+tabs+(o.tab&&o.tab!=='a5'?alertB('warning','<b>Cupos y límites congelados.</b> La fase cerró: ya no se pueden importar ni editar.',{'class':'fz-n',role:'status',hidden:true}):'')+
  (fijo&&(o.sub||o.actions)?'<div class="ph-leadrow">'+(o.sub?'<p class="ph-lead">'+o.sub+'</p>':'<span></span>')+(o.actions?'<div class="ph-act">'+o.actions+'</div>':'')+'</div>':'')}
 /* Con la fase cerrada, cupos y límites quedan congelados: importar, editar y guardar se bloquean (bloqueo en captura). */
 var FZ_SEL='[data-go="a2"],[data-go="a3"],#f-ok,#g-s,#g-a,#a2-go,#a2-pick,#a2-drop';
@@ -308,7 +263,7 @@ function faseSync(){var st=winSt(),cl=st==='Cerrada';document.body.setAttribute(
  $$('.fz-n').forEach(function(n){n.hidden=!cl})}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest(FZ_SEL);
  if(!t||document.body.getAttribute('data-fase')!=='cerrada')return;e.preventDefault();e.stopImmediatePropagation();toast('La fase cerró: los cupos y límites quedaron congelados.')},true);
-function a1Head(k){return header({title:'Cupos por deporte, modalidad y género',sub:'Máximo de atletas y suplentes por deporte, modalidad y género.',ind:k?'<dl class="ph-k" id="a1-sum" role="group" aria-label="Resumen del catálogo">'+evtD('Evento','XXIII Juegos Deportivos Nacionales')+'</dl>':'',actions:'<button type="button" class="btn pri" data-go="a2">Importar desde Excel</button>',tab:'a1'})}
+function a1Head(k){return header({title:'Cupos por deporte, modalidad y género',sub:'Máximo de atletas y suplentes por deporte, modalidad y género.',ind:k?'<dl class="ph-k" id="a1-sum" role="group" aria-label="Resumen del catálogo">'+evtD('Evento','XXIII Juegos Deportivos Nacionales')+'</dl>':'',actions:btn('pri','Importar desde Excel',{'data-go':'a2'},true),tab:'a1'})}
 
 /* ---------- Datos reales y estado de la sesión ---------- */
 var DATA=window.INSCNUM_DATA,CON=window.INSCNUM_CONSOLIDADO;
@@ -434,7 +389,7 @@ function gTxt(r,g){var sd=sideOf(r,g);
  if(sd.atletas==null)return 'sin definir';
  return (sd.hasta?'hasta ':'')+sd.atletas+(sd.suplentes>0?' + '+sd.suplentes:sd.suplentes===0?' · sin suplentes':' · suplentes sin definir')}
 function cupoCell(r){var hm=GH.filter(function(g){return r.generos[g[0]]}),sin=hm.filter(function(g){return gInfo(r,g[0]).sin}),out='';
- if(r.sinCupo||(hm.length&&sin.length===hm.length&&!r.mixtoAbierto))return '<span class="nt-badge nt-badge--off" title="La delegación solo declara que va; no se valida un tope">Sin tope definido</span> <button class="lk" data-go="a3" data-mx="'+r.id+'">Poner tope</button>';
+ if(r.sinCupo||(hm.length&&sin.length===hm.length&&!r.mixtoAbierto))return '<span class="lk-row">'+nbadge('off','Sin tope definido','La delegación solo declara que va; no se valida un tope')+btn('lk','Poner tope',{'data-go':'a3','data-mx':r.id})+'</span>';
  var t=hm.map(function(g){return gTxt(r,g[0])});
  if(hm.length===2&&t[0]===t[1])out='<span class="gt"><b>'+t[0]+'</b></span><span class="sub">Hombres y Mujeres</span>';
  else out=hm.map(function(g,i){return '<span class="gt"><b>'+g[1].charAt(0)+':</b> '+t[i]+'</span>'}).join(' · ');
@@ -444,17 +399,18 @@ function notasR(r){var n=(r.notas||[]).filter(function(t){return !/en blanco/i.t
 
 /* ---------- A1 ---------- */
 var PER=15,A1={p:1,q:'',s:'',g:'',e:''};
+var A1C=[['Deporte','120px'],['Modalidad','120px'],['Cupo Hombres / Mujeres','160px'],['Mínimo','80px',{num:1}],['Tope por delegación','110px'],['Notas','minmax(190px, 2fr)'],['','136px',{act:1}]];
 function a1View(){
  return '<div class="page">'+a1Head(true)+
- '<div class="pre-n" id="a1-imp" role="status" hidden></div>'+
- '<section class="card" id="a1-card"><div class="card-h"><h2 class="ini-k">Cupos por modalidad</h2><span class="badge inf" id="a1-sob" title="Las delegaciones declaran atletas hasta el cupo oficial más la sobreestimación; los suplentes, hasta el oficial. Se configura en Ventana"></span></div>'+
- '<div class="toolbar a1-tb"><div class="search" style="flex:1 1 280px;width:auto;min-width:200px">'+SEARCH+'<input id="a1-q" placeholder="Buscar deporte o modalidad" style="border:0;outline:0;font:inherit;flex:1;min-width:0;background:none" aria-label="Buscar"></div>'+
- '<select class="sel" id="a1-s" aria-label="Deporte"><option value="">Deportes</option></select>'+
- '<select class="sel" id="a1-g" aria-label="Género"><option value="">Géneros</option><option value="H">Hombres</option><option value="M">Mujeres</option><option value="X">Mixto</option></select>'+
- '<select class="sel" id="a1-e" aria-label="Estado"><option value="">Estados</option><option value="nos">Sin suplentes</option><option value="dist">Cupo distinto por género</option><option value="lc">Con límite conjunto Hombres + Mujeres</option></select></div>'+
- '<table class="tbl c nt"><thead><tr><th>Deporte</th><th>Modalidad</th><th>Cupo Hombres / Mujeres</th><th class="num">Mínimo</th><th>Tope por delegación</th><th>Notas</th><th></th></tr></thead><tbody id="a1-b"></tbody></table>'+
- '<div class="bar" style="margin-top:14px;padding-top:24px;justify-content:center"><div class="pager"><button class="lk" id="a1-prev" aria-label="Página anterior">‹ Anterior</button>Página <span class="box" id="a1-p">1</span> de <b style="font-weight:600" id="a1-pn">1</b><button class="lk" id="a1-next" aria-label="Página siguiente">Siguiente ›</button></div></div></section></div>'+
- '<div class="modal-bg" id="a1-cm" hidden><div class="modal w" role="dialog" aria-label="Criterios aplicados"><h3>Criterios aplicados</h3><p>Manda lo documentado, con precedencia: primero las reglas oficiales, después las historias (decisión del 9-oct-2026). Donde se complementan, valen las dos.</p><div id="a1-cl" style="max-height:340px;overflow:auto"></div><div class="foot"><button class="btn pri sm" id="a1-cc">Cerrar</button></div></div></div>';
+ alertB('informative','',{id:'a1-imp',role:'status',hidden:true})+
+ '<section class="card" id="a1-card"><div class="card-h"><h2 class="ini-k">Cupos por modalidad</h2>'+badge('inf','',{id:'a1-sob',title:'Las delegaciones declaran atletas hasta el cupo oficial más la sobreestimación; los suplentes, hasta el oficial. Se configura en Ventana'})+'</div>'+
+ '<div class="toolbar a1-tb"><nwt-searchbox id="a1-q" placeholder="Buscar deporte o modalidad" nwt-size="medium" min-length="0" aria-label="Buscar"></nwt-searchbox>'+
+ '<nwt-select id="a1-s" nwt-size="medium" aria-label="Deporte"></nwt-select>'+
+ '<nwt-select id="a1-g" nwt-size="medium" aria-label="Género"></nwt-select>'+
+ '<nwt-select id="a1-e" nwt-size="medium" aria-label="Estado"></nwt-select></div>'+
+ '<div class="dt-wrap" id="a1-tbl"></div>'+
+ '<div class="bar" style="margin-top:14px;padding-top:24px;justify-content:center"><nwt-pagination id="a1-pg" nwt-size="medium" current-page="1" total-pages="1"></nwt-pagination></div></section></div>'+
+ '<nwt-modal class="mw" id="a1-cm" heading="Criterios aplicados"><div class="mbody" role="document"><p>Manda lo documentado, con precedencia: primero las reglas oficiales, después las historias (decisión del 9-oct-2026). Donde se complementan, valen las dos.</p><div id="a1-cl" style="max-height:340px;overflow:auto"></div><div class="foot">'+btn('pri','Cerrar',{id:'a1-cc'},true)+'</div></div></nwt-modal>';
 }
 function a1Match(r){
  var q=norm(A1.q),gs=GH.filter(function(g){return r.generos[g[0]]}).map(function(g){return g[0]});
@@ -464,41 +420,36 @@ function a1Match(r){
  if(A1.e==='nos')return gs.some(function(g){return !gInfo(r,g).sin&&sideOf(r,g).suplentes===0});
  if(A1.e==='dist')return !!(r.generos.H&&r.generos.M&&r.masc.atletas!=null&&r.fem.atletas!=null&&r.masc.atletas!==r.fem.atletas);
  return true}
-/* Marca la tabla como «pegada» solo cuando el scroll ya pasó su cabecera. */
-function stk(){Array.prototype.forEach.call(document.querySelectorAll('.tbl.c'),function(t){if(!t.offsetParent){t.classList.remove('is-pin');return}
- var h=t.querySelector('thead th'),r=t.getBoundingClientRect(),hh=h?h.offsetHeight:0;t.style.setProperty('--ph',hh+'px');t.classList.toggle('is-pin',r.top<-0.5&&r.bottom>hh)})}
-window.addEventListener('scroll',stk,{passive:true});window.addEventListener('resize',stk);
 function a1Match0(r){return GH.some(function(g){return r.generos[g[0]]&&!gInfo(r,g[0]).sin&&sideOf(r,g[0]).suplentes===0})}
 function a1Draw(){
- var sb=document.getElementById('a1-sob');if(sb)sb.textContent='Delegaciones: cupo + '+SOBR.pct()+' %';
+ bt(document.getElementById('a1-sob'),'Delegaciones: cupo + '+SOBR.pct()+' %');
  var c=counts(),all=ST.reglas,list=all.filter(a1Match),pn=Math.max(1,Math.ceil(list.length/PER));
  if(A1.p>pn)A1.p=pn;if(A1.p<1)A1.p=1;
  var kv=function(t,n,lab){return '<div><dt>'+t+'</dt><dd><span class="ph-v"><b>'+n+'</b>'+lab+'</span></dd></div>'},nosN=all.filter(function(r){return a1Match0(r)}).length;
  $('#a1-sum').innerHTML=evtD('Evento','XXIII Juegos Deportivos Nacionales')+kv('Catálogo',c.n,'Modalidades')+
-  kv('Suplentes',nosN,'<button class="lk" data-e="nos">'+(nosN===1?'Modalidad sin suplentes':'Modalidades sin suplentes')+'</button>')+
-  kv('Decisiones',c.conf,'<button class="lk" id="a1-conf">Criterios aplicados</button>');
- var im=$('#a1-imp');if(ST.imp){im.hidden=false;im.textContent='Última importación: '+ST.imp.n+' filas guardadas ('+ST.imp.a+' con alerta) y '+ST.imp.e+' omitidas por error.'}else im.hidden=true;
+  kv('Suplentes',nosN,btn('lk',nosN===1?'Modalidad sin suplentes':'Modalidades sin suplentes',{'data-e':'nos'}))+
+  kv('Decisiones',c.conf,btn('lk','Criterios aplicados',{id:'a1-conf'}));
+ var im=$('#a1-imp');if(ST.imp){im.hidden=false;bt(im,'Última importación: '+ST.imp.n+' filas guardadas ('+ST.imp.a+' con alerta) y '+ST.imp.e+' omitidas por error.')}else im.hidden=true;
  var page=list.slice((A1.p-1)*PER,A1.p*PER);
- $('#a1-b').innerHTML=page.length?page.map(function(r){var nt=notasR(r),k=r.id+'|'+(gKeys(r)[0]||'H'),x={r:r,g:'H'},ln=lcNote(r);
-  return '<tr data-k="'+k+'"><td><b>'+esc(r.nombre.d)+'</b></td><td>'+esc(r.nombre.m)+'</td><td>'+cupoCell(r)+'</td><td class="num">'+minCell(x)+'</td><td>'+topeCell(x)+'</td><td class="mini">'+(ln||'')+(ln&&nt.length?'<br>':'')+(nt.length?esc(nt.join(' · ')):(ln?'':DIM))+'</td><td><button class="lk" data-go="a3" data-mx="'+r.id+'">Editar cupo</button></td></tr>'}).join(''):'<tr><td colspan="7"><div class="empty"><b>Sin resultados</b>Prueba con otro deporte, género o término.</div></td></tr>';
- $('#a1-p').textContent=A1.p;$('#a1-pn').textContent=pn;stk();
- $('#a1-prev').disabled=A1.p<=1;$('#a1-next').disabled=A1.p>=pn;
- $('#a1-prev').style.opacity=A1.p<=1?'.4':'1';$('#a1-next').style.opacity=A1.p>=pn?'.4':'1';
+ $('#a1-tbl').innerHTML=DT(A1C,page.map(function(r){var nt=notasR(r),k=r.id+'|'+(gKeys(r)[0]||'H'),x={r:r,g:'H'},ln=lcNote(r);
+  return TR(A1C,['<b>'+esc(r.nombre.d)+'</b>',esc(r.nombre.m),cupoCell(r),minCell(x),topeCell(x),'<span class="mini">'+(ln||'')+(nt.length?'<span class="lcn">'+esc(nt.join(' · '))+'</span>':(ln?'':DIM))+'</span>',btn('lk','Editar cupo',{'data-go':'a3','data-mx':r.id})],{'data-k':k})}),{id:'a1-b'})+(page.length?'':emptyS('Sin resultados','Prueba con otro deporte, género o término.'));
+ var pg=$('#a1-pg');pg.totalPages=pn;pg.currentPage=A1.p;
  $$('#a1-sum [data-e]').forEach(function(b){b.onclick=function(){A1.e=b.getAttribute('data-e');A1.p=1;$('#a1-e').value=A1.e;a1Draw()}});
  $('#a1-conf').onclick=function(){a1Conf(true)};faseSync();
 }
 function a1Conf(on){
  if(on)$('#a1-cl').innerHTML='<ul class="ul" style="margin:0">'+CRIT.map(function(k){
-  return '<li style="display:block"><b>'+esc(k.tema)+'</b> <span class="badge">'+esc({precedencia:'Precedencia',complementario:'Se complementan',equivalencia:'Equivalencia','sin-contraste':'Sin contraste',decision:'Decisión',genero:'Género',observacion:'Observación'}[k.tipo]||k.tipo)+'</span><br>Criterio aplicado: '+esc(k.criterio)+' <span class="mini">'+esc(k.porque||'')+'</span>'+'</li>'}).join('')+'</ul>';
- $('#a1-cm').hidden=!on}
+  return '<li style="display:block"><b>'+esc(k.tema)+'</b> '+badge('',esc({precedencia:'Precedencia',complementario:'Se complementan',equivalencia:'Equivalencia','sin-contraste':'Sin contraste',decision:'Decisión',genero:'Género',observacion:'Observación'}[k.tipo]||k.tipo))+'<br>Criterio aplicado: '+esc(k.criterio)+' <span class="mini">'+esc(k.porque||'')+'</span>'+'</li>'}).join('')+'</ul>';
+ $('#a1-cm').visible=!!on}
 function a1Fill(){
- var s=$('#a1-s'),seen={};ST.reglas.forEach(function(r){if(!seen[r.deporte]){seen[r.deporte]=1;var o=document.createElement('option');o.value=r.deporte;o.textContent=r.nombre.d;s.appendChild(o)}});
- $('#a1-q').oninput=function(){A1.q=this.value;A1.p=1;a1Draw()};
- s.onchange=function(){A1.s=s.value;A1.p=1;a1Draw()};
- $('#a1-g').onchange=function(){A1.g=this.value;A1.p=1;a1Draw()};
- $('#a1-e').onchange=function(){A1.e=this.value;A1.p=1;a1Draw()};
- $('#a1-prev').onclick=function(){A1.p--;a1Draw()};$('#a1-next').onclick=function(){A1.p++;a1Draw()};
- $('#a1-cc').onclick=function(){a1Conf(false)};
+ var seen={},os=[{label:'Deportes',value:''}];ST.reglas.forEach(function(r){if(!seen[r.deporte]){seen[r.deporte]=1;os.push({label:r.nombre.d,value:r.deporte})}});
+ var sel=function(id,opts,k){var e=$(id);e.options=opts;e.value=A1[k];e.addEventListener('nwtChange',function(ev){A1[k]=ev.detail==null?'':ev.detail;A1.p=1;a1Draw()})};
+ sel('#a1-s',os,'s');
+ sel('#a1-g',[{label:'Géneros',value:''},{label:'Hombres',value:'H'},{label:'Mujeres',value:'M'},{label:'Mixto',value:'X'}],'g');
+ sel('#a1-e',[{label:'Estados',value:''},{label:'Sin suplentes',value:'nos'},{label:'Cupo distinto por género',value:'dist'},{label:'Con límite conjunto Hombres + Mujeres',value:'lc'}],'e');
+ $('#a1-q').addEventListener('nwtChange',function(e){A1.q=e.detail||'';A1.p=1;a1Draw()});
+ $('#a1-pg').addEventListener('nwtChange',function(e){A1.p=e.detail;a1Draw()});
+ $('#a1-cc').onclick=function(){a1Conf(false)};$('#a1-cm').addEventListener('nwtClose',function(){a1Conf(false)});
  a1Draw()}
 
 /* ---------- A2: las reglas reales hacen de archivo subido ---------- */
@@ -538,34 +489,34 @@ function v3Genero(){var by={},sx={Hombres:'H',Mujeres:'M',Mixto:'X'},no=0,lcm=0;
   if(g==='X'&&ids.some(function(id){return BYID[id]&&BYID[id].lc}))lcm++;else no++});
  return {no:no,lcm:lcm}}
 var A2={p:1,k:'all',st:'vacio',csv:''};
-function steps(n){
- var t=['Subir archivo','Vista previa','Confirmar'];
- return '<div class="steps">'+t.map(function(x,i){return '<div class="'+(i+1<n?'dn':i+1===n?'on':'')+'"><b>'+(i+1<n?'✓':i+1)+'</b>'+x+'</div>'}).join('')+'</div>';
-}
+/* Pasos de la importación con nwt-stepper; los steppers se asignan al insertar (stepsUp). */
+var STEPS=[{id:1,label:'Subir archivo'},{id:2,label:'Vista previa'},{id:3,label:'Confirmar'}];
+function steps(n){return '<nwt-stepper class="a2-steps" position="'+n+'"></nwt-stepper>'}
+function stepsUp(r){$$('nwt-stepper.a2-steps',r).forEach(function(e){e.steppers=STEPS})}
 var a2Set=function(){};
 function a2Msg(r){var m=r.err.concat(r.warn);return m.length?esc(m.join('; ')):''}
 function sc(t,body,x){return '<section class="card"><div class="card-h"><h2 class="ini-k">'+t+'</h2>'+(x||'')+'</div>'+body+'</section>'}
 function stc(n){return '<section class="card steps-c" aria-label="Progreso de la importación">'+steps(n)+'</section>'}
 function a2Pane(st){
  var FILE='Cupos_por_deporte.xlsx';
- if(st==='vacio')return stc(1)+sc('Subir archivo','<div class="drop" id="a2-drop"><b>Arrastra el archivo aquí o selecciónalo</b>Formato .xlsx · se lee la primera hoja<div style="margin-top:14px"><button class="btn sec sm" id="a2-pick">Seleccionar archivo</button></div></div><p class="mini" style="margin:14px 0 0">Columnas de la plantilla: Deporte · Modalidad · Género · Cupo atletas · Cupo suplentes · Mínimo · Tope por delegación · Límite conjunto atletas · Límite conjunto suplentes. La columna «Cupos mixtos» solo se llena en Ecuestre.</p><p class="mini" style="margin:8px 0 0"><button class="lk">Descargar plantilla</button></p><div class="foot" style="display:flex;justify-content:flex-end;gap:10px;margin-top:22px"><button class="btn ter" id="a2-cancel">Cancelar</button><button class="btn pri" id="a2-cont" disabled>Continuar</button></div>');
+ if(st==='vacio')return stc(1)+sc('Subir archivo','<div class="drop" id="a2-drop"><b>Arrastra el archivo aquí o selecciónalo</b>Formato .xlsx · se lee la primera hoja<div style="margin-top:14px">'+btn('sec','Seleccionar archivo',{id:'a2-pick'},true)+'</div></div><p class="mini" style="margin:14px 0 0">Columnas de la plantilla: Deporte · Modalidad · Género · Cupo atletas · Cupo suplentes · Mínimo · Tope por delegación · Límite conjunto atletas · Límite conjunto suplentes. La columna «Cupos mixtos» solo se llena en Ecuestre.</p><p class="mini" style="margin:8px 0 0">'+btn('lk','Descargar plantilla')+'</p><div class="foot">'+btn('ter','Cancelar',{id:'a2-cancel'},true)+btn('pri','Continuar',{id:'a2-cont',disabled:true})+'</div>');
  var rows=a2Rows(),s=a2Sum(rows);
  if(st==='errores'){
   var vis=rows.filter(function(r){return A2.k==='all'||r.sev===A2.k}),pn=Math.max(1,Math.ceil(vis.length/8));if(A2.p>pn)A2.p=pn;
   var pg=vis.slice((A2.p-1)*8,A2.p*8);
-  return stc(2)+sc('Archivo cargado','<div class="file" style="margin-top:0"><span class="bd">XLSX</span><div style="flex:1"><b>'+FILE+'</b><div class="mini">'+s.t+' filas leídas · cruzado con las declaraciones de las delegaciones</div></div><button class="lk" id="a2-chg">Cambiar archivo</button></div>'+
-  '<div class="sum s4" style="margin-top:16px"><div><b>'+s.t+'</b><span>Filas leídas</span></div><div class="v"><b>'+s.ok+'</b><span>Válidas</span></div><div><b style="color:var(--warn-700)">'+s.wa+'</b><span>Válidas con alerta</span></div><div class="e"><b>'+s.er+'</b><span>Con error</span></div></div>'+
-  '<div class="warnb"><b style="display:block;margin-bottom:4px">Calidad de datos</b><ul style="margin:0;padding-left:20px">'+a2Facts(rows).map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>')+
-  sc('Vista previa de las filas','<div class="chips" style="margin-bottom:14px" id="a2-f">'+[['all','Todas ('+s.t+')'],['er','Con error ('+s.er+')'],['wa','Con alerta ('+s.wa+')'],['ok','Válidas ('+s.ok+')']].map(function(b){return '<button class="'+(A2.k===b[0]?'on':'')+'" data-k="'+b[0]+'">'+b[1]+'</button>'}).join('')+'</div>'+
-  '<table class="tbl c nt"><thead><tr><th>Fila</th><th>Deporte</th><th>Modalidad</th><th>Género</th><th class="num">Atletas</th><th class="num">Suplentes</th><th>Límite conjunto H + M</th><th>Resultado</th></tr></thead><tbody id="a2-t">'+
-  pg.map(function(r){var x=r.x,at=x.g==='X'||x.side.atletas==null?'—':x.side.atletas,su=x.g==='X'||x.side.suplentes==null?'—':x.side.suplentes,lcl=x.g!=='X'&&lcDef(x.r)?lcLine(x.r):'—';
-   return '<tr data-k="'+r.sev+'"><td>'+r.n+'</td><td>'+esc(x.r.nombre.d)+'</td><td>'+esc(x.r.nombre.m)+'</td><td>'+x.gn+'</td><td class="num">'+esc(at)+'</td><td class="num">'+su+'</td><td>'+esc(lcl)+'</td><td><span class="nt-badge nt-badge--'+({ok:'pos',wa:'warn',er:'neg'})[r.sev]+'">'+({ok:'Válida',wa:'Alerta',er:'Error'})[r.sev]+'</span> <span class="'+(r.sev==='er'?'msg':'mini')+'">'+a2Msg(r)+'</span></td></tr>'}).join('')+(pg.length?'':'<tr><td colspan="8"><div class="empty"><b>Sin filas</b>No hay filas con ese resultado.</div></td></tr>')+'</tbody></table>'+
-  '<div class="bar" style="margin-top:10px"><span class="mini">'+vis.length+' filas · página '+A2.p+' de '+pn+'</span><div class="pager"><button class="lk" id="a2-prev"'+(A2.p<=1?' disabled':'')+'>‹ Anterior</button><button class="lk" id="a2-next"'+(A2.p>=pn?' disabled':'')+'>Siguiente ›</button></div></div>'+
-  '<div class="warnb" style="margin:16px 0 14px">Se guardan las '+s.save+' filas válidas ('+s.wa+' con alerta, que se marcan para revisar). Las '+s.er+' con error quedan en un informe descargable y se corrigen en el archivo o fila por fila.</div><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><button class="btn ter" id="a2-back">Atrás</button><button class="btn sec sm" id="a2-dl">Descargar errores (.csv)</button></div><button class="btn pri" id="a2-go">Importar '+s.save+' filas, '+s.wa+' con alerta</button></div>');
+  return stc(2)+sc('Archivo cargado','<div class="file" style="margin-top:0"><span class="bd">XLSX</span><div style="flex:1"><b>'+FILE+'</b><div class="mini">'+s.t+' filas leídas · cruzado con las declaraciones de las delegaciones</div></div>'+btn('lk','Cambiar archivo',{id:'a2-chg'})+'</div>'+
+  '<div class="sum s4" style="margin-top:16px"><div><b>'+s.t+'</b><span>Filas leídas</span></div><div class="v"><b>'+s.ok+'</b><span>Válidas</span></div><div class="w"><b>'+s.wa+'</b><span>Válidas con alerta</span></div><div class="e"><b>'+s.er+'</b><span>Con error</span></div></div>'+
+  alertB('warning','<b>Calidad de datos</b><ul class="alert-ul">'+a2Facts(rows).map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>'))+
+  sc('Vista previa de las filas','<div class="chips" style="margin-bottom:14px" id="a2-f" role="group" aria-label="Filtrar por resultado">'+[['all','Todas ('+s.t+')'],['er','Con error ('+s.er+')'],['wa','Con alerta ('+s.wa+')'],['ok','Válidas ('+s.ok+')']].map(function(b){return '<button type="button" class="'+(A2.k===b[0]?'on':'')+'" aria-pressed="'+(A2.k===b[0])+'" data-k="'+b[0]+'">'+b[1]+'</button>'}).join('')+'</div>'+
+  '<div class="dt-wrap">'+DT(A2C,pg.map(function(r){var x=r.x,atl=x.g==='X'||x.side.atletas==null?'—':x.side.atletas,su=x.g==='X'||x.side.suplentes==null?'—':x.side.suplentes,lcl=x.g!=='X'&&lcDef(x.r)?lcLine(x.r):'—';
+   return TR(A2C,[r.n,esc(x.r.nombre.d),esc(x.r.nombre.m),x.gn,esc(atl),su,esc(lcl),nbadge(({ok:'pos',wa:'warn',er:'neg'})[r.sev],({ok:'Válida',wa:'Alerta',er:'Error'})[r.sev])+' <span class="'+(r.sev==='er'?'msg':'mini')+'">'+a2Msg(r)+'</span>'],{'data-k':r.sev})}),{id:'a2-t'})+(pg.length?'':emptyS('Sin filas','No hay filas con ese resultado.'))+'</div>'+
+  '<div class="bar" style="margin-top:10px"><span class="mini">'+vis.length+' filas · página '+A2.p+' de '+pn+'</span><nwt-pagination id="a2-pg" nwt-size="small" current-page="'+A2.p+'" total-pages="'+pn+'"></nwt-pagination></div>'+
+  alertB('warning','Se guardan las '+s.save+' filas válidas ('+s.wa+' con alerta, que se marcan para revisar). Las '+s.er+' con error quedan en un informe descargable y se corrigen en el archivo o fila por fila.',{style:'display:block;margin:16px 0 14px'})+'<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div style="display:flex;gap:10px;flex-wrap:wrap">'+btn('ter','Atrás',{id:'a2-back'},true)+btn('sec','Descargar errores (.csv)',{id:'a2-dl'},true)+'</div>'+btn('pri','Importar '+s.save+' filas, '+s.wa+' con alerta',{id:'a2-go'})+'</div>');
  }
  var im=ST.imp||{n:s.save,a:s.wa,e:s.er};
- return stc(4)+sc('Resultado de la importación','<div class="okbox"><b>Importación completada</b>'+(im.n+im.e)+' filas procesadas: '+im.n+' cupos guardados ('+im.a+' con alerta) y '+im.e+' filas omitidas por error.</div><div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="btn pri" data-go="a1">Ver cupos</button><button class="btn sec" id="a2-dl">Descargar informe de errores ('+im.e+')</button></div>');
+ return stc(4)+sc('Resultado de la importación',alertB('positive','<b>Importación completada.</b> '+(im.n+im.e)+' filas procesadas: '+im.n+' cupos guardados ('+im.a+' con alerta) y '+im.e+' filas omitidas por error.')+'<div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">'+btn('pri','Ver cupos',{'data-go':'a1'})+btn('sec','Descargar informe de errores ('+im.e+')',{id:'a2-dl'})+'</div>');
 }
+var A2C=[['Fila','56px',{num:1}],['Deporte','minmax(120px, 1fr)'],['Modalidad','minmax(120px, 1fr)'],['Género','90px'],['Atletas','80px',{num:1}],['Suplentes','90px',{num:1}],['Límite conjunto H + M','140px'],['Resultado','minmax(260px, 2fr)']];
 function a2Csv(){var rows=a2Rows().filter(function(r){return r.sev==='er'});
  return 'fila;deporte;modalidad;genero;motivo\n'+rows.map(function(r){return [r.n,r.x.r.nombre.d,r.x.r.nombre.m,r.x.gn,r.err.join(' / ')].join(';')}).join('\n')}
 function a2Download(){try{var b=new Blob(['﻿'+a2Csv()],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='errores-importacion-cupos.csv';document.body.appendChild(a);a.click();a.remove()}catch(_){}}
@@ -576,14 +527,14 @@ function a2Mount(){
  function set(st){
   if(st==='exito'&&!ST.imp)doImport();
   if(st!==A2.st){A2.p=1;A2.k='all'}A2.st=st;
-  $('#a2-pane').innerHTML=a2Pane(st);
+  $('#a2-pane').innerHTML=a2Pane(st);stepsUp($('#a2-pane'));
   $$('#a2-st button').forEach(function(b){b.className=b.getAttribute('data-st')===st?'on':''});
   var q=function(id,fn){var e=$(id,$('#a2-pane'));if(e)e.onclick=fn};
   q('#a2-pick',function(){set('errores')});q('#a2-chg',function(){set('vacio')});q('#a2-back',function(){set('vacio')});
   q('#a2-cancel',function(){go('a1')});
   q('#a2-cont',function(){set('errores')});
   q('#a2-dl',a2Download);
-  q('#a2-prev',function(){A2.p--;set('errores')});q('#a2-next',function(){A2.p++;set('errores')});
+  var pgn=$('#a2-pg');if(pgn)pgn.addEventListener('nwtChange',function(e){A2.p=e.detail;set('errores')});
   q('#a2-go',function(){doImport();var s=ST.imp;go('a1',{notice:'Importación completada: '+s.n+' cupos guardados ('+s.a+' con alerta) y '+s.e+' filas con error en el informe.'})});
   var c=$('#a2-cont',$('#a2-pane'));if(c)c.disabled=false;
   var d=$('#a2-drop');if(d)d.onclick=function(e){if(!e.target.closest('button'))set('errores')};
@@ -597,83 +548,85 @@ function a2Mount(){
 
 /* ---------- A3 ---------- */
 var a3Draw=function(){},EDIT={key:null};
+var A3C=[['Deporte','minmax(140px, 1fr)'],['Modalidad','minmax(140px, 1fr)'],['Género','minmax(140px, 1fr)'],['Cupo atletas','120px',{num:1}],['Cupo suplentes','130px',{num:1}]];
 var EXK={lc:'porrismo-exhibicion--cheer-nivel-4|H',bal:'baloncesto--conjunto-5x5|H',box:'boxeo--unica|M',tiro:'tiro-deportivo--rifle|H',ecu:'ecuestre--salto|X',sub:'actividades-subacauticas--cortas-piscina|H'};
 var FL={lca:'El límite conjunto de atletas',lcs:'El límite conjunto de suplentes',max:'El cupo de atletas',sup:'El cupo de suplentes',min:'El mínimo',tope:'El tope por delegación',arman:'El máximo de suplentes por arma'};
 function intv(id,s){s=String(s).trim();if(s==='')return {v:null};
  if(/^-\d+$/.test(s))return {e:FL[id]+' no puede ser negativo.'};
  if(!/^\d+$/.test(s))return {e:FL[id]+' debe ser un número entero.'};return {v:+s}}
-function num(id,v,ph){return '<input class="in" type="text" inputmode="numeric" autocomplete="off" id="'+id+'" value="'+(v==null?'':v)+'" placeholder="'+(ph||'Sin definir')+'" aria-describedby="e-'+id.slice(2)+'">'}
+/* Campo numérico del formulario: nwt-text-field con su label; el error se marca con la prop error. */
+function num(id,v,ph,lab){return '<nwt-text-field'+at({id:id,value:v==null?'':String(v),placeholder:ph||'Sin definir','nwt-size':'medium',label:lab,'input-label':lab})+'></nwt-text-field>'}
 function declLc(r){var s={};['H','M'].forEach(function(g){declOrgs(r.id,g).forEach(function(k){s[k]=1})});return Object.keys(s)}
 /* El máximo por arma solo aplica donde la regla lo trae; si ninguna modalidad lo trae, queda para todas. */
 function armasAplica(r){return !!r.armas||!ST.reglas.some(function(q){return q.armas})}
 function armaTxt(n){return 'Cada arma admite como máximo '+(n==null?'el número de suplentes que definas':pl(n,'suplente','suplentes'))+'; no se suman entre armas.'}
-function gcell(f,g,v){return '<div class="fl gc"><label for="f-'+f+'-'+g+'">'+SXL[g]+'</label>'+num('f-'+f+'-'+g,v)+'<small class="cap" id="h-'+f+'-'+g+'" hidden></small><small class="e" id="e-'+f+'-'+g+'" hidden></small></div>'}
-function minF(r){var m=r.minimo,pcm=m&&m.atletas!=null&&m.confirmado===false;return '<div class="fl"><label for="f-min">Mínimo de atletas</label>'+num('f-min',m&&m.atletas)+'<small class="w" id="w-min" hidden></small><small class="e" id="e-min" hidden></small>'+(pcm?'<small>Valor de las historias, por confirmar.</small>':'')+'</div>'}
+function gcell(f,g,v){return '<div class="fl gc">'+num('f-'+f+'-'+g,v,null,SXL[g])+'<small class="cap" id="h-'+f+'-'+g+'" hidden></small><small class="e" id="e-'+f+'-'+g+'" hidden></small></div>'}
+function minF(r){var m=r.minimo,pcm=m&&m.atletas!=null&&m.confirmado===false;return '<div class="fl">'+num('f-min',m&&m.atletas,null,'Mínimo de atletas')+'<small class="w" id="w-min" hidden></small><small class="e" id="e-min" hidden></small>'+(pcm?'<small>Valor de las historias, por confirmar.</small>':'')+'</div>'}
 function gblk(r,GK,f,x){var at=f==='max',two=GK.length>1,lk=at?'lca':'lcs',lv=r.lc?r.lc[at?'atletas':'suplentes']:null,tit=at?'Atletas':'Suplentes',who=at?'atletas':'suplentes',t=r.topeDelegacion,tu=t?(t.atletas!=null?t.atletas:(t.botes!=null?pl(t.botes,'bote','botes'):null)):null;
  return '<div class="blk" id="f-blk-'+f+'" role="group" aria-labelledby="t-'+f+'"><h4 id="t-'+f+'">'+tit+'</h4>'+
-  (at?'<div class="gx n2 rmm">'+minF(r)+(two?(r.lc?'<div class="fl" id="f-totw-'+f+'"><label for="f-'+lk+'">Cupo máximo de '+who+' (entre '+(GK.length>2?'todos':'ambos')+')</label>'+num('f-'+lk,lv,'Sin límite')+'<small id="h-'+lk+'">'+(lv==null?'Sin total: Hombres y Mujeres son independientes':'Hombres y Mujeres se reparten este máximo')+'</small><small class="e" id="e-'+lk+'" hidden></small></div>'
-   :'<div class="fl" id="f-totw-'+f+'"><label>Cupo máximo de '+who+' (entre '+(GK.length>2?'todos':'ambos')+')</label><input class="in" id="f-tot-'+f+'" readonly placeholder="Sin límite" value=""><small>Sin total: Hombres y Mujeres son independientes</small></div>'):'')+'</div>':(two?(r.lc?'<div class="fl" id="f-totw-'+f+'"><label for="f-'+lk+'">Cupo máximo de '+who+' (entre '+(GK.length>2?'todos':'ambos')+')</label>'+num('f-'+lk,lv,'Sin límite')+'<small id="h-'+lk+'">'+(lv==null?'Sin total: Hombres y Mujeres son independientes':'Hombres y Mujeres se reparten este máximo')+'</small><small class="e" id="e-'+lk+'" hidden></small></div>'
-   :'<div class="fl" id="f-totw-'+f+'"><label>Cupo máximo de '+who+' (entre '+(GK.length>2?'todos':'ambos')+')</label><input class="in" id="f-tot-'+f+'" readonly placeholder="Sin límite" value=""><small>Sin total: Hombres y Mujeres son independientes</small></div>'):''))+
+  (at?'<div class="gx n2 rmm">'+minF(r)+(two?(r.lc?'<div class="fl" id="f-totw-'+f+'">'+num('f-'+lk,lv,'Sin límite','Cupo máximo de '+who+' (entre '+(GK.length>2?'todos':'ambos')+')')+'<small id="h-'+lk+'">'+(lv==null?'Sin total: Hombres y Mujeres son independientes':'Hombres y Mujeres se reparten este máximo')+'</small><small class="e" id="e-'+lk+'" hidden></small></div>'
+   :'<div class="fl" id="f-totw-'+f+'"><nwt-readonly-field id="f-tot-'+f+'" label="Cupo máximo de '+who+' (entre '+(GK.length>2?'todos':'ambos')+')" placeholder="Sin límite"></nwt-readonly-field><small>Sin total: Hombres y Mujeres son independientes</small></div>'):'')+'</div>':(two?(r.lc?'<div class="fl" id="f-totw-'+f+'">'+num('f-'+lk,lv,'Sin límite','Cupo máximo de '+who+' (entre '+(GK.length>2?'todos':'ambos')+')')+'<small id="h-'+lk+'">'+(lv==null?'Sin total: Hombres y Mujeres son independientes':'Hombres y Mujeres se reparten este máximo')+'</small><small class="e" id="e-'+lk+'" hidden></small></div>'
+   :'<div class="fl" id="f-totw-'+f+'"><nwt-readonly-field id="f-tot-'+f+'" label="Cupo máximo de '+who+' (entre '+(GK.length>2?'todos':'ambos')+')" placeholder="Sin límite"></nwt-readonly-field><small>Sin total: Hombres y Mujeres son independientes</small></div>'):''))+
   '<div class="gx n'+GK.length+'">'+GK.map(function(g){var sd=sideOf(r,g);return gcell(f,g,at?sd.atletas:sd.suplentes)}).join('')+'</div>'+
   (at&&tu!=null?'<p class="tp" id="f-tope-info">Tope por delegación: '+tu+(t.por==='genero'?' por género':'')+'</p>':'')+'</div>'}
 function a3Form(x){
  var r=x.r,m=r.minimo,GK=gKeys(r),ar=armasAplica(r),av=m&&m.maxSuplentesPorArma!=null?m.maxSuplentesPorArma:null;
  return '<div class="ed-h"><h3>Editar cupo</h3><p>'+GK.map(function(g){return SXL[g]}).join(', ').replace(/, ([^,]*)$/,' y $1')+(GK.length>1?' se editan a la vez.':' se edita aquí.')+' El mínimo aplica a toda la modalidad.</p></div>'+
- '<div class="g2"><div class="fl"><label>Deporte</label><input class="in" readonly value="'+esc(r.nombre.d)+'"></div><div class="fl"><label>Modalidad</label><input class="in" readonly value="'+esc(r.nombre.m)+'"></div></div>'+
+ '<div class="g2"><div class="fl"><nwt-readonly-field label="Deporte" value="'+esc(r.nombre.d)+'"></nwt-readonly-field></div><div class="fl"><nwt-readonly-field label="Modalidad" value="'+esc(r.nombre.m)+'"></nwt-readonly-field></div></div>'+
  '<div id="f-grid">'+gblk(r,GK,'max',x)+gblk(r,GK,'sup',x)+'</div>'+
-  (ar?'<div class="blk" id="f-armas"><h4>Suplentes por arma</h4><p class="bh" id="f-armat"></p><div class="fl"><label for="f-arman">Máximo de suplentes por arma</label>'+num('f-arman',av)+'<small class="e" id="e-arman" hidden></small></div><div class="armc" id="f-armac" aria-label="Armas del deporte"></div></div>':'')+
- '<div class="warnb" id="f-lcw" role="status" style="margin-bottom:6px" hidden></div>'+
- '<div class="foot" style="align-items:center"><span class="msg" id="f-why" role="alert" style="margin-right:auto"></span><button class="btn ter" id="f-cancel">Cancelar</button><button class="btn pri" id="f-ok">Guardar cupo</button></div>';
+  (ar?'<div class="blk" id="f-armas"><h4>Suplentes por arma</h4><p class="bh" id="f-armat"></p><div class="fl">'+num('f-arman',av,null,'Máximo de suplentes por arma')+'<small class="e" id="e-arman" hidden></small></div><div class="armc" id="f-armac" role="group" aria-label="Armas del deporte"></div></div>':'')+
+ alertB('warning','',{id:'f-lcw',role:'status',hidden:true,style:'display:block;margin-bottom:6px'})+
+ '<div class="foot"><span class="msg" id="f-why" role="alert" style="margin-right:auto"></span>'+btn('ter','Cancelar',{id:'f-cancel'},true)+btn('pri','Guardar cupo',{id:'f-ok'},true)+'</div>';
 }
 function a3Mount(){
- $('#a3-app').innerHTML='<div class="page">'+a1Head()+'<div class="chips" id="a3-ex"><button class="on" data-e="bal">Ejemplo: Baloncesto 5x5</button><button data-e="lc">Ejemplo: Cheer Nivel 4 · límite conjunto</button><button data-e="box">Ejemplo: Boxeo</button><button data-e="sub">Ejemplo: Subacuáticas · total 4</button><button data-e="tiro">Ejemplo: Tiro · Rifle</button><button data-e="ecu">Ejemplo: Ecuestre · Mixto</button></div><section class="card"><div class="card-h"><h2 class="ini-k">Cupos de la modalidad</h2></div><table class="tbl c nt"><thead><tr><th>Deporte</th><th>Modalidad</th><th>Género</th><th class="num">Cupo atletas</th><th class="num">Cupo suplentes</th></tr></thead><tbody id="a3-bg"></tbody></table></section></div><div class="modal-bg"><div class="modal w" id="a3-m" role="dialog" aria-label="Editar cupo"></div></div>';
+ $('#a3-app').innerHTML='<div class="page">'+a1Head()+'<div class="chips" id="a3-ex"><button class="on" data-e="bal">Ejemplo: Baloncesto 5x5</button><button data-e="lc">Ejemplo: Cheer Nivel 4 · límite conjunto</button><button data-e="box">Ejemplo: Boxeo</button><button data-e="sub">Ejemplo: Subacuáticas · total 4</button><button data-e="tiro">Ejemplo: Tiro · Rifle</button><button data-e="ecu">Ejemplo: Ecuestre · Mixto</button></div><section class="card"><div class="card-h"><h2 class="ini-k">Cupos de la modalidad</h2></div><div class="dt-wrap" id="a3-tbl"></div></section></div>'+'<div class="nwt-modal nwt-modal--visible a3-modal"><div class="nwt-modal__content"><div class="nwt-modal__component" id="a3-m" role="dialog" aria-modal="true" aria-label="Editar cupo"></div></div><div class="nwt-modal__backdrop"></div></div>';
  function draw(k){
   var key=EXK[k]||(k==='row'&&EDIT.key)||EXK.bal,x=rowByKey(key);if(!x){key=EXK.bal;x=rowByKey(key)}
   if(!x.r.generos[x.g]){key=x.r.id+'|'+gKeys(x.r)[0];x=rowByKey(key)}
   var r=x.r,GK=gKeys(r),two=GK.length>1,joint=!!r.lc&&two,ar=armasAplica(r),last={max:null,sup:null},notes=[];
   $('#a3-m').innerHTML=a3Form(x);
   $$('#a3-ex button').forEach(function(b){b.className=b.getAttribute('data-e')===k?'on':''});
-  $('#a3-bg').innerHTML=rowsAll().filter(function(y){return y.r.id===r.id}).slice(0,6).map(function(y){return '<tr><td>'+esc(y.r.nombre.d)+'</td><td>'+esc(y.r.nombre.m)+'</td><td>'+y.gn+'</td><td class="num">'+(y.side&&y.side.atletas!=null?y.side.atletas:'—')+'</td><td class="num">'+(y.side&&y.side.suplentes!=null?y.side.suplentes:'—')+'</td></tr>'}).join('')+(r.lc?'<tr><td>'+esc(r.nombre.d)+'</td><td>'+esc(r.nombre.m)+'</td><td><b>Hombres + Mujeres</b> <span class="sub">límite conjunto</span></td><td class="num">'+(r.lc.atletas!=null?r.lc.atletas:'—')+'</td><td class="num">'+(r.lc.suplentes!=null?r.lc.suplentes:'—')+'</td></tr>':'');
+  $('#a3-tbl').innerHTML=DT(A3C,rowsAll().filter(function(y){return y.r.id===r.id}).slice(0,6).map(function(y){return TR(A3C,[esc(y.r.nombre.d),esc(y.r.nombre.m),y.gn,(y.side&&y.side.atletas!=null?y.side.atletas:'—'),(y.side&&y.side.suplentes!=null?y.side.suplentes:'—')])}).concat(r.lc?[TR(A3C,[esc(r.nombre.d),esc(r.nombre.m),'<b>Hombres + Mujeres</b> <span class="sub">límite conjunto</span>',(r.lc.atletas!=null?r.lc.atletas:'—'),(r.lc.suplentes!=null?r.lc.suplentes:'—')])]:[]),{id:'a3-bg'});
   var SH=['min'].concat(ar?['arman']:[],r.lc?['lca','lcs']:[]),lcO=r.lc?declLc(r):[],LK={max:'lca',sup:'lcs'},LF={max:'atletas',sup:'suplentes'};
   function iv(f,g){return $('#f-'+f+'-'+g)}
   function pn(s){s=String(s).trim();return /^\d+$/.test(s)?+s:null}
-  function tot(f){return joint?pn($('#f-'+LK[f]).value):null}
+  function tot(f){return joint?pn(V($('#f-'+LK[f]))):null}
   function other(g){return g==='H'?'M':'H'}
   /* Máximo de g según el total: lo que deja libre el otro género (si el otro ya supera el total, todo el total). */
   function cap(f,g){var T=tot(f);if(T==null||g==='X')return null;var o=pn(iv(f,other(g)).value)||0;return o>T?T:T-o}
-  function setv(f,g,n,T){var o=pn(iv(f,g).value);if(o===n)return;iv(f,g).value=n;notes.push(SXL[g]+' pasó de '+o+' a '+n+' para respetar el total de '+T+'.')}
+  function setv(f,g,n,T){var o=pn(V(iv(f,g)));if(o===n)return;iv(f,g).value=n;notes.push(SXL[g]+' pasó de '+o+' a '+n+' para respetar el total de '+T+'.')}
   /* Reparte: g es el campo editado en último lugar; si no cabe, se ajusta ese y, solo si el otro solo ya excede, también el otro. */
-  function fit(f,g){var T=tot(f);if(T==null)return;var b=other(g),a=pn(iv(f,g).value),bv=pn(iv(f,b).value)||0;if(a==null)a=0;
+  function fit(f,g){var T=tot(f);if(T==null)return;var b=other(g),a=pn(V(iv(f,g))),bv=pn(V(iv(f,b)))||0;if(a==null)a=0;
    if(a+bv<=T)return;
-   if(bv>T){setv(f,b,Math.max(0,T-Math.min(a,T)),T);bv=pn(iv(f,b).value)||0}
+   if(bv>T){setv(f,b,Math.max(0,T-Math.min(a,T)),T);bv=pn(V(iv(f,b)))||0}
    if(a+bv>T)setv(f,g,Math.max(0,T-bv),T)}
   function lcw(o){var w=$('#f-lcw'),t=notes.slice();
-   if(joint)['max','sup'].forEach(function(f){var T=tot(f);if(T==null)return;var s=0;GK.forEach(function(g){s+=pn(iv(f,g).value)||0});
+   if(joint)['max','sup'].forEach(function(f){var T=tot(f);if(T==null)return;var s=0;GK.forEach(function(g){s+=pn(V(iv(f,g)))||0});
     if(s>T)t.push('En '+(f==='max'?'atletas':'suplentes')+', Hombres y Mujeres suman '+s+' y el total entre ambos es '+T+': al editar un género, el otro se ajusta para que quepan.')});
    if(lcO.length&&((o.lca!=null&&r.lc.atletas!=null&&o.lca<r.lc.atletas)||(o.lcs!=null&&r.lc.suplentes!=null&&o.lcs<r.lc.suplentes)))t.push(pl(lcO.length,'delegación ya declaró','delegaciones ya declararon')+' esta modalidad: al guardar se recalcula, se avisa a las afectadas y se registra.');
-   w.hidden=!t.length;w.textContent=t.join(' ')}
+   w.hidden=!t.length;bt(w,t.join(' '))}
   function hints(){['max','sup'].forEach(function(f){
    GK.forEach(function(g){var h=$('#h-'+f+'-'+g),c=joint?cap(f,g):null;h.hidden=c==null;h.textContent=c==null?'':'máx. '+c+' según el total'});
    if(joint){var h=$('#h-'+LK[f]);h.textContent=tot(f)==null?'Sin total: Hombres y Mujeres son independientes':'Hombres y Mujeres se reparten este máximo'}
    })}
   function arm(o){if(!ar)return;var n=o.arman;$('#f-armat').textContent=armaTxt(n);
    $('#f-armac').innerHTML=ST.reglas.filter(function(q){return q.deporte===r.deporte&&armasAplica(q)}).map(function(q){var v=q.id===r.id?n:(q.minimo&&q.minimo.maxSuplentesPorArma!=null?q.minimo.maxSuplentesPorArma:null);
-    return '<span'+(q.id===r.id?' class="on"':'')+'>'+esc(q.nombre.m)+' · '+(v==null?'sin definir':pl(v,'suplente','suplentes'))+'</span>'}).join('')}
+    return '<nwt-tag nwt-size="small"'+(q.id===r.id?' active':'')+'>'+esc(q.nombre.m)+' · '+(v==null?'sin definir':pl(v,'suplente','suplentes'))+'</nwt-tag>'}).join('')}
   function read(){var o={sides:{}},err=null;
-   GK.forEach(function(g){var a=intv('max',iv('max',g).value),b=intv('sup',iv('sup',g).value);o.sides[g]={max:a.v==null?null:a.v,sup:b.v==null?null:b.v};
-    [['max',a],['sup',b]].forEach(function(p){var e=$('#e-'+p[0]+'-'+g);e.hidden=!p[1].e;e.textContent=p[1].e||'';iv(p[0],g).className='in'+(p[1].e?' bad':'');if(p[1].e&&!err)err=(two?SXL[g]+': ':'')+p[1].e})});
-   SH.forEach(function(f){var p=intv(f,$('#f-'+f).value),e=$('#e-'+f);o[f]=p.v==null?null:p.v;e.hidden=!p.e;e.textContent=p.e||'';$('#f-'+f).className='in'+(p.e?' bad':'');if(p.e&&!err)err=p.e});
+   GK.forEach(function(g){var a=intv('max',V(iv('max',g))),b=intv('sup',V(iv('sup',g)));o.sides[g]={max:a.v==null?null:a.v,sup:b.v==null?null:b.v};
+    [['max',a],['sup',b]].forEach(function(p){var e=$('#e-'+p[0]+'-'+g);e.hidden=!p[1].e;e.textContent=p[1].e||'';iv(p[0],g).error=!!p[1].e;if(p[1].e&&!err)err=(two?SXL[g]+': ':'')+p[1].e})});
+   SH.forEach(function(f){var p=intv(f,V($('#f-'+f))),e=$('#e-'+f);o[f]=p.v==null?null:p.v;e.hidden=!p.e;e.textContent=p.e||'';$('#f-'+f).error=!!p.e;if(p.e&&!err)err=p.e});
    var wm=$('#w-min'),T=joint?o.lca:null,sm=0,sd=true,wt='';GK.forEach(function(g){var q=o.sides[g].max;if(q==null)sd=false;else sm+=q});
    if(o.min!=null){if(T!=null&&o.min>T)wt='El mínimo ('+o.min+') supera el cupo máximo de atletas entre ambos ('+T+').';else if(sd&&o.min>sm)wt='El mínimo ('+o.min+') supera la suma de los cupos'+(two?' de '+GK.map(function(g){return SXL[g]}).join(', ').replace(/, ([^,]*)$/,' y $1'):'')+' ('+sm+').'}
-   wm.hidden=!wt;wm.textContent=wt;if(!$('#e-min').textContent)$('#f-min').className='in'+(wt?' warn':'')
-   if(ar&&$('#f-arman').className.indexOf('bad')<0){var ea=null,sm=null;GK.forEach(function(g){var s=o.sides[g].sup;if(s!=null&&(sm==null||s>sm))sm=s});
+   wm.hidden=!wt;wm.textContent=wt;$('#f-min').classList.toggle('warn',!!wt&&!$('#e-min').textContent)
+   if(ar&&!$('#f-arman').error){var ea=null,sm=null;GK.forEach(function(g){var s=o.sides[g].sup;if(s!=null&&(sm==null||s>sm))sm=s});
     if(o.arman==null)ea='El máximo de suplentes por arma es obligatorio.';else if(sm!=null&&o.arman>sm)ea='El máximo por arma ('+o.arman+') no puede superar el cupo de suplentes ('+sm+').';
-    if(ea){$('#e-arman').hidden=false;$('#e-arman').textContent=ea;$('#f-arman').className='in bad';if(!err)err=ea}}
+    if(ea){$('#e-arman').hidden=false;$('#e-arman').textContent=ea;$('#f-arman').error=true;if(!err)err=ea}}
    lcw(o);arm(o);hints();return {o:o,err:err}}
   function chk(){var v=read();$('#f-ok').disabled=!!v.err;$('#f-why').textContent=v.err?'No se puede guardar: '+v.err:''}
   ['max','sup'].forEach(function(f){
-   GK.forEach(function(g){iv(f,g).oninput=function(){notes=[];if(pn(this.value)!=null&&joint){last[f]=g;fit(f,g)}chk()}});
-   if(joint)$('#f-'+LK[f]).oninput=function(){notes=[];if(pn(this.value)!=null){var g=last[f]||(((pn(iv(f,'M').value)||0)>(pn(iv(f,'H').value)||0))?'M':'H');fit(f,g)}chk()}});
+   GK.forEach(function(g){iv(f,g).oninput=function(){notes=[];if(pn(V(this))!=null&&joint){last[f]=g;fit(f,g)}chk()}});
+   if(joint)$('#f-'+LK[f]).oninput=function(){notes=[];if(pn(V(this))!=null){var g=last[f]||(((pn(V(iv(f,'M')))||0)>(pn(V(iv(f,'H')))||0))?'M':'H');fit(f,g)}chk()}});
   SH.forEach(function(f){if(f!=='lca'&&f!=='lcs')$('#f-'+f).oninput=function(){notes=[];chk()}});
   chk();
   $('#f-ok').onclick=function(){
@@ -725,43 +678,44 @@ function nav(id,o){go(id,o)}
 var MXSEL=null;
 function sideTxt(r,sd){if(r.sinCupo||!sd||sd.atletas==null)return '<span class="dim">Sin tope definido</span>';return pl(sd.atletas,'atleta','atletas')+(sd.suplentes?' + '+pl(sd.suplentes,'suplente','suplentes'):'')}
 function sideLc(r,sd){if(sd&&sd.atletas==null&&lcDef(r)&&!r.sinCupo)return '<span class="dim">Solo límite conjunto</span>';return sideTxt(r,sd)}
-function lcBadge(r){if(!lcDef(r))return '<span class="nt-badge nt-badge--off" title="Esta modalidad no tiene cupo mixto definido: no se valida un límite conjunto">Sin límite definido</span>';
- return lcRev(r)?'<span class="nt-badge nt-badge--warn" title="El límite conjunto es menor que el cupo de un género: ese cupo no se puede completar">Por revisar</span>':'<span class="nt-badge nt-badge--pos">Definido</span>'}
+function lcBadge(r){if(!lcDef(r))return nbadge('off','Sin límite definido','Esta modalidad no tiene cupo mixto definido: no se valida un límite conjunto');
+ return lcRev(r)?nbadge('warn','Por revisar','El límite conjunto es menor que el cupo de un género: ese cupo no se puede completar'):nbadge('pos','Definido')}
+var A4C=[['Deporte','minmax(110px, 1fr)'],['Modalidad','minmax(110px, 1fr)'],['Hombres','minmax(120px, 1fr)'],['Mujeres','minmax(120px, 1fr)'],['Límite atletas','90px',{num:1}],['Límite suplentes','100px',{num:1}],['Estado','130px'],['','110px',{act:1}]];
+var A4M=[['Deporte','minmax(120px, 1fr)'],['Modalidad','minmax(120px, 1fr)'],['Mixto','minmax(150px, 1fr)'],['Hombres','minmax(130px, 1fr)'],['Mujeres','minmax(130px, 1fr)'],['','136px',{act:1}]];
 function a4Mount(){
  var ab=ST.reglas.filter(function(r){return r.mixtoAbierto}),lm=ST.reglas.filter(function(r){return r.lc}),nd=lm.filter(lcDef).length;
  var h='<div class="page">'+header({title:'Límites conjuntos',sub:'En modalidades mixtas, Hombres y Mujeres comparten un límite general.',tab:'a4'})+
- '<section class="card" id="a4-limites"><div class="card-h"><h2 class="ini-k">Límite conjunto Hombres + Mujeres</h2><span class="badge mx">'+pl(lm.length,'modalidad','modalidades')+'</span></div>'+
+ '<section class="card" id="a4-limites"><div class="card-h"><h2 class="ini-k">Límite conjunto Hombres + Mujeres</h2>'+badge('mx',pl(lm.length,'modalidad','modalidades'))+'</div>'+
  '<p class="mini" style="margin:0 0 14px">El límite general es la suma de hombres y mujeres, atletas con atletas y suplentes con suplentes, contra el cupo mixto total: «4 en total · 2 MASC + 2 FEM» significa hombres + mujeres ≤ 4. Si la modalidad ya tiene cupo propio por género, cada uno se mantiene y además aplica el límite conjunto. '+pl(nd,'modalidad trae','modalidades traen')+' el límite definido; las otras '+(lm.length-nd)+' no lo definen y no se valida.</p>'+
- '<table class="tbl c nt"><thead><tr><th>Deporte</th><th>Modalidad</th><th>Hombres</th><th>Mujeres</th><th class="num">Límite atletas</th><th class="num">Límite suplentes</th><th>Estado</th><th></th></tr></thead><tbody id="m-b">'+
- lm.map(function(r){var l=r.lc;return '<tr data-r="'+r.id+'" data-k="'+r.id+'|H"><td><b>'+esc(r.nombre.d)+'</b></td><td>'+esc(r.nombre.m)+'</td><td>'+sideLc(r,r.masc)+'</td><td>'+sideLc(r,r.fem)+'</td><td class="num">'+(l.atletas==null?DIM:l.atletas)+'</td><td class="num">'+(l.suplentes==null?DIM:l.suplentes)+'</td><td>'+lcBadge(r)+'</td><td><button class="lk" data-go="a3" data-mx="'+r.id+'">Editar límite</button></td></tr>'}).join('')+'</tbody></table></section>'+
- '<section class="card" id="a4-mixto"><div class="card-h"><h2 class="ini-k">Mixto abierto</h2><span class="badge mx">Solo Ecuestre</span></div>'+
+ '<div class="dt-wrap">'+DT(A4C,lm.map(function(r){var l=r.lc;return TR(A4C,['<b>'+esc(r.nombre.d)+'</b>',esc(r.nombre.m),sideLc(r,r.masc),sideLc(r,r.fem),(l.atletas==null?DIM:l.atletas),(l.suplentes==null?DIM:l.suplentes),lcBadge(r),btn('lk','Editar límite',{'data-go':'a3','data-mx':r.id})],{'data-r':r.id,'data-k':r.id+'|H'})}),{id:'m-b'})+'</div></section>'+
+ '<section class="card" id="a4-mixto"><div class="card-h"><h2 class="ini-k">Mixto abierto</h2>'+badge('mx','Solo Ecuestre')+'</div>'+
  '<p class="mini" style="margin:0 0 14px">Hombres y mujeres compiten juntos: la delegación declara su participación en Mixto sin composición fija y conserva el cupo mixto. El cupo por género es el oficial de la modalidad.</p>'+
- '<table class="tbl c nt"><thead><tr><th>Deporte</th><th>Modalidad</th><th>Mixto</th><th>Hombres</th><th>Mujeres</th><th></th></tr></thead><tbody>'+
- ab.map(function(r){return '<tr data-r="'+r.id+'" data-k="'+r.id+'|H"><td><b>'+esc(r.nombre.d)+'</b></td><td>'+esc(r.nombre.m)+'</td><td><span class="nt-badge nt-badge--info">Mixto abierto</span>'+(r.mixto&&r.mixto.atletas!=null?'<span class="sub">'+sideTxt(r,r.mixto)+'</span>':'')+'</td><td>'+sideTxt(r,r.masc)+'</td><td>'+sideTxt(r,r.fem)+'</td><td><button class="lk" data-go="a3" data-mx="'+r.id+'">Editar cupos</button></td></tr>'}).join('')+'</tbody></table></section></div>';
+ '<div class="dt-wrap">'+DT(A4M,ab.map(function(r){return TR(A4M,['<b>'+esc(r.nombre.d)+'</b>',esc(r.nombre.m),nbadge('info','Mixto abierto')+(r.mixto&&r.mixto.atletas!=null?'<span class="sub">'+sideTxt(r,r.mixto)+'</span>':''),sideTxt(r,r.masc),sideTxt(r,r.fem),btn('lk','Editar cupos',{'data-go':'a3','data-mx':r.id})],{'data-r':r.id,'data-k':r.id+'|H'})}))+'</div></section></div>';
  $('#a4-app').innerHTML=h;
- a4Select=function(rid){MXSEL=rid||null;$$('#a4-app tr[data-r]').forEach(function(tr){tr.className=rid&&tr.getAttribute('data-r')===rid?'sel-r':''})};
+ a4Select=function(rid){MXSEL=rid||null;$$('#a4-app [data-r]').forEach(function(tr){tr.classList.toggle('sel-r',!!rid&&tr.getAttribute('data-r')===rid)})};
  a4Select(null);
 }
 var a4Select=function(){};
 
 /* ---------- A5 ---------- */
 function fld(l,v,t,id,extra){return '<div class="fl"><label'+(id?' for="'+id+'"':'')+'>'+l+'</label><input class="in" '+(id?'id="'+id+'" ':'')+'type="'+(t||'text')+'" value="'+v+'" '+(extra||'')+'></div>'}
+var SOBTIP='Un solo porcentaje para todos los juegos: aplica a atletas y topes de delegación, y se redondea hacia arriba; suplentes y mínimos no cambian. La delegación ve el máximo ya elevado. Lo que declare es el máximo de su lista larga; en la nominal vuelve el cupo oficial y el comité organizador escoge quiénes quedan.';
 function wiz(){
  var h='<div class="page">'+header({title:'Ventana de la fase de inscripción numérica',tab:'a5'});
   h+='<div class="ini-row"><section class="card wiz" style="flex:999 1 560px"><div class="card-h"><h2 class="ini-k">Ventana de registro</h2></div>'+
-'<div class="win new"><h4>Inscripción numérica <span class="badge inf">Nuevo</span> <span class="badge">Fechas de ejemplo</span></h4><div class="g2">'+fld('Apertura (fecha)',VDEF.ao,'date','w-ao')+fld('Apertura (hora)',VDEF.ho,'time','w-ho')+fld('Cierre (fecha)',VDEF.ac,'date','w-ac')+fld('Cierre (hora)',VDEF.hc,'time','w-hc')+'</div><div class="fl" style="margin:0"><small class="e" id="w-err" hidden>El cierre debe ser posterior a la apertura.</small></div><p class="mini" id="w-pn" style="margin:10px 0 0"></p></div>'+
-'<div class="win" id="w-sob"><span class="w-tip"><button type="button" aria-label="Cómo funciona la sobreestimación" aria-describedby="w-sob-tip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button><span role="tooltip" id="w-sob-tip">Un solo porcentaje para todos los juegos: aplica a atletas y topes de delegación, y se redondea hacia arriba; suplentes y mínimos no cambian. La delegación ve el máximo ya elevado. Lo que declare es el máximo de su lista larga; en la nominal vuelve el cupo oficial y el comité organizador escoge quiénes quedan.</span></span><h4>Sobreestimación del cupo <span class="badge" id="w-sob-st"></span></h4><div class="sob-row"><div class="sob-v"><label for="w-sp">Porcentaje de sobreestimación</label><div class="sob-big"><input class="in" id="w-sp" type="text" value="'+SOBR.pct()+'" inputmode="numeric" maxlength="3" aria-describedby="w-se w-sn"><span class="pc" aria-hidden="true">%</span></div></div>'+
+'<div class="win new"><h4>Inscripción numérica '+badge('inf','Nuevo')+badge('','Fechas de ejemplo')+'</h4><div class="g2">'+fld('Apertura (fecha)',VDEF.ao,'date','w-ao')+fld('Apertura (hora)',VDEF.ho,'time','w-ho')+fld('Cierre (fecha)',VDEF.ac,'date','w-ac')+fld('Cierre (hora)',VDEF.hc,'time','w-hc')+'</div><div class="fl" style="margin:0"><small class="e" id="w-err" hidden>El cierre debe ser posterior a la apertura.</small></div><p class="mini" id="w-pn" style="margin:10px 0 0"></p></div>'+
+'<div class="win" id="w-sob"><span class="w-tip"><nwt-tooltip position="bottom" content="'+esc(SOBTIP)+'"><button type="button" aria-label="Cómo funciona la sobreestimación" aria-describedby="w-sob-tip"><nwt-icon value="info" aria-hidden="true"></nwt-icon></button></nwt-tooltip><span id="w-sob-tip" hidden>Un solo porcentaje para todos los juegos: aplica a atletas y topes de delegación, y se redondea hacia arriba; suplentes y mínimos no cambian. La delegación ve el máximo ya elevado. Lo que declare es el máximo de su lista larga; en la nominal vuelve el cupo oficial y el comité organizador escoge quiénes quedan.</span></span><h4>Sobreestimación del cupo '+badge('','',{id:'w-sob-st'})+'</h4><div class="sob-row"><div class="sob-v"><label for="w-sp">Porcentaje de sobreestimación</label><div class="sob-big"><input class="in" id="w-sp" type="text" value="'+SOBR.pct()+'" inputmode="numeric" maxlength="3" aria-describedby="w-se w-sn"><span class="pc" aria-hidden="true">%</span></div></div>'+
 '<div class="sob-ej"><span class="sob-ej-l">Así queda</span><p class="mini" id="w-sx"></p><p class="mini sob-n" id="w-sn"></p></div></div><small class="e" id="w-se" hidden>Ingresa un número entero entre 0 y 100.</small>'+
 '</div>';
  h+=
  '</section>';
  h+='<div class="ini-col" style="flex:1 1 300px">'+
-'<div class="card prev"><div class="card-h"><h2 class="ini-k">Estado de la fase</h2></div><div class="bar"><label class="mini">Ciclo de vida de la fase <select class="sel" id="w-now" style="height:34px"><option value="antes" data-detalle="Las fechas y el % de sobreestimación se pueden editar.">Aún no abre</option><option value="abierta" data-detalle="El % queda bloqueado y las delegaciones declaran.">Abierta</option><option value="fin" data-detalle="Se congela lo registrado y se habilita el certificado de cierre.">Cerrada</option></select></label></div><small class="mini" id="w-sim" role="status" hidden style="margin-top:6px">Se aplica al delegado al instante.</small><div style="margin-top:10px"><span class="badge" id="w-st"></span></div><div class="tl"><i id="w-fill"></i><u id="w-mk"></u></div><div class="lg"><span id="w-l1"></span><span id="w-l2"></span></div><p style="margin:10px 0 0;font-size:14px" id="w-tx"></p>'+
-  '<div id="w-cl" hidden style="margin-top:12px"><div class="closed-n" role="status"><b>Registros congelados</b><span>Ninguna delegación puede modificar lo declarado.</span></div><button class="btn sec sm" id="w-vc" style="margin-top:12px">Ver certificado de cierre</button></div></div>'+
-'<div class="warnb" id="w-wb">Al cerrar la ventana se congela lo registrado y se habilita el certificado de cierre.</div>'+
+'<div class="card prev"><div class="card-h"><h2 class="ini-k">Estado de la fase</h2></div><div class="bar"><label class="mini">Ciclo de vida de la fase <select class="sel" id="w-now" style="height:34px"><option value="antes" data-detalle="Las fechas y el % de sobreestimación se pueden editar.">Aún no abre</option><option value="abierta" data-detalle="El % queda bloqueado y las delegaciones declaran.">Abierta</option><option value="fin" data-detalle="Se congela lo registrado y se habilita el certificado de cierre.">Cerrada</option></select></label></div><small class="mini" id="w-sim" role="status" hidden style="margin-top:6px">Se aplica al delegado al instante.</small><div style="margin-top:10px">'+badge('','',{id:'w-st'})+'</div><div class="tl"><i id="w-fill"></i><u id="w-mk"></u></div><div class="lg"><span id="w-l1"></span><span id="w-l2"></span></div><p style="margin:10px 0 0;font-size:14px" id="w-tx"></p>'+
+  '<div id="w-cl" hidden style="margin-top:12px">'+alertB('warning','<b>Registros congelados.</b> Ninguna delegación puede modificar lo declarado.',{role:'status'})+'<div style="margin-top:12px">'+btn('sec','Ver certificado de cierre',{id:'w-vc'},true)+'</div></div></div>'+
+alertB('warning','Al cerrar la ventana se congela lo registrado y se habilita el certificado de cierre.',{id:'w-wb','class':'warnb'})+
 '</div></div>'+
 '</div>';
- h+='<div class="modal-bg" id="w-cert" hidden><div class="modal w" role="dialog" aria-label="Certificado de cierre"><h3>Certificado de cierre</h3><p>Vista reducida: así se imprime el encabezado del certificado de la fase anterior.</p><div style="border:1px solid var(--g-200);border-radius:12px;overflow:hidden"><div id="w-cb" role="img" aria-label="Encabezado del certificado: XXIII Juegos Deportivos Nacionales 2027" style="aspect-ratio:1545/218;background:url(../shared/certificado-referencia.png) top / 100% auto no-repeat"></div><div style="text-align:center;padding:18px 16px"><b style="color:#145c46;font-size:16px">XXIII Juegos deportivos nacionales</b><div style="font-size:18px">Córdoba – Sucre 2027</div><p style="margin:14px 0 2px;font-size:14px">Fecha de cierre de la inscripción numérica: <b id="w-cd"></b></p><p class="mini" style="margin:0" id="w-pp"></p><p class="mini" style="margin:6px 0 0" id="w-ge"></p><div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--g-200)"><img src="../shared/logos/naowee.svg" alt="Naowee" style="display:block;height:17px;width:auto;margin:0 auto"></div></div></div><div class="foot"><button class="btn pri sm" id="w-cc">Cerrar</button></div></div></div>';
+ h+='<nwt-modal class="mw" id="w-cert" heading="Certificado de cierre" subtitle="Vista reducida: así se imprime el encabezado del certificado de la fase anterior."><div class="mbody"><div class="cert"><div id="w-cb" role="img" aria-label="Encabezado del certificado: XXIII Juegos Deportivos Nacionales 2027" style="aspect-ratio:1545/218;background:url(../shared/certificado-referencia.png) top / 100% auto no-repeat"></div><div class="cert-b"><b>XXIII Juegos deportivos nacionales</b><div style="font-size:18px">Córdoba – Sucre 2027</div><p style="margin:14px 0 2px;font-size:14px">Fecha de cierre de la inscripción numérica: <b id="w-cd"></b></p><p class="mini" style="margin:0" id="w-pp"></p><p class="mini" style="margin:6px 0 0" id="w-ge"></p><div class="cert-f"><img src="../shared/logos/naowee.svg" alt="Naowee" style="display:block;height:17px;width:auto;margin:0 auto"></div></div></div><div class="foot">'+btn('pri','Cerrar',{id:'w-cc'},true)+'</div></div></nwt-modal>';
  return h;
 }
 function fd(s){var p=s.slice(0,10).split('-');return p[2]+'-'+p[1]+'-'+p[0]}
@@ -786,10 +740,10 @@ function a5Wire(){
  window.a5Reset=function(){pend=false;try{localStorage.removeItem(VKEY)}catch(_){}SOBR.reset();$('#w-sp').value=SOBR.pct();setV(VDEF);upd();saveV()};
  /* El % solo se edita antes de la apertura: con la fase abierta o cerrada queda bloqueado. */
  function sobUpd(st){var lock=st!=='Aún no abre'&&st!=='Revisar fechas',i=$('#w-sp'),p=SOBR.pct();i.disabled=lock;
-  var b=$('#w-sob-st');b.textContent=lock?'Bloqueada':'Editable hasta la apertura';b.className=lock?'badge':'badge inf';
+  var b=$('#w-sob-st');bt(b,lock?'Bloqueada':'Editable hasta la apertura');b.setAttribute('nwt-theme',lock?'neutral':'informative');
   $('#w-sx').innerHTML='Atletas: cupo 10 → <b>'+SOBR.max(10)+'</b> · suplentes: sin cambio';
   $('#w-sn').textContent=lock?(st==='Cerrada'?'La fase cerró':'La fase ya abrió')+': el '+p+' % quedó fijo.':'Se guarda al instante y la delegación lo toma de inmediato.'}
- $('#w-sp').oninput=function(){var t=this.value.trim(),ok=/^\d{1,3}$/.test(t)&&+t<=100;$('#w-se').hidden=ok;if(ok){SOBR.set(+t);sobUpd($('#w-st').textContent)}};
+ $('#w-sp').oninput=function(){var t=this.value.trim(),ok=/^\d{1,3}$/.test(t)&&+t<=100;$('#w-se').hidden=ok;if(ok){SOBR.set(+t);sobUpd(($('#w-st .bt')||$('#w-st')).textContent)}};
  function saveV(){var o=$('#w-ao').value+'T'+$('#w-ho').value,c=$('#w-ac').value+'T'+$('#w-hc').value;
   if(!$('#w-ao').value||!$('#w-ac').value||!$('#w-ho').value||!$('#w-hc').value||c<=o)return false;
   try{localStorage.setItem(VKEY,JSON.stringify({abre:o,cierra:c,hoy:nowVal()}));return true}catch(_){return false}}
@@ -797,11 +751,11 @@ function a5Wire(){
   var o=$('#w-ao').value+'T'+$('#w-ho').value,c=$('#w-ac').value+'T'+$('#w-hc').value,n=nowVal();
   var bad=c<=o||!$('#w-ao').value||!$('#w-ac').value;$('#w-err').hidden=!bad;
   var st,cls,tx;
-  if(n<o){st='Aún no abre';cls='badge wa';tx='Las delegaciones todavía no pueden registrar cantidades. Abre el '+fd(o)+' a las '+$('#w-ho').value+'.'}
-  else if(n<=c){st='Abierta';cls='badge ok';tx='Las delegaciones registran dentro del plazo hasta el '+fd(c)+' a las '+$('#w-hc').value+'.'}
-  else{st='Cerrada';cls='badge er';tx='Lo registrado quedó congelado y el certificado de cierre está habilitado.'}
-  if(bad){st='Revisar fechas';cls='badge er';tx='Corrige el cierre para ver el estado resultante.'}
-  var e=$('#w-st');e.textContent=st;e.className=cls;$('#w-tx').textContent=tx;
+  if(n<o){st='Aún no abre';cls='wa';tx='Las delegaciones todavía no pueden registrar cantidades. Abre el '+fd(o)+' a las '+$('#w-ho').value+'.'}
+  else if(n<=c){st='Abierta';cls='ok';tx='Las delegaciones registran dentro del plazo hasta el '+fd(c)+' a las '+$('#w-hc').value+'.'}
+  else{st='Cerrada';cls='er';tx='Lo registrado quedó congelado y el certificado de cierre está habilitado.'}
+  if(bad){st='Revisar fechas';cls='er';tx='Corrige el cierre para ver el estado resultante.'}
+  var e=$('#w-st');bt(e,st);e.setAttribute('nwt-theme',BG[cls]);$('#w-tx').textContent=tx;
   $$('.ph-st[data-hst]').forEach(function(h){h.textContent=st;h.className='ph-st '+PILL[st]});
   $('#w-l1').textContent='Apertura '+fd(o);$('#w-l2').textContent='Cierre '+fd(c);
   var a=Date.parse(o),b=Date.parse(c),t=Date.parse(n),p=bad?0:Math.max(0,Math.min(1,(t-a)/(b-a)));
@@ -823,7 +777,7 @@ function a5Wire(){
  function chg(){upd();if(saveV())pend=false;$('#w-sim').hidden=!pend;faseSync()}
  ['w-ao','w-ho','w-ac','w-hc'].forEach(function(i){$('#'+i).oninput=chg;$('#'+i).onchange=chg});$('#w-now').onchange=chg;upd();
  if(!sv)saveV();
- $('#w-vc').onclick=function(){var d=new Date();$('#w-ge').textContent='Informe generado el '+p2(d.getDate())+'-'+p2(d.getMonth()+1)+'-'+d.getFullYear()+' a las '+p2(d.getHours())+':'+p2(d.getMinutes());$('#w-cert').hidden=false};$('#w-cc').onclick=function(){$('#w-cert').hidden=true};
+ $('#w-vc').onclick=function(){var d=new Date();$('#w-ge').textContent='Informe generado el '+p2(d.getDate())+'-'+p2(d.getMonth()+1)+'-'+d.getFullYear()+' a las '+p2(d.getHours())+':'+p2(d.getMinutes());$('#w-cert').visible=true};$('#w-cc').onclick=function(){$('#w-cert').visible=false};$('#w-cert').addEventListener('nwtClose',function(){this.visible=false});
 }
 
 /* ---------- A6 ---------- */
@@ -835,21 +789,23 @@ function a6Res(n,old,nw,done){
  var it=[['Se recalcula','El cupo de '+old+' a '+nw+' atletas rige para todas las delegaciones. Lo ya declarado no se borra: lo que supere el nuevo cupo queda marcado como excedido hasta que la delegación lo corrija.'],
   ['Se avisa',av],['Se registra','Quedan en el registro de cambios: quién (admin de plataforma), cuándo, '+old+' → '+nw+' y cuántas delegaciones ('+n+' de '+UNIV+').']];
  return '<ol class="a6r">'+it.map(function(p,i){return '<li><b>'+(done?'✓ ':'')+(i+1)+'. '+p[0]+'</b><span>'+p[1]+'</span></li>'}).join('')+'</ol>'}
+var A6C=[['Deporte','minmax(120px, 1fr)'],['Modalidad','minmax(120px, 1fr)'],['Género','100px'],['Cupo atletas','190px',{num:1}],['Declarado hasta ahora','minmax(200px, 2fr)']];
+var A6R=[['Cambio','minmax(260px, 3fr)'],['Quién','minmax(160px, 1fr)'],['Cuándo','140px'],['Delegaciones avisadas','170px']];
 function a6Mount(){
- $('#a6-app').innerHTML='<div class="page">'+a1Head()+'<div id="g-dyn" class="stack"></div><div id="g-act" style="display:flex;justify-content:flex-end"><button class="btn ter" id="g-r">Reiniciar ejemplo</button></div></div>';
+ $('#a6-app').innerHTML='<div class="page">'+a1Head()+'<div id="g-dyn" class="stack"></div><div id="g-act" style="display:flex;justify-content:flex-end"><button type="button" class="sim-btn" id="g-r">Reiniciar ejemplo</button></div></div>';
  function render(modal){
   var x=rowByKey(SC.key),r=x.r,ids=declOrgs(r.id,x.g),n=ids.length,grp=(PAIRS[r.id]||[]).some(function(m){return m.reglaIds.length>1}),dn=SC.done;
   $('#g-dyn').innerHTML=
-  (dn?'<section class="card" id="g-ok" role="status"><div class="card-h"><h2 class="ini-k">Cambio aplicado</h2></div><div class="okbox"><b>'+esc(r.nombre.d+' '+r.nombre.m)+' · '+x.gn+': cupo de atletas '+dn.old+' → '+dn.nw+'</b>'+dn.when+' · Tú (admin de plataforma)</div><div style="margin-top:14px">'+a6Res(dn.n,dn.old,dn.nw,true)+'</div><div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="btn pri sm" data-go="a1">Volver a Cupos</button></div></section>':'')+
-  '<section class="card"><div class="card-h"><h2 class="ini-k">Cupo a modificar</h2></div><table class="tbl c nt"><thead><tr><th>Deporte</th><th>Modalidad</th><th>Género</th><th class="num">Cupo atletas</th><th>Declarado hasta ahora</th></tr></thead><tbody><tr class="hl"><td><b>'+esc(r.nombre.d)+'</b></td><td>'+esc(r.nombre.m)+'</td><td>'+x.gn+'</td><td class="num"><input class="in" id="g-v" type="text" inputmode="numeric" value="'+SC.nw+'" style="width:90px;height:36px;text-align:right" aria-label="Cupo de atletas"> <span class="mini">antes: '+SC.old+'</span></td><td>'+pl(n,'delegación declaró','delegaciones declararon')+' esta modalidad<span class="sub">Afectadas: '+n+' de '+UNIV+' delegaciones</span></td></tr></tbody></table><div style="display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:16px"><span class="msg" id="g-why" role="alert" style="margin-right:auto"></span><button class="btn pri sm" id="g-s">Guardar cupo</button></div></section>'+
+  (dn?'<section class="card" id="g-ok" role="status"><div class="card-h"><h2 class="ini-k">Cambio aplicado</h2></div>'+alertB('positive','<b>'+esc(r.nombre.d+' '+r.nombre.m)+' · '+x.gn+': cupo de atletas '+dn.old+' → '+dn.nw+'.</b> '+dn.when+' · Tú (admin de plataforma)')+'<div style="margin-top:14px">'+a6Res(dn.n,dn.old,dn.nw,true)+'</div><div style="display:flex;justify-content:flex-end;margin-top:16px">'+btn('pri','Volver a Cupos',{'data-go':'a1'},true)+'</div></section>':'')+
+  '<section class="card"><div class="card-h"><h2 class="ini-k">Cupo a modificar</h2></div><div class="dt-wrap">'+DT(A6C,[TR(A6C,['<b>'+esc(r.nombre.d)+'</b>',esc(r.nombre.m),x.gn,'<nwt-text-field id="g-v" nwt-size="small" value="'+SC.nw+'" input-label="Cupo de atletas"></nwt-text-field> <span class="mini">antes: '+SC.old+'</span>',pl(n,'delegación declaró','delegaciones declararon')+' esta modalidad<span class="sub">Afectadas: '+n+' de '+UNIV+' delegaciones</span>'],{'class':'hl'})])+'</div><div style="display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:16px"><span class="msg" id="g-why" role="alert" style="margin-right:auto"></span>'+btn('pri','Guardar cupo',{id:'g-s'},true)+'</div></section>'+
   '<section class="card" id="g-que"><div class="card-h"><h2 class="ini-k">Si el cupo baja y ya hay declaraciones</h2></div>'+(dn?'':a6Res(n,SC.old,SC.nw,false))+
-  '<p class="mini" style="margin:14px 0 0">El límite conjunto Hombres + Mujeres se baja con el mismo procedimiento: se recalcula, se avisa y se registra.</p><div class="warnb" style="margin-top:14px">El encargado departamental solo puede cambiar dentro de la ventana de la fase; fuera de ella la plataforma no permite cambios, salvo un cambio extraordinario autorizado por el comité.</div>'+
+  '<p class="mini" style="margin:14px 0 0">El límite conjunto Hombres + Mujeres se baja con el mismo procedimiento: se recalcula, se avisa y se registra.</p>'+alertB('warning','El encargado departamental solo puede cambiar dentro de la ventana de la fase; fuera de ella la plataforma no permite cambios, salvo un cambio extraordinario autorizado por el comité.',{style:'display:block;margin-top:14px'})+
   '<p class="mini" style="margin:12px 0 0">El universo son '+UNIV+' delegaciones: 33 con intención en deportes y modalidades y Vichada, habilitada de forma preventiva por un posible permiso extraordinario.</p></section>'+
-  '<section class="card"><div class="card-h"><h2 class="ini-k">Registro de cambios</h2></div><table class="tbl c nt"><thead><tr><th>Cambio</th><th>Quién</th><th>Cuándo</th><th>Delegaciones avisadas</th></tr></thead><tbody id="g-reg"></tbody></table></section>'+
-  '<div class="modal-bg" id="g-m"'+(modal?'':' hidden')+'><div class="modal w2" role="alertdialog" aria-label="Confirmar cambio de cupo"><div><h3>'+pl(n,'delegación declaró','delegaciones declararon')+' '+esc(r.nombre.d+' '+r.nombre.m)+' · '+x.gn+'</h3><p>Estás bajando el cupo de atletas de '+SC.old+' a '+SC.nw+'.'+(grp?' Las declaraciones agrupan varias modalidades bajo este nombre.':'')+' Al confirmar ocurre lo siguiente:</p></div>'+a6Res(n,SC.old,SC.nw,false)+'<div class="sel-sum">'+orgNames(ids).map(function(t){return '<div>'+esc(t)+'</div>'}).join('')+'</div><p class="mini" style="margin:0 0 4px">Las declaraciones dicen qué modalidades registró cada delegación, no cuántos atletas.</p><div class="foot"><button class="btn ter" id="g-c">Cancelar</button><button class="btn pri" id="g-a">Recalcular, avisar y registrar</button></div></div></div>';
-  $('#g-reg').innerHTML=ST.log.slice(0,8).map(function(g,i){return '<tr'+(dn&&i===0?' class="hl"':'')+'><td>'+esc(g[0])+'</td><td>'+esc(g[1])+'</td><td>'+esc(g[2])+'</td><td>'+(g[3]!=null?g[3]+' de '+UNIV:DIM)+'</td></tr>'}).join('');
+  '<section class="card"><div class="card-h"><h2 class="ini-k">Registro de cambios</h2></div><div class="dt-wrap" id="g-reg"></div></section>'+
+  '<nwt-modal class="mw2" id="g-m" autoclose="false" role="alertdialog" aria-label="Confirmar cambio de cupo" heading="'+esc(pl(n,'delegación declaró','delegaciones declararon')+' '+r.nombre.d+' '+r.nombre.m+' · '+x.gn)+'"'+(modal&&cur==='a6'?' visible':'')+'><div class="mbody"><p>Estás bajando el cupo de atletas de '+SC.old+' a '+SC.nw+'.'+(grp?' Las declaraciones agrupan varias modalidades bajo este nombre.':'')+' Al confirmar ocurre lo siguiente:</p>'+a6Res(n,SC.old,SC.nw,false)+'<div class="sel-sum">'+orgNames(ids).map(function(t){return '<div>'+esc(t)+'</div>'}).join('')+'</div><p class="mini" style="margin:0 0 4px">Las declaraciones dicen qué modalidades registró cada delegación, no cuántos atletas.</p><div class="foot">'+btn('ter','Cancelar',{id:'g-c'},true)+btn('pri','Recalcular, avisar y registrar',{id:'g-a'},true)+'</div></div></nwt-modal>';
+  $('#g-reg').innerHTML=DT(A6R,ST.log.slice(0,8).map(function(g,i){return TR(A6R,[esc(g[0]),esc(g[1]),esc(g[2]),(g[3]!=null?g[3]+' de '+UNIV:DIM)],dn&&i===0?{'class':'hl'}:null)}));
   var inp=$('#g-v');
-  function chk(){var v=intv('max',inp.value);$('#g-s').disabled=!!v.e;$('#g-why').textContent=v.e?'No se puede guardar: '+v.e:'';return v}
+  function chk(){var v=intv('max',V(inp));$('#g-s').disabled=!!v.e;$('#g-why').textContent=v.e?'No se puede guardar: '+v.e:'';return v}
   inp.oninput=chk;
   $('#g-s').onclick=function(){var v=chk();if(v.e)return;SC.nw=v.v;SC.done=null;if(v.v!=null&&v.v<SC.old&&n>0){render(true)}else{commit(false)}};
   $('#g-c').onclick=function(){go('a1')};
@@ -880,25 +836,23 @@ a6Mount();
 $$('#a5-app .wiz .foot .btn.ter').forEach(function(b){b.onclick=function(){go('a1',null)}});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-go]');if(!a)return;
  if(a.tagName==='A')e.preventDefault();
- var id=a.getAttribute('data-go'),tr=a.closest('tr[data-k]'),mx=a.getAttribute('data-mx');
+ var id=a.getAttribute('data-go'),tr=a.closest('[data-k]'),mx=a.getAttribute('data-mx');
  if(id==='a3'&&tr)EDIT.key=tr.getAttribute('data-k');
  if(id==='a4')MXSEL=mx||MXSEL;
  go(id,{ctx:{rid:id==='a4'?mx:null}})});
 
-/* Pestañas: flechas, Inicio y Fin cambian de pantalla (activación automática) y el foco sigue a la pestaña nueva. */
-document.addEventListener('keydown',function(e){var t=e.target.closest&&e.target.closest('.tabs [role="tab"]');if(!t)return;
- var all=$$('[role="tab"]',t.parentNode),i=all.indexOf(t),n=e.key==='ArrowRight'?(i+1)%all.length:e.key==='ArrowLeft'?(i+all.length-1)%all.length:e.key==='Home'?0:e.key==='End'?all.length-1:-1;
- if(n<0)return;e.preventDefault();var id=all[n].getAttribute('data-go');go(id);
- var nt=$('#'+id+' .tabs [aria-selected="true"]');if(nt)nt.focus()});
+/* Pestañas: nwt-tabs trae su propio manejo de teclado; aquí solo se conectan (tabsUp). */
 
 /* ---------- Prototipo: pantalla única, hash y barra «Simular» ---------- */
 var SCR=['a1','a2','a3','a4','a5','a6'],cur=null;
-function toast(m){var t=document.createElement('div');t.className='ptoast';t.setAttribute('role','status');t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},4000)}
+function toast(m){var t=document.createElement('nwt-toast');t.setAttribute('role','status');t.message=m;document.body.appendChild(t);
+ requestAnimationFrame(function(){t.visible=true});t.addEventListener('nwtClose',function(){t.remove()});setTimeout(function(){t.visible=false;setTimeout(function(){t.remove()},400)},4000)}
 function go(id,o){show(id,o||{})}
 function show(id,o){
  if(SCR.indexOf(id)<0)id='a1';
  if(id!==cur){
   cur=id;
+  $$('nwt-modal').forEach(function(m){m.visible=false});
   $$('.board[data-board]').forEach(function(b){b.classList.toggle('cur',b.id===id)});
   if(id==='a1')a1Draw();
   if(id==='a2')a2Set('vacio');
@@ -906,7 +860,7 @@ function show(id,o){
   if(id==='a4'){a4Mount();a4Select(o&&o.ctx&&o.ctx.rid)}
   if(id==='a6')a6Load(o&&o.ctx&&o.ctx.key?o.ctx:null);
   $$('#pbar .sim-slot').forEach(function(s){s.hidden=s.getAttribute('data-for')!==id&&s.getAttribute('data-for')!=='*'});
-  simOpen(false);faseSync();
+  tabsUp();simOpen(false);faseSync();
   window.scrollTo(0,0);
   try{if(location.hash!=='#'+id)location.hash=id}catch(_){}
   try{if(window.parent!==window)parent.postMessage({type:'inscnum-screen',id:id},'*')}catch(_){}
@@ -936,7 +890,7 @@ function buildBar(){
  bar.innerHTML='<div class="sim-panel" role="region" aria-label="Simular" hidden><div class="sim-hd">Simular<button type="button" class="sim-x">Cerrar</button></div></div>';
  document.body.appendChild(bar);
  var panel=$('.sim-panel',bar),rst=document.createElement('button');
- rst.type='button';rst.className='btn sec sm';rst.id='sim-reset';rst.textContent='Reiniciar cambios de la sesión';
+ rst.type='button';rst.className='sim-btn';rst.id='sim-reset';rst.textContent='Reiniciar cambios de la sesión';
  rst.onclick=function(){resetState();if(window.a5Reset)window.a5Reset();A1.p=1;a1Draw();a2Set(A2.st);a3Draw('bal');a4Mount();a6Load(null);toast('Sesión reiniciada: vuelven los cupos iniciales.')};
  [['a2','Estado del archivo',$('#a2-st')],['a3','Ejemplo',$('#a3-ex')],['a5','Ciclo de vida de la fase',$('#w-now').closest('label')],['a6','Ejemplo',$('#g-r')],['*','Datos de la sesión',rst]].forEach(function(x){
   var s=document.createElement('div');s.className='sim-slot';s.setAttribute('data-for',x[0]);s.hidden=true;
@@ -951,7 +905,7 @@ buildBar();show(location.hash.slice(1)||'a5');
  if(v.hoy){var s=$('#w-now');s.value=momDe(v.hoy);s.onchange()}
  if(v.archivo)a2Set(v.archivo);
  if(v.ejemplo)a3Draw(v.ejemplo);
- if(v.editar==='fila'){var b=$('#a1 tr[data-k] [data-go="a3"]');if(b)b.click()}
+ if(v.editar==='fila'){var b=$('#a1 [data-k] [data-go="a3"]');if(b)b.click()}
  if(v.cambio==='aplicado')$('#g-a').click();
 })(window.InscNumV?InscNumV():{});
 window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
@@ -963,9 +917,9 @@ mountTour({
  'HU-IN-01':{rol:'Administrador de la plataforma',title:'Cupos máximos por deporte, modalidad y género',
   purpose:'Como administrador de la plataforma, quiero que el sistema tenga cargado el cupo máximo de atletas y de suplentes de cada deporte, modalidad y género según las reglas oficiales de cada deporte, para que toda cantidad que registre una delegación se valide contra el tope oficial.',
   steps:[
-   {board:'a1',sel:'#a1 .tabs button.on',body:'Los cupos viven en una pestaña <b>«Cupos»</b> del catálogo deportivo del evento, junto a las modalidades.'},
-   {board:'a1',sel:'#a1-app thead',body:'Por cada combinación <b>deporte + modalidad + género</b> el sistema guarda el cupo máximo de atletas y el de suplentes.'},
-   {board:'a1',sel:'#a1-b tr:nth-child(1)',body:'Cada fila es <b>una modalidad</b>: una sola celda resume el cupo de <b>Hombres / Mujeres</b> (atletas + suplentes) y un solo botón, «Editar cupo», abre el formulario con ambos géneros a la vez. Si la modalidad tenía cupo mixto, la fila lleva el <b>límite conjunto Hombres + Mujeres</b>; solo Ecuestre conserva el cupo Mixto.'},
+   {board:'a1',sel:'#a1 .ph-tabs',body:'Los cupos viven en una pestaña <b>«Cupos»</b> del catálogo deportivo del evento, junto a las modalidades.'},
+   {board:'a1',sel:'#a1-app nwt-datatable-header',body:'Por cada combinación <b>deporte + modalidad + género</b> el sistema guarda el cupo máximo de atletas y el de suplentes.'},
+   {board:'a1',sel:'#a1-b nwt-datatable-record',body:'Cada fila es <b>una modalidad</b>: una sola celda resume el cupo de <b>Hombres / Mujeres</b> (atletas + suplentes) y un solo botón, «Editar cupo», abre el formulario con ambos géneros a la vez. Si la modalidad tenía cupo mixto, la fila lleva el <b>límite conjunto Hombres + Mujeres</b>; solo Ecuestre conserva el cupo Mixto.'},
    {board:'a1',sel:'#a1-e',body:'<b>El cupo no es una constante</b>: en Boxeo los hombres llevan 13 atletas y las mujeres 12. El filtro «Cupo distinto por género» de «Estados» muestra las modalidades donde difieren; es un dato parametrizable por modalidad y género.'},
    {board:'a2',sel:'#a2-app .drop',body:'Los cupos se cargan <b>por archivo Excel</b>, con vista previa que separa filas válidas, con alerta y con error, y confirmación.'},
    {board:'a3',sel:'#a3 #f-grid',body:'Hay <b>un solo formulario por modalidad</b>, con atletas y suplentes en secciones separadas por una línea. En «Atletas» van primero, lado a lado, el <b>mínimo</b> y el <b>cupo máximo (entre ambos)</b>, y debajo Hombres y Mujeres (y, solo en Ecuestre, también Mixto), que se reparten ese máximo.'},
@@ -977,7 +931,7 @@ mountTour({
   purpose:'Como administrador de la plataforma, quiero parametrizar el cupo de las modalidades de composición mixta, para que las delegaciones puedan declarar equipos mixtos dentro del tope reglamentario.',
   steps:[
    {board:'a4',sel:'#a4-limites',body:'Las modalidades con cupos mixtos por sus pruebas habilitan <b>Hombres y Mujeres</b>, y el límite general es la <b>suma de ambos</b>: atletas con atletas y suplentes con suplentes.'},
-   {board:'a4',sel:'#a4-limites tr[data-r="porrismo-exhibicion--cheer-nivel-4"]',body:'Por ejemplo, Porrismo Nivel 4 (Cheer): 4 hombres y 8 mujeres, y un límite conjunto de <b>12 atletas + 1 suplente</b>. Cada género conserva su cupo y además aplica el total.'},
+   {board:'a4',sel:'#a4-limites [data-r="porrismo-exhibicion--cheer-nivel-4"]',body:'Por ejemplo, Porrismo Nivel 4 (Cheer): 4 hombres y 8 mujeres, y un límite conjunto de <b>12 atletas + 1 suplente</b>. Cada género conserva su cupo y además aplica el total.'},
    {board:'a3',sel:'#a3 #f-lca',open:'#a3-ex button[data-e="lc"]',body:'El <b>cupo máximo (entre ambos)</b> va primero, junto al mínimo, y se edita aquí y reparte el cupo: al cambiar Hombres, el máximo de Mujeres se recalcula en vivo (y al revés). <b>No admite negativos</b> y, si ya hay delegaciones que declararon la modalidad, avisa antes de guardar.'},
    {board:'a4',sel:'#a4-mixto',body:'Solo <b>Ecuestre es mixto abierto</b>: hombres y mujeres compiten juntos, la delegación declara Mixto sin composición fija y conserva el cupo mixto.'},
    {board:'a3',sel:'#a3 #f-max-X',open:'#a3-ex button[data-e="ecu"]',body:'El cupo Mixto de Ecuestre es un <b>tercer campo</b> del mismo formulario, junto a Hombres y Mujeres.'}

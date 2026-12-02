@@ -9,13 +9,15 @@
 if (window.top === window && !/[?&]selector\b/.test(location.search)) location.replace('marco/index.html?todos');
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Code:wght@400;500;600&display=swap" rel="stylesheet">
-
+<script type="importmap">{"imports":{"@naowee-tech/sdk-frontend-web":"./shared/vendor/sdk-frontend-web/index.js"}}</script>
+<!-- SDK: foundations (estilos y tokens) + Stencil (componentes nwt-*) -->
+<link rel="stylesheet" href="shared/vendor/foundations/styles.css">
+<link rel="stylesheet" href="shared/vendor/foundations/components.css">
+<link rel="stylesheet" href="shared/vendor/foundations/icons.css">
+<script type="module" src="shared/vendor/stencil/nwt.esm.js"></script>
+<link rel="stylesheet" href="shared/sdk-ajustes.css">
 <link rel="stylesheet" href="shared/tokens.css?v=0.1.0">
-<link rel="stylesheet" href="shared/components.css?v=0.1.0">
-<link rel="stylesheet" href="shared/inscnum.css?v=0.1.0">
+<link rel="stylesheet" href="shared/inscnum.css?v=0.2.0">
 </head>
 <body class="landing">
 
@@ -53,7 +55,7 @@ if (window.top === window && !/[?&]selector\b/.test(location.search)) location.r
 </div>
 
 <script src="shared/config-demo.js?v=0.1.0"></script>
-<script src="shared/sidebar.js?v=0.1.1"></script>
+<script src="shared/sidebar.js?v=0.7.0"></script>
 <script>
   (function () {
     var N = window.InscNum;

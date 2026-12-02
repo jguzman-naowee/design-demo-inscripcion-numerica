@@ -12,7 +12,7 @@ window.CASOS = [
       },
       {
         "t": "note",
-        "sel": "iframe[name=\"maqueta\"] >> #a1 .tabs button.on",
+        "sel": "iframe[name=\"maqueta\"] >> #a1 .ph-tabs .nwt-tabs__list .nwt-tabs__tab--active",
         "body": "Los cupos viven en una pestaña «Cupos» del catálogo deportivo del evento, junto a las modalidades."
       },
       {
@@ -22,7 +22,7 @@ window.CASOS = [
       },
       {
         "t": "note",
-        "sel": "iframe[name=\"maqueta\"] >> #a1-b tr:nth-child(1)",
+        "sel": "iframe[name=\"maqueta\"] >> #a1-b nwt-datatable-record",
         "body": "Cada fila es una modalidad: una sola celda resume el cupo de Hombres / Mujeres (atletas + suplentes) y un solo botón, «Editar cupo», abre el formulario con ambos géneros a la vez. Si la modalidad tenía cupo mixto, la fila lleva el límite conjunto Hombres + Mujeres; solo Ecuestre conserva el cupo Mixto."
       },
       {
@@ -86,7 +86,7 @@ window.CASOS = [
       },
       {
         "t": "note",
-        "sel": "iframe[name=\"maqueta\"] >> #a4-limites tr[data-r=\"porrismo-exhibicion--cheer-nivel-4\"]",
+        "sel": "iframe[name=\"maqueta\"] >> #a4-limites [data-r=\"porrismo-exhibicion--cheer-nivel-4\"]",
         "body": "Por ejemplo, Porrismo Nivel 4 (Cheer): 4 hombres y 8 mujeres, y un límite conjunto de 12 atletas + 1 suplente. Cada género conserva su cupo y además aplica el total."
       },
       {

@@ -5,16 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin de plataforma — Inscripción numérica</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Code:wght@400;500;600&display=swap" rel="stylesheet">
-
+<script type="importmap">{"imports":{"@naowee-tech/sdk-frontend-web":"./shared/vendor/sdk-frontend-web/index.js"}}</script>
+<!-- SDK: foundations (estilos y tokens) + Stencil (componentes nwt-*) -->
+<link rel="stylesheet" href="shared/vendor/foundations/styles.css">
+<link rel="stylesheet" href="shared/vendor/foundations/components.css">
+<link rel="stylesheet" href="shared/vendor/foundations/icons.css">
+<script type="module" src="shared/vendor/stencil/nwt.esm.js"></script>
+<link rel="stylesheet" href="shared/sdk-ajustes.css">
 <link rel="stylesheet" href="shared/tokens.css?v=0.1.0">
-<link rel="stylesheet" href="shared/shell.css?v=0.4.8">
-<link rel="stylesheet" href="shared/components.css?v=0.1.0">
-<link rel="stylesheet" href="shared/inscnum.css?v=0.1.1">
-<link rel="stylesheet" href="shared/lista-larga.css?v=0.3.2">
-<link rel="stylesheet" href="shared/nominal.css?v=0.3.1">
+<link rel="stylesheet" href="shared/shell.css?v=0.5.0">
+<link rel="stylesheet" href="shared/inscnum.css?v=0.2.0">
+<link rel="stylesheet" href="shared/lista-larga.css?v=0.4.0">
+<link rel="stylesheet" href="shared/nominal.css?v=0.4.0">
 <link rel="stylesheet" href="shared/tablas.css?v=0.1.1">
 </head>
 <body>
@@ -37,11 +39,9 @@
 <script src="shared/lista-larga.js?v=0.4.1"></script>
 <script src="shared/datos-inscnum.js"></script>
 <script src="shared/limites-conjuntos.js?v=0.1.0"></script>
-<script src="shared/nominal.js?v=0.4.5"></script>
-<script src="shared/sidebar.js?v=0.6.9"></script>
-<script>InscNum.bootRole('admin');
-/* Avatar de sesión en la cabecera de logos; reutiliza las clases del delegado. */
-document.getElementById('topHeader').insertAdjacentHTML('beforeend','<div class="hdr-user"><span class="hdr-me"><span class="hdr-av" title="Admin de plataforma">AD</span></span></div>');</script>
+<script src="shared/nominal.js?v=0.5.0"></script>
+<script src="shared/sidebar.js?v=0.7.0"></script>
+<script>InscNum.bootRole('admin');</script>
 <script src="shared/hu-data.js?v=0.1.0"></script>
 <script src="shared/hu-launcher.js?v=0.1.3"></script>
 
