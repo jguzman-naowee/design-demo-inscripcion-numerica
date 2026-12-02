@@ -17,8 +17,14 @@
     "../admin.html?rol=admin&p=a1&preview=1&marco=1 @768x1182": {
       "img": "1c82d5838c49.jpg"
     },
+    "../admin.html?rol=admin&p=a1&v=hoy%3A2027-02-15T12%3A00%2Cnivel%3ACanotaje&preview=1&marco=1 @1440x900": {
+      "img": "37653bce67cb.jpg"
+    },
     "../admin.html?rol=admin&p=a1&v=hoy%3A2027-04-05T12%3A00&preview=1&marco=1 @1440x900": {
       "img": "260156077d9e.jpg"
+    },
+    "../admin.html?rol=admin&p=a1&v=nivel%3ACanotaje&preview=1&marco=1 @1440x900": {
+      "img": "67b3067d39c2.jpg"
     },
     "../admin.html?rol=admin&p=a2&preview=1&marco=1 @1280x1182": {
       "img": "602067b8b171.jpg"
