@@ -16,6 +16,7 @@
   "Bowling": G,
   "Boxeo": G,
   "Canotaje": G,
+  "Canotaje Velocidad": G,
   "Ciclismo": G,
   "Ecuestre": G,
   "Esgrima": G,

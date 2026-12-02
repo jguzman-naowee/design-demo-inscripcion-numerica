@@ -126,11 +126,11 @@ window.INSCNUM_DATA = {
    "generos": {
     "H": false,
     "M": true,
-    "X": true
+    "X": false
    },
    "masc": {
-    "atletas": 5,
-    "suplentes": 1,
+    "atletas": null,
+    "suplentes": null,
     "nota": null
    },
    "fem": {
@@ -161,11 +161,11 @@ window.INSCNUM_DATA = {
    "generos": {
     "H": false,
     "M": true,
-    "X": true
+    "X": false
    },
    "masc": {
-    "atletas": 5,
-    "suplentes": 1,
+    "atletas": null,
+    "suplentes": null,
     "nota": null
    },
    "fem": {
@@ -200,11 +200,11 @@ window.INSCNUM_DATA = {
    "generos": {
     "H": false,
     "M": true,
-    "X": true
+    "X": false
    },
    "masc": {
-    "atletas": 5,
-    "suplentes": 1,
+    "atletas": null,
+    "suplentes": null,
     "nota": null
    },
    "fem": {
@@ -1107,8 +1107,8 @@ window.INSCNUM_DATA = {
   },
   {
    "id": "canotaje--velocidad",
-   "deporte": "CANOTAJE",
-   "modalidad": "VELOCIDAD",
+   "deporte": "CANOTAJE VELOCIDAD",
+   "modalidad": "ÚNICA",
    "generos": {
     "H": true,
     "M": true,
@@ -4703,8 +4703,8 @@ window.INSCNUM_DATA = {
    "sinRegla": false
   },
   {
-   "deporte": "Canotaje",
-   "modalidad": "Velocidad",
+   "deporte": "Canotaje Velocidad",
+   "modalidad": "Única",
    "reglaId": "canotaje--velocidad",
    "reglaIds": [
     "canotaje--velocidad"
@@ -5376,15 +5376,6 @@ window.INSCNUM_DATA = {
   {
    "deporte": "Ajedrez",
    "modalidad": "Blitz",
-   "sexo": "Hombres",
-   "fecha": "2026-08-25",
-   "reglaId": null,
-   "sinRegla": true,
-   "motivo": "genero"
-  },
-  {
-   "deporte": "Ajedrez",
-   "modalidad": "Blitz",
    "sexo": "Mujeres",
    "fecha": "2026-08-25",
    "reglaId": "ajedrez--blitz",
@@ -5393,28 +5384,10 @@ window.INSCNUM_DATA = {
   {
    "deporte": "Ajedrez",
    "modalidad": "Clásico",
-   "sexo": "Hombres",
-   "fecha": "2026-08-25",
-   "reglaId": null,
-   "sinRegla": true,
-   "motivo": "genero"
-  },
-  {
-   "deporte": "Ajedrez",
-   "modalidad": "Clásico",
    "sexo": "Mujeres",
    "fecha": "2026-08-25",
    "reglaId": "ajedrez--clasico",
    "sinRegla": false
-  },
-  {
-   "deporte": "Ajedrez",
-   "modalidad": "Rápido",
-   "sexo": "Hombres",
-   "fecha": "2026-08-25",
-   "reglaId": null,
-   "sinRegla": true,
-   "motivo": "genero"
   },
   {
    "deporte": "Ajedrez",
@@ -5769,16 +5742,16 @@ window.INSCNUM_DATA = {
    "sinRegla": false
   },
   {
-   "deporte": "Canotaje",
-   "modalidad": "Velocidad",
+   "deporte": "Canotaje Velocidad",
+   "modalidad": "Única",
    "sexo": "Hombres",
    "fecha": "2026-08-24",
    "reglaId": "canotaje--velocidad",
    "sinRegla": false
   },
   {
-   "deporte": "Canotaje",
-   "modalidad": "Velocidad",
+   "deporte": "Canotaje Velocidad",
+   "modalidad": "Única",
    "sexo": "Mujeres",
    "fecha": "2026-08-24",
    "reglaId": "canotaje--velocidad",
@@ -6044,15 +6017,6 @@ window.INSCNUM_DATA = {
    "sinRegla": false
   },
   {
-   "deporte": "Gimnasia",
-   "modalidad": "Trampolín",
-   "sexo": "Mixto",
-   "fecha": "2026-08-29",
-   "reglaId": null,
-   "sinRegla": true,
-   "motivo": "genero"
-  },
-  {
    "deporte": "Golf",
    "modalidad": "Única",
    "sexo": "Hombres",
@@ -6254,15 +6218,6 @@ window.INSCNUM_DATA = {
   },
   {
    "deporte": "Natación",
-   "modalidad": "Carreras",
-   "sexo": "Mixto",
-   "fecha": "2026-08-29",
-   "reglaId": null,
-   "sinRegla": true,
-   "motivo": "genero"
-  },
-  {
-   "deporte": "Natación",
    "modalidad": "Clavados",
    "sexo": "Hombres",
    "fecha": "2026-08-24",
@@ -6412,15 +6367,6 @@ window.INSCNUM_DATA = {
    "fecha": "2026-08-24",
    "reglaId": "squash--unica",
    "sinRegla": false
-  },
-  {
-   "deporte": "Squash",
-   "modalidad": "Única",
-   "sexo": "Mixto",
-   "fecha": "2026-08-28",
-   "reglaId": null,
-   "sinRegla": true,
-   "motivo": "genero"
   },
   {
    "deporte": "Surf",
@@ -7312,7 +7258,7 @@ window.INSCNUM_DATA = {
   },
   {
    "nombre": "INSTITUTO DEPARTAMENTAL DE RECREACIÓN Y DEPORTE DEL ATLÁNTICO",
-   "filas": 182,
+   "filas": 176,
    "deportes": [
     "Actividades Subacuáticas",
     "Ajedrez",
@@ -7326,6 +7272,7 @@ window.INSCNUM_DATA = {
     "Bádminton",
     "Béisbol",
     "Canotaje",
+    "Canotaje Velocidad",
     "Ciclismo",
     "Ecuestre",
     "Esgrima",
@@ -7348,8 +7295,8 @@ window.INSCNUM_DATA = {
     "Surf",
     "Taekwondo",
     "Tejo",
-    "Tenis Mesa",
     "Tenis de Campo",
+    "Tenis Mesa",
     "Tiro Deportivo",
     "Triatlón",
     "Vela",
