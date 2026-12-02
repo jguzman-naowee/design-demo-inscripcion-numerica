@@ -1,0 +1,14 @@
+/* Parches locales al SDK (Stencil 4.8.0 + foundations 4.7.0). Cada regla nombra su hueco en
+   MIGRACION-SDK.md; se borra cuando el SDK lo resuelva. */
+
+/* Hueco 3: host display:contents; sin caja los recorridos y casos del marco no lo encuentran. */
+nwt-button { display: inline-flex !important; }
+
+/* Hueco 15: nwt-sidebar pide el icono «menu», que foundations 4.7.0 no trae; usa el glifo de drawer. */
+.naotech-icon-menu:before { font-family: -naotech-icons; content: '\e90a'; }
+
+/* F1: foundations 4.7.0 no estiliza la fila con que nwt-tabs mide los anchos; sin esto se ve duplicada. */
+.nwt-tabs__sizer { position: absolute; display: flex; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; white-space: nowrap; }
+
+/* F2: títulos y rótulos móviles de nwt-datatable en mayúsculas fijas, sin hook; la demo no usa mayúsculas en tablas. */
+.nwt-datatable__title, .nwt-datatable__cell[data-label]::before, .nwt-table__mobile-label { text-transform: none; letter-spacing: normal; }

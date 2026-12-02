@@ -10,7 +10,7 @@ export function mountDevnotes(registry, root = document) {
     const body = n.sections
       ? n.sections.map((s) => `<div class="wz-devnote__sec"><div class="wz-devnote__sec-title">${s.title}</div>${list(s.items)}</div>`).join('')
       : list(n.items);
-    el.innerHTML = `<span class="naowee-badge">Solo demo</span>Notas para devs
+    el.innerHTML = `<span class="wz-devnote__tag">Solo demo</span>Notas para devs
       <span class="wz-devnote__pop" role="tooltip"><span class="wz-devnote__head">${n.title} <em>· nota para devs, no es parte del producto</em></span>${body}</span>`;
     el.dataset.mounted = '1';
   });

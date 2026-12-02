@@ -1,93 +1,65 @@
-/* ═══════════════════════════════════════════════════════════════
-   NAOWEE ORGANISMOS — Tokens semánticos (puente al DS oficial @naowee-*)
-   Módulo Registro de Organismos — Jerarquía SUID · v0.1.0
-   Ministerio del Deporte / SUID.
-   Port 1:1 aprobado de Eventos/demo/shared/tokens.css (mismos valores,
-   mismo puente al Design System v1.9.0). No re-derivar.
-   ═══════════════════════════════════════════════════════════════ */
+/* Tokens de la demo: alias propios traducidos a foundations (--naotech-*).
+   Lo que no tiene equivalente queda en :root y está en MIGRACION-SDK.md. */
 
 :root {
-  /* ─── Marca ─── */
-  --naranja: #FF7500;          /* imagotipo Naowee */
-  --azul: #002B5B;             /* institucional Ministerio */
-  --accent: #d74009;           /* acción, links, focus, CTA, estado activo */
-
-  /* ─── Texto ─── */
-  --text-primary: #282834;
-  --text-secondary: #646587;
-  --text-muted: #9ca0b8;       /* placeholders, deshabilitado, "—" */
-
-  /* ─── Superficies ─── */
-  --surface: #ffffff;
-  --bg: #ffffff;
-  --bg-soft: #f5f6fa;
-  --th-bg: #f4f5f9;              /* fondo de encabezados de tabla / pills gris (DS gray-100) */
-
-  /* ─── Bordes ─── */
-  --border: #e7e9f3;
-  --border-dark: #d0d4e6;
-
-  /* ─── Bordes de campo (inputs / searchbox / dropdown) ─── */
-  --field-border-idle: #d0d4e6;
-  --field-border-hover: #b9bdd4;
-
-  /* ─── Fondos accent (estados activos / hover de opciones) ─── */
-  --accent-bg: #fff3e6;
-  --accent-bg-warm: #ffe4cf;
-
-  /* ─── Semánticos / estados ─── */
-  --green: #1f8923;            --green-bg: #e6f4e7;   --green-border: #b7dfb9;
-  --blue-info: #1f78d1;        --blue-bg: #eef5ff;     --blue-border: #c0d8f8;
-  --orange-bg: #fff3e6;        --orange-border: #ffbf75;
-  --red: #c0392b;              --red-bg: #fff0ee;     --red-border: #ffc4bb;
-  --purple: #7c3aed;           --purple-bg: #f3eeff;
-
-  /* ─── Feedback fills (Message — valores CANÓNICOS del DS §feedback v1.9.0) ─── */
-  --naowee-color-feedback-fill-informative-quiet: #cef4ff; --naowee-color-feedback-fill-informative-loud: #006aff;
-  --naowee-color-feedback-fill-positive-quiet: #defade;    --naowee-color-feedback-fill-positive-loud: #1f8923;
-  --naowee-color-feedback-fill-caution-quiet: #ffedc7;     --naowee-color-feedback-fill-caution-loud: #d74009;
-  --naowee-color-feedback-fill-negative-quiet: #ffe5e9;    --naowee-color-feedback-fill-negative-loud: #da1630;
-  --naowee-color-feedback-fill-neutral-quiet: #f4f5f9;     --naowee-color-feedback-fill-neutral-loud: #646587;
-  /* texto quiet-on-fill (badges) — loud-on-fill = #fff */
-  --naowee-color-feedback-text-informative-quiet-on-fill: #002b5b;
-  --naowee-color-feedback-text-positive-quiet-on-fill: #17641a;
-  --naowee-color-feedback-text-caution-quiet-on-fill: #942700;
-  --naowee-color-feedback-text-negative-quiet-on-fill: #c4031d;
-  --naowee-color-feedback-text-neutral-quiet-on-fill: #282834;
-
-  /* ─── Etiqueta de sección (sidebar) ─── */
-  --section-label-color: #b5b9d4;
-
-  /* ─── Layout ─── */
+  /* Sin equivalente en foundations (ver reporte de huecos): color institucional del tenant y mono. */
+  --azul: #002B5B;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Medidas de layout propias del shell de la demo. */
   --sidebar-w: 274px;
   --sidebar-w-collapsed: 72px;
   --header-h: 88px;
+}
 
-  /* ─── Radius ─── */
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 20px;
-  --radius-full: 9999px;
-
-  /* ─── Sombras ─── */
-  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.08);
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
-  --shadow-card: 0 0 2px rgba(145, 158, 171, 0.2), 0 12px 24px -4px rgba(145, 158, 171, 0.12);
-  --shadow-sheet: 0 -8px 40px rgba(40, 40, 52, 0.22);
-
-  /* ─── Easing — Apple-style smooth-out ─── */
-  --easing-smoothout: cubic-bezier(0.32, 0.72, 0, 1);
-  --easing-bounce-soft: cubic-bezier(0.16, 1, 0.3, 1);
-
-  /* ─── Durations ─── */
-  --duration-fast: 140ms;
-  --duration-normal: 200ms;
-  --duration-slow: 360ms;
-
-  /* ─── Tipografía ─── */
-  --font-family: 'Google Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+/* Traductor a foundations: los alias de la demo salen de --naotech-*. Va en body
+   porque ahí declara foundations las rampas del tema. */
+body {
+  --naranja: var(--naotech-color-orange-500);
+  --accent: var(--naotech-primary-color-700);
+  --text-primary: var(--naotech-app-color-900);
+  --text-secondary: var(--naotech-app-color-700);
+  --text-muted: var(--naotech-app-color-500);
+  --surface: var(--naotech-app-background);
+  --bg: var(--naotech-app-background);
+  --bg-soft: var(--naotech-app-color-100);
+  --th-bg: var(--naotech-app-color-100);
+  --border: var(--naotech-app-color-200);
+  --border-dark: var(--naotech-app-color-300);
+  --field-border-idle: var(--naotech-app-color-300);
+  --field-border-hover: var(--naotech-app-color-400);
+  --accent-bg: var(--naotech-primary-color-050);
+  --accent-bg-warm: var(--naotech-primary-color-100);
+  --green: var(--naotech-positive-color-700);     --green-bg: var(--naotech-positive-color-100);    --green-border: var(--naotech-positive-color-300);
+  --blue-info: var(--naotech-informative-color-700); --blue-bg: var(--naotech-informative-color-050); --blue-border: var(--naotech-informative-color-300);
+  --orange-bg: var(--naotech-caution-color-050);  --orange-border: var(--naotech-caution-color-300);
+  --red: var(--naotech-negative-color-700);       --red-bg: var(--naotech-negative-color-050);      --red-border: var(--naotech-negative-color-300);
+  --purple: var(--naotech-color-purple-700);      --purple-bg: var(--naotech-color-purple-100);
+  --section-label-color: var(--naotech-app-color-400);
+  --radius-sm: var(--naotech-radius-sm);
+  --radius-md: var(--naotech-radius-md);
+  --radius-lg: var(--naotech-radius-lg);
+  --radius-xl: var(--naotech-radius-xl);
+  --radius-full: var(--naotech-radius-pill);
+  --shadow-sm: var(--naotech-shadow-small);
+  --shadow-md: var(--naotech-shadow-medium);
+  --shadow-card: var(--naotech-shadow-small);
+  --font-family: var(--naotech-sdk-font-family);
+  --shadow-sheet: var(--naotech-shadow-16-up);
+  --easing-smoothout: var(--naotech-animation-deceleration);
+  --easing-bounce-soft: var(--naotech-animation-deceleration);
+  --duration-fast: var(--naotech-duration-fast);
+  --duration-normal: var(--naotech-duration-base);
+  --duration-slow: var(--naotech-duration-slow);
+  --naowee-color-feedback-fill-informative-quiet: var(--naotech-informative-color-100); --naowee-color-feedback-fill-informative-loud: var(--naotech-informative-color-700);
+  --naowee-color-feedback-fill-positive-quiet: var(--naotech-positive-color-100);       --naowee-color-feedback-fill-positive-loud: var(--naotech-positive-color-700);
+  --naowee-color-feedback-fill-caution-quiet: var(--naotech-caution-color-100);         --naowee-color-feedback-fill-caution-loud: var(--naotech-caution-color-700);
+  --naowee-color-feedback-fill-negative-quiet: var(--naotech-negative-color-100);       --naowee-color-feedback-fill-negative-loud: var(--naotech-negative-color-700);
+  --naowee-color-feedback-fill-neutral-quiet: var(--naotech-app-color-100);             --naowee-color-feedback-fill-neutral-loud: var(--naotech-app-color-700);
+  --naowee-color-feedback-text-informative-quiet-on-fill: var(--naotech-informative-color-900);
+  --naowee-color-feedback-text-positive-quiet-on-fill: var(--naotech-positive-color-800);
+  --naowee-color-feedback-text-caution-quiet-on-fill: var(--naotech-caution-color-900);
+  --naowee-color-feedback-text-negative-quiet-on-fill: var(--naotech-negative-color-800);
+  --naowee-color-feedback-text-neutral-quiet-on-fill: var(--naotech-app-color-900);
 }
 
 * {
