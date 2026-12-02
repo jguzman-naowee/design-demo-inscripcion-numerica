@@ -13,6 +13,10 @@
   if (!window.InscNumPreview) return;
 
   document.documentElement.classList.add('is-preview');
+  /* Sin animaciones: la miniatura queda en su estado final y no gasta el hilo que comparte con el marco. */
+  var st = document.createElement('style');
+  st.textContent = '.is-preview *,.is-preview *::before,.is-preview *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}';
+  (document.head || document.documentElement).appendChild(st);
   var S = Storage.prototype, get = S.getItem, mem = { l: {}, s: {} }, fuera = { l: {}, s: {} };
   function m(st) { return st === window.localStorage ? 'l' : 's'; }
   S.getItem = function (k) {

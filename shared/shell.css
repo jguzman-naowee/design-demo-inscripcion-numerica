@@ -25,7 +25,7 @@ a:hover { text-decoration: none; }
 @media (max-width: 600px) { .hdr-user { gap: var(--naotech-sizing-12); } }
 
 /* ═══ Menú lateral (nwt-sidebar): solo el logo de SUID en su slot ═══ */
-.nsb-logo { height: 34px; width: auto; display: block; }
+.nsb-logo { height: 44px; width: auto; display: block; }
 .nwt-sidebar--collapsed .nsb-logo { display: none; }
 
 /* Fase o sección sin pantallas en la demo */

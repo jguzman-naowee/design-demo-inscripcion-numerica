@@ -8,11 +8,20 @@ window.InscNumCiclo = (function () {
     'nominal': { k: 'naowee-inscnum-nom-ventana', abre: '2027-09-01T08:00', cierra: '2027-09-30T23:59', hoy: '2027-09-15T12:00' }
   };
   var ST = { antes: 'Aún no abre', abierta: 'Abierta', cerrada: 'Cerrada' };
+  /* ?v=ciclo:<momento> (mapa de flujos) fuerza en memoria el momento de la fase que se ve (#lista-larga, #nominal);
+     así la pantalla y el stepper dicen lo mismo. Simular desde el panel lo suelta. En la nominal, Cerrada es manual. */
+  var FZ = {};
+  (function () {
+    var v = window.InscNumV ? window.InscNumV() : {}, f = location.hash.slice(1), m = v.ciclo || '';
+    if (!DEF[f] || !/^(antes|abierta|lista|cerrada)$/.test(m)) return;
+    FZ[f] = f === 'nominal' ? (m === 'antes' ? 'antes' : 'abierta') : (m === 'lista' ? 'abierta' : m);
+  })();
   function p2(n) { return (n < 10 ? '0' : '') + n; }
   function loc(d) { return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + 'T' + p2(d.getHours()) + ':' + p2(d.getMinutes()); }
   function cfg(f) {
     var d = DEF[f], c = { fase: f, abre: d.abre, cierra: d.cierra, hoy: d.hoy };
     try { var j = JSON.parse(localStorage.getItem(d.k) || 'null'); if (j && j.abre && j.cierra) { c.abre = j.abre; c.cierra = j.cierra; if ('hoy' in j) c.hoy = j.hoy; } } catch (_) { }
+    if (FZ[f]) c.hoy = FZ[f] === 'abierta' && d.hoy > c.abre && d.hoy < c.cierra ? d.hoy : momento(c, FZ[f]);
     if (c.hoy && c.hoy.length === 10) c.hoy += 'T12:00';
     var n = c.hoy || loc(new Date());
     c.st = n < c.abre ? 'antes' : n > c.cierra ? 'cerrada' : 'abierta';
@@ -20,10 +29,14 @@ window.InscNumCiclo = (function () {
     return c;
   }
   /* Simular un momento: el día antes de abrir, la mitad de la ventana o el día después del cierre. */
+  function momento(c, st) {
+    var a = new Date(c.abre).getTime(), z = new Date(c.cierra).getTime();
+    return loc(new Date(st === 'antes' ? a - 864e5 : st === 'cerrada' ? z + 864e5 : (a + z) / 2));
+  }
   function simular(f, st) {
-    var c = cfg(f), a = new Date(c.abre).getTime(), z = new Date(c.cierra).getTime();
-    var h = st === 'antes' ? a - 864e5 : st === 'cerrada' ? z + 864e5 : (a + z) / 2;
-    try { localStorage.setItem(DEF[f].k, JSON.stringify({ abre: c.abre, cierra: c.cierra, hoy: loc(new Date(h)) })); } catch (_) { }
+    delete FZ[f];
+    var c = cfg(f);
+    try { localStorage.setItem(DEF[f].k, JSON.stringify({ abre: c.abre, cierra: c.cierra, hoy: momento(c, st) })); } catch (_) { }
   }
   function dmy(s) { return s.slice(8, 10) + '-' + s.slice(5, 7) + '-' + s.slice(0, 4); }
   function dias(desde, hasta) { return Math.round((new Date(hasta.slice(0, 10)) - new Date(desde.slice(0, 10))) / 864e5); }
@@ -32,5 +45,5 @@ window.InscNumCiclo = (function () {
     return { attr: 'ciclo', label: 'Ciclo de vida de la fase', cur: cfg(f).st,
       opts: [['antes', ST.antes, det.antes], ['abierta', ST.abierta, det.abierta], ['cerrada', ST.cerrada, det.cerrada]] };
   }
-  return { cfg: cfg, simular: simular, dmy: dmy, dias: dias, grupo: grupo, key: function (f) { return DEF[f].k; } };
+  return { cfg: cfg, simular: simular, forzado: function (f) { return FZ[f] || null; }, dmy: dmy, dias: dias, grupo: grupo, key: function (f) { return DEF[f].k; } };
 })();

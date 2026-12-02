@@ -142,6 +142,16 @@ nwt-modal.mw2{--naotech-modal-max-width:35rem}
 #w-sob .sob-big input:focus{outline:none}
 #w-sob .sob-big input:disabled{color:var(--naotech-app-color-900);-webkit-text-fill-color:var(--naotech-app-color-900);opacity:1}
 #w-sob .sob-big .pc{font-size:26px;font-weight:700;color:var(--naotech-app-color-700)}
+/* DC-168: el recuadro del % se ciñe a su contenido, con un mínimo de 160px. */
+#w-sob .sob-v{align-items:flex-start}
+#w-sob .sob-big{min-width:184px;box-sizing:border-box;justify-content:center}
+/* DC-183: caben los 3 dígitos permitidos y el número va centrado. */
+#w-sob .sob-big input{width:3.6ch;text-align:center}
+/* DC-167: menos aire entre el título de «Estado de la fase» y su estado. */
+#a5-app .card.prev .card-h{min-height:0;margin-bottom:0}
+#a5-app .card.prev .card-h h2{min-height:0}
+.card.prev .bar:empty{display:none}
+.card.prev .card-h + .bar + .mini + div,.card.prev .card-h ~ div:not(.bar):first-of-type{margin-top:8px}
 #w-sob .sob-ej{flex:1 1 220px;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:12px 16px;border-radius:var(--naotech-radius-xl);background:var(--naotech-app-color-050)}
 #w-sob .sob-ej-l{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--naotech-app-color-700)}
 #w-sob .sob-ej .mini{margin:0;font-size:14px;color:var(--naotech-app-color-900)}
@@ -193,7 +203,7 @@ nwt-modal.mw2{--naotech-modal-max-width:35rem}
 </style>
 <link rel="stylesheet" href="../shared/tablas.css?v=0.1.1">
 </head><body>
-<script src="../shared/preview.js?v=0.1.0"></script>
+<script src="../shared/preview.js?v=0.2.0"></script>
 <script src="../shared/config-demo.js?v=0.1.0"></script>
 <script src="../shared/datos-inscnum.js?v=0.2.0"></script>
 <script src="../shared/datos-consolidado.js?v=0.2.0"></script>
@@ -248,8 +258,11 @@ var EVT='<dl class="ph-k" aria-label="Datos del evento (solo lectura)">'+evtD('E
 var HTIT='Parametrización de la inscripción numérica',HSUB='Cupos, límites conjuntos y ventana de registro de la fase.';
 var PILL={'Aún no abre':'inf','Abierta':'ok','Cerrada':'gr','Revisar fechas':'wa'};
 /* Estado de la ventana para la píldora de las pestañas; a5 lo refresca en vivo desde upd(). */
+/* ?v=hoy:<fecha> (mapa de flujos) se simula en memoria: no se guarda hasta que alguien toque la ventana. */
+var AHOV=null;
 function winSt(){var o=VDEF.ao+'T'+VDEF.ho,c=VDEF.ac+'T'+VDEF.hc,n=nowLocal();
  try{var v=JSON.parse(localStorage.getItem(VKEY));if(v&&v.abre&&v.cierra&&v.cierra>v.abre){o=v.abre;c=v.cierra;if(v.hoy)n=v.hoy.length===10?v.hoy+'T12:00':v.hoy}}catch(_){}
+ if(AHOV)n=AHOV;
  return n<o?'Aún no abre':n<=c?'Abierta':'Cerrada'}
 function header(o){
  var fijo=!!o.tab,st=fijo?winSt():'';
@@ -776,7 +789,8 @@ function a5Wire(){
    :'La apertura del '+fd(o)+' es presunta, sin confirmación oficial; el cierre del '+fd(c)+' es el oficial.';
   $('#w-wb').hidden=ci}
  /* Sin pie de «Guardar»: cada cambio válido se guarda al instante y el delegado lo toma de inmediato. */
- function chg(){upd();if(saveV())pend=false;$('#w-sim').hidden=!pend;faseSync()}
+ function chg(){AHOV=null;upd();if(saveV())pend=false;$('#w-sim').hidden=!pend;faseSync()}
+ window.a5Upd=upd;
  ['w-ao','w-ho','w-ac','w-hc'].forEach(function(i){$('#'+i).oninput=chg;$('#'+i).onchange=chg});$('#w-now').onchange=chg;upd();
  if(!sv)saveV();
  $('#w-vc').onclick=function(){var d=new Date();$('#w-ge').textContent='Informe generado el '+p2(d.getDate())+'-'+p2(d.getMonth()+1)+'-'+d.getFullYear()+' a las '+p2(d.getHours())+':'+p2(d.getMinutes());$('#w-cert').visible=true};$('#w-cc').onclick=function(){$('#w-cert').visible=false};$('#w-cert').addEventListener('nwtClose',function(){this.visible=false});
@@ -904,7 +918,7 @@ window.InscNumShowScreen=show;
 buildBar();show(location.hash.slice(1)||'a5');
 /* Variante pedida por ?v= (mapa de flujos); va después de show(), que reinicia la pantalla al entrar. */
 (function(v){
- if(v.hoy){var s=$('#w-now');s.value=momDe(v.hoy);s.onchange()}
+ if(v.hoy){AHOV=v.hoy.length===10?v.hoy+'T12:00':v.hoy;$('#w-now').value=momDe(AHOV);window.a5Upd&&a5Upd()}
  if(v.archivo)a2Set(v.archivo);
  if(v.ejemplo)a3Draw(v.ejemplo);
  if(v.editar==='fila'){var b=$('#a1 [data-k] [data-go="a3"]');if(b)b.click()}

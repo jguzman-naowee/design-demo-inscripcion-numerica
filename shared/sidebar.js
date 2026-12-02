@@ -159,6 +159,10 @@
   function numWin() {
     var c = { abre: '2027-03-01T08:00', cierra: '2027-03-30T23:59', hoy: '2027-03-15T12:00' };
     try { var j = JSON.parse(lsGet('naowee-inscnum-ventana') || 'null'); if (j) { if (j.abre) c.abre = j.abre; if (j.cierra) c.cierra = j.cierra; if ('hoy' in j) c.hoy = j.hoy; } } catch (_) { }
+    // El momento que pide ?v= (mapa de flujos) manda sobre lo guardado, igual que en la pantalla.
+    var V = window.InscNumV ? window.InscNumV() : {}, m = V.fase || { abre: 'antes', cerrada: 'cerrada' }[V.ventana], a = new Date(c.abre).getTime(), z = new Date(c.cierra).getTime();
+    if (V.hoy) c.hoy = V.hoy;
+    else if (/^(antes|abierta|cerrada)$/.test(m || '')) c.hoy = new Date(m === 'antes' ? a - 864e5 : m === 'cerrada' ? z + 864e5 : (a + z) / 2).toISOString();
     var n = c.hoy ? new Date(String(c.hoy).length === 10 ? c.hoy + 'T12:00' : c.hoy) : new Date();
     c.st = n < new Date(c.abre) ? 'abre' : (n > new Date(c.cierra) ? 'cerrada' : 'activa');
     return c;
@@ -190,6 +194,7 @@
       // La nominal se cierra a mano (comité): «Cerrada» es el cierre guardado, no la fecha.
       if (f.id === 'nominal' && view === 'nominal' && window.InscNumCiclo) {
         var nm = window.InscNumCiclo.cfg('nominal'), nc = null; try { nc = (JSON.parse(localStorage.getItem('naowee-inscnum-nominal') || 'null') || {}).cerrada; } catch (_) { }
+        var vc = (window.InscNumV ? window.InscNumV() : {}).ciclo; if (vc) nc = vc === 'cerrada' ? { fecha: nm.hoy.slice(8, 10) + '/' + nm.hoy.slice(5, 7) + '/' + nm.hoy.slice(0, 4) } : null;
         k = nc ? 'done' : (nm.st === 'antes' ? 'soon' : 'cur');
         sub = nc ? 'Cerró el ' + nc.fecha.slice(0, 10).replace(/\//g, '-') : (nm.st === 'antes' ? 'Abre el ' + dmy(nm.abre) : 'En curso');
       }
@@ -305,7 +310,7 @@
     var aside = document.createElement('nwt-sidebar');
     aside.id = 'nsb'; aside.className = 'nsb';
     aside.persistKey = SB_KEY;
-    aside.innerHTML = '<img src="shared/logos/suid.png" alt="SUID" class="nsb-logo">';
+    aside.innerHTML = '<img src="shared/logos/juegos-nacionales.png" alt="XXIII Juegos Deportivos Nacionales y VII Juegos Paranacionales" class="nsb-logo">';
     shell.insertBefore(aside, shell.firstChild);
     aside.addEventListener('nwtMenuClick', function (e) {
       var id = e.detail && e.detail.id;

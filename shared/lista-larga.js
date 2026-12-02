@@ -237,10 +237,13 @@ window.InscNumLL = (function () {
     el.addEventListener('scroll', function (e) { if (!e.target.closest || !e.target.closest('.ll-pop')) comboAbrir(false); }, true);
     /* Variante pedida por ?v= (mapa de flujos): abre la acción sin que nadie haga clic. */
     var V = window.InscNumV ? window.InscNumV() : {};
+    if (S.ro && V.ll === 'detalle') S.deleg = ATL;
     if (!S.ro && V.ll === 'inscribir') { F = { tipo: 'TI', k: '' }; S.dlg = 'form'; }
     else if (!S.ro && V.ll === 'importar') { S.imp = { step: 1 }; S.dlg = 'imp'; }
     else if (V.ll === 'ver-cupos') S.sub = 'cupos';
+    else if (edita() && V.ll === 'quitar' && leerMios()[0]) S.dlg = { quitar: leerMios()[0].id };
     render(); simLocal();
+    if (edita() && V.ll === 'revision') { S.imp = { step: 1 }; S.dlg = 'imp'; ejemplo(); }
   }
 
   function render() {
@@ -294,7 +297,7 @@ window.InscNumLL = (function () {
   }
   /* DC-018: la tabla de delegaciones cabe en la card sin scroll lateral. */
   var COLS_DEL = [{ t: 'Delegación', size: '2fr' }, { t: 'Inscritos', size: '1fr', cls: 'll-num' }, { t: 'Cupos declarados', size: '1fr', cls: 'll-num' },
-    { t: 'Avance', size: '140px' }, { t: 'Modalidades completas', size: '1fr' }, { t: 'Última inscripción', size: '1fr' }, { t: '<span class="ll-sr">Acción</span>', l: 'Acción', size: '128px', cls: 'll-go' }];
+    { t: 'Avance', size: '140px' }, { t: 'Modalidades completas', size: '96px' }, { t: 'Última inscripción', size: '1fr' }, { t: '<span class="ll-sr">Acción</span>', l: 'Acción', size: '128px', cls: 'll-go' }];
   function kpi(l, v, s) { return '<div class="ll-kpi"><span class="ll-kpi__l">' + l + '</span><span class="ll-kpi__v">' + v + (s ? ' <small>' + s + '</small>' : '') + '</span></div>'; }
   function estadoBadge() { var f = fase(); return '<nwt-badge nwt-size="medium" nwt-variant="quiet" nwt-theme="' + ({ abierta: 'positive', antes: 'informative', cerrada: 'neutral' }[f.st] || 'neutral') + '">' + f.label + '</nwt-badge>'; }
   /* Cabecera con el mismo formato que la de la fase numérica (DC-011): card, título, estado e indicadores. */

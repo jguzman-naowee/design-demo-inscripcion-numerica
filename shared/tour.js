@@ -4,6 +4,8 @@
 (function () {
   'use strict';
   if (window.__inscnumTour) return; window.__inscnumTour = true;
+  /* En miniatura no hay recorrido: mountTour queda vacío para que la fase no falle. */
+  if (window.InscNumPreview) { window.mountTour = function () {}; return; }
 
   function qs(k) { return new URLSearchParams(location.search).get(k); }
   /* En embed el shell no puede tocar este DOM: solo vive el tour pedido con ?tour=. */

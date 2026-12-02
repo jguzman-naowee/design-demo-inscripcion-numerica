@@ -125,7 +125,7 @@
       '<div class="tt-grp">Perfil (simulado)</div><div class="tt-seg" role="group" aria-label="Perfil">' + perf + '</div>' +
       (esDelegado ? '<div class="tt-grp">Ver como</div>' + seg('rolver', rolVer, [['gestor', 'Gestor'], ['auxiliar', 'Auxiliar']]) : '') +
       (sim ? '<div class="tt-grp">Simular</div><div class="tt-sim">' + sim + '</div>' : '') +
-      '<a class="tt-flujo" href="flujos.html#' + role + '"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M6.5 10v4.5a2 2 0 0 0 2 2H14"/></svg>Ver el mapa de flujos del rol</a>' +
+      '<a class="tt-flujo" href="flujos.html" target="_top"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M6.5 10v4.5a2 2 0 0 0 2 2H14"/></svg>Ver los flujos de la fase</a>' +
       '<div class="tt-grp">Mostrar</div>' + seg('vista', vista, [['historias', 'Historias'], ['pantallas', 'Pantallas']]);
     if (vista === 'pantallas') {
       html += '<div class="tt-scrs">' + scr + '</div>';
