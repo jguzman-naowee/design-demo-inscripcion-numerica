@@ -72,6 +72,30 @@ window.InscNumLL = (function () {
     ok: ICO('<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>')
   };
 
+  /* Piezas del SDK (Stencil nwt-*) como texto: la vista se repinta con innerHTML. */
+  function btn(lbl, o) {
+    o = o || {};
+    return '<nwt-button nwt-variant="' + (o.v || 'quiet') + '" nwt-size="' + (o.s || 'medium') + '"' + (o.icon ? ' icon="' + o.icon + '"' : '') +
+      (o.end ? ' icon-end="' + o.end + '"' : '') + (o.dis ? ' disabled' : '') + (o.a || '') + '>' + lbl + '</nwt-button>';
+  }
+  function badge(lbl, th, v, a) { return '<nwt-badge nwt-size="small" nwt-variant="' + (v || 'quiet') + '" nwt-theme="' + th + '"' + (a || '') + '>' + lbl + '</nwt-badge>'; }
+  function iconBtn(icon, label, a) { return '<nwt-icon-button icon="' + icon + '" label="' + esc(label) + '" nwt-variant="mute" nwt-size="small" nwt-theme="neutral"' + (a || '') + '></nwt-icon-button>'; }
+  function meter(pct, full) { return '<nwt-progress-bar class="ll-meter" nwt-size="small" nwt-theme="' + (full ? 'positive' : 'primary') + '" value="' + pct + '" aria-hidden="true"></nwt-progress-bar>'; }
+  function alerta(th, html, a) { return '<nwt-alert visible closable="false" nwt-variant="quiet" nwt-theme="' + th + '"' + (a || '') + '>' + html + '</nwt-alert>'; }
+  function vacio(t, d) { return '<nwt-empty-state class="ll-vacio" heading="' + esc(t) + '" description="' + esc(d) + '" show-action="false"></nwt-empty-state>'; }
+  /* nwt-datatable: cada columna repite su «size» en título y celdas para alinear; «label» da la vista móvil. */
+  function colAttr(c) { return (c.size ? ' size="' + c.size + '"' : '') + (c.cls ? ' class="' + c.cls + '"' : ''); }
+  function tabla(cols, filas, a) {
+    /* mobile-cards pasa a tarjetas también si la tabla es angosta (<~800px): en el detalle de Admin/Comité se queda tabla. */
+    var cards = !(S.ro && S.deleg !== null);
+    return '<nwt-datatable min-column-width="72px"' + (cards ? ' mobile-cards' : '') + (a || '') + '><nwt-datatable-header slot="header">' +
+      cols.map(function (c) { return '<nwt-datatable-title' + colAttr(c) + '>' + c.t + '</nwt-datatable-title>'; }).join('') + '</nwt-datatable-header>' + filas.join('') + '</nwt-datatable>';
+  }
+  function fila(cols, celdas) {
+    return '<nwt-datatable-record>' + celdas.map(function (v, i) { var c = cols[i]; return '<nwt-datatable-cell label="' + esc(c.l || c.t) + '"' + colAttr(c) + '>' + v + '</nwt-datatable-cell>'; }).join('') + '</nwt-datatable-record>';
+  }
+  function grupo(html) { return '<nwt-datatable-subheader>' + html + '</nwt-datatable-subheader>'; }
+
   /* ─── datos ─── */
   /* Resumen que guarda la numérica del delegado: { "Deporte|Modalidad|H": { a: atletas, s: suplentes } }.
      El formato viejo (un número) se lee como todo atletas; la numérica lo reescribe al abrirse. */
@@ -207,6 +231,8 @@ window.InscNumLL = (function () {
     el.addEventListener('change', onChange);
     el.addEventListener('submit', onSubmit);
     el.addEventListener('keydown', comboTecla);
+    el.addEventListener('nwtChange', onCambio);
+    el.addEventListener('nwtClose', function (e) { if (e.target.localName === 'nwt-toast') e.target.visible = false; });
     // El popover es fixed: si el modal se desplaza, se cierra para no quedar despegado.
     el.addEventListener('scroll', function (e) { if (!e.target.closest || !e.target.closest('.ll-pop')) comboAbrir(false); }, true);
     /* Variante pedida por ?v= (mapa de flujos): abre la acción sin que nadie haga clic. */
@@ -220,11 +246,12 @@ window.InscNumLL = (function () {
   function render() {
     if (!S.el) return;
     var d0 = S.el.querySelector('dialog'), sc = d0 ? d0.scrollTop : 0;
-    S.el.innerHTML = '<div class="ll">' + (S.deleg === null ? vistaDelegaciones() : S.sub === 'cupos' ? vistaCupos() : vistaDelegacion()) + '</div>' + modalHtml() + '<div class="ll-toast" role="status" aria-live="polite"></div>';
+    S.el.innerHTML = '<div class="ll">' + (S.deleg === null ? vistaDelegaciones() : S.sub === 'cupos' ? vistaCupos() : vistaDelegacion()) + '</div>' + modalHtml() + '<nwt-toast class="ll-toast-n" nwt-theme="positive" role="status" aria-live="polite"></nwt-toast>';
     var d = S.el.querySelector('dialog');
     if (d && !d.open) { try { d.showModal(); } catch (_) { d.setAttribute('open', ''); } }
     if (d && d0) d.scrollTop = sc;
     if (S.dlg === 'form') revelar(d);
+    segInit();
     if (S.toast) toast(S.toast), S.toast = '';
     avisoDemo();
   }
@@ -234,7 +261,7 @@ window.InscNumLL = (function () {
     var a = w.querySelector(':scope > .ll-demo-top'), ver = !S.ro && !esDeclarada();
     if (!ver) { if (a) a.remove(); return; }
     if (a) return;
-    w.insertAdjacentHTML('afterbegin', '<div class="ph-m ph-m--top ll-demo-top"><div class="ll-demo" role="note">' + I.info + '<p><b>Datos de ejemplo de la demo.</b> Como aún no hay una declaración guardada en la numérica, los cupos e inscritos son de muestra. Al guardarla, los cupos salen de lo declarado.</p></div></div>');
+    w.insertAdjacentHTML('afterbegin', '<div class="ph-m ph-m--top ll-demo-top">' + alerta('caution', '<b>Datos de ejemplo de la demo.</b> Como aún no hay una declaración guardada en la numérica, los cupos e inscritos son de muestra. Al guardarla, los cupos salen de lo declarado.', ' class="ll-demo" role="note" icon="info"') + '</div>');
   }
 
   /* Solo para mostrar: el oficial viene en MAYÚSCULAS; el dato no cambia. */
@@ -252,25 +279,24 @@ window.InscNumLL = (function () {
     var q = norm(S.qd), vis = rows.filter(function (r) { return !q || norm(r.nom + ' ' + r.full).indexOf(q) >= 0; });
     return cabecera({ title: 'Lista larga por delegación', pill: estadoBadge(),
       p: 'Lo inscrito por cada delegación frente a lo que declaró.',
-      dl: ind('Deportistas inscritos', fmt(tIns), 'de ' + fmt(tDec) + ' cupos', barra([[tIns, '#1f8923']], tDec)) +
-        ind('Delegaciones con inscritos', con, 'de ' + rows.length, barra([[con, '#1f6fbf']], rows.length)) + indCierre() }) +
+      dl: ind('Deportistas inscritos', fmt(tIns), 'de ' + fmt(tDec) + ' cupos', barra([[tIns, 'var(--naotech-positive-color-700)']], tDec)) +
+        ind('Delegaciones con inscritos', con, 'de ' + rows.length, barra([[con, 'var(--naotech-informative-color-700)']], rows.length)) + indCierre() }) +
       '<section class="ll-card" aria-labelledby="ll-tdel"><div class="ll-bar"><h2 id="ll-tdel">Delegaciones</h2><div class="ll-acts">' +
       search('qd', 'Buscar delegación', S.qd) +
-      '<button type="button" class="naowee-btn naowee-btn--mute" data-act="csv-del">' + I.down + 'Descargar consolidado</button></div></div>' +
-      '<div class="ll-scroll"><table class="nt ll-table ll-table--del"><thead><tr><th scope="col">Delegación</th><th scope="col" class="num">Inscritos</th><th scope="col" class="num">Cupos declarados</th>' +
-      '<th scope="col" class="ll-col-av">Avance</th><th scope="col">Modalidades completas</th><th scope="col">Última inscripción</th><th scope="col"><span class="ll-sr">Acción</span></th></tr></thead><tbody>' +
-      (vis.length ? vis.map(function (r) {
+      btn('Descargar consolidado', { icon: 'download', a: ' data-act="csv-del"' }) + '</div></div>' +
+      (vis.length ? tabla(COLS_DEL, vis.map(function (r) {
         var pct = r.dec ? Math.round(r.ins / r.dec * 100) : 0;
-        return '<tr><th scope="row"><span class="ll-del">' + esc(r.nom) + '</span><span class="ll-del__full" title="' + esc(r.full) + '">' + esc(tituloNombre(r.full)) + '</span></th>' +
-          '<td class="num">' + fmt(r.ins) + '</td><td class="num muted">' + fmt(r.dec) + '</td>' +
-          '<td><div class="ll-av"><span class="ll-meter"><span style="width:' + pct + '%"></span></span><span class="ll-av__n">' + pct + '%</span></div></td>' +
-          '<td class="num-l">' + r.comp + ' de ' + r.mods + '</td><td class="muted">' + (r.ult || 'Sin inscripciones') + '</td>' +
-          '<td class="ll-go"><button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small" data-deleg="' + r.i + '">Ver detalle' + I.next + '</button></td></tr>';
-      }).join('') : '<tr><td colspan="7" class="ll-empty">Ninguna delegación coincide con «' + esc(S.qd) + '».</td></tr>') +
-      '</tbody></table></div></section>';
+        return fila(COLS_DEL, ['<span><span class="ll-del">' + esc(r.nom) + '</span><span class="ll-del__full" title="' + esc(r.full) + '">' + esc(tituloNombre(r.full)) + '</span></span>',
+          fmt(r.ins), '<span class="muted">' + fmt(r.dec) + '</span>', '<div class="ll-av">' + meter(pct, pct >= 100) + '<span class="ll-av__n">' + pct + '%</span></div>',
+          r.comp + ' de ' + r.mods, '<span class="muted">' + (r.ult || 'Sin inscripciones') + '</span>',
+          btn('Ver detalle', { s: 'small', end: 'chevron-right', a: ' data-deleg="' + r.i + '"' })]);
+      }), ' class="ll-dt ll-dt--del"') : vacio('Sin coincidencias', 'Ninguna delegación coincide con «' + S.qd + '».')) + '</section>';
   }
+  /* DC-018: la tabla de delegaciones cabe en la card sin scroll lateral. */
+  var COLS_DEL = [{ t: 'Delegación', size: '2fr' }, { t: 'Inscritos', size: '1fr', cls: 'll-num' }, { t: 'Cupos declarados', size: '1fr', cls: 'll-num' },
+    { t: 'Avance', size: '140px' }, { t: 'Modalidades completas', size: '1fr' }, { t: 'Última inscripción', size: '1fr' }, { t: '<span class="ll-sr">Acción</span>', l: 'Acción', size: '128px', cls: 'll-go' }];
   function kpi(l, v, s) { return '<div class="ll-kpi"><span class="ll-kpi__l">' + l + '</span><span class="ll-kpi__v">' + v + (s ? ' <small>' + s + '</small>' : '') + '</span></div>'; }
-  function estadoBadge() { var f = fase(); return '<span class="ll-st' + (f.st === 'abierta' ? '' : ' ll-st--' + f.st) + '">' + f.label + '</span>'; }
+  function estadoBadge() { var f = fase(); return '<nwt-badge nwt-size="medium" nwt-variant="quiet" nwt-theme="' + ({ abierta: 'positive', antes: 'informative', cerrada: 'neutral' }[f.st] || 'neutral') + '">' + f.label + '</nwt-badge>'; }
   /* Cabecera con el mismo formato que la de la fase numérica (DC-011): card, título, estado e indicadores. */
   function cabecera(o) {
     return '<header class="ll-hd">' + (o.back || '') + '<div class="ll-hd__tt"><h1>' + o.title + '</h1>' + (o.pill || '') +
@@ -291,8 +317,7 @@ window.InscNumLL = (function () {
     return ind('Cierre de la etapa', Math.max(d, 0), d === 1 ? 'día restante' : 'días restantes', '<span class="ll-d">' + I.cal + dmyF(f.cierra) + ' · ' + f.cierra.slice(11) + '</span>', 'cz');
   }
   function search(name, ph, val) {
-    return '<label class="naowee-searchbox ll-search"><span class="ll-sr">' + ph + '</span><span class="naowee-searchbox__input-wrap"><span class="naowee-searchbox__icon">' + I.search + '</span>' +
-      '<input class="naowee-searchbox__input" type="search" data-q="' + name + '" placeholder="' + ph + '" value="' + esc(val) + '"></span></label>';
+    return '<nwt-searchbox class="ll-search" data-q="' + name + '" nwt-size="medium" min-length="0" placeholder="' + ph + '" value="' + esc(val) + '"></nwt-searchbox>';
   }
 
   /* ─── Una delegación: la del delegado (edita) o el detalle de Admin/Comité (solo lectura) ─── */
@@ -304,12 +329,12 @@ window.InscNumLL = (function () {
     var x = ctx(), dec = x.cu.reduce(function (s, c) { return s + c.n; }, 0), nom = corto(CON.delegaciones[S.deleg] || '');
     var comp = x.us.filter(function (u) { return u.q <= 0; }).length, par = x.us.filter(function (u) { return u.u > 0 && u.q > 0; }).length, sin = x.us.length - comp - par;
     var h = x.ins.filter(function (p) { return p.sexo === 'H'; }).length, m = x.ins.length - h;
-    var dl = ind('Deportistas inscritos', fmt(x.ins.length), 'en total', barra([[h, '#1f6fbf'], [m, '#c0397a']], x.ins.length) + leyenda([[h + ' hombres', '#1f6fbf'], [m + ' mujeres', '#c0397a']])) +
-      ind('Avance de inscritos por modalidad', comp, 'de ' + x.us.length + ' completas', barra([[comp, '#1f8923'], [par, '#e8a10c']], x.us.length) +
-        leyenda([[comp + ' completas', '#1f8923'], [par + (par === 1 ? ' parcial' : ' parciales'), '#e8a10c'], [sin + ' sin inscritos', '#c9ccdb']]));
+    var dl = ind('Deportistas inscritos', fmt(x.ins.length), 'en total', barra([[h, 'var(--naotech-informative-color-700)'], [m, 'var(--naotech-color-pink-700)']], x.ins.length) + leyenda([[h + ' hombres', 'var(--naotech-informative-color-700)'], [m + ' mujeres', 'var(--naotech-color-pink-700)']])) +
+      ind('Avance de inscritos por modalidad', comp, 'de ' + x.us.length + ' completas', barra([[comp, 'var(--naotech-positive-color-700)'], [par, 'var(--naotech-warning-color-900)']], x.us.length) +
+        leyenda([[comp + ' completas', 'var(--naotech-positive-color-700)'], [par + (par === 1 ? ' parcial' : ' parciales'), 'var(--naotech-warning-color-900)'], [sin + ' sin inscritos', 'var(--naotech-app-color-300)']]));
     var head = S.ro
-      ? cabecera({ back: '<button type="button" class="ll-back" data-act="volver">' + I.prev + 'Delegaciones</button>', title: esc(nom),
-          acts: '<span class="ll-lock">' + I.lock + 'Solo lectura: inscribe el delegado</span>',
+      ? cabecera({ back: '<span class="ll-back">' + btn('Delegaciones', { v: 'mute', s: 'small', icon: 'chevron-left', a: ' data-act="volver"' }) + '</span>', title: esc(nom),
+          acts: badge('Solo lectura: inscribe el delegado', 'neutral', 'quiet', ' icon="padlock-close" nwt-size="medium"'),
           p: fmt(x.ins.length) + ' de ' + fmt(dec) + ' cupos usados' + (x.ins.length ? ' · última inscripción el ' + totales(S.deleg).ult : ''), dl: dl + indCierre() })
       : cabecera({ title: 'Lista larga', pill: estadoBadge(), p: fase().st === 'cerrada' ? 'La etapa cerró: su lista quedó en firme y pasa a la nominal.' : fase().st === 'antes' ? 'Revise sus cupos: podrá inscribir desde el ' + dmyF(fase().abre) + '.' : 'Inscriba a sus deportistas dentro de los cupos que declaró.', dl: dl + indCierre() });
     var cupos = S.ro ? '' : resumenCupos(x);
@@ -320,7 +345,7 @@ window.InscNumLL = (function () {
 
   function cupoItem(u, sel) {
     var full = u.u >= u.c.n, pct = u.c.n ? Math.min(100, Math.round(u.u / u.c.n * 100)) : 0;
-    return { full: full, pct: pct, bar: '<span class="ll-meter' + (full ? ' is-full' : '') + '"><span style="width:' + pct + '%"></span></span>' };
+    return { full: full, pct: pct, bar: meter(pct, full) };
   }
   /* Resumen corto: 4 modalidades con cupo y el resto en su propia vista (DC-007). */
   var MUESTRA = 4;
@@ -328,14 +353,14 @@ window.InscNumLL = (function () {
     var libres = x.us.reduce(function (s, u) { return s + u.q; }, 0);
     var l = x.us.filter(function (u) { return u.q > 0 || S.filtro === u.c.k; }).slice(0, MUESTRA);
     return '<section class="ll-cupos" aria-labelledby="ll-tcup"><div class="ll-cupos__bar"><h2 id="ll-tcup">Inscritos por modalidad <span>· ' + fmt(libres) + ' cupo' + (libres === 1 ? '' : 's') + ' libre' + (libres === 1 ? '' : 's') + '</span></h2>' +
-      '<button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small" data-act="ver-cupos">Ver todos los cupos <span class="ll-count">' + x.cu.length + '</span>' + I.next + '</button></div>' +
+      btn('Ver todos los cupos (' + x.cu.length + ')', { s: 'small', end: 'chevron-right', a: ' data-act="ver-cupos"' }) + '</div>' +
       '<div class="ll-cupos__grid">' + l.map(cupoCard).join('') + '</div></section>';
   }
   function cupoCard(u) {
     var it = cupoItem(u), sel = S.filtro === u.c.k;
     return '<button type="button" class="ll-cupo' + (sel ? ' is-sel' : '') + '" data-filtro="' + esc(u.c.k) + '" aria-pressed="' + sel + '">' +
       '<span class="ll-cupo__top"><span class="ll-cupo__t"><b>' + esc(u.c.dep) + '</b><span>' + esc(u.c.mod) + ' · ' + GL[u.c.g] + '</span></span>' +
-      (it.full ? '<span class="naowee-badge naowee-badge--positive naowee-badge--quiet">Completo</span>' : '') + '</span>' + it.bar +
+      (it.full ? badge('Completo', 'positive') : '') + '</span>' + it.bar +
       '<span class="ll-cupo__n">' + rolTxt(u, true) + '</span></button>';
   }
 
@@ -344,31 +369,38 @@ window.InscNumLL = (function () {
   function vistaCupos() {
     var x = ctx(), comp = x.us.filter(function (u) { return u.q <= 0; }).length, libres = x.us.reduce(function (s, u) { return s + u.q; }, 0);
     var dec = x.cu.reduce(function (s, c) { return s + c.n; }, 0);
-    return cabecera({ back: '<button type="button" class="ll-back" data-act="cupos-volver">' + I.prev + 'Lista larga</button>', title: 'Inscritos por modalidad',
+    return cabecera({ back: '<span class="ll-back">' + btn('Lista larga', { v: 'mute', s: 'small', icon: 'chevron-left', a: ' data-act="cupos-volver"' }) + '</span>', title: 'Inscritos por modalidad',
       p: 'Cupos declarados y cuántos le quedan en cada modalidad.',
-      dl: ind('Modalidades con cupo libre', x.cu.length - comp, 'de ' + x.cu.length, barra([[x.cu.length - comp, '#e8a10c']], x.cu.length) + leyenda([[comp + ' completas', '#1f8923']])) +
-        ind('Cupos libres', fmt(libres), 'de ' + fmt(dec) + ' declarados', barra([[dec - libres, '#1f8923']], dec) + leyenda([[fmt(dec - libres) + ' usados', '#1f8923']])) }) +
+      dl: ind('Modalidades con cupo libre', x.cu.length - comp, 'de ' + x.cu.length, barra([[x.cu.length - comp, 'var(--naotech-warning-color-900)']], x.cu.length) + leyenda([[comp + ' completas', 'var(--naotech-positive-color-700)']])) +
+        ind('Cupos libres', fmt(libres), 'de ' + fmt(dec) + ' declarados', barra([[dec - libres, 'var(--naotech-positive-color-700)']], dec) + leyenda([[fmt(dec - libres) + ' usados', 'var(--naotech-positive-color-700)']])) }) +
       '<section class="ll-card ll-card--cupos" aria-labelledby="ll-tcupos">' + cuposTabla(x) + '</section>';
   }
   function cuposTabla(x) {
     var q = norm(S.qc), l = x.us.filter(function (u) {
       if (S.est === 'libre' && u.q <= 0 || S.est === 'comp' && u.q > 0) return false;
       return !q || norm(modLbl(u.c)).indexOf(q) >= 0;
-    }), prev = '';
+    }), prev = '', filas = [];
+    l.forEach(function (u) {
+      var it = cupoItem(u);
+      if (u.c.dep !== prev) filas.push(grupo(esc(prev = u.c.dep)));
+      filas.push(fila(COLS_CUP, [esc(u.c.mod), GL[u.c.g], u.ua + ' de ' + u.c.a, (u.c.s || u.us ? u.us + ' de ' + u.c.s : '<span class="muted">No declaró</span>'),
+        (it.full ? badge('Completa', 'positive', 'loud') : u.q), '<div class="ll-av">' + it.bar + '<span class="ll-av__n">' + it.pct + '%</span></div>',
+        (u.q > 0 && edita() ? btn('Inscribir', { s: 'small', icon: 'add', a: ' data-inscribir-k="' + esc(u.c.k) + '"' }) : '') +
+        (u.u ? btn('Ver inscritos', { s: 'small', a: ' data-ver-k="' + esc(u.c.k) + '"' }) : '')]));
+    });
     return '<div class="ll-bar"><h2 id="ll-tcupos">Modalidades <span class="ll-count">' + l.length + '</span></h2><div class="ll-acts">' +
-      '<div class="ll-seg" role="group" aria-label="Estado del cupo">' + EST.map(function (o) {
-        return '<button type="button" data-est="' + o[0] + '" aria-pressed="' + ((S.est || '') === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>' +
+      '<nwt-segmented-control class="ll-segc" data-seg="est" nwt-size="medium" aria-label="Estado del cupo"></nwt-segmented-control>' +
       search('qc', 'Buscar deporte o modalidad', S.qc) + '</div></div>' +
-      '<div class="ll-scroll"><table class="nt ll-table"><thead><tr><th scope="col">Deporte</th><th scope="col">Modalidad</th><th scope="col">Género</th>' +
-      '<th scope="col" class="num">Atletas</th><th scope="col" class="num">Suplentes</th><th scope="col" class="num">Quedan</th><th scope="col" class="ll-col-av">Avance</th><th scope="col"><span class="ll-sr">Acciones</span></th></tr></thead><tbody>' +
-      (l.length ? l.map(function (u) {
-        var it = cupoItem(u), dep = u.c.dep !== prev ? (prev = u.c.dep) : '';
-        return '<tr' + (dep ? ' class="ll-gr"' : '') + '><th scope="row">' + esc(dep) + '</th><td>' + esc(u.c.mod) + '</td><td>' + GL[u.c.g] + '</td>' +
-          '<td class="num">' + u.ua + ' de ' + u.c.a + '</td><td class="num">' + (u.c.s || u.us ? u.us + ' de ' + u.c.s : '<span class="muted">No declaró</span>') + '</td><td class="num">' + (it.full ? '<span class="nt-badge nt-badge--pos">Completa</span>' : u.q) + '</td>' +
-          '<td><div class="ll-av">' + it.bar + '<span class="ll-av__n">' + it.pct + '%</span></div></td><td class="ll-go">' +
-          (u.q > 0 && edita() ? '<button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small" data-inscribir-k="' + esc(u.c.k) + '">' + I.plus + 'Inscribir</button>' : '') +
-          (u.u ? '<button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small" data-ver-k="' + esc(u.c.k) + '">Ver inscritos</button>' : '') + '</td></tr>';
-      }).join('') : '<tr><td colspan="8" class="ll-empty">Ninguna modalidad coincide con la búsqueda.</td></tr>') + '</tbody></table></div>';
+      (l.length ? tabla(COLS_CUP, filas, ' class="ll-dt"') : vacio('Sin coincidencias', 'Ninguna modalidad coincide con la búsqueda.'));
+  }
+  /* El deporte va como subencabezado del grupo; las demás columnas quedan iguales. */
+  var COLS_CUP = [{ t: 'Modalidad', size: '2fr' }, { t: 'Género', size: '1fr' }, { t: 'Atletas', size: '1fr', cls: 'll-num' }, { t: 'Suplentes', size: '1fr', cls: 'll-num' },
+    { t: 'Quedan', size: '1fr', cls: 'll-num' }, { t: 'Avance', size: '160px' }, { t: '<span class="ll-sr">Acciones</span>', l: 'Acciones', size: '240px', cls: 'll-go' }];
+  /* items es un arreglo: se asigna por propiedad después de cada pintada. */
+  function segInit(foco) {
+    var c = S.el.querySelector('[data-seg="est"]'); if (!c) return;
+    c.items = EST.map(function (o) { return { id: o[0] || 'todas', label: o[1] }; }); c.value = S.est || 'todas';
+    if (foco && c.componentOnReady) c.componentOnReady().then(function () { var b = c.querySelector('[aria-checked="true"]'); if (b) b.focus(); });
   }
   function listaCupos(x) {
     var tot = x.cu.reduce(function (s, c) { return s + c.n; }, 0), deps = [], por = {}, ic = { H: I.hombre, M: I.mujer, X: I.mixto || '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="12" r="4"/><circle cx="15" cy="12" r="4"/></svg>' };
@@ -400,36 +432,42 @@ window.InscNumLL = (function () {
     var l = filtrados(x), pages = Math.max(1, Math.ceil(l.length / PG));
     if (S.page > pages) S.page = pages;
     var vis = l.slice((S.page - 1) * PG, S.page * PG), f = S.filtro && x.cu.filter(function (c) { return c.k === S.filtro; })[0];
+    var csv = btn('Descargar reporte', { icon: 'download', a: ' data-act="csv"' });
     var acts = !edita()
-      ? '<button type="button" class="naowee-btn naowee-btn--mute" data-act="csv">' + I.down + 'Descargar reporte</button>' + (S.ro ? '' : '<span class="ll-lock">' + I.lock + esc(motivo()) + '</span>')
-      : '<button type="button" class="naowee-btn naowee-btn--mute" data-act="csv">' + I.down + 'Descargar reporte</button>' +
-        '<button type="button" class="naowee-btn naowee-btn--mute" data-act="importar">' + I.up + 'Importar inscripciones</button>' +
-        '<button type="button" class="naowee-btn naowee-btn--loud" data-act="inscribir">' + I.plus + 'Inscribir deportista</button>';
+      ? csv + (S.ro ? '' : badge(esc(motivo()), 'neutral', 'quiet', ' icon="padlock-close" nwt-size="medium"'))
+      : csv + btn('Importar inscripciones', { icon: 'upload', a: ' data-act="importar"' }) + btn('Inscribir deportista', { v: 'loud', icon: 'add', a: ' data-act="inscribir"' });
+    var cols = edita() ? COLS_INS : COLS_INS.slice(0, -1);
     return '<div class="ll-bar">' + search('q', 'Buscar por nombre o documento', S.q) +
-      (f ? '<span class="ll-chip">' + esc(modLbl(f)) + '<button type="button" data-filtro="" aria-label="Quitar filtro">' + I.x + '</button></span>' : '') +
+      (f ? '<span class="ll-chip"><nwt-tag nwt-size="medium" active>' + esc(modLbl(f)) + '</nwt-tag>' + iconBtn('close', 'Quitar filtro', ' data-filtro=""') + '</span>' : '') +
       '<span class="ll-spacer"></span>' + pager(pages) + '</div>' +
       '<div class="ll-bar"><h2 id="ll-tins">Deportistas inscritos <span class="ll-count">' + fmt(l.length) + '</span></h2><div class="ll-acts">' + acts + '</div></div>' +
-      '<div class="ll-scroll"><table class="nt ll-table"><thead><tr><th scope="col">Nombre completo</th><th scope="col" class="nt-doc">Documento</th><th scope="col">Sexo</th>' +
-      '<th scope="col">Fecha de inscripción</th><th scope="col">Información deportiva</th><th scope="col">Pruebas</th><th scope="col">Estado</th>' + (!edita() ? '' : '<th scope="col"><span class="ll-sr">Acciones</span></th>') + '</tr></thead><tbody>' +
-      (vis.length ? vis.map(function (p) {
-        return '<tr><td>' + esc(p.nombres + ' ' + p.apellidos) + '</td><td class="tab">' + esc(p.doc) + '</td><td>' + (SXN[p.sexo] || '') + '</td><td class="tab">' + esc(p.fecha) + '</td>' +
-          '<td>' + esc(p.dep) + ' / ' + esc(p.mod) + ' · ' + GL[p.g] + ' · <span class="muted">' + RLN[p.rol === 'S' ? 'S' : 'A'] + '</span></td><td class="ll-pr">' + prCelda(p.pr) + '</td><td><span class="nt-badge nt-badge--pos">Inscrito</span></td>' +
-          (!edita() ? '' : '<td class="ll-go"><button type="button" class="ll-icon" data-quitar="' + esc(p.id) + '" aria-label="Quitar a ' + esc(p.nombres + ' ' + p.apellidos) + ' de la lista" title="Quitar de la lista">' + I.trash + '</button></td>') + '</tr>';
-      }).join('') : '<tr><td colspan="8"><div class="naowee-empty-state"><p class="naowee-empty-state__title">' +
-        (x.ins.length ? 'Nadie coincide con la búsqueda' : 'Todavía no hay deportistas inscritos') + '</p><p class="naowee-empty-state__description">' +
-        (x.ins.length ? 'Prueba con otro nombre o documento, o quita el filtro.' : (S.ro ? 'La delegación aún no ha inscrito a nadie en la lista larga.' : edita() ? 'Inscribe uno a uno o importa varios con la plantilla.' : motivo())) + '</p></div></td></tr>') +
-      '</tbody></table></div>';
+      (vis.length ? tabla(cols, vis.map(function (p) {
+        return fila(cols, [esc(p.nombres + ' ' + p.apellidos), '<span class="tab">' + esc(p.doc) + '</span>', SXN[p.sexo] || '', '<span class="tab">' + esc(p.fecha) + '</span>',
+          '<span>' + esc(p.dep) + ' / ' + esc(p.mod) + ' · ' + GL[p.g] + ' · <span class="muted">' + RLN[p.rol === 'S' ? 'S' : 'A'] + '</span></span>', prCelda(p.pr), badge('Inscrito', 'positive', 'loud'),
+          iconBtn('delete', 'Quitar a ' + p.nombres + ' ' + p.apellidos + ' de la lista', ' data-quitar="' + esc(p.id) + '" title="Quitar de la lista"')].slice(0, cols.length));
+      }), ' class="ll-dt"') :
+        vacio(x.ins.length ? 'Nadie coincide con la búsqueda' : 'Todavía no hay deportistas inscritos',
+          x.ins.length ? 'Prueba con otro nombre o documento, o quita el filtro.' : (S.ro ? 'La delegación aún no ha inscrito a nadie en la lista larga.' : edita() ? 'Inscribe uno a uno o importa varios con la plantilla.' : motivo())));
   }
+  /* DC-075: la columna de documento va angosta; el dato es corto. */
+  var COLS_INS = [{ t: 'Nombre completo', size: '2fr' }, { t: 'Documento', size: '112px' }, { t: 'Sexo', size: '80px' }, { t: 'Fecha de inscripción', size: '1fr' },
+    { t: 'Información deportiva', size: '3fr' }, { t: 'Pruebas', size: '2fr', cls: 'll-pr' }, { t: 'Estado', size: '96px' }, { t: '<span class="ll-sr">Acciones</span>', l: 'Acciones', size: '48px', cls: 'll-go' }];
   function pager(pages) {
-    return '<div class="ll-pager"><span>Página ' + S.page + ' de ' + pages + '</span>' +
-      '<button type="button" class="ll-icon" data-page="-1" aria-label="Página anterior"' + (S.page <= 1 ? ' disabled' : '') + '>' + I.prev + '</button>' +
-      '<button type="button" class="ll-icon" data-page="1" aria-label="Página siguiente"' + (S.page >= pages ? ' disabled' : '') + '>' + I.next + '</button></div>';
+    return '<nwt-pagination class="ll-pager" nwt-size="small" current-page="' + S.page + '" total-pages="' + pages + '" label-page="Página" label-of="de"></nwt-pagination>';
   }
   function repintarTabla() {
     var t = S.el.querySelector('.ll-card--tabla'); if (!t) return render();
-    var foco = document.activeElement && document.activeElement.getAttribute('data-q'), pos = foco && document.activeElement.selectionStart;
+    var a = document.activeElement, h = a && a.closest && a.closest('[data-q]'), foco = h && h.getAttribute('data-q'), pos = foco && a.selectionStart;
     t.innerHTML = tablaHtml(ctx());
-    if (foco) { var i = t.querySelector('[data-q="' + foco + '"]'); if (i) { i.focus(); try { i.setSelectionRange(pos, pos); } catch (_) { } } }
+    if (foco) enfocarQ(t, foco, pos);
+  }
+
+  /* nwt-searchbox pinta su input al hidratarse: el foco vuelve cuando está listo. */
+  function enfocarQ(raiz, q, pos) {
+    var h = raiz.querySelector('[data-q="' + q + '"]'); if (!h) return;
+    (h.componentOnReady ? h.componentOnReady() : Promise.resolve()).then(function () {
+      var i = h.querySelector('input'); if (!i) return; i.focus(); if (pos != null) try { i.setSelectionRange(pos, pos); } catch (_) { }
+    });
   }
 
   /* ─── Modales ─── */
@@ -441,7 +479,7 @@ window.InscNumLL = (function () {
   }
   function dlg(id, title, sub, body, foot, wide) {
     return '<dialog class="ll-dlg' + (wide ? ' ll-dlg--wide' : '') + '" aria-labelledby="' + id + '"><div class="ll-dlg__head"><div><h2 id="' + id + '">' + title + '</h2>' + (sub ? '<p>' + sub + '</p>' : '') + '</div>' +
-      '<button type="button" class="ll-icon" data-act="cerrar" aria-label="Cerrar">' + I.x + '</button></div>' + body + (foot ? '<div class="ll-dlg__foot">' + foot + '</div>' : '') + '</dialog>';
+      iconBtn('close', 'Cerrar', ' data-act="cerrar"') + '</div>' + body + (foot ? '<div class="ll-dlg__foot">' + foot + '</div>' : '') + '</dialog>';
   }
 
   var F = null; // borrador del formulario
@@ -467,7 +505,8 @@ window.InscNumLL = (function () {
       ['A', 'S'].map(function (r) { return '<label class="ll-radio' + (F.rol === r ? ' is-on' : '') + '"><input type="radio" name="rol" value="' + r + '"' + (F.rol === r ? ' checked' : '') + '>' + RLN[r] + '</label>'; }).join('') +
       '</div>' + (e.rol ? '<small>' + esc(e.rol) + '</small>' : '') + '</fieldset>' + comboHtml(sel, e.k) +
       (sel ? '<div class="ll-rev-blq" data-rev="mod:' + esc(sel.c.k) + '">' + info + pruebasHtml(sel, e.pr) + '</div>' : info) + '</fieldset>') + '</form>';
-    var foot = '<button type="button" class="naowee-btn naowee-btn--mute" data-act="cerrar">Cancelar</button><button type="submit" form="ll-form" class="naowee-btn naowee-btn--loud">Inscribir</button>';
+    /* nwt-button no reenvía «form»: el pie envía el formulario con data-act="enviar". */
+    var foot = btn('Cancelar', { a: ' data-act="cerrar"' }) + btn('Inscribir', { v: 'loud', a: ' data-act="enviar"' });
     return dlg('ll-tform', 'Inscribir deportista', 'Queda inscrito al guardar y usa un cupo de atleta o de suplente de la modalidad.', body, foot);
   }
   /* Formulario progresivo (DC-070): cada bloque nuevo muestra un cargando breve, aparece con movimiento
@@ -516,15 +555,15 @@ window.InscNumLL = (function () {
       var full = (rol === 'A' ? u.qa : rol === 'S' ? u.qs : u.q) <= 0, g = u.c.dep !== prev ? '<div class="ll-pop__g" role="presentation">' + esc(prev = u.c.dep) + '</div>' : '';
       n++;
       return g + '<button type="button" role="option" class="ll-opt" data-k="' + esc(u.c.k) + '" aria-selected="' + (F.k === u.c.k) + '"' + (full ? ' aria-disabled="true"' : '') + ' tabindex="-1">' +
-        '<span>' + esc(u.c.mod) + ' · ' + GL[u.c.g] + '</span>' + (full ? '<span class="naowee-badge naowee-badge--positive naowee-badge--quiet">Completa</span>' : '<span class="ll-opt__q">quedan ' + (rol ? quedanTxt(u, rol) : quedanTxt(u, 'A') + ' · ' + quedanTxt(u, 'S')) + '</span>') + '</button>';
+        '<span>' + esc(u.c.mod) + ' · ' + GL[u.c.g] + '</span>' + (full ? badge('Completa', 'positive') : '<span class="ll-opt__q">quedan ' + (rol ? quedanTxt(u, rol) : quedanTxt(u, 'A') + ' · ' + quedanTxt(u, 'S')) + '</span>') + '</button>';
     }).join('');
     return { html: html || '<p class="ll-pop__empty">Ninguna modalidad coincide.</p>', n: n,
       hint: (sx ? 'Solo modalidades para ' + SXN[sx].toLowerCase() + ' y mixtas.' : 'Elige el sexo para ver solo las modalidades que le corresponden.') +
         (rol ? ' Completas: sin cupo de ' + RLN[rol].toLowerCase() + '.' : '') };
   }
-  function comboPintar() {
+  function comboPintar(qv) {
     var p = S.el.querySelector('.ll-pop'); if (!p) return;
-    var r = comboLista(p.querySelector('[data-q="qk"]').value);
+    var r = comboLista(qv != null ? qv : p.querySelector('[data-q="qk"]').value || '');
     p.querySelector('.ll-pop__list').innerHTML = r.html; p.querySelector('.ll-pop__hint').textContent = r.hint;
   }
   function comboAbrir(on) {
@@ -534,7 +573,7 @@ window.InscNumLL = (function () {
       var r = b.getBoundingClientRect(), abajo = innerHeight - r.bottom - 16, h = Math.min(360, Math.max(abajo, r.top - 16));
       p.style.left = r.left + 'px'; p.style.width = r.width + 'px'; p.style.maxHeight = h + 'px';
       if (abajo >= Math.min(360, r.top - 16)) { p.style.top = r.bottom + 4 + 'px'; p.style.bottom = ''; } else { p.style.bottom = innerHeight - r.top + 4 + 'px'; p.style.top = ''; }
-      p.querySelector('[data-q="qk"]').focus();
+      enfocarQ(p, 'qk');
     } else if (!on && !p.hidden) { p.hidden = true; b.setAttribute('aria-expanded', 'false'); }
   }
   function comboElegir(k) {
@@ -547,8 +586,8 @@ window.InscNumLL = (function () {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault(); if (!ops.length) return;
       i = e.key === 'ArrowDown' ? Math.min(ops.length - 1, i + 1) : i - 1;
-      if (i < 0) p.querySelector('[data-q="qk"]').focus(); else ops[i].focus();
-    } else if (e.key === 'Enter' && e.target.matches('[data-q="qk"]')) { e.preventDefault(); if (ops[0]) comboElegir(ops[0].getAttribute('data-k')); }
+      if (i < 0) enfocarQ(p, 'qk'); else ops[i].focus();
+    } else if (e.key === 'Enter' && e.target.closest('[data-q="qk"]')) { e.preventDefault(); if (ops[0]) comboElegir(ops[0].getAttribute('data-k')); }
   }
   function leerForm() {
     var f = S.el.querySelector('#ll-form'); if (!f) return;
@@ -591,7 +630,7 @@ window.InscNumLL = (function () {
   function quitarHtml(id) {
     var p = leerMios().filter(function (p) { return p.id === id; })[0]; if (!p) return '';
     return dlg('ll-tq', '¿Quitar a ' + esc(p.nombres + ' ' + p.apellidos) + '?', '', '<p class="ll-dlg__txt">Sale de la lista larga y se libera su cupo en ' + esc(p.dep + ' · ' + p.mod + ' · ' + GL[p.g]) + '. Puedes volver a inscribirlo después.</p>',
-      '<button type="button" class="naowee-btn naowee-btn--mute" data-act="cerrar">Cancelar</button><button type="button" class="naowee-btn naowee-btn--loud" data-act="quitar-ok" data-id="' + esc(id) + '">Quitar de la lista</button>');
+      btn('Cancelar', { a: ' data-act="cerrar"' }) + btn('Quitar de la lista', { v: 'loud', a: ' data-act="quitar-ok" data-id="' + esc(id) + '"' }));
   }
 
   /* ─── Carga masiva: plantilla → archivo → validación → inscribir ─── */
@@ -605,32 +644,32 @@ window.InscNumLL = (function () {
       body += '<p class="ll-dlg__txt">Descarga la plantilla, llénala con una fila por deportista y guárdala como CSV. Las columnas son:</p>' +
         '<ul class="ll-cols">' + COLS.map(function (c) { return '<li><code>' + c + '</code></li>'; }).join('') + '</ul>' +
         '<p class="ll-hint">El sexo va como Mujer u Hombre y la fecha como dd/mm/aaaa. Deporte y modalidad se escriben como aparecen en tus cupos; el género lo toma del sexo. Las pruebas van separadas por coma, escritas como en la matriz oficial, y al menos una si la modalidad las tiene. El rol va como Atleta o Suplente y cuenta contra su propio máximo.</p>';
-      foot = '<button type="button" class="naowee-btn naowee-btn--mute" data-act="plantilla">' + I.down + 'Descargar plantilla</button><span class="ll-spacer"></span><button type="button" class="naowee-btn naowee-btn--loud" data-act="imp-paso" data-n="2">Siguiente</button>';
+      foot = btn('Descargar plantilla', { icon: 'download', a: ' data-act="plantilla"' }) + '<span class="ll-spacer"></span>' + btn('Siguiente', { v: 'loud', a: ' data-act="imp-paso" data-n="2"' });
     } else if (m.step === 2) {
       body += '<label class="ll-drop">' + I.up + '<b>Elige el archivo CSV</b><span>Revisamos cada fila antes de inscribir a nadie.</span><input type="file" accept=".csv,text/csv" data-act="archivo"></label>' +
-        (m.err ? '<div class="naowee-message naowee-message--negative ll-msg" role="alert"><div class="naowee-message__body"><p class="naowee-message__text">' + esc(m.err) + '</p></div></div>' : '') +
+        (m.err ? alerta('negative', esc(m.err), ' class="ll-msg" role="alert" icon="negative"') : '') +
         '<p class="ll-hint">¿No tienes un archivo a mano? <button type="button" class="ll-link" data-act="ejemplo">Usar un archivo de ejemplo</button></p>';
-      foot = '<button type="button" class="naowee-btn naowee-btn--mute" data-act="imp-paso" data-n="1">Atrás</button>';
+      foot = btn('Atrás', { a: ' data-act="imp-paso" data-n="1"' });
     } else if (m.step === 3) {
       var r = m.res, ok = r.filter(function (x) { return !x.err; }).length, bad = r.length - ok;
       body += '<div class="ll-file">' + I.file + '<b>' + esc(m.nombre) + '</b><span>' + r.length + ' filas</span></div>' +
         '<div class="ll-kpis ll-kpis--3">' + kpi('Filas en el archivo', r.length, '') +
         '<div class="ll-kpi ll-kpi--ok"><span class="ll-kpi__l">Listas para inscribir</span><span class="ll-kpi__v">' + ok + '</span></div>' +
         '<div class="ll-kpi ll-kpi--bad"><span class="ll-kpi__l">Con error · no se inscriben</span><span class="ll-kpi__v">' + bad + '</span></div></div>' +
-        (bad ? '<h3>Filas con error</h3><div class="ll-scroll ll-scroll--box"><table class="nt ll-table ll-table--sm"><thead><tr><th scope="col">Fila</th><th scope="col">Deportista</th><th scope="col">Modalidad</th><th scope="col">Qué hay que corregir</th></tr></thead><tbody>' +
-          r.filter(function (x) { return x.err; }).map(function (x) {
-            return '<tr><td class="tab muted">' + x.fila + '</td><td>' + esc((x.p.nombres + ' ' + x.p.apellidos).trim() || '—') + '</td><td>' + esc([x.p.dep, x.p.mod].filter(Boolean).join(' · ') || '—') + '</td><td class="ll-bad">' + esc(x.err) + '</td></tr>';
-          }).join('') + '</tbody></table></div>' : '<div class="naowee-message naowee-message--positive ll-msg"><div class="naowee-message__body"><p class="naowee-message__text">Todas las filas están bien.</p></div></div>');
-      foot = (bad ? '<button type="button" class="naowee-btn naowee-btn--mute" data-act="csv-err">' + I.down + 'Descargar filas con error</button>' : '') + '<span class="ll-spacer"></span>' +
-        '<button type="button" class="naowee-btn naowee-btn--mute" data-act="imp-paso" data-n="2">Subir otro archivo</button>' +
-        '<button type="button" class="naowee-btn naowee-btn--loud" data-act="imp-ok"' + (ok ? '' : ' disabled') + '>Inscribir ' + ok + ' deportista' + (ok === 1 ? '' : 's') + '</button>';
+        (bad ? '<h3>Filas con error</h3>' + tabla(COLS_ERR, r.filter(function (x) { return x.err; }).map(function (x) {
+            return fila(COLS_ERR, ['<span class="tab muted">' + x.fila + '</span>', esc((x.p.nombres + ' ' + x.p.apellidos).trim() || '—'), esc([x.p.dep, x.p.mod].filter(Boolean).join(' · ') || '—'), '<span class="ll-bad">' + esc(x.err) + '</span>']);
+          }), ' class="ll-dt ll-dt--box"') : alerta('positive', 'Todas las filas están bien.', ' class="ll-msg" icon="positive"'));
+      foot = (bad ? btn('Descargar filas con error', { icon: 'download', a: ' data-act="csv-err"' }) : '') + '<span class="ll-spacer"></span>' +
+        btn('Subir otro archivo', { a: ' data-act="imp-paso" data-n="2"' }) +
+        btn('Inscribir ' + ok + ' deportista' + (ok === 1 ? '' : 's'), { v: 'loud', dis: !ok, a: ' data-act="imp-ok"' });
     } else {
       body += '<div class="ll-done">' + I.ok + '<b>Se inscribieron ' + m.hechos + ' deportista' + (m.hechos === 1 ? '' : 's') + '</b><span>Ya aparecen en la lista con estado Inscrito.' + (m.malas ? ' Las ' + m.malas + ' filas con error no se inscribieron; corrígelas y vuelve a importarlas.' : '') + '</span></div>';
-      foot = '<span class="ll-spacer"></span><button type="button" class="naowee-btn naowee-btn--loud" data-act="cerrar">Ver la lista</button>';
+      foot = '<span class="ll-spacer"></span>' + btn('Ver la lista', { v: 'loud', a: ' data-act="cerrar"' });
     }
     return dlg('ll-timp', 'Importar inscripciones', 'Revisamos el archivo antes de inscribir a nadie.', body + '</div>', foot, true);
   }
 
+  var COLS_ERR = [{ t: 'Fila', size: '64px' }, { t: 'Deportista', size: '1fr' }, { t: 'Modalidad', size: '1fr' }, { t: 'Qué hay que corregir', size: '2fr' }];
   function parseCsv(txt) {
     txt = txt.replace(/^﻿/, '');
     var first = txt.split(/\r?\n/)[0] || '', sep = (first.match(/;/g) || []).length >= (first.match(/,/g) || []).length ? ';' : ',';
@@ -749,14 +788,13 @@ window.InscNumLL = (function () {
   function cerrar() { S.dlg = null; S.imp = null; F = null; render(); }
   function onClick(e) {
     if (!e.target.closest('.ll-combo')) comboAbrir(false);
-    var t = e.target.closest('[data-act],[data-filtro],[data-deleg],[data-page],[data-quitar],[data-k],[data-est],[data-inscribir-k],[data-ver-k]');
+    var t = e.target.closest('[data-act],[data-filtro],[data-deleg],[data-quitar],[data-k],[data-inscribir-k],[data-ver-k]');
     if (!t || !S.el.contains(t)) {
       if (e.target.tagName === 'DIALOG') cerrar(); // clic en el fondo
       return;
     }
     if (!edita() && (t.hasAttribute('data-quitar') || t.hasAttribute('data-inscribir-k') || /^(inscribir|importar|imp-ok|quitar-ok)$/.test(t.getAttribute('data-act') || ''))) { toast(motivo()); return; }
     if (t.hasAttribute('data-k')) { if (!t.hasAttribute('aria-disabled')) comboElegir(t.getAttribute('data-k')); return; }
-    if (t.hasAttribute('data-est')) { S.est = t.getAttribute('data-est'); repintarCupos(); return; }
     if (t.hasAttribute('data-inscribir-k')) { F = { tipo: 'TI', k: t.getAttribute('data-inscribir-k') }; S.dlg = 'form'; render(); return; }
     if (t.hasAttribute('data-ver-k')) { S.filtro = t.getAttribute('data-ver-k'); S.sub = null; S.q = ''; S.page = 1; render(); arriba(); return; }
     if (t.hasAttribute('data-filtro')) {
@@ -766,11 +804,11 @@ window.InscNumLL = (function () {
       return;
     }
     if (t.hasAttribute('data-deleg')) { S.deleg = +t.getAttribute('data-deleg'); S.filtro = null; S.q = ''; S.page = 1; render(); arriba(); return; }
-    if (t.hasAttribute('data-page')) { S.page += +t.getAttribute('data-page'); repintarTabla(); return; }
     if (t.hasAttribute('data-quitar')) { S.dlg = { quitar: t.getAttribute('data-quitar') }; render(); return; }
     switch (t.getAttribute('data-act')) {
       case 'volver': S.deleg = null; S.filtro = null; S.q = ''; render(); break;
       case 'cerrar': cerrar(); break;
+      case 'enviar': var fm = S.el.querySelector('#ll-form'); if (fm) fm.requestSubmit(); break;
       case 'combo': comboAbrir(S.el.querySelector('.ll-pop').hidden); break;
       case 'ver-cupos': S.sub = 'cupos'; S.qc = ''; S.est = ''; render(); arriba(); break;
       case 'cupos-volver': S.sub = null; render(); arriba(); break;
@@ -799,14 +837,17 @@ window.InscNumLL = (function () {
   function onInput(e) {
     var lab = e.target.closest && e.target.closest('#ll-form .has-err');
     if (lab) { lab.classList.remove('has-err'); var sm = lab.querySelector('small'); if (sm) sm.remove(); e.target.removeAttribute('aria-invalid'); if (F && F.err) delete F.err[e.target.name]; }
-    var q = e.target.getAttribute && e.target.getAttribute('data-q');
-    if (q === 'q') { S.q = e.target.value; S.page = 1; repintarTabla(); }
-    else if (q === 'qc') { S.qc = e.target.value; repintarCupos(); }
-    else if (q === 'qk') comboPintar();
-    else if (q === 'qd') {
-      S.qd = e.target.value; var pos = e.target.selectionStart; render();
-      var i = S.el.querySelector('[data-q="qd"]'); if (i) { i.focus(); try { i.setSelectionRange(pos, pos); } catch (_) { } }
-    }
+  }
+  /* Buscadores, paginación y segmentado del SDK avisan con nwtChange (también al borrar con la X). */
+  function onCambio(e) {
+    var t = e.target, v = e.detail, q = t.getAttribute && t.getAttribute('data-q');
+    if (t.localName === 'nwt-pagination') { S.page = +v || 1; repintarTabla(); return; }
+    if (t.getAttribute && t.getAttribute('data-seg') === 'est') { S.est = v === 'todas' ? '' : v; repintarCupos(true); return; }
+    var i = t.querySelector && t.querySelector('input'), pos = i && document.activeElement === i ? i.selectionStart : null;
+    if (q === 'q') { S.q = v || ''; S.page = 1; repintarTabla(); }
+    else if (q === 'qc') { S.qc = v || ''; repintarCupos(); }
+    else if (q === 'qk') comboPintar(v || '');
+    else if (q === 'qd') { S.qd = v || ''; render(); if (pos != null) enfocarQ(S.el, 'qd', pos); }
   }
   function onChange(e) {
     if (e.target.matches('[data-act="archivo"]')) {
@@ -822,11 +863,12 @@ window.InscNumLL = (function () {
   }
   function onSubmit(e) { if (e.target.id === 'll-form') { e.preventDefault(); if (edita()) inscribirForm(); else toast(motivo()); } }
   function arriba() { window.scrollTo(0, 0); var pg = document.getElementById('page'); if (pg) pg.scrollTop = 0; }
-  function repintarCupos() {
+  function repintarCupos(seg) {
     var c = S.el.querySelector('.ll-card--cupos'); if (!c) return;
-    var a = document.activeElement, foco = a && (a.getAttribute('data-q') ? '[data-q="qc"]' : a.hasAttribute('data-est') ? '[data-est="' + S.est + '"]' : ''), pos = a && a.selectionStart;
+    var a = document.activeElement, enQ = a && a.closest && a.closest('[data-q="qc"]'), pos = enQ ? a.selectionStart : null;
     c.innerHTML = cuposTabla(ctx());
-    var i = foco && c.querySelector(foco); if (i) { i.focus(); try { if (pos != null) i.setSelectionRange(pos, pos); } catch (_) { } }
+    segInit(seg);
+    if (enQ) enfocarQ(c, 'qc', pos);
   }
   /* Esc del <dialog> nativo: primero cierra el popover; si no hay, cierra por el estado. */
   document.addEventListener('cancel', function (e) {
@@ -837,9 +879,9 @@ window.InscNumLL = (function () {
   }, true);
 
   function toast(msg) {
-    var t = S.el.querySelector('.ll-toast'); if (!t) return;
-    t.textContent = msg; t.classList.add('is-on');
-    clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove('is-on'); }, 4500);
+    var t = S.el.querySelector('.ll-toast-n'); if (!t) return;
+    t.message = msg; t.visible = true;
+    clearTimeout(toast.h); toast.h = setTimeout(function () { t.visible = false; }, 4500);
   }
 
   /* Otra pestaña (el delegado inscribiendo) actualiza la vista de Admin/Comité al momento. */

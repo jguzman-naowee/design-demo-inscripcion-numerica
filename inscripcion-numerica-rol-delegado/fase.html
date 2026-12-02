@@ -4,82 +4,79 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fase de inscripción numérica, rol delegado</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Code:wght@400;500;600&display=swap">
+<!-- El build de Stencil importa @naowee-tech/sdk-frontend-web sin empaquetar; solo lo usan los campos de archivo, que esta página no tiene. -->
+<script type="importmap">{"imports":{"@naowee-tech/sdk-frontend-web":"../shared/vendor/sdk-frontend-web/index.js"}}</script>
+<!-- SDK: foundations (estilos y tokens) + Stencil (componentes nwt-*) -->
+<link rel="stylesheet" href="../shared/vendor/foundations/styles.css">
+<link rel="stylesheet" href="../shared/vendor/foundations/components.css">
+<link rel="stylesheet" href="../shared/vendor/foundations/icons.css">
+<script type="module" src="../shared/vendor/stencil/nwt.esm.js"></script>
+<link rel="stylesheet" href="../shared/sdk-ajustes.css">
 <style>
 /* Una pantalla a la vez a todo el ancho; el sidebar lo pone el shell. */
-:root{--panel:#fff;--fg:#1f2330;--muted:#5d6272;--line:#dcdbd5;--accent:#d74009;--font:'Google Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--font-mono:'Google Sans Code',ui-monospace,SFMono-Regular,Menlo,monospace;color-scheme:light}
+/* En body: ahí declara foundations las rampas del tema; en :root quedarían vacías. */
+body{--panel:var(--naotech-app-background);--fg:var(--naotech-app-color-900);--muted:var(--naotech-app-color-700);--line:var(--naotech-app-color-300);--accent:var(--naotech-primary-color-700);--font:var(--naotech-sdk-font-family);--font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;color-scheme:light}
 *{box-sizing:border-box}
-html,body{background:#fff}
+html,body{background:var(--naotech-app-background)}
 body{color:var(--fg);font-family:var(--font);margin:0;line-height:1.5}
 [hidden]{display:none!important}
 .scr:not(.cur){display:none}
-.stage{background:#fff}
+.stage{background:var(--naotech-app-background)}
 .stage>.app{min-height:100vh;display:flex;flex-direction:column}
 /* Con pocos deportes la página crece y la barra de totales queda al fondo. */
 .stage>.app>.page{flex:1 0 auto}
 
 /* ---------- Artboard: la app, siempre clara ---------- */
 .app{
-  --n-050:#fff3e6;--n-100:#ffedc7;--n-500:#ff7b24;--n-600:#f05705;--n-700:#d74009;--n-900:#942700;
-  --g-050:#fafbff;--g-100:#f4f5f9;--g-200:#e8e9f2;--g-300:#d4d5e4;--g-500:#9c9ebf;--g-600:#8788ab;--g-700:#646587;--g-900:#282834;
-  --ok-100:#defade;--ok-700:#1f8923;--info-100:#cef4ff;--info-700:#0a55a8;--warn-100:#fef3c7;--warn-700:#b45309;--err-100:#ffe5e9;--err-700:#da1630;
-  background:#fff;color:var(--g-900);font-family:'Google Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px;position:relative;color-scheme:light
+  --n-050:var(--naotech-primary-color-050);--n-100:var(--naotech-caution-color-100);--n-500:var(--naotech-primary-color-500);--n-600:var(--naotech-primary-color-600);--n-700:var(--naotech-primary-color-700);--n-900:var(--naotech-primary-color-900);
+  --g-050:var(--naotech-app-color-050);--g-100:var(--naotech-app-color-100);--g-200:var(--naotech-app-color-200);--g-300:var(--naotech-app-color-300);--g-500:var(--naotech-app-color-500);--g-600:var(--naotech-app-color-600);--g-700:var(--naotech-app-color-700);--g-900:var(--naotech-app-color-900);
+  --ok-100:var(--naotech-positive-color-100);--ok-700:var(--naotech-positive-color-700);--info-100:var(--naotech-informative-color-100);--info-700:var(--naotech-informative-color-800);--warn-100:var(--naotech-color-amber-100);--warn-700:var(--naotech-color-amber-700);--err-100:var(--naotech-negative-color-100);--err-700:var(--naotech-negative-color-700);
+  background:var(--naotech-app-background);color:var(--g-900);font-family:var(--naotech-sdk-font-family);font-size:14px;position:relative;color-scheme:light
 }
 .app *{font-family:inherit}
 .nav{display:flex;align-items:center;gap:12px;padding:24px 16px 0}
 .crumb{display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;min-width:0;font-weight:500;font-size:14px}
 .crumb svg{width:12px;height:12px;stroke:var(--g-900);fill:none;stroke-width:2}
 .page{padding:32px 16px 40px;display:flex;flex-direction:column;gap:20px}
-.card{border:1px solid var(--g-200);border-radius:20px;background:#fff;padding:32px}
-.search{display:flex;align-items:center;gap:10px;border:1px solid var(--g-700);border-radius:99px;height:42px;padding:0 16px;min-width:230px;color:var(--g-700);font-size:13px}
-.search svg{width:18px;height:18px;stroke:var(--g-900);fill:none;stroke-width:1.8}
+.card{border:1px solid var(--g-200);border-radius:var(--naotech-radius-xxl);background:var(--naotech-app-background);padding:32px}
+/* Piezas del SDK: aquí solo su lugar en la maqueta; la apariencia es de foundations. */
+.search{min-width:230px}
+.sport-sum .sport-c{color:var(--g-700);font-size:14px}
+.pre-top{position:sticky;top:0;z-index:5;display:block}
+.pre-top .nwt-alert__content{border-radius:0}
+.pre-top .nwt-alert__label>b,.errs .nwt-alert__label>b{display:block}
+.errs{display:block;margin-top:12px}
+.avwarn{display:block;margin:0 21px 0}
+.cp .trk{display:block;width:100%}
+.chiprow nwt-badge{display:inline-flex}
 .hdr{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .hdr h1{font-size:24px;font-weight:600;margin:0 0 6px;letter-spacing:-.01em;max-width:720px}
 .hdr p{margin:0;color:var(--g-700);font-size:16px}
-.unsaved{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--warn-700);background:var(--warn-100);border-radius:99px;padding:6px 12px;align-self:center}
-.unsaved i{width:8px;height:8px;border-radius:50%;background:var(--warn-700)}
-.btn{border-radius:99px;height:50px;padding:0 26px;font-size:16px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;white-space:nowrap}
-.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
-.btn.pri{background:var(--n-700);color:#fff}.btn.pri:hover{background:var(--n-900)}
-.btn.sec{background:#fff;color:var(--n-700);border-color:var(--g-300)}
-.btn.ter{background:none;color:var(--n-700);padding:0 12px;height:36px;font-size:15px}
-.btn.sm{height:40px;font-size:14px;padding:0 20px}
-.btn[disabled]{opacity:.5;cursor:not-allowed}
-.list{border:1px solid var(--g-200);border-radius:16px;overflow:hidden}
+.list{border:1px solid var(--g-200);border-radius:var(--naotech-radius-xxl);overflow:hidden}
 .list-h{display:flex;align-items:center;gap:28px;padding:16px 20px;border-bottom:1px solid var(--g-200);font-size:16px}
 .sport{border-bottom:1px solid var(--g-200)}.sport:last-child{border-bottom:0}
 .sport-r{display:flex;align-items:center;gap:16px;padding:16px 22px;cursor:pointer}
-.sport.open>.sport-r{background:#e9eaf0}
-.sport-ico{width:40px;height:40px;border-radius:12px;background:#eaf1fb;display:grid;place-items:center;flex:none;color:var(--g-700);font-size:13px;font-weight:600}
+.sport.open>.sport-r{background:var(--naotech-app-color-200)}
+.sport-ico{width:40px;height:40px;border-radius:var(--naotech-radius-xl);background:var(--naotech-color-indigo-100);display:grid;place-items:center;flex:none;color:var(--g-700);font-size:13px;font-weight:600}
 .sport-t{flex:1;min-width:0}.sport-t b{display:block;font-size:18px;line-height:26px;font-weight:600}.sport-t small{color:var(--nt-muted);font-size:14px;line-height:20px}
 .sport-c{color:var(--g-700);font-size:16px}
 /* Avance y estado de cada deporte juntos, como un solo botón. */
-.sport-sum{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--g-300);border-radius:99px;padding:4px 6px 4px 14px;background:#fff}
+.sport-sum{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--g-300);border-radius:var(--naotech-radius-pill);padding:4px 6px 4px 14px;background:var(--naotech-app-background)}
 .sport-sum:not(:has(.st)){padding-right:14px}
-.sport-sum .sport-c{font-size:14px}.sport-sum .st{min-width:0;padding:4px 12px}.sport-sum .st.none{background:var(--g-100)}
 .sport-r:hover .sport-sum{border-color:var(--g-500)}
-.st{font-size:12px;font-weight:600;border-radius:99px;padding:3px 10px;min-width:92px;text-align:center;color:var(--g-900)}
-.st.none{background:transparent}.st.part{background:var(--warn-100);color:var(--warn-700)}.st.full{background:var(--ok-100);color:var(--ok-700)}
 .chev{width:20px;height:20px;stroke:var(--g-900);fill:none;stroke-width:2;transition:transform .15s}
 .sport.open .chev{transform:rotate(90deg)}
-.pruebas{display:none;background:#fafafa;padding:18px 22px 26px 58px}
+.pruebas{display:none;background:var(--naotech-app-color-050);padding:18px 22px 26px 58px}
 .sport.open .pruebas{display:block}
-.closed-n{border:1px solid #f2d27a;background:var(--warn-100);color:#6b3c06;border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:2px}
-.closed-n b{font-weight:700}
-.errs{border:1px solid #f4b7c0;background:var(--err-100);border-radius:12px;padding:14px 18px;color:#7d0b1d}
-.errs b{display:block;margin-bottom:6px}.errs ul{margin:0;padding-left:20px}
-.modal-bg{position:fixed;z-index:60;inset:0;background:rgba(40,40,52,.45);display:flex;align-items:center;justify-content:center;padding:24px}
-.modal{background:#fff;border-radius:20px;padding:28px;width:480px;max-width:100%;box-shadow:0 24px 60px rgba(0,0,0,.25)}
-.modal h3{margin:0 0 6px;font-size:22px;font-weight:700}.modal p{margin:0 0 18px;color:var(--g-700);font-size:15px}
+nwt-modal.modal{--naotech-modal-max-width:480px}nwt-modal.modal.w{--naotech-modal-max-width:660px}
+.modal-bg{position:fixed;z-index:60;inset:0;background:var(--naotech-color-black-alpha-40);display:flex;align-items:center;justify-content:center;padding:24px}
+.modal p{margin:0 0 18px;color:var(--g-700);font-size:15px}
 .modal .foot{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
-.toast{position:fixed;z-index:70;right:24px;top:72px;background:#fff;border:1px solid var(--g-200);border-left:5px solid #28bf2d;border-radius:12px;padding:14px 18px;box-shadow:0 10px 30px rgba(0,0,0,.14);min-width:300px}
-.toast.err{border-left-color:var(--err-700)}.toast b{display:block;font-size:15px}.toast span{font-size:13px;color:var(--g-700)}
 .empty{text-align:center;padding:60px 20px;color:var(--g-700)}
-.empty b{display:block;font-size:20px;color:var(--g-900);margin-bottom:6px}
 
 /* ---------- Marco ---------- */
-.vs{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:99px;background:var(--panel)}
-.vs button{font:inherit;font-size:12.5px;font-weight:500;color:var(--muted);background:none;border:2px solid transparent;border-radius:99px;padding:3px 14px;cursor:pointer}
+.vs{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:var(--naotech-radius-pill);background:var(--panel)}
+.vs button{font:inherit;font-size:12.5px;font-weight:500;color:var(--muted);background:none;border:2px solid transparent;border-radius:var(--naotech-radius-pill);padding:3px 14px;cursor:pointer}
 .vs button[aria-pressed="true"]{color:var(--fg);border-color:var(--accent)}
 .vs button:disabled{cursor:not-allowed;opacity:.55}
 .vs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -87,8 +84,6 @@ body{color:var(--fg);font-family:var(--font);margin:0;line-height:1.5}
 
 /* ---------- Artboard: la fase ---------- */
 .app .hdr .unsaved{margin-left:auto}
-.chip-ok{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ok-700);background:var(--ok-100);border-radius:99px;padding:6px 12px}
-.chip-gr{display:inline-flex;font-size:12px;font-weight:600;color:var(--g-700);background:var(--g-100);border-radius:99px;padding:5px 12px}
 .gr{display:grid;grid-template-columns:minmax(190px,1.5fr) repeat(5,minmax(128px,1fr));gap:8px 10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--g-200)}
 .pruebas.g.c4 .gr{grid-template-columns:minmax(190px,1.5fr) repeat(4,minmax(128px,1fr))}
 .gr:last-child{border-bottom:0}
@@ -102,14 +97,14 @@ body{color:var(--fg);font-family:var(--font);margin:0;line-height:1.5}
 .pruebas.g .gr:not(.gh){grid-template-rows:minmax(120px,auto)}
 .pruebas.g .gr:not(.gh)>.cell{display:flex;flex-direction:column;align-items:center;justify-content:center}
 .pruebas.g .cell.off .na,.pruebas.g .cell .ns{padding:0}
-.gnote{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--g-100);color:var(--g-700);font-size:13px;line-height:1.5}.gnote b{color:var(--g-900);font-weight:600}
+.gnote{margin:12px 0 0;padding:10px 14px;border-radius:var(--naotech-radius-lg);background:var(--g-100);color:var(--g-700);font-size:13px;line-height:1.5}.gnote b{color:var(--g-900);font-weight:600}
 .pruebas.g .gr:not(.gh)>.cell:not(.off):nth-child(n+2):nth-child(-n+3){background:var(--nt-h-band)}
 .pruebas.g .gr:not(.gh)>.cell:not(.off):nth-child(n+4):nth-child(-n+5){background:var(--nt-m-band)}
-.pruebas.g .gr:not(.gh)>.cell:not(.off):nth-child(6){background:rgba(91,42,166,.07)}
+.pruebas.g .gr:not(.gh)>.cell:not(.off):nth-child(6){background:color-mix(in srgb,var(--naotech-color-purple-700) 7%,transparent)}
 .pruebas.g .gr.gh>*{padding:6px 8px;font-size:12px;font-weight:600;line-height:16px;text-transform:none}
 .pruebas.g .gr.gh>:nth-child(n+2):nth-child(-n+3){background:var(--nt-h-head);color:var(--nt-h-fg)}
 .pruebas.g .gr.gh>:nth-child(n+4):nth-child(-n+5){background:var(--nt-m-head);color:var(--nt-m-fg)}
-.pruebas.g .gr.gh>:nth-child(6){background:rgba(91,42,166,.15);color:#5b2aa6}
+.pruebas.g .gr.gh>:nth-child(6){background:var(--naotech-color-purple-100);color:var(--naotech-color-purple-700)}
 .pruebas.g .gr:not(.gh):hover{background:var(--nt-hover)}
 /* Donde termina un género, el divisor se marca más fuerte. */
 .pruebas.g .gr.gend{border-bottom:2px solid var(--g-600)}
@@ -119,55 +114,52 @@ body{color:var(--fg);font-family:var(--font);margin:0;line-height:1.5}
 .cell.off .na{display:block;color:var(--g-500);padding-top:8px}
 .cell.ro b{display:block;font-size:24px;padding-top:0}
 .cell.ro small{font-size:16px}
-.stp{display:inline-flex;align-items:center;border:1px solid var(--g-300);border-radius:10px;overflow:hidden;background:#fff}
+.stp{display:inline-flex;align-items:center;border:1px solid var(--g-300);border-radius:var(--naotech-radius-lg);overflow:hidden;background:var(--naotech-app-background)}
 .stp button{width:30px;height:36px;border:0;background:var(--g-100);color:var(--g-900);font-size:17px;cursor:pointer;line-height:1}
 .stp button:hover{background:var(--g-200)}
-.stp input{width:48px;height:36px;border:0;text-align:center;font-size:15px;font-weight:600;color:var(--g-900);background:#fff;outline:0}
+.stp input{width:48px;height:36px;border:0;text-align:center;font-size:15px;font-weight:600;color:var(--g-900);background:var(--naotech-app-background);outline:0}
 .stp:focus-within{border-color:var(--n-700)}
 .cell.err .stp{border-color:var(--err-700);background:var(--err-100);box-shadow:0 0 0 1px var(--err-700)}
 .cell.err .stp input{background:var(--err-100);color:var(--err-700)}
-.cell.warn .stp{border-color:#e0a030;background:var(--warn-100)}
+.cell.warn .stp{border-color:var(--naotech-caution-color-400);background:var(--warn-100)}
 .cell.warn .stp input{background:var(--warn-100)}
 .rowmsg{grid-column:1/-1;display:grid;gap:3px}
 .msg{font-size:13px;font-weight:500;padding-left:6px}
 .msg.err{color:var(--err-700)}.msg.warn{color:var(--warn-700)}
-.tbar{position:sticky;bottom:0;z-index:4;background:#fff;border-top:1px solid var(--g-300);box-shadow:0 -6px 18px rgba(0,0,0,.08);padding:24px 21px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.tbar{position:sticky;bottom:0;z-index:4;background:var(--naotech-app-background);border-top:1px solid var(--g-300);box-shadow:var(--naotech-shadow-16-up);padding:24px 21px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .tbar .own{font-weight:700;font-size:15px;padding-left:2px}
 .tbar .tot{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;min-width:72px}
 .tbar .tot b{font-size:22px;line-height:1.1;font-weight:700}
 .tbar .tot small{font-size:11px;line-height:1.2;color:var(--g-700);width:64px;min-height:2.4em}
 .tbar .sp{flex:1}
-.rolchip{font-size:12px;font-weight:600;color:var(--n-900);background:var(--n-050);border-radius:99px;padding:4px 10px}
 .hintx{font-size:12px;color:var(--g-700)}
-.caps{border:1px solid var(--g-200);border-radius:14px;background:#fff;padding:0 18px}
+.caps{border:1px solid var(--g-200);border-radius:var(--naotech-radius-xl);background:var(--naotech-app-background);padding:0 18px}
 .caps h4{margin:0;font-size:15px;font-weight:700;position:relative}
 .caps-h{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 28px 12px 0;position:relative;cursor:pointer;font-size:15px;font-weight:700;color:var(--g-900)}
-.caps-h:focus-visible{outline:2px solid var(--n-700);outline-offset:2px;border-radius:8px}
+.caps-h:focus-visible{outline:2px solid var(--n-700);outline-offset:2px;border-radius:var(--naotech-radius-lg)}
 .caps-h .cn{font-weight:500;color:var(--g-700)}
-.caps-h .cx,.caps-h .cw{font-size:12px;font-weight:600;border-radius:99px;padding:3px 10px}
+.caps-h .cx,.caps-h .cw{font-size:12px;font-weight:600;border-radius:var(--naotech-radius-pill);padding:3px 10px}
 .caps-h .cx{color:var(--info-700);background:var(--info-100)}.caps-h .cw{color:var(--warn-700);background:var(--warn-100)}
 .caps-h svg{position:absolute;right:0;top:50%;margin-top:-8px;width:16px;height:16px;transform:rotate(90deg);transition:transform .15s}
 .caps.open .caps-h svg{transform:rotate(-90deg)}
 .caps .cps{padding:0 0 12px;border-top:1px solid var(--g-200);padding-top:8px}
-.caps-h .cb{font-size:12px;font-weight:600;border-radius:99px;padding:3px 10px;color:#fff;background:var(--err-700)}
+.caps-h .cb{font-size:12px;font-weight:600;border-radius:var(--naotech-radius-pill);padding:3px 10px;color:var(--naotech-color-white-alpha-100);background:var(--err-700)}
 .caps{scroll-margin-top:72px}
 .caps .cpb{border-top:1px solid var(--g-200);padding:12px 0}
 .caps .cpb .cps{border-top:0;padding-top:0}
 .caps .cpb h5{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--g-900)}
-.errs-s{border:1px solid #f4b7c0;background:var(--err-100);border-radius:10px;padding:12px 14px;color:#7d0b1d;margin-bottom:14px}
+.errs-s{border:1px solid var(--naotech-negative-color-300);background:var(--err-100);border-radius:var(--naotech-radius-lg);padding:12px 14px;color:var(--naotech-negative-color-900);margin-bottom:14px}
 .errs-s:focus{outline:2px solid var(--err-700);outline-offset:2px}
-.errs-s h5{color:#7d0b1d!important}
+.errs-s h5{color:var(--naotech-negative-color-900)!important}
 .errs-s ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .errs-s li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px}
 .errs-s li>span{flex:1 1 260px;min-width:0}
-.errs-s .goto{all:unset;box-sizing:border-box;cursor:pointer;font-size:13px;font-weight:600;color:var(--err-700);text-decoration:underline;white-space:nowrap;padding:2px 4px;border-radius:4px}
+.errs-s .goto{all:unset;box-sizing:border-box;cursor:pointer;font-size:13px;font-weight:600;color:var(--err-700);text-decoration:underline;white-space:nowrap;padding:2px 4px;border-radius:var(--naotech-radius-sm)}
 .errs-s .goto:focus-visible{outline:2px solid var(--err-700);outline-offset:1px}
 .sport-r:focus-visible{outline:2px solid var(--n-700);outline-offset:-2px}
 .cp{display:grid;grid-template-columns:230px minmax(0,1fr) 70px;gap:14px;align-items:center;padding:5px 0;position:relative}
 .cp small{color:var(--g-700);font-size:12px;margin-left:6px}
-.cp .trk{height:10px;border-radius:99px;background:var(--g-200);overflow:hidden}
-.cp .trk i{display:block;height:100%;background:var(--ok-700)}
-.cp.lim .trk i{background:var(--info-700)}
+.cp .trk{height:10px;border-radius:var(--naotech-radius-pill);background:var(--g-200);overflow:hidden}
 .cp .cpl{display:block;font-size:12px;font-weight:600;color:var(--info-700);margin-left:6px}
 .cp .v{text-align:right;font-size:14px}
 .smt{margin:4px 0 6px}
@@ -176,13 +168,12 @@ body{color:var(--fg);font-family:var(--font);margin:0;line-height:1.5}
 .smt th:first-child,.smt td:first-child{text-align:left}
 .smt thead tr.nt-grp th{text-align:center}
 .smt thead tr.nt-grp th:first-child{text-align:left}
-.modal.w{width:660px}
 .modal .chiprow{margin:0 0 12px}
 .docbg{background:var(--g-200);padding:28px 20px;min-height:300px}
 .emp{text-align:center;padding:34px 18px}
 .emp b{display:block;font-size:18px;margin:10px 0 6px}
 .emp p{margin:0 0 16px;color:var(--g-700);font-size:14px}
-.emp .ic{width:52px;height:52px;border-radius:50%;background:var(--g-100);display:grid;place-items:center;margin:0 auto;font-size:22px}
+.emp .ic{width:52px;height:52px;border-radius:var(--naotech-radius-circle);background:var(--g-100);display:grid;place-items:center;margin:0 auto;font-size:22px}
 
 /* ---------- Prototipo ---------- */
 .cr-l{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
@@ -190,33 +181,31 @@ body{color:var(--fg);font-family:var(--font);margin:0;line-height:1.5}
 .fl{position:fixed;top:56px;right:16px;z-index:7000;display:none}
 body.sim-on .fl{display:flex}
 body:not(.en-shell) .fl{top:auto;right:auto;left:16px;bottom:44px}
-.fl .vs{box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.sim-p{display:flex;width:max-content;max-width:calc(100vw - 32px);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.14);flex-direction:column;gap:8px}
+.fl .vs{box-shadow:var(--naotech-shadow-4)}
+.sim-p{display:flex;width:max-content;max-width:calc(100vw - 32px);background:var(--panel);border:1px solid var(--line);border-radius:var(--naotech-radius-xl);padding:10px 12px;box-shadow:var(--naotech-shadow-8);flex-direction:column;gap:8px}
 .sim-d{position:fixed;left:16px;bottom:12px;z-index:7000;font-size:12.5px;color:var(--muted)}
-.sim-d summary{cursor:pointer;padding:4px 10px;border:1px dashed var(--line);border-radius:99px;background:var(--panel);list-style:none;width:max-content}
+.sim-d summary{cursor:pointer;padding:4px 10px;border:1px dashed var(--line);border-radius:var(--naotech-radius-pill);background:var(--panel);list-style:none;width:max-content}
 .sim-d summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 body.en-shell .sim-d{display:none}
 .sim-g{display:flex;align-items:center;gap:8px;justify-content:space-between}
 .sim-g .vs-l{margin:0}
 .cert-bg{align-items:flex-start;overflow:auto;padding:0;z-index:7500}
-.cert-pan{width:100%;min-height:100%;background:#fff}
+.cert-pan{width:100%;min-height:100%;background:var(--naotech-app-background)}
 .cert-top{display:flex;align-items:center;justify-content:space-between;padding:12px 21px;border-bottom:1px solid var(--g-200);font-weight:600;color:var(--g-900)}
 
 /* ---------- Grilla por declaración, motor y certificado ---------- */
 .gtag svg{width:14px;height:14px;margin-right:4px;vertical-align:-2px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.gtag{display:inline-block;font-size:14px;font-weight:600;border-radius:99px;padding:2px 9px;margin-top:3px;background:var(--g-100);color:var(--g-700)}
-.gtag.gH{background:#e4efff;color:var(--info-700)}.gtag.gM{background:#fde7f1;color:#a3185f}.gtag.gX{background:#efe7ff;color:#5b2aa6}
+.gtag{display:inline-block;font-size:14px;font-weight:600;border-radius:var(--naotech-radius-pill);padding:2px 9px;margin-top:3px;background:var(--g-100);color:var(--g-700)}
+.gtag.gH{background:var(--naotech-color-indigo-100);color:var(--info-700)}.gtag.gM{background:var(--naotech-color-pink-100);color:var(--naotech-color-pink-700)}.gtag.gX{background:var(--naotech-color-purple-100);color:var(--naotech-color-purple-700)}
 .mlab b{padding-top:2px}
 .gr.dis{opacity:.62}
 .rn{grid-column:1/-1;font-size:12.5px;color:var(--g-700);padding-left:6px}
-.pc{font-style:normal;font-size:10.5px;font-weight:700;color:var(--info-700);background:var(--info-100);border-radius:99px;padding:1px 7px;margin-left:6px;white-space:nowrap}
+.pc{margin-left:6px;vertical-align:middle}
 .cp.av .v{color:var(--info-700);font-weight:600}.cp.av .trk{visibility:hidden}.avn{grid-column:1/-1;font-size:12px;color:var(--g-700);margin:-2px 0 6px}
 .fbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .fbar .search{width:380px}
-.search input{border:0;outline:0;background:transparent;flex:1;font-size:14px;color:var(--g-900);min-width:0}
 .fchips{display:flex;gap:8px;flex-wrap:wrap}
-.fch{font:inherit;font-size:14px;font-weight:500;border:1px solid var(--g-300);background:#fff;color:var(--g-700);border-radius:99px;padding:8px 16px;cursor:pointer}
-.fch[aria-pressed="true"]{border-color:var(--n-700);color:var(--g-900);background:var(--n-050)}
+.fch{all:unset;cursor:pointer;border-radius:var(--naotech-radius-pill)}.fch:focus-visible{outline:2px solid var(--n-700);outline-offset:2px}.fch nwt-tag{pointer-events:none}
 .caps .cps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
 .caps .cp{grid-template-columns:minmax(150px,215px) minmax(40px,1fr) 80px}
 .caps .cp small{display:block;margin:0}
@@ -239,18 +228,11 @@ body.en-shell .sim-d{display:none}
 .stp button[disabled],.stp input[disabled]{opacity:.5;cursor:not-allowed}
 .rn.conf{color:var(--g-700)}
 .cell .ns{font-size:12px;color:var(--g-700);padding:10px 0}
-.tchip{font-size:11.5px;font-weight:600;border-radius:99px;padding:3px 10px;white-space:nowrap;cursor:help}
-.tchip.wa{background:var(--warn-100);color:var(--warn-700)}.tchip.in{background:var(--info-100);color:var(--info-700)}
-.pre-n{border:1px solid #9fc9ee;background:var(--info-100);color:#073a7a;border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:2px}
-.pre-n b{font-weight:700}
-.closed-n.pre-top{position:sticky;top:0;z-index:5;border-radius:0;border-width:0 0 1px;padding:12px 21px}
-.pre-n.pre-top{position:sticky;top:0;z-index:5;border-radius:0;border-width:0 0 1px;padding:12px 21px}
 .cfn{font-size:12.5px;color:var(--g-700);border-top:1px dashed var(--g-300);padding-top:10px}
 .cfn summary{cursor:pointer}.cfn ul{margin:6px 0 0;padding-left:20px}
 .cert-top .acts{display:flex;gap:10px}
-.avwarn{margin:0;padding:10px 21px;background:var(--warn-100);border-bottom:1px solid #f2d27a;color:#6b3c06;font-size:13px}
 /* N1: inicio del delegado (quién → etapa → avance → acción), según el lienzo del rediseño */
-.app.ini-app{background:#f5f6fa;-webkit-font-smoothing:antialiased}
+.app.ini-app{background:var(--naotech-app-color-100);-webkit-font-smoothing:antialiased}
 .ini-app .nav{padding:28px 16px 0}
 /* En móvil la barra flotante «Simular» tapaba «Inicio»: la ruta baja por debajo de ella. */
 @media(max-width:600px){.ini-app .nav{padding-top:52px}}
@@ -258,55 +240,55 @@ body.en-shell .sim-d{display:none}
 .ini-m{max-width:1200px;margin:0 auto;padding:16px 32px 48px;display:flex;flex-direction:column;gap:24px}
 .ini-h{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;padding:12px 0 0}
 /* Alto del bloque de textos del hero con el nombre en una línea. */
-.ini-av{align-self:stretch;aspect-ratio:1/1;min-height:64px;flex:none;border-radius:12px;background:#002b5b;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:30px;font-weight:700}
+.ini-av{align-self:stretch;aspect-ratio:1/1;min-height:64px;flex:none;border-radius:var(--naotech-radius-xl);background:var(--naotech-informative-color-900);color:var(--naotech-color-white-alpha-100);display:inline-flex;align-items:center;justify-content:center;font-size:30px;font-weight:700}
 .ini-hx{flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:8px}
-.ini-ev{font-size:14px;font-weight:600;color:#646587}
+.ini-ev{font-size:14px;font-weight:600;color:var(--naotech-app-color-700)}
 .ini-h h1{margin:0;font-size:39px;line-height:1.15;font-weight:700;letter-spacing:-.02em;text-wrap:pretty;overflow-wrap:anywhere}
-.ini-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:14px;color:#646587}
+.ini-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:14px;color:var(--naotech-app-color-700)}
 .ini-meta>span{display:inline-flex;align-items:center;gap:6px;min-width:0;overflow-wrap:anywhere}
 .ini-meta svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.ini-tag{font-size:16px;line-height:1.5;color:#646587}
+.ini-tag{font-size:16px;line-height:1.5;color:var(--naotech-app-color-700)}
 .ini-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.ini-card{background:#fff;border:1px solid #e7e9f3;border-radius:12px;box-shadow:0 0 2px rgba(145,158,171,.2),0 12px 24px -4px rgba(145,158,171,.12);padding:32px;display:flex;flex-direction:column;gap:28px}
+.ini-card{background:var(--naotech-app-background);border:1px solid var(--naotech-app-color-200);border-radius:var(--naotech-radius-xl);box-shadow:var(--naotech-shadow-small);padding:32px;display:flex;flex-direction:column;gap:28px}
 .ini-sec{display:flex;flex-direction:column;gap:20px}
 .ini-k#ini-etapas{text-align:center}
-.ini-k{margin:0;font-size:18px;line-height:1.2;font-weight:600;color:#282834;letter-spacing:-.02em}
+.ini-k{margin:0;font-size:18px;line-height:1.2;font-weight:600;color:var(--naotech-app-color-900);letter-spacing:-.02em}
 .ini-tl{position:relative}
 .ini-st{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 /* Ancho fijo por etapa y máximo dos líneas por texto, para que la grilla quede cuadrada. */
 .ini-st li{position:relative;display:flex;flex-direction:column;gap:12px;padding:16px 16px 16px 0}
-.ini-st li:not(:last-child)::after{content:'';position:absolute;top:29px;left:28px;right:0;height:2px;background:#e7e9f3}
-.ini-st li.ln-ok::after{background:#1f8923}
+.ini-st li:not(:last-child)::after{content:'';position:absolute;top:29px;left:28px;right:0;height:2px;background:var(--naotech-app-color-200)}
+.ini-st li.ln-ok::after{background:var(--naotech-positive-color-700)}
 .ini-st .ini-rl{padding-bottom:16px}
-.ini-st li:last-child::after{content:'';position:absolute;top:29px;left:28px;right:0;height:2px;background:repeating-linear-gradient(90deg,#c9ccdb 0 6px,transparent 6px 12px)}
-.ini-nd{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:13px;font-weight:700;background:#fff;color:#646587;border:1.5px solid #9ca0b8}
+.ini-st li:last-child::after{content:'';position:absolute;top:29px;left:28px;right:0;height:2px;background:repeating-linear-gradient(90deg,var(--naotech-app-color-300) 0 6px,transparent 6px 12px)}
+.ini-nd{width:28px;height:28px;border-radius:var(--naotech-radius-circle);display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:13px;font-weight:700;background:var(--naotech-app-background);color:var(--naotech-app-color-700);border:1.5px solid var(--naotech-app-color-500)}
 .ini-nd svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.ini-st .done .ini-nd{background:#1f8923;color:#fff;border:0}
-.ini-st .cur .ini-nd{position:relative;isolation:isolate;background:#d74009;color:#fff;border:0;box-shadow:0 0 0 4px #ffe4cf}
-.ini-st .cur .ini-nd::before{content:'';position:absolute;inset:0;border-radius:50%;background:#d74009;z-index:-1;animation:ini-radar 1.8s ease-out infinite}
+.ini-st .done .ini-nd{background:var(--naotech-positive-color-700);color:var(--naotech-color-white-alpha-100);border:0}
+.ini-st .cur .ini-nd{position:relative;isolation:isolate;background:var(--naotech-primary-color-700);color:var(--naotech-color-white-alpha-100);border:0;box-shadow:0 0 0 4px var(--naotech-primary-color-100)}
+.ini-st .cur .ini-nd::before{content:'';position:absolute;inset:0;border-radius:var(--naotech-radius-circle);background:var(--naotech-primary-color-700);z-index:-1;animation:ini-radar 1.8s ease-out infinite}
 @keyframes ini-radar{0%{transform:scale(1);opacity:.45}100%{transform:scale(2.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){.ini-st .cur .ini-nd::before{animation:none;opacity:0}}
-.ini-st .soon .ini-nd{color:#d74009;border:2px solid #d74009}
+.ini-st .soon .ini-nd{color:var(--naotech-primary-color-700);border:2px solid var(--naotech-primary-color-700)}
 .ini-tx{display:flex;flex-direction:column;gap:4px;min-width:0}
-.ini-tx b{font-size:14px;font-weight:600;line-height:1.3;color:#282834;min-height:2.6em}
+.ini-tx b{font-size:14px;font-weight:600;line-height:1.3;color:var(--naotech-app-color-900);min-height:2.6em}
 .ini-tx b,.ini-tx .d{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 .ini-sd{display:flex;flex-direction:column;gap:4px}
-.ini-tx .s{font-size:13px;font-weight:600;color:#646587}
-.ini-tx .d{font-size:13px;color:#646587}
-.ini-st .done .s{color:#17641a}.ini-st .cur .s,.ini-st .soon .s{color:#d74009}.ini-st .next b{color:#646587}
+.ini-tx .s{font-size:13px;font-weight:600;color:var(--naotech-app-color-700)}
+.ini-tx .d{font-size:13px;color:var(--naotech-app-color-700)}
+.ini-st .done .s{color:var(--naotech-positive-color-800)}.ini-st .cur .s,.ini-st .soon .s{color:var(--naotech-primary-color-700)}.ini-st .next b{color:var(--naotech-app-color-700)}
 .ini-st .cur .ini-sd .d{font-weight:700}
 .ini-et{display:flex;flex-direction:column;gap:6px}
-.ini-en{width:32px;height:32px;flex:none;border-radius:50%;background:#d74009;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:700}
-.ini-en.gr{background:#646587}
+.ini-en{width:32px;height:32px;flex:none;border-radius:var(--naotech-radius-circle);background:var(--naotech-primary-color-700);color:var(--naotech-color-white-alpha-100);display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:700}
+.ini-en.gr{background:var(--naotech-app-color-700)}
 .ini-et>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .ini-et h2{margin:0;font-size:18px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
-.ini-et p{margin:0;font-size:15px;line-height:1.5;color:#646587;max-width:640px}
-.ini-b{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
-.ini-b.ok{background:#defade;color:#17641a}.ini-b.inf{background:#cef4ff;color:#002b5b}.ini-b.gr{background:#f4f5f9;color:#282834}.ini-b.wa{background:#ffedc7;color:#942700}
+.ini-et p{margin:0;font-size:15px;line-height:1.5;color:var(--naotech-app-color-700);max-width:640px}
+.ini-b{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:var(--naotech-radius-pill);font-size:12px;font-weight:700;white-space:nowrap}
+.ini-b.ok{background:var(--naotech-positive-color-100);color:var(--naotech-positive-color-800)}.ini-b.inf{background:var(--naotech-informative-color-100);color:var(--naotech-informative-color-900)}.ini-b.gr{background:var(--naotech-app-color-100);color:var(--naotech-app-color-900)}.ini-b.wa{background:var(--naotech-caution-color-100);color:var(--naotech-caution-color-900)}
 .ini-row{display:flex;flex-wrap:wrap;gap:20px;align-items:stretch}
-.ini-dl{flex:999 1 560px;min-width:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));grid-auto-rows:1fr;gap:1px;background:#e7e9f3;border:1px solid #e7e9f3;border-radius:8px;overflow:hidden}
-.ini-dl>div{background:#fff;padding:20px 24px;display:flex;flex-direction:column;gap:10px;min-height:132px}
-.ini-dl dt{font-size:13px;line-height:18px;min-height:36px;font-weight:600;color:#646587}
+.ini-dl{flex:999 1 560px;min-width:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));grid-auto-rows:1fr;gap:1px;background:var(--naotech-app-color-200);border:1px solid var(--naotech-app-color-200);border-radius:var(--naotech-radius-lg);overflow:hidden}
+.ini-dl>div{background:var(--naotech-app-background);padding:20px 24px;display:flex;flex-direction:column;gap:10px;min-height:132px}
+.ini-dl dt{font-size:13px;line-height:18px;min-height:36px;font-weight:600;color:var(--naotech-app-color-700)}
 .ini-dl dd{margin:0;flex:1;display:flex;flex-direction:column;gap:10px}
 .ini-dl dd>.ini-v{margin-block:0}
 /* Pie al fondo: el avance y el apoyo de las tres celdas quedan a la misma altura. */
@@ -314,28 +296,20 @@ body.en-shell .sim-d{display:none}
 .ini-dl dd>.sp,.ini-dl dd>.r{margin-top:auto}
 /* El apoyo de H y M reserva la altura del pie con barra para que los números coincidan. */
 .ini-dl dd>.sp{min-height:31px;display:flex;align-items:flex-end;gap:.3em}
-.ini-v{display:flex;align-items:baseline;gap:6px;font-size:15px;font-weight:600;color:#646587}
-.ini-v b{font-size:32px;line-height:1;font-weight:700;letter-spacing:-.02em;color:#282834}
-.ini-dl.pre .ini-v b{color:#646587}
-.ini-pg{display:block;height:6px;border-radius:99px;background:#f4f5f9;overflow:hidden}
-.ini-pg i{display:block;height:6px;border-radius:99px;background:#d74009}
-.ini-dl .r{font-size:13px;color:#646587}
-.ini-dl .sp{font-size:14px;color:#282834}.ini-dl .sp b{font-weight:700}
-.ini-pn{flex:1 1 380px;min-width:min(380px,100%);background:#f5f6fa;border-radius:8px;padding:20px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.ini-v{display:flex;align-items:baseline;gap:6px;font-size:15px;font-weight:600;color:var(--naotech-app-color-700)}
+.ini-v b{font-size:32px;line-height:1;font-weight:700;letter-spacing:-.02em;color:var(--naotech-app-color-900)}
+.ini-dl.pre .ini-v b{color:var(--naotech-app-color-700)}
+.ini-pg{display:block;height:6px;border-radius:var(--naotech-radius-pill);background:var(--naotech-app-color-100);overflow:hidden}
+.ini-pg i{display:block;height:6px;border-radius:var(--naotech-radius-pill);background:var(--naotech-primary-color-700)}
+.ini-dl .r{font-size:13px;color:var(--naotech-app-color-700)}
+.ini-dl .sp{font-size:14px;color:var(--naotech-app-color-900)}.ini-dl .sp b{font-weight:700}
+.ini-pn{flex:1 1 380px;min-width:min(380px,100%);background:var(--naotech-app-color-100);border-radius:var(--naotech-radius-lg);padding:20px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
 .ini-pz{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.ini-pz>span:first-child{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#282834}
-.ini-pz svg{width:18px;height:18px;flex:none;stroke:#646587;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ini-pz>span:first-child{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--naotech-app-color-900)}
+.ini-pz svg{width:18px;height:18px;flex:none;stroke:var(--naotech-app-color-700);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ini-pz .chs{display:flex;flex-wrap:wrap;gap:8px}
-.ini-pz .ini-b.gr{background:#fff}
 .ini-ac{display:flex;flex-direction:column;gap:12px}
-.ini-cta{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;padding:0 20px;white-space:nowrap;border-radius:8px;background:#d74009;color:#fff;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(215,64,9,.24);text-align:center}
-.ini-cta:hover{background:#942700}
-.ini-cta:focus-visible{outline:2px solid #d74009;outline-offset:2px}
-.ini-cta svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ini-cta[disabled]{background:#e7e9f3;color:#646587;box-shadow:none;cursor:not-allowed}
-.ini-cta.sec{min-height:44px;background:#fff;color:#d74009;border:1px solid #d4d5e4;box-shadow:none}
-.ini-cta.sec:hover{background:#fff3e6}
-.ini-hp{margin:0;display:flex;gap:8px;font-size:13px;line-height:1.45;color:#646587}
+.ini-hp{margin:0;display:flex;gap:8px;font-size:13px;line-height:1.45;color:var(--naotech-app-color-700)}
 .ini-hp>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;min-width:0}
 .ini-hp svg{width:16px;height:16px;flex:none;margin-top:1px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* Bajo ~760 px las cinco etapas no caben en fila: pasan a lista vertical con su conector (diseño «compacto»). */
@@ -354,17 +328,17 @@ body.en-shell .sim-d{display:none}
  .ini-st li{flex-direction:row;gap:14px;padding:0;white-space:normal}
  .ini-st li:not(:last-child)::after,.ini-st li:last-child::after{display:none}
  .ini-rl{display:flex;flex-direction:column;align-items:center;flex:none}
- .ini-rl::after{content:'';flex:1 1 auto;width:2px;min-height:16px;margin:4px 0;border-radius:99px;background:#e7e9f3}
- .ini-st li.ln-ok .ini-rl::after{background:#1f8923}
- .ini-st li:last-child .ini-rl::after{background:repeating-linear-gradient(180deg,#c9ccdb 0 4px,transparent 4px 8px)}
+ .ini-rl::after{content:'';flex:1 1 auto;width:2px;min-height:16px;margin:4px 0;border-radius:var(--naotech-radius-pill);background:var(--naotech-app-color-200)}
+ .ini-st li.ln-ok .ini-rl::after{background:var(--naotech-positive-color-700)}
+ .ini-st li:last-child .ini-rl::after{background:repeating-linear-gradient(180deg,var(--naotech-app-color-300) 0 4px,transparent 4px 8px)}
  .ini-tx{gap:2px;padding:3px 0 18px}
  .ini-sd{display:block}
  .ini-tx .d::before{content:" · "}
 }
 /* N2 y estados N3-N7: la grilla en cards como N1 (cabecera, topes, filtros y un card por deporte). */
-.app.ini-app{--ini-sh:0 0 2px rgba(145,158,171,.2),0 12px 24px -4px rgba(145,158,171,.12)}
+.app.ini-app{--ini-sh:var(--naotech-shadow-small)}
 .stage>.app.ini-app>.ini{flex:1 0 auto}
-.ini-app .caps,.ini-app .sport,.ini-app .cfn,.ini-app .list>.empty{background:#fff;border:1px solid #e7e9f3;border-radius:12px;box-shadow:var(--ini-sh)}
+.ini-app .caps,.ini-app .sport,.ini-app .cfn,.ini-app .list>.empty{background:var(--naotech-app-background);border:1px solid var(--naotech-app-color-200);border-radius:var(--naotech-radius-xl);box-shadow:var(--ini-sh)}
 .ini-hd{gap:20px}
 /* Título sin card: se conserva el relleno superior. */
 .ini-app .ini-hd{background:none;border:0;box-shadow:none;padding:28px 0 0}
@@ -395,69 +369,63 @@ body.en-shell .sim-d{display:none}
 @container (max-width:900px){.np-et .np-rail{display:flex}.np-et .np-rail li{flex:1 1 0}.np-et .np-rail li.is-view{flex:4 1 0}.np-et .np-rail li:not(.is-view) .np-x{display:none}}
 .np-rail{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .np-rail li{display:flex;flex-direction:column;gap:10px;min-width:0}
-.np-bar{display:block;height:4px;border-radius:99px;background:#e7e9f3}
-.np-rail .done .np-bar{background:#1f8923}
-.np-rail .next:last-child .np-bar{background:repeating-linear-gradient(90deg,#d4d5e4 0 6px,transparent 6px 10px)}
-.np-rail .soon .np-bar{background:#ffd2b8}
+.np-bar{display:block;height:4px;border-radius:var(--naotech-radius-pill);background:var(--naotech-app-color-200)}
+.np-rail .done .np-bar{background:var(--naotech-positive-color-700)}
+.np-rail .next:last-child .np-bar{background:repeating-linear-gradient(90deg,var(--naotech-app-color-300) 0 6px,transparent 6px 10px)}
+.np-rail .soon .np-bar{background:var(--naotech-primary-color-200)}
 /* Al ver la numérica ya cerrada (par de .ph-rail en shell.css): siguientes atenuadas, brillo en la vista. */
 .np-rail li.after{opacity:.42;transition:opacity .2s}
 .np-rail li.after:hover{opacity:.8}
 .np-rail.is-back .is-view .np-bar{position:relative;overflow:hidden}
-.np-rail.is-back .is-view .np-bar::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 0,rgba(255,255,255,.75) 50%,transparent 100%);transform:translateX(-100%);animation:np-shine 2.4s ease-in-out infinite}
+.np-rail.is-back .is-view .np-bar::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 0,var(--naotech-color-white-alpha-70) 50%,transparent 100%);transform:translateX(-100%);animation:np-shine 2.4s ease-in-out infinite}
 @keyframes np-shine{to{transform:translateX(100%)}}
 @media(prefers-reduced-motion:reduce){.np-rail .is-view .np-bar::after{animation:none;opacity:0}}
 .np-x{display:flex;gap:8px;align-items:flex-start;min-width:0}
-.np-nd{width:18px;height:18px;flex:none;border-radius:50%;box-sizing:border-box;border:1.5px solid #9ca0b8;color:#646587;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.np-nd{width:18px;height:18px;flex:none;border-radius:var(--naotech-radius-circle);box-sizing:border-box;border:1.5px solid var(--naotech-app-color-500);color:var(--naotech-app-color-700);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
 .np-nd svg{width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
-.np-rail .done .np-nd{border:0;background:#1f8923;color:#fff}
-.np-rail .cur .np-nd{border:0;background:#d74009;color:#fff;position:relative;isolation:isolate}
-.np-rail .cur .np-nd::before{content:'';position:absolute;inset:0;border-radius:50%;background:#d74009;z-index:-1;animation:ini-radar 1.8s ease-out infinite}
+.np-rail .done .np-nd{border:0;background:var(--naotech-positive-color-700);color:var(--naotech-color-white-alpha-100)}
+.np-rail .cur .np-nd{border:0;background:var(--naotech-primary-color-700);color:var(--naotech-color-white-alpha-100);position:relative;isolation:isolate}
+.np-rail .cur .np-nd::before{content:'';position:absolute;inset:0;border-radius:var(--naotech-radius-circle);background:var(--naotech-primary-color-700);z-index:-1;animation:ini-radar 1.8s ease-out infinite}
 @media(prefers-reduced-motion:reduce){.np-rail .cur .np-nd::before{animation:none;opacity:0}}
-.np-rail .soon .np-nd{border:2px solid #d74009;color:#d74009}
+.np-rail .soon .np-nd{border:2px solid var(--naotech-primary-color-700);color:var(--naotech-primary-color-700)}
 .np-t{display:flex;flex-direction:column;gap:2px;min-width:0}
-.np-t b{font-size:13px;line-height:18px;font-weight:600;color:#646587;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.np-t span{font-size:12px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#646587}
-.np-rail .done .np-t span{color:#17641a}
-.np-rail .cur .np-t b,.np-rail .is-view .np-t b{font-weight:700;color:#282834}
-.np-rail .cur .np-t span,.np-rail .soon .np-t span{font-weight:600;color:#b23305}
+.np-t b{font-size:13px;line-height:18px;font-weight:600;color:var(--naotech-app-color-700);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np-t span{font-size:12px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--naotech-app-color-700)}
+.np-rail .done .np-t span{color:var(--naotech-positive-color-800)}
+.np-rail .cur .np-t b,.np-rail .is-view .np-t b{font-weight:700;color:var(--naotech-app-color-900)}
+.np-rail .cur .np-t span,.np-rail .soon .np-t span{font-weight:600;color:var(--naotech-primary-color-800)}
 .np-dc{gap:24px;padding:28px 32px}
 .np-h{display:flex;flex-direction:column;gap:8px;min-width:0}
 /* Acciones en la fila del título: el texto queda en una sola línea (DC-013). */
 .np-acts{margin-left:auto;display:flex;flex-wrap:wrap;gap:10px}
-.np-acts .ini-cta{width:auto;flex:none;min-height:44px}
 .np-tt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .np-tt h1{margin:0;font-size:24px;line-height:1.15;font-weight:600;letter-spacing:-.02em}
-.np-h p{margin:0;font-size:15px;line-height:1.5;color:#646587}
-.np-st{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:99px;font-size:13px;font-weight:700}
-.np-st::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
-.np-st.wa{background:#ffedc7;color:#942700}.np-st.ok{background:#defade;color:#17641a}.np-st.gr{background:#f4f5f9;color:#282834}.np-st.inf{background:#cef4ff;color:#002b5b}
+.np-h p{margin:0;font-size:15px;line-height:1.5;color:var(--naotech-app-color-700)}
 .np-k{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px 0}
 /* Sin cards: solo divisores verticales entre indicadores (DC-002). */
 .np-k>div{padding:4px 24px;display:flex;flex-direction:column;gap:8px}
 .np-k>div:first-child{padding-left:0}
-.np-k>div+div{border-left:1px solid #e7e9f3}
+.np-k>div+div{border-left:1px solid var(--naotech-app-color-200)}
 /* Columna angosta (panel de topes abierto): los indicadores se apilan con divisor horizontal. */
-@container (max-width:960px){.np-k{grid-template-columns:minmax(0,1fr)}.np-k>div{padding:4px 0}.np-k>div+div{border-left:0;border-top:1px solid #e7e9f3;padding-top:14px}}
-.np-k dt{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#646587}
-.np-k .cz dt{color:#942700}
+@container (max-width:960px){.np-k{grid-template-columns:minmax(0,1fr)}.np-k>div{padding:4px 0}.np-k>div+div{border-left:0;border-top:1px solid var(--naotech-app-color-200);padding-top:14px}}
+.np-k dt{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--naotech-app-color-700)}
+.np-k .cz dt{color:var(--naotech-caution-color-900)}
 .np-k dd{margin:0;display:flex;flex-direction:column;gap:8px}
-.np-v{display:flex;align-items:baseline;gap:6px;font-size:15px;font-weight:600;color:#646587}
-.np-v b{font-size:24px;line-height:1;font-weight:700;color:#282834}
+.np-v{display:flex;align-items:baseline;gap:6px;font-size:15px;font-weight:600;color:var(--naotech-app-color-700)}
+.np-v b{font-size:24px;line-height:1;font-weight:700;color:var(--naotech-app-color-900)}
 .np-vr{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
-.np-vr>.sm{display:flex;gap:12px;font-size:13px;color:#646587}.np-vr>.sm b{color:#282834}
-.np-sg{display:flex;gap:2px;height:8px;border-radius:99px;background:#e7e9f3;overflow:hidden}
+.np-vr>.sm{display:flex;gap:12px;font-size:13px;color:var(--naotech-app-color-700)}.np-vr>.sm b{color:var(--naotech-app-color-900)}
+.np-sg{display:flex;gap:2px;height:8px;border-radius:var(--naotech-radius-pill);background:var(--naotech-app-color-200);overflow:hidden}
 .np-sg i{display:block}
-.np-lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#646587}
+.np-lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--naotech-app-color-700)}
 .np-lg span{display:inline-flex;align-items:center;gap:6px}
-.np-lg i{width:8px;height:8px;border-radius:2px}
-.np-d{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#282834}
-.np-d svg{width:16px;height:16px;flex:none;stroke:#646587;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.np-lg i{width:8px;height:8px;border-radius:var(--naotech-radius-xs)}
+.np-d{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--naotech-app-color-900)}
+.np-d svg{width:16px;height:16px;flex:none;stroke:var(--naotech-app-color-700);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .np-tip{position:relative;display:inline-flex}
-.np-tip button{all:unset;cursor:help;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%}
-.np-tip button:focus-visible{outline:2px solid #d74009}
+.np-tip button{all:unset;cursor:help;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--naotech-radius-circle)}
+.np-tip button:focus-visible{outline:2px solid var(--naotech-primary-color-700)}
 .np-tip svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.np-tip [role=tooltip]{display:none;position:absolute;bottom:calc(100% + 8px);right:-8px;width:240px;padding:10px 12px;border-radius:8px;background:#282834;color:#fff;font-size:13px;font-weight:400;line-height:1.45;box-shadow:0 8px 20px rgba(40,40,52,.25);z-index:5}
-.np-tip:hover [role=tooltip],.np-tip:focus-within [role=tooltip]{display:block}
 /* En angosto solo la etapa actual conserva su texto; las demás quedan como barra. */
 @container (max-width:760px){
  .np-et,.np-dc{padding:20px}
@@ -469,76 +437,67 @@ body.en-shell .sim-d{display:none}
 .ini-flt .list-h{padding:0;border:0;gap:4px 12px;flex-wrap:wrap}
 .ini-flt .fbar{flex-wrap:nowrap}.ini-flt .fbar .sp{flex:1}.ini-flt .fchips{flex-wrap:nowrap;flex:none}.ini-flt .search{flex:1 1 160px;min-width:140px}
 @media(max-width:760px){.ini-flt .fbar{flex-wrap:wrap}.ini-flt .fchips{flex:1 1 100%;min-width:0;flex-wrap:wrap}}
-@media(max-width:560px){.modal{padding:18px;overflow-x:auto}.smt th,.smt td{padding:6px 4px;font-size:12px}}
+@media(max-width:560px){.modal .nwt-modal__component{overflow-x:auto}.smt th,.smt td{padding:6px 4px;font-size:12px}}
 .ini-flt .search{min-width:0;flex:1 1 280px;max-width:380px}
-.ini-flt .btn.ter{height:32px;padding:0 8px}
 .ini-app .list{display:flex;flex-direction:column;gap:16px;border:0;border-radius:0;overflow:visible}
 .ini-app .list>.empty{padding:48px 20px}
 .ini-app .sport{overflow:clip}
 .ini-app .sport-r{flex-wrap:wrap;padding:20px 24px;gap:12px 16px}
-.ini-app .sport-r:hover{background:#fafbff}
-.ini-app .sport.open>.sport-r{background:#fff;border-bottom:1px solid #e7e9f3}
+.ini-app .sport-r:hover{background:var(--naotech-app-color-050)}
+.ini-app .sport.open>.sport-r{background:var(--naotech-app-background);border-bottom:1px solid var(--naotech-app-color-200)}
 .ini-app .sport-t{flex:1 1 200px}
-.ini-app .sport-ico{background:#eaf1fb;color:#002b5b;font-weight:700}
+.ini-app .sport-ico{background:var(--naotech-color-indigo-100);color:var(--naotech-informative-color-900);font-weight:700}
 .sport-ico img{width:24px;height:24px;display:block}
-.ini-app .sport-sum{border-color:#e7e9f3;gap:10px}
+.ini-app .sport-sum{border-color:var(--naotech-app-color-200);gap:10px}
 .ini-app .sport-pg{width:56px;flex:none}
-.ini-app .pruebas{background:#fff}
+.ini-app .pruebas{background:var(--naotech-app-background)}
 /* Sin padding en el contenedor: el aire va dentro de las celdas (DC-001). */
 .ini-app .pruebas.g{padding:0;overflow-x:auto}
 .ini-app .pruebas.g .gr>:first-child{padding-left:24px}.ini-app .pruebas.g .gr>:last-child{padding-right:24px}
 .ini-app .pruebas.g .gr{min-width:820px}
 /* Panel lateral «Topes y validaciones»: aprieta el contenido, una columna con divisor y cebra; se abre desde la barra inferior. */
 .ini-wrap{display:flex;align-items:flex-start}.ini-wrap>.ini{flex:1 1 0;min-width:0}
-.sidep{z-index:5;flex:none;width:380px;position:sticky;top:0;height:calc(100vh - var(--tbarh,102px));overflow:auto;background:#fff;border-left:1px solid #e7e9f3;box-shadow:-10px 0 24px -18px rgba(40,40,52,.3)}
+.sidep{z-index:5;flex:none;width:380px;position:sticky;top:0;height:calc(100vh - var(--tbarh,102px));overflow:auto;background:var(--naotech-app-background);border-left:1px solid var(--naotech-app-color-200);box-shadow:var(--naotech-shadow-8)}
 .pre-top+.ini-wrap .sidep{top:64px}
-.sp-h{position:sticky;top:0;z-index:3;box-sizing:border-box;height:65px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;background:#fff;border-bottom:1px solid var(--g-200)}
+.sp-h{position:sticky;top:0;z-index:3;box-sizing:border-box;height:65px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;background:var(--naotech-app-background);border-bottom:1px solid var(--g-200)}
 .sp-h h4{margin:0;font-size:16px;font-weight:600;letter-spacing:-.01em}.sp-h .cn{font-weight:500;color:var(--g-700)}
-.sp-x{all:unset;box-sizing:border-box;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;cursor:pointer;font-size:22px;line-height:1;color:var(--g-700)}
-.sp-x:hover{background:var(--g-100)}.sp-x:focus-visible{outline:2px solid var(--n-700);outline-offset:1px}
-.sp-act{position:sticky;top:65px;z-index:2;display:flex;justify-content:center;align-items:center;width:100%;padding:8px 16px;background:var(--n-700);border-bottom:1px solid var(--g-200)}
-.sp-act .btn{background:none;border:0;box-shadow:none;color:#fff;padding:0 16px;border-radius:99px}
-.sp-act .btn:hover:not([disabled]){background:rgba(255,255,255,.12);text-decoration:underline}
-.sp-act .btn:focus-visible{outline:2px solid #fff;outline-offset:2px;background:rgba(255,255,255,.12)}
-.sp-act .btn[disabled]{opacity:.7}
+.sp-act{position:sticky;top:65px;z-index:2;display:flex;justify-content:center;align-items:center;width:100%;padding:8px 16px;background:var(--g-050);border-bottom:1px solid var(--g-200)}
 .sp-act>span{display:inline-flex}
 .sp-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;border-bottom:1px solid var(--g-200)}
-.sp-chips span{font-size:12px;font-weight:600;border-radius:99px;padding:3px 10px}
-.sp-chips .cb{color:#fff;background:var(--err-700)}.sp-chips .cx{color:var(--info-700);background:var(--info-100)}.sp-chips .cw{color:var(--warn-700);background:var(--warn-100)}
 .sp-b h5{margin:0;padding:16px 16px 8px;font-size:16px;line-height:1.3;font-weight:500;color:var(--g-900)}
 .sidep .errs-s{margin:0;border-radius:0;border-width:0 0 1px;padding:12px 16px}
 .sidep .errs-s h5{padding:0 0 8px}
-.sidep .errs-s li{padding:6px 0;border-bottom:1px solid #f4b7c0}.sidep .errs-s li:last-child{border-bottom:0}
+.sidep .errs-s li{padding:6px 0;border-bottom:1px solid var(--naotech-negative-color-300)}.sidep .errs-s li:last-child{border-bottom:0}
 .sidep .cps{display:block;padding:0;border:0}
 .sidep .cp{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:start;padding:12px 16px;border-bottom:1px solid var(--g-200)}
-.sidep .cps>.cp:nth-child(even){background:#fafbff}
+.sidep .cps>.cp:nth-child(even){background:var(--naotech-app-color-050)}
 .sidep .cp .trk{grid-column:1/-1;order:3}.sidep .cp .v{order:2}.sidep .cp small{display:block;margin:2px 0 0}
 .sidep .cp .avn{order:4;margin:0}
-.sp-btn{position:relative;flex:none;height:40px;padding:0 14px;display:inline-flex;align-items:center;gap:8px;border-radius:99px;font:600 14px/1 var(--font);border:1px solid var(--g-300);background:#fff;color:var(--g-900);cursor:pointer}
+.sp-btn{position:relative;flex:none;height:40px;padding:0 14px;display:inline-flex;align-items:center;gap:8px;border-radius:var(--naotech-radius-pill);font:600 14px/1 var(--font);border:1px solid var(--g-300);background:var(--naotech-app-background);color:var(--g-900);cursor:pointer}
 .sp-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sp-btn:hover,.sp-btn.on{border-color:var(--n-700);background:var(--n-050)}.sp-btn:focus-visible{outline:2px solid var(--n-700);outline-offset:2px}
-.sp-n{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--g-700);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.sp-n{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:var(--naotech-radius-pill);background:var(--g-700);color:var(--naotech-color-white-alpha-100);font-size:11px;font-weight:700;display:grid;place-items:center}
 .sp-n.err{background:var(--err-700)}
 /* FAB de revisión: flota sobre la barra fija y se corre a la izquierda del panel para no quedar tapado. */
-.sp-fab{position:fixed;right:24px;bottom:calc(var(--tbarh,102px) + 16px);z-index:30;width:56px;height:56px;padding:0;justify-content:center;border:0;background:var(--n-700);color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.28);transition:right .2s}
-.sp-fab:hover,.sp-fab.on{border:0;background:var(--n-700);filter:brightness(1.15)}.sp-fab:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 5px var(--n-700)}
+.sp-fab{position:fixed;right:24px;bottom:calc(var(--tbarh,102px) + 16px);z-index:30;width:56px;height:56px;padding:0;justify-content:center;border:0;background:var(--n-700);color:var(--naotech-color-white-alpha-100);box-shadow:var(--naotech-shadow-8);transition:right .2s}
+.sp-fab:hover,.sp-fab.on{border:0;background:var(--n-700);filter:brightness(1.15)}.sp-fab:focus-visible{outline:3px solid var(--naotech-color-white-alpha-100);box-shadow:0 0 0 5px var(--n-700)}
 .sp-fab svg{width:26px;height:26px}.sp-fab .sp-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.sp-fab .sp-n{top:-4px;right:-4px;border:2px solid #fff;box-sizing:content-box}
+.sp-fab .sp-n{top:-4px;right:-4px;border:2px solid var(--naotech-app-background);box-sizing:content-box}
 /* El anillo da la vuelta al botón según el avance; el texto va a su izquierda. */
 .sp-fab .sp-ring{position:absolute;inset:-5px;width:66px;height:66px;transform:rotate(-90deg);fill:none;stroke-width:4;pointer-events:none}
-.sp-fab .sp-ring .t{stroke:#fff}.sp-fab .sp-ring .p{stroke:var(--n-700);stroke-linecap:round;transition:stroke-dashoffset .4s}
-.sp-fab .sp-ring .t{filter:drop-shadow(0 1px 2px rgba(0,0,0,.2))}
-.sp-fab .sp-t{position:absolute;right:calc(100% + 14px);top:50%;transform:translateY(-50%);white-space:nowrap;background:#fff;color:var(--g-900);border-radius:99px;padding:10px 16px;font-size:14px;font-weight:600;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.sp-fab .sp-ring .t{stroke:var(--naotech-color-white-alpha-100)}.sp-fab .sp-ring .p{stroke:var(--n-700);stroke-linecap:round;transition:stroke-dashoffset .4s}
+.sp-fab .sp-ring .t{filter:drop-shadow(0 1px 2px var(--naotech-color-black-alpha-20))}
+.sp-fab .sp-t{position:absolute;right:calc(100% + 14px);top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--naotech-app-background);color:var(--g-900);border-radius:var(--naotech-radius-pill);padding:10px 16px;font-size:14px;font-weight:600;box-shadow:var(--naotech-shadow-8)}
 .sp-fab .sp-t b{color:var(--n-700);font-weight:700}
 .sp-fab.on{right:404px}
 @media(max-width:860px){.sidep{position:fixed;inset:0 0 var(--tbarh,102px) 0;width:auto;height:auto;z-index:20;padding-bottom:84px}.sp-fab,.sp-fab.on{right:16px}}
 /* Barra fija: nombre del deporte y columnas de color; cada deporte abierto toma la barra al avanzar el scroll. */
-.pruebas.g .gr.gh{position:sticky;top:0;z-index:3;background:#fff;min-height:70px}
+.pruebas.g .gr.gh{position:sticky;top:0;z-index:3;background:var(--naotech-app-background);min-height:70px}
 .pruebas.g .gr.gh>*{display:flex;align-items:center;justify-content:center}
 .pruebas.g .gr.gh>.gh-s{justify-content:center;padding-block:16px}
 /* Pegada, la barra lleva detrás una banda fija del ancho del viewport (el card recorta, la fija no). */
 .pruebas.g .gr.gh.is-pin{box-shadow:none}
-.pruebas.g .gr.gh.is-pin::before{content:'';position:fixed;left:0;right:0;top:inherit;height:var(--ghh,70px);z-index:-1;background:#fff;box-shadow:0 8px 10px -8px rgba(40,40,52,.3)}
+.pruebas.g .gr.gh.is-pin::before{content:'';position:fixed;left:0;right:0;top:inherit;height:var(--ghh,70px);z-index:-1;background:var(--naotech-app-background);box-shadow:var(--naotech-shadow-4)}
 .pre-top+.ini .pruebas.g .gr.gh{top:64px}
 .gh-s{flex-direction:column;align-items:flex-start!important;gap:1px;line-height:1.25}.gh-s b{display:none;font-size:16px;font-weight:600;color:var(--g-900)}.is-pin .gh-s b{display:block}.gh-s small{font-size:12px;font-weight:500;color:var(--g-700)}
 /* Sin pegarse, «Modalidad · género» luce como los demás encabezados; pegada, pasa a texto pequeño bajo el nombre. */
@@ -558,7 +517,7 @@ body.en-shell .sim-d{display:none}
 }
 /* Certificado: hoja A4 fiel al PDF de la fase anterior */
 .docbg{display:flex;flex-direction:column;align-items:center;gap:20px;overflow:auto}
-.doc.sheet{position:relative;box-sizing:border-box;width:794px;height:1123px;flex:none;margin:0;padding:0;background:#fff;color:#1b1f23;box-shadow:0 6px 24px rgba(0,0,0,.15);overflow:hidden;font-size:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.doc.sheet{position:relative;box-sizing:border-box;width:794px;height:1123px;flex:none;margin:0;padding:0;background:var(--naotech-app-background);color:var(--naotech-app-color-900);box-shadow:var(--naotech-shadow-16);overflow:hidden;font-size:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .doc.sheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .doc .cb{width:100%;aspect-ratio:1545/218;background:url(../shared/certificado-referencia.png) top / 100% auto no-repeat}
 .doc .dh{position:relative;padding:30px 56px 0;text-align:center}
@@ -570,22 +529,22 @@ body.en-shell .sim-d{display:none}
 .doc .rule{border:0;border-top:1px solid #4e8a73;margin:14px 56px}
 .doc .dec{position:relative;padding:0 56px;font-size:13px;line-height:1.6;text-align:left;margin:0 0 12px}
 .doc table.ct{width:calc(100% - 112px);margin:0 56px;border-collapse:collapse;font-size:10.5px;table-layout:fixed}
-.doc .ct th{background:#145c43;color:#fff;font-weight:600;text-transform:none;font-variant-numeric:tabular-nums;text-align:center;padding:8px 4px;border:0;line-height:1.2}
-.doc .ct td{background:#f6f6f6;border:0;border-bottom:1px solid #cfcfcf;padding:6px 4px;text-align:center;height:34px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.doc .ct th{background:#145c43;color:var(--naotech-color-white-alpha-100);font-weight:600;text-transform:none;font-variant-numeric:tabular-nums;text-align:center;padding:8px 4px;border:0;line-height:1.2}
+.doc .ct td{background:var(--naotech-app-color-100);border:0;border-bottom:1px solid var(--naotech-app-color-300);padding:6px 4px;text-align:center;height:34px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .doc .ct td:nth-child(1),.doc .ct td:nth-child(2){text-align:left;padding-left:8px}
 .doc .ct th:nth-child(1),.doc .ct th:nth-child(2){text-align:left;padding-left:8px}
 .doc .cf{position:absolute;left:56px;right:56px;bottom:38px}
-.doc .cf b{display:block;font-size:12px;color:#7b7e86}
-.doc .cf span{display:block;font-size:11.5px;color:#9a9da6}
+.doc .cf b{display:block;font-size:12px;color:var(--naotech-app-color-600)}
+.doc .cf span{display:block;font-size:11.5px;color:var(--naotech-app-color-500)}
 .doc .cf2{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
 .doc .cf2 .lg{height:17px;width:auto;display:block;filter:grayscale(1) opacity(.55)}
-.doc .cf2 .pgn{font-weight:700;font-size:12px;color:#9a9da6;display:inline}
+.doc .cf2 .pgn{font-weight:700;font-size:12px;color:var(--naotech-app-color-500);display:inline}
 .doc.av .dh{padding:16px 56px 0}
 .doc.av .c1{font-size:13px;margin:0 0 4px}
 .doc.av h2{font-size:15px;margin:4px 0 8px}
 .doc.av .c3{font-size:11.5px;margin:2px 0}
-.doc.av .avb{margin:10px 56px 8px;padding:5px 10px;border:1.5px solid #b45309;background:#fff3e6;color:#942700;font-weight:700;font-size:11px;text-align:center;letter-spacing:.02em}
-.doc.av .avn2{margin:6px 56px 8px;font-size:10.5px;color:#4a4d57;line-height:1.4}
+.doc.av .avb{margin:10px 56px 8px;padding:5px 10px;border:1.5px solid var(--naotech-color-amber-700);background:var(--naotech-primary-color-050);color:var(--naotech-caution-color-900);font-weight:700;font-size:11px;text-align:center;letter-spacing:.02em}
+.doc.av .avn2{margin:6px 56px 8px;font-size:10.5px;color:var(--naotech-app-color-800);line-height:1.4}
 .doc.av table.ct td{height:24px;padding:3px 4px;font-size:10px}
 .doc.av .ct th{padding:6px 4px;font-size:10px}
 .doc .ct tr.nt-grp+tr th{text-align:center;padding-left:4px}
@@ -594,12 +553,12 @@ body.en-shell .sim-d{display:none}
 .doc .ct tr.nt-grp th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .doc .ct td.nt-h,.doc .ct td.nt-m{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .doc.av .avs td:first-child,.doc.av .avs th:first-child{text-align:left;padding-left:8px}
-.doc.av .wm{position:absolute;inset:0;pointer-events:none;z-index:2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='100'%3E%3Cg transform='rotate(-30 85 50)' fill='%23d74009' fill-opacity='.09' font-family='Google Sans,Arial,sans-serif' text-anchor='middle'%3E%3Ctext x='85' y='48' font-size='19' font-weight='700'%3EBORRADOR%3C/text%3E%3Ctext x='85' y='58' font-size='7' font-weight='700'%3Eno es el certificado%3C/text%3E%3C/g%3E%3C/svg%3E") 0 0/170px 100px repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.doc.av .wm{position:absolute;inset:0;pointer-events:none;z-index:2;background:var(--naotech-primary-color-700);opacity:.09;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='100'%3E%3Cg transform='rotate(-30 85 50)' font-family='Arial,sans-serif' text-anchor='middle'%3E%3Ctext x='85' y='48' font-size='19' font-weight='700'%3EBORRADOR%3C/text%3E%3Ctext x='85' y='58' font-size='7' font-weight='700'%3Eno es el certificado%3C/text%3E%3C/g%3E%3C/svg%3E") 0 0/170px 100px repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='100'%3E%3Cg transform='rotate(-30 85 50)' font-family='Arial,sans-serif' text-anchor='middle'%3E%3Ctext x='85' y='48' font-size='19' font-weight='700'%3EBORRADOR%3C/text%3E%3Ctext x='85' y='58' font-size='7' font-weight='700'%3Eno es el certificado%3C/text%3E%3C/g%3E%3C/svg%3E") 0 0/170px 100px repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .doc.av .wm>*{display:none}
 #print-root{display:none}
 @media print{
   @page{size:A4;margin:0}
-  html,body{background:#fff!important;margin:0!important;padding:0!important}
+  html,body{background:var(--naotech-app-background)!important;margin:0!important;padding:0!important}
   body.cert-open>*:not(#print-root){display:none!important}
   body.cert-open #print-root{display:block}
   #print-root .doc.sheet{box-shadow:none;margin:0;break-after:page;page-break-after:always}
@@ -637,7 +596,14 @@ var I={
  chev:'<svg class="chev" viewBox="0 0 20 20"><path d="M7 4l6 6-6 6"/></svg>'
 };
 function nav(trail){return '<div class="nav"><div class="crumb">'+trail.map(function(t,i){return (i?I.chevR+' ':'')+(i<trail.length-1?'<button type="button" class="cr-l" data-go="n2">'+t+'</button>':t)}).join(' ')+'</div></div>'}
-function modal(inner){return '<div class="modal-bg"><div class="modal">'+inner+'</div></div>'}
+/* Piezas del SDK (Stencil nwt-*) armadas como texto: la pantalla se repinta con innerHTML. */
+function btnN(lbl,o){o=o||{};return '<nwt-button nwt-variant="'+(o.v||'loud')+'" nwt-size="'+(o.s||'small')+'"'+(o.icon?' icon="'+o.icon+'"':'')+(o.dis?' disabled':'')+(o.a||'')+'>'+lbl+'</nwt-button>'}
+function bdg(lbl,th,a,sz){return '<nwt-badge nwt-variant="quiet" nwt-size="'+(sz||'small')+'" nwt-theme="'+th+'"'+(a||'')+'>'+lbl+'</nwt-badge>'}
+function alerta(th,html,a){return '<nwt-alert visible closable="false" nwt-variant="quiet" nwt-theme="'+th+'"'+(a||'')+'>'+html+'</nwt-alert>'}
+function toastN(th,h,m){return '<nwt-toast visible nwt-theme="'+th+'" heading="'+esc(h)+'" message="'+esc(m)+'"></nwt-toast>'}
+var NPT={wa:'caution',ok:'positive',gr:'neutral',inf:'informative'};
+/* Sin botón de cerrar: los modales de la fase solo se cierran con sus acciones, como antes. */
+function modal(h,inner,w){return '<nwt-modal visible autoclose="false" heading="'+esc(h)+'" class="modal'+(w?' w':'')+'">'+inner+'</nwt-modal>'}
 /* ---------- Datos reales y motor ---------- */
 var WIN='activa',SIMWIN=null,SIM=false,BN={};
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
@@ -645,7 +611,7 @@ function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ
 /* Solo se rotula lo que sigue pendiente de confirmar; el resto de valores va sin etiqueta. */
 function chip(o){
  if(!o||o.confirmado!==false)return '';
- return '<em class="pc" title="Valor pendiente de confirmación">por confirmar</em>';
+ return bdg('por confirmar','informative',' class="pc" title="Valor pendiente de confirmación"');
 }
 function p2(n){return n<10?'0'+n:''+n}
 function dmy(d){return p2(d.getDate())+'-'+p2(d.getMonth()+1)+'-'+d.getFullYear()}
@@ -873,7 +839,7 @@ function rowHtml(x,an,row,cols){
  else{
   if(iss.length)out+='<div class="rowmsg">'+iss.map(function(i){
    var rd=red(i,x);
-   return '<div class="msg '+(rd?'err':'warn')+'" role="alert">'+(i.k==='m'&&rd?'Bloquea la confirmación: ':'')+esc(i.msg)+chip(i.o)+(i.tag?'<em class="pc" title="'+esc(i.tag)+'">'+i.tag+'</em>':'')+'</div>'}).join('')+'</div>';
+   return '<div class="msg '+(rd?'err':'warn')+'" role="alert">'+(i.k==='m'&&rd?'Bloquea la confirmación: ':'')+esc(i.msg)+chip(i.o)+(i.tag?bdg(i.tag,'informative',' class="pc" title="'+esc(i.tag)+'"'):'')+'</div>'}).join('')+'</div>';
   var cr=row.sx!=='H'&&row.rule&&row.rule.mixtaFuente?critOf(row.rule):null;
   if(cr)out+='<div class="rn conf" role="status">Criterio aplicado: '+esc(cr.criterio)+'</div>';
  }
@@ -894,13 +860,13 @@ function sportRowN(x,an,n){
   var cols=colsOf(rows);
   body='<div class="pruebas g'+(cols.length<5?' c4':'')+'"><div class="gr gh"><span class="gh-s"><b>'+esc(n)+'</b><small>Modalidad · género</small></span>'+cols.map(function(f){return '<span>'+f[1]+'</span>'}).join('')+'</div>'+rs.map(function(r,i){var h=rowHtml(x,an,r,cols),nx=rs[i+1];return nx&&nx.sx!==r.sx?h.replace('class="gr','class="gr gend'):h}).join('')+gnote+'</div>';
  }
- return '<div class="sport'+(open?' open':'')+'"><div class="sport-r" data-open="'+esc(n)+'"><div class="sport-ico" aria-hidden="true">'+InscNum.iconoDeporteHTML(n,24)+'</div><div class="sport-t"><b>'+esc(n)+'</b><small>'+nm+(nm===1?' modalidad':' modalidades')+' · '+rows.length+(rows.length===1?' declaración':' declaraciones')+'</small></div>'+topeChip(an,n)+'<span class="sport-sum"><span class="sport-c">'+s.n+' de '+s.tot+' declaradas</span><span class="ini-pg sport-pg" aria-hidden="true"><i style="width:'+(s.tot?Math.round(s.n/s.tot*100):0)+'%"></i></span>'+(x.dis?'':'<span class="st '+s.k+'">'+s.l+'</span>')+'</span>'+I.chev+'</div>'+body+'</div>';
+ return '<div class="sport'+(open?' open':'')+'"><div class="sport-r" data-open="'+esc(n)+'"><div class="sport-ico" aria-hidden="true">'+InscNum.iconoDeporteHTML(n,24)+'</div><div class="sport-t"><b>'+esc(n)+'</b><small>'+nm+(nm===1?' modalidad':' modalidades')+' · '+rows.length+(rows.length===1?' declaración':' declaraciones')+'</small></div>'+topeChip(an,n)+'<span class="sport-sum"><span class="sport-c">'+s.n+' de '+s.tot+' declaradas</span><nwt-progress-bar class="sport-pg" nwt-size="small" nwt-theme="primary" value="'+(s.tot?Math.round(s.n/s.tot*100):0)+'" aria-hidden="true"></nwt-progress-bar>'+(x.dis?'':bdg(s.l,{none:'neutral',part:'caution',full:'positive'}[s.k],' class="st '+s.k+'"'))+'</span>'+I.chev+'</div>'+body+'</div>';
 }
 /* El panel de topes va colapsado: la fila del deporte repite su aviso para que no pase inadvertido. */
 function topeChip(an,n){
  var l=an.topes.filter(function(c){return c.dep===n&&c.val>=c.max});if(!l.length)return '';
  var tip=l.map(function(c){return c.n+': '+c.val+' de '+c.max+' · tope alcanzado'}).join(' · ');
- return '<span class="tchip in" title="'+esc(tip)+'">Tope alcanzado</span>';
+ return bdg('Tope alcanzado','informative',' class="tchip" title="'+esc(tip)+'"');
 }
 function visSports(x,an){
  var q=norm(x.q||'');
@@ -916,7 +882,7 @@ function capsPanel(x,an){
  if(!an.topes.length&&!nb)return '';
  var cpR=function(c){
   var cls=c.val>=c.max?'lim':'',w=c.max?Math.min(100,Math.round(c.val/c.max*100)):100;
-  return '<div class="cp '+cls+'"'+(c.jt?' title="Hombres + Mujeres: '+c.val+' de '+c.max+'"':'')+'><span><b>'+esc(c.n)+'</b><small>'+c.sub+'</small>'+chip(c.o)+(c.val>=c.max?'<span class="cpl">Tope alcanzado</span>':'')+'</span><span class="trk"><i style="width:'+w+'%"></i></span><b class="v">'+c.val+' de '+c.max+'</b></div>';
+  return '<div class="cp '+cls+'"'+(c.jt?' title="Hombres + Mujeres: '+c.val+' de '+c.max+'"':'')+'><span><b>'+esc(c.n)+'</b><small>'+c.sub+'</small>'+chip(c.o)+(c.val>=c.max?'<span class="cpl">Tope alcanzado</span>':'')+'</span><nwt-progress-bar class="trk" nwt-size="small" nwt-theme="'+(cls?'informative':'positive')+'" value="'+w+'" aria-hidden="true"></nwt-progress-bar><b class="v">'+c.val+' de '+c.max+'</b></div>';
  };
  var rows=an.topes.filter(function(c){return !c.jt}).map(cpR).join(''),jrows=an.topes.filter(function(c){return c.jt}).map(cpR).join('');
  var nx=an.topes.filter(function(c){return c.val>=c.max}).length,op=!!x.capsOpen;
@@ -928,14 +894,14 @@ function capsPanel(x,an){
    return '<li><span>'+esc(i.msg)+(i.o&&i.o.confirmado===false?' (por confirmar)':'')+'</span><button type="button" class="goto" data-goto="'+(row&&i.f?row.i+'.'+i.f:'')+'" data-gd="'+esc(dep||'')+'">Ir a la fila</button></li>'}).join('')+(nb>12?'<li><span>y '+(nb-12)+' más</span></li>':'')+'</ul></section>';
  }
  if(!op)return '';
- var chips=(nb?'<span class="cb">'+nb+' para confirmar</span>':'')+(nx?'<span class="cx">'+plural(nx,'al tope','al tope')+'</span>':'');
- return '<aside class="sidep" id="caps-'+x.id+'" aria-label="Topes y validaciones"><div class="sp-h"><h4>Topes y validaciones'+(an.topes.length?'<span class="cn"> · '+plural(an.topes.length,'regla','reglas')+'</span>':'')+'</h4><button type="button" class="sp-x" data-act="caps" aria-label="Cerrar el panel">×</button></div>'+
-  (chips?'<div class="sp-chips">'+chips+'</div>':'')+'<div class="sp-b">'+(x.id==='n2'?'<div class="sp-act">'+(x.dis?'<span title="La inscripción aún no abre"><button class="btn sec sm" type="button" disabled>'+I.dl+'Descargar avance</button></span>':'<button class="btn sec sm" type="button" data-act="avance" title="Descarga un borrador con lo declarado hasta ahora">'+I.dl+'Descargar avance</button>')+'</div>':'')+errs+(rows?'<h5>Topes de la delegación</h5><div class="cps">'+rows+'</div>':'')+(jrows?'<h5>Límite conjunto · Hombres + Mujeres</h5><div class="cps">'+jrows+'</div>':'')+'</div></aside>';
+ var chips=(nb?'<nwt-badge nwt-variant="loud" nwt-size="small" nwt-theme="negative">'+nb+' para confirmar</nwt-badge>':'')+(nx?bdg(plural(nx,'al tope','al tope'),'informative'):'');
+ return '<aside class="sidep" id="caps-'+x.id+'" aria-label="Topes y validaciones"><div class="sp-h"><h4>Topes y validaciones'+(an.topes.length?'<span class="cn"> · '+plural(an.topes.length,'regla','reglas')+'</span>':'')+'</h4><nwt-icon-button class="sp-x" data-act="caps" icon="close" label="Cerrar el panel" nwt-variant="mute" nwt-size="small" nwt-theme="neutral"></nwt-icon-button></div>'+
+  (chips?'<div class="sp-chips">'+chips+'</div>':'')+'<div class="sp-b">'+(x.id==='n2'?'<div class="sp-act">'+(x.dis?'<span title="La inscripción aún no abre">'+btnN('Descargar avance',{v:'quiet',icon:'download',dis:1})+'</span>':btnN('Descargar avance',{v:'quiet',icon:'download',a:' data-act="avance" title="Descarga un borrador con lo declarado hasta ahora"'}))+'</div>':'')+errs+(rows?'<h5>Topes de la delegación</h5><div class="cps">'+rows+'</div>':'')+(jrows?'<h5>Límite conjunto · Hombres + Mujeres</h5><div class="cps">'+jrows+'</div>':'')+'</div></aside>';
 }
 /* Acciones de la declaración: van en la barra inferior si hay cambios; si no, en la cabecera (DC-012). */
 function accs(x,an){
  var t=an.t,o={right:'',hd:'',side:''};
- if(x.ro){o.right='<button class="btn pri sm" type="button" data-act="cert">'+I.dl+'Descargar certificado (PDF)'+'</button>';return o}
+ if(x.ro){o.right=btnN('Descargar certificado (PDF)',{icon:'download',a:' data-act="cert"'});return o}
  var lk=isLocked(x),vacio=!(t.ah+t.sh+t.am+t.sm+t.mx);
  /* Guardar solo aparece con cambios; confirmar exige algo declarado y cambios desde la última confirmación. */
  var noConf=(vacio?'Declare al menos una cantidad para confirmar':((x.confirmed&&!x.dirty)?'No hay cambios por confirmar':''));
@@ -943,21 +909,21 @@ function accs(x,an){
  var pct=SPN.length?Math.round(an.nd/SPN.length*100):0;
  o.side=(x.caps||x.tried)&&(ncp||nbe)?'<button type="button" class="sp-btn sp-fab'+(x.capsOpen?' on':'')+'" data-act="caps" aria-expanded="'+!!x.capsOpen+'" aria-controls="caps-'+x.id+'" title="'+pct+'% de avance · Revisión: topes y validaciones ('+(nbe||ncp)+')" aria-label="'+pct+'% de avance. Revisa tu progreso: topes y validaciones ('+(nbe||ncp)+')"><span class="sp-l">Revisión</span><svg class="sp-ring" viewBox="0 0 66 66" aria-hidden="true"><circle class="t" cx="33" cy="33" r="30"/><circle class="p" cx="33" cy="33" r="30" stroke-dasharray="188.5" stroke-dashoffset="'+(188.5*(1-pct/100)).toFixed(1)+'"/></svg><span class="sp-t"><b>'+pct+'%</b> Revisa tu progreso</span>'+I.shield+'<span class="sp-n'+(nbe?' err':'')+'">'+(nbe||ncp)+'</span></button>':'';
  if(x.dis)return o;
- var b=function(cls){return lk?'<button class="'+cls+'" type="button" data-act="modify">Modificar declaración</button>':(noConf?'<span title="'+noConf+'"><button class="'+cls+'" type="button" disabled>Confirmar</button></span>':'<button class="'+cls+'" type="button" data-act="confirm">Confirmar</button>')};
- if(x.dirty)o.right=(lk?'':'<button class="btn sec sm" type="button" data-act="save">Guardar borrador</button>')+b('btn pri sm');
- else o.hd=b('ini-cta');
+ var b=function(sz){return lk?btnN('Modificar declaración',{s:sz,a:' data-act="modify"'}):(noConf?'<span title="'+noConf+'">'+btnN('Confirmar',{s:sz,dis:1})+'</span>':btnN('Confirmar',{s:sz,a:' data-act="confirm"'}))};
+ if(x.dirty)o.right=(lk?'':btnN('Guardar borrador',{v:'quiet',a:' data-act="save"'}))+b('small');
+ else o.hd=b('medium');
  return o;
 }
 function bar(x,an){
  var t=an.t,a=accs(x,an);
  if(!x.ro&&!x.dirty)return a.side;
  var tiles=FL.filter(function(f){return f[0]!=='mx'||t.mx>0}).map(function(f){return [f[1],t[f[0]]]}).map(function(a){return '<div class="tot" role="group" aria-label="'+a[0]+': '+a[1]+'"><b>'+a[1]+'</b><small>'+a[0]+'</small></div>'}).join('');
- var role=x.ro?'':'<span class="rolchip">'+(x.role==='aux'?'Auxiliar':'Gestor')+'</span>';
+ var role=x.ro?'':bdg(x.role==='aux'?'Auxiliar':'Gestor','primary',' class="rolchip"');
  return '<div class="tbar"><div class="tb-l">'+role+'<span class="own" title="'+esc(DELE)+'">'+esc(DELE)+'</span></div><div class="tb-c">'+tiles+'</div><div class="tb-r">'+a.right+'</div></div>'+a.side;
 }
 function filterBar(x,an,extra){
  var ch=[['todos','Todos',x.sports.length],['pend','Pendientes',an.pend]];
- return '<div class="fbar"><label class="search">'+I.search+'<input type="search" data-q value="'+esc(x.q||'')+'" placeholder="Buscar deporte o modalidad" aria-label="Buscar deporte o modalidad" autocomplete="off"></label><div class="fchips" role="group" aria-label="Filtro por estado">'+ch.map(function(c){return '<button type="button" class="fch" data-chip="'+c[0]+'" aria-pressed="'+(x.chip===c[0])+'">'+c[1]+' ('+c[2]+')</button>'}).join('')+'</div>'+(extra||'')+'</div>';
+ return '<div class="fbar"><nwt-searchbox class="search" data-q nwt-size="small" value="'+esc(x.q||'')+'" placeholder="Buscar deporte o modalidad" min-length="0"></nwt-searchbox><div class="fchips" role="group" aria-label="Filtro por estado">'+ch.map(function(c){return '<button type="button" class="fch" data-chip="'+c[0]+'" aria-pressed="'+(x.chip===c[0])+'"><nwt-tag nwt-size="medium"'+(x.chip===c[0]?' active':'')+'>'+c[1]+' ('+c[2]+')</nwt-tag></button>'}).join('')+'</div>'+(extra||'')+'</div>';
 }
 function confNote(x){
  var ids={};x.rows.forEach(function(r){if(r.rule)ids[r.rule.id]=1});
@@ -974,7 +940,7 @@ function railCard(pct){
   cl?['done','Inscripción numérica','Cerró el '+cie]:(pre?['soon','Inscripción numérica','Abre el '+wDmy(c.abre)]:['cur','Inscripción numérica','En curso']),
   ['next','Lista larga','Hasta el 30-05-2027'],['next','Nominal','Hasta el 30-09-2027']];
  var li=ph.map(function(p,i){
-  var bar=p[0]==='cur'?' style="background:linear-gradient(90deg,#d74009 '+pct+'%,#ffd2b8 '+pct+'%)"':'';
+  var bar=p[0]==='cur'?' style="background:linear-gradient(90deg,var(--naotech-primary-color-700) '+pct+'%,var(--naotech-primary-color-200) '+pct+'%)"':'';
   return '<li class="'+p[0]+(i===2?' is-view':'')+(cl&&i>2?' after':'')+'"'+(p[0]==='cur'?' aria-current="step"':'')+'><span class="np-bar"'+bar+' aria-hidden="true"></span><span class="np-x"><span class="np-nd" aria-hidden="true">'+(p[0]==='done'?IC.ok:i+1)+'</span><span class="np-t"><b title="'+esc(p[1])+'"><span class="ini-sr">Etapa '+(i+1)+' de 5: </span>'+p[1]+'</b><span>'+p[2]+'</span></span></span></li>'}).join('');
  return '<nav class="ini-card np-et" aria-label="Etapas de inscripción"><ol class="np-rail'+(cl?' is-back':'')+'">'+li+'</ol></nav>';
 }
@@ -993,39 +959,39 @@ function hdCard(x,an){
  var sin=tot-comp-par,h=t.ah+t.sh,m=t.am+t.sm,at=t.ah+t.am+t.mx,su=t.sh+t.sm,ps=at+su;
  var pct=tot?Math.round((comp+par/2)/tot*100):0,w=function(n,d){return d?(n/d*100).toFixed(2):0};
  var st=x.ro?['gr','Cerrada · solo lectura']:(x.dis?['inf','Aún no abre']:(isLocked(x)?['ok','Confirmada']:(x.confirmed&&x.editing&&!x.dirty?['wa','Modificando']:['wa',x.dirty?'Borrador con cambios sin guardar':'Borrador sin confirmar'])));
- var act=x.ro?'<button class="ini-cta sec" type="button" data-go="n7" data-cert>'+IC.dl+'Descargar certificado</button>':(x.dis?'':'<button class="ini-cta sec" type="button" data-act="avance">'+IC.dl+'Descargar avance</button>');
+ var act=x.ro?btnN('Descargar certificado',{v:'quiet',s:'medium',icon:'download',a:' data-go="n7" data-cert'}):(x.dis?'':btnN('Descargar avance',{v:'quiet',s:'medium',icon:'download',a:' data-act="avance"'}));
  var d=daysLeft(),cz=WIN==='cerrada'?['Cerrada','','Cerró el '+wDmy(c.cierra)+' · '+wHm(c.cierra),'Solo puede consultar lo declarado y descargar los reportes y el certificado.']
   :(WIN==='abre'?(dayDiff(c.abre)>0?[dayDiff(c.abre),dayDiff(c.abre)===1?'día para abrir':'días para abrir']:['Por abrir','']).concat(['Abre el '+wDmy(c.abre)+' · '+wHm(c.abre)+' (presunta)','La declaración se habilita cuando abra la ventana de inscripción.'])
   :[Math.max(d,0),d===1?'día restante':'días restantes',wDmy(c.cierra)+' · '+wHm(c.cierra),'Puede modificarla hasta el cierre; vale la última versión guardada.']);
  var lg=function(col,txt){return '<span><i style="background:'+col+'"></i>'+txt+'</span>'};
  return (EN_SHELL?(avanceN2(),'<inscnum-rail></inscnum-rail>'):railCard(avanceN2()||(window.INSCNUM_CONFIG||{}).avanceSimulado||0))+
   '<section class="ini-card np-dc" aria-labelledby="n2-h1">'+
-  '<div class="np-h"><div class="np-tt"><h1 id="n2-h1">Declaración numérica</h1><span class="np-st '+st[0]+'">'+st[1]+'</span><span class="np-acts">'+act+accs(x,an).hd+'</span></div>'+
+  '<div class="np-h"><div class="np-tt"><h1 id="n2-h1">Declaración numérica</h1>'+bdg(st[1],NPT[st[0]],' class="np-st"','medium')+'<span class="np-acts">'+act+accs(x,an).hd+'</span></div>'+
   '<p>'+(x.ro?'Resumen de lo que la delegación declaró al cierre de la ventana.':'Indique cuántos atletas y suplentes llevará en cada modalidad.')+'</p></div>'+
   '<dl class="np-k">'+
    '<div><dt>Avance por deporte</dt><dd><span class="np-v"><b>'+comp+'</b>de '+tot+' completos</span>'+
-    '<span class="np-sg" aria-hidden="true"><i style="background:#1f8923;width:'+w(comp,tot)+'%"></i><i style="background:#e8a10c;width:'+w(par,tot)+'%"></i></span>'+
-    '<span class="np-lg">'+lg('#1f8923',comp+' completos')+lg('#e8a10c',par+(par===1?' parcial':' parciales'))+lg('#c9ccdb',sin+' sin declarar')+'</span></dd></div>'+
+    '<span class="np-sg" aria-hidden="true"><i style="background:var(--naotech-positive-color-700);width:'+w(comp,tot)+'%"></i><i style="background:var(--naotech-warning-color-900);width:'+w(par,tot)+'%"></i></span>'+
+    '<span class="np-lg">'+lg('var(--naotech-positive-color-700)',comp+' completos')+lg('var(--naotech-warning-color-900)',par+(par===1?' parcial':' parciales'))+lg('var(--naotech-app-color-300)',sin+' sin declarar')+'</span></dd></div>'+
    '<div><dt>Personas declaradas</dt><dd><span class="np-vr"><span class="np-v"><b>'+ps+'</b>en total</span><span class="sm"><span><b>'+at+'</b> '+(at===1?'atleta':'atletas')+'</span><span><b>'+su+'</b> '+(su===1?'suplente':'suplentes')+'</span></span></span>'+
-    '<span class="np-sg" aria-hidden="true"><i style="background:#1f6fbf;width:'+w(h,ps)+'%"></i><i style="background:#c0397a;width:'+w(m,ps)+'%"></i>'+(t.mx?'<i style="background:#646587;width:'+w(t.mx,ps)+'%"></i>':'')+'</span>'+
-    '<span class="np-lg">'+lg('#1f6fbf',h+' hombres')+lg('#c0397a',m+' mujeres')+(t.mx?lg('#646587',t.mx+' mixtos'):'')+'</span></dd></div>'+
-   '<div class="cz"><dt>'+(WIN==='cerrada'?'Etapa cerrada':'Cierre de la etapa')+'<span class="np-tip"><button type="button" aria-label="Más información" aria-describedby="np-tip-'+x.id+'">'+IC.inf+'</button><span role="tooltip" id="np-tip-'+x.id+'">'+cz[3]+'</span></span></dt>'+
+    '<span class="np-sg" aria-hidden="true"><i style="background:var(--naotech-informative-color-700);width:'+w(h,ps)+'%"></i><i style="background:var(--naotech-color-pink-700);width:'+w(m,ps)+'%"></i>'+(t.mx?'<i style="background:var(--naotech-app-color-700);width:'+w(t.mx,ps)+'%"></i>':'')+'</span>'+
+    '<span class="np-lg">'+lg('var(--naotech-informative-color-700)',h+' hombres')+lg('var(--naotech-color-pink-700)',m+' mujeres')+(t.mx?lg('var(--naotech-app-color-700)',t.mx+' mixtos'):'')+'</span></dd></div>'+
+   '<div class="cz"><dt>'+(WIN==='cerrada'?'Etapa cerrada':'Cierre de la etapa')+'<nwt-tooltip class="np-tip" position="top" content="'+esc(cz[3])+'"><button type="button" aria-label="Más información: '+esc(cz[3])+'">'+IC.inf+'</button></nwt-tooltip></dt>'+
     '<dd><span class="np-v"><b>'+cz[0]+'</b>'+cz[1]+'</span><span class="np-d">'+IC.cal+cz[2]+'</span></dd></div>'+
   '</dl></section>';
 }
 function gridApp(x){
  var an=analyze(x);x.an=an;
  var vis=visSports(x,an);
- var list=vis.map(function(n){return sportRowN(x,an,n)}).join('')||'<div class="empty"><b>Sin resultados</b>Ningún deporte coincide con el filtro.</div>';
+ var list=vis.map(function(n){return sportRowN(x,an,n)}).join('')||'<div class="empty"><nwt-empty-state heading="Sin resultados" description="Ningún deporte coincide con el filtro." show-action="false"></nwt-empty-state></div>';
  var yaCerro=WIN==='cerrada';
- var closed=x.ro?'<div class="closed-n pre-top" role="status">'+(yaCerro?'<b>Inscripción numérica cerrada el '+cierreDmy().replace(/-/g,'/')+'</b><span>Puede consultar lo que declaró su delegación y descargar los reportes y el certificado, que es siempre el mismo. La declaración ya no es editable, salvo un cambio extraordinario autorizado por el comité.</span>':'<b>Así quedará al cerrar el '+cierreDmy().replace(/-/g,'/')+'</b><span>La inscripción sigue abierta. Al cierre solo se podrá consultar lo declarado y descargar los reportes y el certificado (siempre el mismo, las veces que quiera); la edición solo se reabre por un cambio extraordinario del comité.</span>')+'</div>':'';
- var pre=!x.ro&&x.dis?'<div class="pre-n pre-top" role="status"><b>La inscripción numérica aún no abre</b><span>Abre el '+abreTxt()+' (presunta, sin confirmación oficial). Hasta entonces no puede declarar ni guardar.</span></div>':'';
+ var closed=x.ro?alerta('caution',(yaCerro?'<b>Inscripción numérica cerrada el '+cierreDmy().replace(/-/g,'/')+'</b><span>Puede consultar lo que declaró su delegación y descargar los reportes y el certificado, que es siempre el mismo. La declaración ya no es editable, salvo un cambio extraordinario autorizado por el comité.</span>':'<b>Así quedará al cerrar el '+cierreDmy().replace(/-/g,'/')+'</b><span>La inscripción sigue abierta. Al cierre solo se podrá consultar lo declarado y descargar los reportes y el certificado (siempre el mismo, las veces que quiera); la edición solo se reabre por un cambio extraordinario del comité.</span>'),' class="closed-n pre-top" role="status"'):'';
+ var pre=!x.ro&&x.dis?alerta('informative','<b>La inscripción numérica aún no abre</b><span>Abre el '+abreTxt()+' (presunta, sin confirmación oficial). Hasta entonces no puede declarar ni guardar.</span>',' class="pre-n pre-top" role="status"'):'';
   return '<div class="app ini-app">'+pre+(x.ro?closed:'')+'<div class="ini-wrap"><div class="ini"><div class="ini-m">'+
   hdCard(x,an)+
-  '<section class="ini-card ini-flt" aria-label="Filtros de la declaración">'+(function(){var bt='<span class="sp"></span><button class="btn ter" type="button" data-act="expand">'+I.exp+'Expandir todo</button><button class="btn ter" type="button" data-act="collapse">'+I.con+'Contraer todo</button>';return x.filters&&!x.ro?filterBar(x,an,bt):'<div class="fbar">'+bt+'</div>'})()+'</section>'+
+  '<section class="ini-card ini-flt" aria-label="Filtros de la declaración">'+(function(){var bt='<span class="sp"></span>'+btnN('Expandir todo',{v:'mute',icon:'chevron-down',a:' data-act="expand"'})+btnN('Contraer todo',{v:'mute',icon:'chevron-up',a:' data-act="collapse"'});return x.filters&&!x.ro?filterBar(x,an,bt):'<div class="fbar">'+bt+'</div>'})()+'</section>'+
   '<div class="list">'+list+'</div>'+
   (x.conf?confNote(x):'')+
-  '</div></div>'+((x.caps||x.tried)?capsPanel(x,an):'')+'</div>'+bar(x,an)+(x.toast?'<div class="toast"><b>'+x.toast+'</b><span>'+nowHM()+'</span></div>':'')+(x.sv?modal('<h3>Guardar borrador</h3><p>Se guardará lo declarado hasta ahora. Podrá seguir editando y confirmar la declaración más adelante, hasta el cierre.</p><div class="foot"><button class="btn sec sm" type="button" data-act="svclose">Cancelar</button><button class="btn pri sm" type="button" data-act="svok">Guardar borrador</button></div>'):'')+(x.av?'<div class="modal-bg cert-bg"><div class="cert-pan">'+avBar(x)+'<div class="docbg">'+avHtml(x)+'</div></div></div>':'')+'</div>';
+  '</div></div>'+((x.caps||x.tried)?capsPanel(x,an):'')+'</div>'+bar(x,an)+(x.toast?toastN('positive',x.toast,nowHM()):'')+(x.sv?modal('Guardar borrador','<p>Se guardará lo declarado hasta ahora. Podrá seguir editando y confirmar la declaración más adelante, hasta el cierre.</p><div class="foot">'+btnN('Cancelar',{v:'quiet',a:' data-act="svclose"'})+btnN('Guardar borrador',{a:' data-act="svok"'})+'</div>'):'')+(x.av?'<div class="modal-bg cert-bg"><div class="cert-pan">'+avBar(x)+'<div class="docbg">'+avHtml(x)+'</div></div></div>':'')+'</div>';
 }
 /* El rol lo manda el panel del shell (localStorage + postMessage). */
 function rolVer(){var v='gestor';try{v=localStorage.getItem('naowee-inscnum-rol-ver')==='auxiliar'?'aux':'gestor'}catch(_){}return v}
@@ -1112,15 +1078,15 @@ function n6Ahora(b){
  var s=b.state,t=[0,0,0,0,0],data=n6Data();
  data.forEach(function(r){for(var i=0;i<5;i++)t[i]+=r[i+1]});
  var nc=t[4]>0?6:5,cl=function(r,tt){return r.slice(0,nc).map(function(v,i){return '<td class="'+(i?'num':'')+(!tt&&i>=1&&i<=2?' nt-h':!tt&&i>=3&&i<=4?' nt-m':'')+'">'+(i?v:esc(v))+'</td>'}).join('')};
- var rows=data.map(function(r){return '<tr>'+cl(r)+'</tr>'}).join('')||'<tr><td colspan="'+nc+'" style="text-align:left;color:#646587">Aún no se han capturado cantidades en la grilla.</td></tr>';
+ var rows=data.map(function(r){return '<tr>'+cl(r)+'</tr>'}).join('')||'<tr><td colspan="'+nc+'" class="muted">Aún no se han capturado cantidades en la grilla.</td></tr>';
  var tbl='<table class="smt nt"><thead><tr class="nt-grp"><th rowspan="2">Deporte</th><th class="nt-h" colspan="2">Hombres</th><th class="nt-m" colspan="2">Mujeres</th>'+(t[4]>0?'<th rowspan="2" class="num">Mixtos</th>':'')+'</tr><tr><th class="nt-h num">Atletas</th><th class="nt-h num">Suplentes</th><th class="nt-m num">Atletas</th><th class="nt-m num">Suplentes</th></tr></thead><tbody>'+rows+'<tr class="t nt-total">'+cl(['Total'].concat(t),1)+'</tr></tbody></table><p style="margin:8px 0 0;font-size:13px">Hombres: '+(t[0]+t[1])+' · Mujeres: '+(t[2]+t[3])+' · '+data.length+' deportes</p>';
  var hm=nowHM();
- var chip=s==='sin'?'<div class="chiprow"><span class="unsaved"><i></i>Cambios sin guardar</span></div>':s==='ok'?'<div class="chiprow"><span class="chip-ok">Guardado a las '+hm+'</span></div>':'';
- var err=s==='err'?'<div class="errs" role="alert" style="margin-top:12px"><b>No se pudo guardar la declaración.</b>Revise su conexión e inténtelo de nuevo; lo que escribió sigue en pantalla.</div>':'';
- var se='<button class="btn sec sm" data-go="n2">Seguir editando</button>';
- var foot=s==='sin'?se+'<button class="btn pri sm" data-n6="1">Guardar y confirmar</button>':s==='ok'?se+'<button class="btn pri sm" data-n6="1">Confirmar</button>':se+'<button class="btn pri sm" data-n6="1">Reintentar</button>';
- var toast=s==='ok'?'<div class="toast"><b>Declaración guardada</b><span>Guardada a las '+hm+'</span></div>':s==='err'?'<div class="toast err"><b>No se pudo guardar</b><span>Ocurrió un error al guardar tu declaración.</span></div>':'';
- var mod=modal('<h3>Confirmar declaración numérica</h3><p>Revise el resumen. Esta es la declaración que quedará registrada para su delegación; podrá modificarla hasta el cierre y valdrá la última versión guardada.</p>'+chip+tbl+err+'<div class="foot">'+foot+'</div>').replace('class="modal"','class="modal w"');
+ var chip=s==='sin'?'<div class="chiprow">'+bdg('Cambios sin guardar','caution',' class="unsaved"')+'</div>':s==='ok'?'<div class="chiprow">'+bdg('Guardado a las '+hm,'positive',' class="chip-ok"')+'</div>':'';
+ var err=s==='err'?alerta('negative','<b>No se pudo guardar la declaración.</b> Revise su conexión e inténtelo de nuevo; lo que escribió sigue en pantalla.',' class="errs" role="alert"'):'';
+ var se=btnN('Seguir editando',{v:'quiet',a:' data-go="n2"'});
+ var foot=se+btnN(s==='sin'?'Guardar y confirmar':s==='ok'?'Confirmar':'Reintentar',{a:' data-n6="1"'});
+ var toast=s==='ok'?toastN('positive','Declaración guardada','Guardada a las '+hm):s==='err'?toastN('negative','No se pudo guardar','Ocurrió un error al guardar tu declaración.'):'';
+ var mod=modal('Confirmar declaración numérica','<p>Revise el resumen. Esta es la declaración que quedará registrada para su delegación; podrá modificarla hasta el cierre y valdrá la última versión guardada.</p>'+chip+tbl+err+'<div class="foot">'+foot+'</div>',1);
  return gridApp(BN.n2.x).slice(0,-6)+mod+toast+'</div>';
 }
 
@@ -1254,7 +1220,7 @@ function dlFile(name,mime,txt){
  a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();
  setTimeout(function(){a.remove();URL.revokeObjectURL(a.href)},500);
 }
-function avBar(x){return '<div class="cert-top"><span>Avance de la declaración · borrador</span><span class="acts"><button class="btn sec sm" type="button" data-act="avclose">Volver</button><button class="btn sec sm" type="button" data-act="avxlsx">'+I.dl+'Descargar Excel</button><button class="btn pri sm" type="button" data-act="avprint">Imprimir / Guardar como PDF</button></span></div>'+(x.avnote?'<p class="avwarn" role="status">'+esc(x.avnote)+'</p>':'')}
+function avBar(x){return '<div class="cert-top"><span>Avance de la declaración · borrador</span><span class="acts">'+btnN('Volver',{v:'quiet',a:' data-act="avclose"'})+btnN('Descargar Excel',{v:'quiet',icon:'download',a:' data-act="avxlsx"'})+btnN('Imprimir / Guardar como PDF',{a:' data-act="avprint"'})+'</span></div>'+(x.avnote?alerta('caution',esc(x.avnote),' class="avwarn" role="status"'):'')}
 function printOn(){return !!((BN.n7&&BN.n7.x.cert&&curScr==='n7')||(BN.n2&&BN.n2.x.av&&curScr==='n2'))}
 function fillPrint(){var el=document.getElementById('print-root');if(el)el.innerHTML=(BN.n2.x.av&&curScr==='n2')?avHtml(BN.n2.x,true):certHtml(BN.n2.x,true)}
 function doPrint(){
@@ -1262,21 +1228,21 @@ function doPrint(){
  try{window.print()}catch(_){}
  if(!printOn())document.body.classList.remove('cert-open');
 }
-function certBar(){return '<div class="cert-top"><span>Reporte de inscripción numérica</span><span class="acts"><button class="btn sec sm" type="button" data-act="certclose">Volver</button><button class="btn pri sm" type="button" data-act="print">Imprimir / Guardar como PDF</button></span></div>'}
+function certBar(){return '<div class="cert-top"><span>Reporte de inscripción numérica</span><span class="acts">'+btnN('Volver',{v:'quiet',a:' data-act="certclose"'})+btnN('Imprimir / Guardar como PDF',{a:' data-act="print"'})+'</span></div>'}
 function n7Ahora(b){
  return gridApp(b.x)+(b.x.cert?'<div class="modal-bg cert-bg"><div class="cert-pan">'+certBar()+'<div class="docbg">'+certHtml(BN.n2.x)+'</div></div></div>':'');
 }
 
-var EST=[['Aún no abre','⏳','La inscripción numérica aún no abre',null,'<span class="chip-gr">Aún no abre</span>'],
- ['Abierta','✎','Inscripción numérica abierta',null,'<button class="btn pri sm" type="button" data-go="n2">{CTA}</button>'],
- ['Cerrada','✓','Inscripción numérica cerrada',null,'<button class="btn sec sm" type="button" data-go="n7" data-cert>Descargar certificado</button>']];
+var EST=[['Aún no abre','⏳','La inscripción numérica aún no abre',null,bdg('Aún no abre','neutral')],
+ ['Abierta','✎','Inscripción numérica abierta',null,btnN('{CTA}',{a:' data-go="n2"'})],
+ ['Cerrada','✓','Inscripción numérica cerrada',null,btnN('Descargar certificado',{v:'quiet',a:' data-go="n7" data-cert'})]];
 /* Pantalla de entrada con el hero oficial de fase (DC-023): estado, acción y cierre como indicador. */
 function estAhora(b){var x=EST[{abre:0,abierta:1,cerrada:2}[b.state]],c=winCfg(),d=x[0]==='Abierta'?daysLeft():(x[0]==='Aún no abre'?dayDiff(c.abre):0);
  var st={'Aún no abre':'inf','Abierta':'wa','Cerrada':'gr'}[x[0]],p={'Aún no abre':'Cuando abra podrá declarar los cupos de la delegación.','Abierta':'Declare cuántos atletas y suplentes llevará la delegación.','Cerrada':'Consulte lo declarado y descargue el certificado.'}[x[0]];
- var act=x[0]==='Abierta'?'<button class="ini-cta" type="button" data-go="n2">'+ctaLbl()+'</button>':(x[0]==='Cerrada'?'<button class="ini-cta sec" type="button" data-go="n7" data-cert>'+IC.dl+'Descargar certificado</button>':'');
+ var act=x[0]==='Abierta'?btnN(ctaLbl(),{s:'medium',a:' data-go="n2"'}):(x[0]==='Cerrada'?btnN('Descargar certificado',{v:'quiet',s:'medium',icon:'download',a:' data-go="n7" data-cert'}):'');
  var v=x[0]==='Cerrada'?['Cerrada','','Cerró el '+wDmy(c.cierra)+' · '+wHm(c.cierra)]:(x[0]==='Abierta'?[Math.max(d,0),d===1?'día restante':'días restantes',wDmy(c.cierra)+' · '+wHm(c.cierra)]:[Math.max(d,0),d===1?'día para abrir':'días para abrir','Abre el '+wDmy(c.abre)+' · '+wHm(c.abre)]);
  return '<div class="app">'+nav(['Inicio',DELE,'Inscripción numérica'])+'<div class="page">'+(window.parent!==window?'<inscnum-rail></inscnum-rail>':'')+
-  '<section class="ini-card np-dc" aria-labelledby="est-h1"><div class="np-h"><div class="np-tt"><h1 id="est-h1">Inscripción numérica</h1><span class="np-st '+st+'">'+x[0]+'</span>'+(act?'<span class="np-acts">'+act+'</span>':'')+'</div><p>'+p+'</p></div>'+
+  '<section class="ini-card np-dc" aria-labelledby="est-h1"><div class="np-h"><div class="np-tt"><h1 id="est-h1">Inscripción numérica</h1>'+bdg(x[0],NPT[st],' class="np-st"','medium')+''+(act?'<span class="np-acts">'+act+'</span>':'')+'</div><p>'+p+'</p></div>'+
   '<dl class="np-k"><div class="cz"><dt>'+(x[0]==='Cerrada'?'Etapa cerrada':'Cierre de la etapa')+'</dt><dd><span class="np-v"><b>'+v[0]+'</b>'+v[1]+'</span><span class="np-d">'+IC.cal+v[2]+'</span></dd></div></dl></section></div></div>'}
 var BOARDS=[
  {id:'n2',win:true,mk:function(){var x=mkInst({caps:true,filters:true,conf:true,sports:SPN,open:['Actividades Subacuáticas']});loadDecl(x);return x}},
@@ -1363,11 +1329,14 @@ function stk(){var cur=document.querySelector('.scr.cur'),tb=cur?cur.querySelect
 window.addEventListener('scroll',stk,{passive:true});window.addEventListener('resize',stk);
 function draw(b){
  var st=b.stage,ae=document.activeElement,fk=null,pos=0;
- if(ae&&ae.tagName==='INPUT'&&st.contains(ae)){fk=ae.hasAttribute('data-q')?'input[data-q]':'input[data-k="'+ae.getAttribute('data-k')+'"]';pos=ae.selectionStart}
+ if(ae&&ae.tagName==='INPUT'&&st.contains(ae)){fk=ae.closest('nwt-searchbox[data-q]')?'nwt-searchbox[data-q]':'input[data-k="'+ae.getAttribute('data-k')+'"]';pos=ae.selectionStart}
  var sy=st.scrollTop,sx=st.scrollLeft;
  st.innerHTML=b.ahora(b);
  st.scrollTop=sy;st.scrollLeft=sx;
- if(fk){var n=st.querySelector(fk);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}}
+ if(fk){var n=st.querySelector(fk);if(n){
+  /* El buscador del SDK pinta su input al hidratarse: el foco vuelve cuando está listo. */
+  var fo=function(i){if(!i)return;i.focus();try{i.setSelectionRange(pos,pos)}catch(_){}};
+  if(n.localName==='nwt-searchbox')n.componentOnReady().then(function(){fo(n.querySelector('input'))});else fo(n)}}
  if(b.x&&b.x.focusErrs){b.x.focusErrs=false;var es=st.querySelector('.errs-s');if(es){var cp=st.querySelector('.sidep');try{(cp||es).scrollIntoView({block:'start'})}catch(_){}es.focus({preventScroll:true})}}
  if(b.x&&b.x.focusD){var fd=b.x.focusD,fk=b.x.focusK,ft=null;b.x.focusD=b.x.focusK=null;
   if(fk)ft=st.querySelector('input[data-k="'+fk+'"]:not([disabled])');
@@ -1392,6 +1361,7 @@ BOARDS.forEach(function(b){
      Solo N7, que es el cierre, vuelve a la grilla si se elige un momento abierto. */
   if((t=e.target.closest('[data-win]'))){fijarMomento(t.getAttribute('data-win'));SIMWIN=null;WIN=winState();syncWin();if(WIN!=='cerrada'&&b.id==='n7')go('n2');else draw(b);return}
   if(e.target.closest('[data-n6]')){if(b.state!=='err'){BN.n2.x.dirty=false;BN.n2.x.confirmed=true;BN.n2.x.editing=false;BN.n2.x.meta.conf=new Date();saveDecl(BN.n2.x);go('n2');flash1('Declaración confirmada')}return}
+  if(b.x&&e.target.closest('.nwt-toast__close')){b.x.toast='';draw(b);return}
   if((t=e.target.closest('[data-go]'))){go(t.getAttribute('data-go'),t.hasAttribute('data-cert'));return}
   var c=e.target.closest('[data-ctl]');
   if(c){setCtl(b,c.getAttribute('data-ctl'));draw(b);return}
@@ -1401,9 +1371,10 @@ BOARDS.forEach(function(b){
    else if(b.x.toast){clearTimeout(b.tt);b.tt=setTimeout(function(){b.x.toast='';draw(b)},2800)}
   }
  });
+ /* nwt-searchbox avisa con nwtChange, también al borrar con su X. */
+ b.el.addEventListener('nwtChange',function(e){var t=e.target;if(b.x&&t.matches&&t.matches('nwt-searchbox[data-q]')){b.x.q=e.detail||'';autoOpen(b.x);draw(b)}});
  b.el.addEventListener('input',function(e){
   var t=e.target;
-  if(b.x&&t.tagName==='INPUT'&&t.hasAttribute('data-q')){b.x.q=t.value;autoOpen(b.x);draw(b);return}
   if(b.x&&!b.x.dis&&!b.x.ro&&!isLocked(b.x)&&t.tagName==='INPUT'&&t.hasAttribute('data-k')){setV(b.x,t.getAttribute('data-k'),parseInt(t.value.replace(/\D/g,''),10)||0);draw(b)}
  });
 });
@@ -1470,7 +1441,7 @@ mountTour({
    {board:'n2',sel:'#n2 .gr.gh',body:'Por cada fila habilitada se capturan <b>atletas y suplentes</b> de hombres y de mujeres. Donde hay cupo mixto, no hay columna mixta: el límite es la <b>suma hombres + mujeres</b>.'},
    {board:'n2',sel:'#n2 .stp',body:'Escriba la cantidad o use <b>− / +</b>. Los totales de la barra inferior se recalculan al instante.'},
    {board:'n2',sel:'#n2 .cell small',body:'Debajo de cada celda se ve el <b>máximo declarable</b> de esa combinación («máx. '+SB.max(18)+'»): el cupo oficial (18) más la sobreestimación del '+SB.pct()+' %, redondeada hacia arriba. Al delegado no se le explica el cálculo: ve el máximo ya elevado. Cada valor se limita a ese máximo y lo declarado aquí es el tope de su lista larga.'},
-   {board:'n6',sel:'#n6 .modal p',body:'Tras confirmar, la declaración <b>sigue modificable hasta el cierre</b> con «Modificar declaración», las veces que sea necesario; vale la última versión guardada. El Auxiliar tiene los mismos permisos que el Gestor y el rol de quien registra queda guardado para el reporte.'}
+   {board:'n6',sel:'#n6 nwt-modal .nwt-modal__component > p',body:'Tras confirmar, la declaración <b>sigue modificable hasta el cierre</b> con «Modificar declaración», las veces que sea necesario; vale la última versión guardada. El Auxiliar tiene los mismos permisos que el Gestor y el rol de quien registra queda guardado para el reporte.'}
   ]},
  'HU-IN-07':{rol:'Sistema · lo ve el Gestor',title:'Validación contra el cupo parametrizado',
   purpose:'Como sistema, quiero validar que la cantidad de atletas no exceda el máximo declarable (cupo oficial más la sobreestimación) y la de suplentes no exceda el cupo oficial para esa combinación de deporte, modalidad y género, para que ninguna delegación declare por encima de ese tope.',
@@ -1499,18 +1470,18 @@ mountTour({
   purpose:'Como Gestor de una Delegación, quiero descargar el certificado oficial de mi inscripción numérica al cierre de la fase, para tener el soporte formal de lo que declaró mi delegación.',
   steps:[
    {board:'n7',sel:'#n7 .closed-n',body:'Al cerrar la ventana la declaración queda en <b>solo lectura</b>: se consulta y se descargan los reportes y el certificado; solo un cambio extraordinario del comité la reabre.'},
-   {board:'n7',sel:'#n7 .tbar .btn.pri',body:'Aparece <b>Descargar certificado (PDF)</b> al terminar la fase: un documento por delegación, descargable las veces que se quiera y siempre el mismo.'},
+   {board:'n7',sel:'#n7 .tbar [data-act="cert"] button',body:'Aparece <b>Descargar certificado (PDF)</b> al terminar la fase: un documento por delegación, descargable las veces que se quiera y siempre el mismo.'},
    {board:'n7',sel:'#n7 .doc .dh',open:'#n7 [data-act="cert"]',body:'Mismo formato del certificado de la fase anterior: banner, «XXIII Juegos deportivos nacionales · Córdoba – Sucre 2027», fecha de última actualización y delegación.'},
    {board:'n7',sel:'#n7 .doc thead',open:'#n7 [data-act="cert"]',body:'Se añaden las <b>columnas nuevas</b>: Cupos MASC, Suplentes MASC, Cupos FEM, Suplentes FEM y Cupos mixtos (este último solo se llena en Ecuestre), con lo que capturaste en la grilla.'}
   ]},
  'HU-IN-P10':{rol:'Gestor de una delegación',title:'Descargar avance de la declaración',
   purpose:'Como Gestor de una Delegación, quiero descargar un reporte ligero de mi avance mientras inscribo, para revisar cómo voy antes de confirmar.',
   steps:[
-   {board:'n2',sel:'#n2 .sidep [data-act="avance"]',open:'#n2 [data-act="caps"]',body:'Mientras la declaración es un borrador, <b>Descargar avance</b> está en el panel «Revisión» de la barra inferior. También aparece en el inicio, junto al botón principal de la tarjeta «Inscripción numérica».'},
+   {board:'n2',sel:'#n2 .sidep [data-act="avance"] button',open:'#n2 [data-act="caps"]',body:'Mientras la declaración es un borrador, <b>Descargar avance</b> está en el panel «Revisión» de la barra inferior. También aparece en el inicio, junto al botón principal de la tarjeta «Inscripción numérica».'},
    {board:'n2',sel:'#n2 .doc.av .dh',open:'#n2 .sidep [data-act="avance"] || #n2 [data-act="avance"] || #n2 [data-act="caps"]',body:'Mismo membrete del certificado, pero rotulado como <b>borrador sin confirmar</b>, con la delegación y la fecha y hora de generación.'},
    {board:'n2',sel:'#n2 .doc.av .wm',open:'#n2 .sidep [data-act="avance"] || #n2 [data-act="avance"] || #n2 [data-act="caps"]',body:'La marca de agua y la leyenda <b>«BORRADOR — no es el certificado»</b> evitan confundirlo con el certificado oficial del cierre.'},
    {board:'n2',sel:'#n2 .doc.av .avs',open:'#n2 .sidep [data-act="avance"] || #n2 [data-act="avance"] || #n2 [data-act="caps"]',body:'Resume los totales declarados frente al cupo; debajo, cada deporte, modalidad y género con sus atletas y suplentes declarados contra el cupo. Es la vista previa del borrador.'},
-   {board:'n2',sel:'#n2 [data-act="avxlsx"]',open:'#n2 .sidep [data-act="avance"] || #n2 [data-act="avance"] || #n2 [data-act="caps"]',body:'<b>Descargar Excel</b> genera un .xlsx con una hoja «Membrete» y otra con las columnas Delegación, Deporte, Modalidad, Sexo, cupos y suplentes masculinos y femeninos, cupos mixtos (solo Ecuestre), fecha de registro, rol registrador y correo. La vista previa PDF sigue disponible con «Imprimir / Guardar como PDF».'}
+   {board:'n2',sel:'#n2 [data-act="avxlsx"] button',open:'#n2 .sidep [data-act="avance"] || #n2 [data-act="avance"] || #n2 [data-act="caps"]',body:'<b>Descargar Excel</b> genera un .xlsx con una hoja «Membrete» y otra con las columnas Delegación, Deporte, Modalidad, Sexo, cupos y suplentes masculinos y femeninos, cupos mixtos (solo Ecuestre), fecha de registro, rol registrador y correo. La vista previa PDF sigue disponible con «Imprimir / Guardar como PDF».'}
   ]}
 });
 </script>

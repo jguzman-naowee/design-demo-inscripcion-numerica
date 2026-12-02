@@ -182,7 +182,7 @@ window.CASOS = [
       },
       {
         "t": "note",
-        "sel": "iframe[name=\"maqueta\"] >> #n7 .tbar .btn.pri",
+        "sel": "iframe[name=\"maqueta\"] >> #n7 .tbar [data-act=\"cert\"]",
         "body": "Aparece Descargar certificado (PDF) al terminar la fase: un documento por delegación, descargable las veces que se quiera y siempre el mismo."
       },
       {
