@@ -810,152 +810,254 @@ window.PROYECTOS = [
       "vistas": "docs/vistas.json"
     },
     "cambios": {
-      "pendiente": [
-        {
-          "id": "CH-024",
-          "tipo": "nuevo",
-          "texto": "Flujos completos: las tres fases con cada rol en Aún no abre, Abierta y Cerrada (y Lista para cerrar en la nominal)",
-          "ambito": "documentacion",
-          "detalle": "Lista larga: detalle de una delegación para Admin y Comité, revisión del archivo importado, quitar de la lista y los momentos del ciclo. Numérica: Comité antes de abrir y al cierre, cupos y límites congelados del Admin. Nominal: Admin en cada momento y el cierre del Comité. Las vistas abren el momento en memoria y el stepper lo acompaña; el mapa aparte (flujos.html) ahora lleva a esta sección.",
-          "donde": "Documentación › Numérica, Lista larga y Nominal › Flujos",
-          "hu": [
-            "HU-IN-03",
-            "HU-IN-05",
-            "HU-IN-P09",
-            "HU-LL-P01",
-            "HU-LL-P04",
-            "HU-LL-P06",
-            "HU-NO-P04",
-            "HU-NO-P06"
-          ],
-          "fecha": "2026-12-02",
-          "ver": "../../proyecto/?p=inscripcion-numerica&v=docs&f=f2&d=flujos"
-        },
-        {
-          "id": "CH-025",
-          "tipo": "nuevo",
-          "texto": "Pestaña «Demo → SDK App»: mapa para llevar la demo a un micro-frontend real con el SDK",
-          "ambito": "documentacion",
-          "detalle": "Equivalencias por capa, piedra Rosetta de componentes (Stencil, sdk-react-components y envoltorios React), el camino del dato hasta model, factory y repository, la lista larga descompuesta, lo que no viaja y dónde viven las reglas. Hecha con foundations y componentes nwt-*.",
-          "donde": "Documentación › Demo → SDK App",
-          "fecha": "2026-12-02",
-          "ver": "../../proyecto/?p=inscripcion-numerica&v=docs&d=sdk-app"
-        },
-        {
-          "id": "CH-026",
-          "tipo": "nuevo",
-          "texto": "La demo usa el SDK oficial: componentes Stencil nwt-* y foundations en las tres apps",
-          "ambito": "demo",
-          "detalle": "Sidebar, toolbar, botones, insignias, avisos, buscadores, selects, pestañas, paginación, modales y tablas planas son componentes del SDK; lo que no tiene componente usa clases y tokens de foundations, y lo que no cabe en ninguno quedó como hueco para el SDK. El sidebar sigue al SDK al 100 % (reemplaza DC-076 y DC-078). Tipografía Inter.",
-          "donde": "Toda la demo",
-          "fecha": "2026-12-02",
-          "doc": "../../../MIGRACION-SDK.md",
-          "commits": [
-            "5e10f46",
-            "227164c",
-            "2da996a",
-            "ba85b73",
-            "7e4c0bc"
-          ]
-        },
-        {
-          "id": "CH-027",
-          "tipo": "nuevo",
-          "texto": "Nominal: el comité decide en lote, completa el cupo de una modalidad y resuelve los pendientes de una delegación",
-          "ambito": "demo",
-          "detalle": "Casillas en la tabla de la modalidad y una barra con Promover como atleta, Promover como suplente y No promover (este último con una sola confirmación). Si la selección no cabe o choca con un tope, la acción queda bloqueada y dice por qué. «Completar cupo» por modalidad y «Resolver pendientes» por delegación muestran antes cuántos quedan como atleta, suplente y no promovido, siguen el orden de inscripción y no cambian lo ya decidido. Aplican las mismas validaciones de la promoción uno a uno: grupos entre modalidades, tope conjunto H+M y cupo ampliado por excepción aprobada.",
-          "donde": "Comité › Inscripciones › Nominal",
-          "hu": [
-            "HU-NO-P09"
-          ],
-          "fecha": "2026-12-02",
-          "app": "comite",
-          "ver": "../../proyecto/?p=inscripcion-numerica&app=comite&rol=comite",
-          "commits": [
-            "57defb2",
-            "ca6d3dd"
-          ]
-        },
-        {
-          "id": "CH-028",
-          "tipo": "ajuste",
-          "texto": "Documentación compacta: 9 pestañas en vez de 14, sin perder contenido",
-          "ambito": "documentacion",
-          "detalle": "Cada fase queda en Para qué existe (con el recorrido de cupos y los roles con su matriz), Historias (cada una con su recorrido para correr en la demo), Superficie (Catálogo · Responsive), Flujos y Datos y reglas (entidades + reglas, decisiones y pendientes de la fase). A la derecha, sin número, lo del proyecto: Base técnica común, Demo → SDK App, Anexos (con Archivos generables) y Cambios. Los enlaces viejos (?d=casos, roles, responsive) abren la pestaña que los junta.",
-          "donde": "Documentación › barra de pestañas",
-          "fecha": "2026-12-02",
-          "ver": "../../proyecto/?p=inscripcion-numerica&v=docs&f=f1&d=para"
-        },
-        {
-          "id": "CH-029",
-          "tipo": "nuevo",
-          "texto": "Admin: el cupo de cada deporte se asigna por deporte, modalidad o prueba",
-          "ambito": "demo",
-          "detalle": "Botón «Nivel del cupo» en Cupos: se elige el nivel por deporte, se ven las filas que quedarían con su cupo y se bloquea al abrir la numérica. Canotaje va por deporte (Slalom y Kayak Cross comparten 6 + 2) y Canotaje Velocidad es un deporte aparte; Vela y Porrismo van por prueba, sin el rango 2–3. Delegado, Comité, lista larga y nominal leen las mismas filas.",
-          "donde": "Admin › Numérica › Cupos",
-          "hu": [
-            "HU-IN-P11"
-          ],
-          "fecha": "2026-12-02"
-        },
-        {
-          "id": "CH-030",
-          "tipo": "ajuste",
-          "texto": "Cupos según las respuestas del 2-dic: Ajedrez solo mujeres, límite H+M que no baja de la suma y matriz de pruebas recargada",
-          "ambito": "demo",
-          "detalle": "Salen de la intención Ajedrez Hombres y el Mixto de Gimnasia Trampolín, Natación Carreras y Squash; Ecuestre conserva su Mixto. En 8 modalidades el límite conjunto pasa a la suma de los géneros (Subacuáticas 36, Arquería Recurvo 8, Hapkido 16, Tiro 48, Triatlón y Duatlón 14) y ya no queda nada «Por revisar». Lucha suma sus categorías de peso en la lista larga.",
-          "donde": "Admin › Numérica › Límites conjuntos",
-          "hu": [
-            "HU-IN-02",
-            "HU-IN-05"
-          ],
-          "fecha": "2026-12-02",
-          "commits": [
-            "b11d1ae"
-          ]
-        },
-        {
-          "id": "CH-031",
-          "tipo": "ajuste",
-          "texto": "Historias niveladas a la hoja de reglas y respuestas del 2-dic como decisiones",
-          "ambito": "documentacion",
-          "detalle": "HU-IN-05 (Ajedrez solo mujeres) y HU-IN-09 (tope de 2 de Patinaje solo en Velocidad) siguen la hoja. Seis pendientes pasan a decisiones en Datos y reglas (apertura presunta, intenciones tardías, manda la hoja, edad desde la lista larga, se corrige la intención, límite H+M por suma) junto con el nivel del cupo; queda abierto el cupo menor de la hoja de declaraciones. HU-IN-P11 nueva, con su recorrido y su nodo en Flujos.",
-          "hu": [
-            "HU-IN-05",
-            "HU-IN-09",
-            "HU-IN-P11"
-          ],
-          "fecha": "2026-12-02"
-        },
-        {
-          "id": "CH-032",
-          "tipo": "nuevo",
-          "texto": "Nominal: «Ver perfil» abre el perfil del deportista, igual al de SUID",
-          "ambito": "demo",
-          "detalle": "Va en su propia columna, después del estado, en las tablas del comité, el admin y el delegado. El delegado ve solo la última versión finalizada y la pestaña Promociones queda para quien gestiona la promoción.",
-          "donde": "Comité, Admin y Delegado › Inscripciones › Nominal",
-          "hu": [
-            "HU-NO-P10",
-            "HU-NO-P05"
-          ],
-          "fecha": "2026-12-02"
-        },
-        {
-          "id": "CH-033",
-          "tipo": "arreglo",
-          "texto": "Cupos, Límites conjuntos y Delegaciones de la lista larga caben en su tarjeta sin scroll lateral",
-          "ambito": "demo",
-          "detalle": "En Cupos cada género va en su propia línea y en Límites conjuntos el número no se separa de su unidad.",
-          "donde": "Admin › Numérica › Cupos y Límites conjuntos; Admin y Comité › Lista larga",
-          "hu": [
-            "HU-IN-01",
-            "HU-IN-02",
-            "HU-LL-P06"
-          ],
-          "fecha": "2026-12-02"
-        }
-      ],
+      "pendiente": [],
       "versiones": [
+        {
+          "version": "0.7.0",
+          "fecha": "2026-12-02",
+          "cambios": [
+            {
+              "id": "CH-024",
+              "tipo": "nuevo",
+              "texto": "Flujos completos: las tres fases con cada rol en Aún no abre, Abierta y Cerrada (y Lista para cerrar en la nominal)",
+              "ambito": "documentacion",
+              "detalle": "Lista larga: detalle de una delegación para Admin y Comité, revisión del archivo importado, quitar de la lista y los momentos del ciclo. Numérica: Comité antes de abrir y al cierre, cupos y límites congelados del Admin. Nominal: Admin en cada momento y el cierre del Comité. Las vistas abren el momento en memoria y el stepper lo acompaña; el mapa aparte (flujos.html) ahora lleva a esta sección.",
+              "donde": "Documentación › Numérica, Lista larga y Nominal › Flujos",
+              "hu": [
+                "HU-IN-03",
+                "HU-IN-05",
+                "HU-IN-P09",
+                "HU-LL-P01",
+                "HU-LL-P04",
+                "HU-LL-P06",
+                "HU-NO-P04",
+                "HU-NO-P06"
+              ],
+              "fecha": "2026-12-02",
+              "ver": "../../proyecto/?p=inscripcion-numerica&v=docs&f=f2&d=flujos",
+              "commits": [
+                "1c8e9a0",
+                "481731a"
+              ]
+            },
+            {
+              "id": "CH-025",
+              "tipo": "nuevo",
+              "texto": "Pestaña «Demo → SDK App»: mapa para llevar la demo a un micro-frontend real con el SDK",
+              "ambito": "documentacion",
+              "detalle": "Equivalencias por capa, piedra Rosetta de componentes (Stencil, sdk-react-components y envoltorios React), el camino del dato hasta model, factory y repository, la lista larga descompuesta, lo que no viaja y dónde viven las reglas. Hecha con foundations y componentes nwt-*.",
+              "donde": "Documentación › Demo → SDK App",
+              "fecha": "2026-12-02",
+              "ver": "../../proyecto/?p=inscripcion-numerica&v=docs&d=sdk-app",
+              "commits": [
+                "ef1372b",
+                "1c8e9a0"
+              ]
+            },
+            {
+              "id": "CH-026",
+              "tipo": "nuevo",
+              "texto": "La demo usa el SDK oficial: componentes Stencil nwt-* y foundations en las tres apps",
+              "ambito": "demo",
+              "detalle": "Sidebar, toolbar, botones, insignias, avisos, buscadores, selects, pestañas, paginación, modales y tablas planas son componentes del SDK; lo que no tiene componente usa clases y tokens de foundations, y lo que no cabe en ninguno quedó como hueco para el SDK. El sidebar sigue al SDK al 100 % (reemplaza DC-076 y DC-078). Tipografía Inter.",
+              "donde": "Toda la demo",
+              "fecha": "2026-12-02",
+              "doc": "../../../MIGRACION-SDK.md",
+              "commits": [
+                "5e10f46",
+                "227164c",
+                "2da996a",
+                "ba85b73",
+                "7e4c0bc"
+              ]
+            },
+            {
+              "id": "CH-027",
+              "tipo": "nuevo",
+              "texto": "Nominal: el comité decide en lote, completa el cupo de una modalidad y resuelve los pendientes de una delegación",
+              "ambito": "demo",
+              "detalle": "Casillas en la tabla de la modalidad y una barra con Promover como atleta, Promover como suplente y No promover (este último con una sola confirmación). Si la selección no cabe o choca con un tope, la acción queda bloqueada y dice por qué. «Completar cupo» por modalidad y «Resolver pendientes» por delegación muestran antes cuántos quedan como atleta, suplente y no promovido, siguen el orden de inscripción y no cambian lo ya decidido. Aplican las mismas validaciones de la promoción uno a uno: grupos entre modalidades, tope conjunto H+M y cupo ampliado por excepción aprobada.",
+              "donde": "Comité › Inscripciones › Nominal",
+              "hu": [
+                "HU-NO-P09"
+              ],
+              "fecha": "2026-12-02",
+              "app": "comite",
+              "ver": "../../proyecto/?p=inscripcion-numerica&app=comite&rol=comite",
+              "commits": [
+                "57defb2",
+                "ca6d3dd",
+                "77402f5"
+              ]
+            },
+            {
+              "id": "CH-028",
+              "tipo": "ajuste",
+              "texto": "Documentación compacta: 9 pestañas en vez de 14, sin perder contenido",
+              "ambito": "documentacion",
+              "detalle": "Cada fase queda en Para qué existe (con el recorrido de cupos y los roles con su matriz), Historias (cada una con su recorrido para correr en la demo), Superficie (Catálogo · Responsive), Flujos y Datos y reglas (entidades + reglas, decisiones y pendientes de la fase). A la derecha, sin número, lo del proyecto: Base técnica común, Demo → SDK App, Anexos (con Archivos generables) y Cambios. Los enlaces viejos (?d=casos, roles, responsive) abren la pestaña que los junta.",
+              "donde": "Documentación › barra de pestañas",
+              "fecha": "2026-12-02",
+              "ver": "../../proyecto/?p=inscripcion-numerica&v=docs&f=f1&d=para",
+              "commits": [
+                "1c8e9a0",
+                "81acf2a"
+              ]
+            },
+            {
+              "id": "CH-029",
+              "tipo": "nuevo",
+              "texto": "Admin: el cupo de cada deporte se asigna por deporte, modalidad o prueba",
+              "ambito": "demo",
+              "detalle": "Botón «Nivel del cupo» en Cupos: se elige el nivel por deporte, se ven las filas que quedarían con su cupo y se bloquea al abrir la numérica. Canotaje va por deporte (Slalom y Kayak Cross comparten 6 + 2) y Canotaje Velocidad es un deporte aparte; Vela y Porrismo van por prueba, sin el rango 2–3. Delegado, Comité, lista larga y nominal leen las mismas filas.",
+              "donde": "Admin › Numérica › Cupos",
+              "hu": [
+                "HU-IN-P11"
+              ],
+              "fecha": "2026-12-02",
+              "commits": [
+                "b11d1ae",
+                "5af5aa4"
+              ]
+            },
+            {
+              "id": "CH-030",
+              "tipo": "ajuste",
+              "texto": "Cupos según las respuestas del 2-dic: Ajedrez solo mujeres, límite H+M que no baja de la suma y matriz de pruebas recargada",
+              "ambito": "demo",
+              "detalle": "Salen de la intención Ajedrez Hombres y el Mixto de Gimnasia Trampolín, Natación Carreras y Squash; Ecuestre conserva su Mixto. En 8 modalidades el límite conjunto pasa a la suma de los géneros (Subacuáticas 36, Arquería Recurvo 8, Hapkido 16, Tiro 48, Triatlón y Duatlón 14) y ya no queda nada «Por revisar». Lucha suma sus categorías de peso en la lista larga.",
+              "donde": "Admin › Numérica › Límites conjuntos",
+              "hu": [
+                "HU-IN-02",
+                "HU-IN-05"
+              ],
+              "fecha": "2026-12-02",
+              "commits": [
+                "b11d1ae",
+                "5af5aa4"
+              ]
+            },
+            {
+              "id": "CH-031",
+              "tipo": "ajuste",
+              "texto": "Historias niveladas a la hoja de reglas y respuestas del 2-dic como decisiones",
+              "ambito": "documentacion",
+              "detalle": "HU-IN-05 (Ajedrez solo mujeres) y HU-IN-09 (tope de 2 de Patinaje solo en Velocidad) siguen la hoja. Seis pendientes pasan a decisiones en Datos y reglas (apertura presunta, intenciones tardías, manda la hoja, edad desde la lista larga, se corrige la intención, límite H+M por suma) junto con el nivel del cupo; queda abierto el cupo menor de la hoja de declaraciones. HU-IN-P11 nueva, con su recorrido y su nodo en Flujos.",
+              "hu": [
+                "HU-IN-05",
+                "HU-IN-09",
+                "HU-IN-P11"
+              ],
+              "fecha": "2026-12-02",
+              "commits": [
+                "0613560",
+                "7bd1466"
+              ]
+            },
+            {
+              "id": "CH-032",
+              "tipo": "nuevo",
+              "texto": "Nominal: «Ver perfil» abre el perfil del deportista, igual al de SUID",
+              "ambito": "demo",
+              "detalle": "Va en su propia columna, después del estado, en las tablas del comité, el admin y el delegado. El delegado ve solo la última versión finalizada y la pestaña Promociones queda para quien gestiona la promoción.",
+              "donde": "Comité, Admin y Delegado › Inscripciones › Nominal",
+              "hu": [
+                "HU-NO-P10",
+                "HU-NO-P05"
+              ],
+              "fecha": "2026-12-02",
+              "commits": [
+                "77402f5",
+                "bf9690b"
+              ]
+            },
+            {
+              "id": "CH-033",
+              "tipo": "arreglo",
+              "texto": "Cupos, Límites conjuntos y Delegaciones de la lista larga caben en su tarjeta sin scroll lateral",
+              "ambito": "demo",
+              "detalle": "En Cupos cada género va en su propia línea y en Límites conjuntos el número no se separa de su unidad.",
+              "donde": "Admin › Numérica › Cupos y Límites conjuntos; Admin y Comité › Lista larga",
+              "hu": [
+                "HU-IN-01",
+                "HU-IN-02",
+                "HU-LL-P06"
+              ],
+              "fecha": "2026-12-02",
+              "commits": [
+                "bf9690b"
+              ]
+            },
+            {
+              "id": "CH-034",
+              "tipo": "ajuste",
+              "texto": "El sidebar de las tres apps lleva el logo de los XXIII Juegos Deportivos Nacionales",
+              "ambito": "demo",
+              "donde": "Admin, Comité y Delegado › sidebar",
+              "fecha": "2026-12-02",
+              "commits": [
+                "481731a"
+              ]
+            },
+            {
+              "id": "CH-035",
+              "tipo": "ajuste",
+              "texto": "Ventana de la fase: el porcentaje de sobreestimación va en un recuadro más ancho y centrado, y «Estado de la fase» sin espacio de sobra",
+              "ambito": "demo",
+              "detalle": "El recuadro tiene un mínimo de 160 px y deja escribir el número completo.",
+              "donde": "Admin › Numérica › Ventana de la fase",
+              "hu": [
+                "HU-IN-03"
+              ],
+              "fecha": "2026-12-02",
+              "commits": [
+                "481731a"
+              ]
+            },
+            {
+              "id": "CH-036",
+              "tipo": "ajuste",
+              "texto": "Promoción en lote: la barra de selección va dentro de la tarjeta de la modalidad y un menú selecciona por grupo",
+              "ambito": "demo",
+              "detalle": "Nada fijo tapa la tabla en móvil. Junto a la casilla maestra se elige Todos, Inscritos como atleta, Inscritos como suplente o Por decidir; si achicar la selección hace que el lote aplique, la barra ofrece esa salida en un clic.",
+              "donde": "Comité › Inscripciones › Nominal",
+              "hu": [
+                "HU-NO-P09"
+              ],
+              "fecha": "2026-12-02",
+              "commits": [
+                "77402f5"
+              ]
+            },
+            {
+              "id": "CH-037",
+              "tipo": "nuevo",
+              "texto": "Anexos: la matriz de deportes y modalidades en CSV y el levantamiento en HTML, para abrirlos en el marco",
+              "ambito": "documentacion",
+              "detalle": "Copias de las hojas de DEPORTES MODALIDADES JN 2027 sin la columna de correos, y el comparativo de archivos generables.",
+              "donde": "Documentación › Anexos",
+              "fecha": "2026-12-02",
+              "commits": [
+                "1c8e9a0"
+              ]
+            },
+            {
+              "id": "CH-038",
+              "tipo": "nuevo",
+              "texto": "HU-NO-P10 «Consultar el perfil del deportista» con su vista, un nodo «Ver perfil» por rol en el flujo nominal y capturas del perfil",
+              "ambito": "documentacion",
+              "donde": "Documentación › Inscripción nominal › Historias, Superficie y Flujos",
+              "hu": [
+                "HU-NO-P10"
+              ],
+              "fecha": "2026-12-02",
+              "commits": [
+                "2360e62"
+              ]
+            }
+          ],
+          "hasta": "2360e62"
+        },
         {
           "version": "0.6.0",
           "fecha": "2026-12-01",
