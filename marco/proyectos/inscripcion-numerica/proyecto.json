@@ -217,7 +217,7 @@
     {
       "id": "admin",
       "nombre": "Admin de plataforma",
-      "sdk": "original",
+      "sdk": "stencil",
       "rolInicial": "admin",
       "almacen": "naowee-inscnum-",
       "pantallas": [
@@ -293,7 +293,7 @@
     {
       "id": "delegado",
       "nombre": "Delegado",
-      "sdk": "original",
+      "sdk": "stencil",
       "rolInicial": "delegado",
       "almacen": "naowee-inscnum-",
       "pantallas": [
@@ -378,7 +378,7 @@
     {
       "id": "comite",
       "nombre": "Comité organizador",
-      "sdk": "original",
+      "sdk": "stencil",
       "rolInicial": "comite",
       "almacen": "naowee-inscnum-",
       "pantallas": [

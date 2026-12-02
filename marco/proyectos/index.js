@@ -3,7 +3,7 @@ window.DEMO = {
   "nombre": "Inscripción numérica",
   "cliente": "Juegos Deportivos Nacionales 2027",
   "iniciales": "IN",
-  "sdk": "original",
+  "sdk": "stencil",
   "logo": "demo-logo.png"
 };
 window.PROYECTOS = [
@@ -226,7 +226,7 @@ window.PROYECTOS = [
       {
         "id": "admin",
         "nombre": "Admin de plataforma",
-        "sdk": "original",
+        "sdk": "stencil",
         "rolInicial": "admin",
         "almacen": "naowee-inscnum-",
         "pantallas": [
@@ -302,7 +302,7 @@ window.PROYECTOS = [
       {
         "id": "delegado",
         "nombre": "Delegado",
-        "sdk": "original",
+        "sdk": "stencil",
         "rolInicial": "delegado",
         "almacen": "naowee-inscnum-",
         "pantallas": [
@@ -387,7 +387,7 @@ window.PROYECTOS = [
       {
         "id": "comite",
         "nombre": "Comité organizador",
-        "sdk": "original",
+        "sdk": "stencil",
         "rolInicial": "comite",
         "almacen": "naowee-inscnum-",
         "pantallas": [
