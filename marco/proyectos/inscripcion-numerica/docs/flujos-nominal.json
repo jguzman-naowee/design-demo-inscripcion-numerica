@@ -86,6 +86,42 @@
           ]
         },
         {
+          "id": "no-lote",
+          "carril": "comite",
+          "de": "no-det",
+          "camino": "aparte",
+          "rel": "accion",
+          "et": "Varios a la vez",
+          "t": "Decidir en lote",
+          "vista": "no-comite",
+          "query": {
+            "v": "nom:detalle"
+          },
+          "d": "Casillas por deportista y «Seleccionar todos»: promover como atleta, como suplente o no promover a todos los seleccionados, solo si caben todos. No promover pide una sola confirmación.",
+          "tec": "S.pick · lote(): puede() en secuencia sobre una copia",
+          "hu": [
+            "HU-NO-P09"
+          ]
+        },
+        {
+          "id": "no-resolver",
+          "carril": "comite",
+          "de": "no-det",
+          "camino": "aparte",
+          "rel": "accion",
+          "et": "Completar con un clic",
+          "t": "Completar cupo · Resolver pendientes",
+          "vista": "no-comite",
+          "query": {
+            "v": "dlg:resolver"
+          },
+          "d": "Quienes siguen por decidir, en orden de inscripción: atleta si cabe, si no suplente, si no no promovido. Un resumen confirma antes de aplicar; no finaliza la delegación.",
+          "tec": "completar() · S.dlg=completar | resolver",
+          "hu": [
+            "HU-NO-P09"
+          ]
+        },
+        {
           "id": "no-sol",
           "carril": "comite",
           "de": "no-det",

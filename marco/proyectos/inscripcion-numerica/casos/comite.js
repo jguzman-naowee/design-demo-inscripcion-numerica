@@ -176,6 +176,61 @@ window.CASOS = [
     "grupo": "Inscripción nominal"
   },
   {
+    "id": "NO-4",
+    "hu": ["HU-NO-P09"],
+    "titulo": "Decidir en lote y completar cupos",
+    "plataforma": "web",
+    "steps": [
+      {
+        "t": "goto",
+        "url": "../../../comite.html#nominal",
+        "body": "A última hora el comité necesita decidir a muchos deportistas de una vez, sin saltarse los cupos."
+      },
+      {
+        "t": "click",
+        "sel": "[data-est=\"pend\"]",
+        "body": "Filtramos las pendientes."
+      },
+      {
+        "t": "click",
+        "sel": "[data-deleg=\"16\"]",
+        "body": "Abrimos Atlántico: arranca en la primera modalidad con gente por decidir."
+      },
+      {
+        "t": "click",
+        "sel": "[data-act=\"completar\"]",
+        "body": "«Completar cupo» llena la modalidad con quienes siguen por decidir, en el orden de inscripción: atleta si cabe, si no suplente, si no no promovido."
+      },
+      {
+        "t": "note",
+        "sel": "dialog",
+        "body": "Antes de aplicar, el resumen dice cuántos quedan como atleta, como suplente y no promovidos. Lo que el comité ya decidió no cambia."
+      },
+      {
+        "t": "click",
+        "sel": "dialog [data-act=\"dlg-ok\"]",
+        "body": "Aplicamos. La delegación queda en promoción en curso; el delegado todavía no ve nada."
+      },
+      {
+        "t": "click",
+        "sel": "[data-pick-all]",
+        "body": "«Seleccionar todos» marca a toda la modalidad; cada deportista también tiene su casilla."
+      },
+      {
+        "t": "note",
+        "sel": ".nm-masiva",
+        "body": "Promover como atleta, como suplente o No promover aplican solo si caben todos los seleccionados. Si no, el botón no aplica y la barra dice por qué."
+      },
+      {
+        "t": "note",
+        "sel": "[data-act=\"resolver\"]",
+        "body": "«Resolver pendientes» hace lo mismo en toda la delegación, con su resumen. No finaliza: «Finalizar delegación» sigue siendo un paso aparte."
+      }
+    ],
+    "falta": "El criterio de negocio para escoger a quién se promueve (hoy, el orden de inscripción), resolver las 34 delegaciones a la vez y un registro auditable de las acciones en lote.",
+    "grupo": "Inscripción nominal"
+  },
+  {
     "id": "NO-2",
     "hu": ["HU-NO-P07"],
     "titulo": "Pedir una sobreestimación por deporte",

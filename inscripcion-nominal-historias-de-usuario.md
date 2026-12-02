@@ -14,6 +14,7 @@
 - **HU-NO-P06** · Admin · Seguir el avance de la fase
 - **HU-NO-P07** · Comité · Solicitar la sobreestimación para un deporte de una delegación
 - **HU-NO-P08** · Admin · Aprobar o rechazar la solicitud de sobreestimación
+- **HU-NO-P09** · Comité · Promover o no promover en lote y completar cupos
 
 ---
 
@@ -28,7 +29,8 @@
 - **Solo el comité organizador edita.** El admin y el delegado solo consultan.
 - **Unidad de decisión:** delegación × deporte × modalidad × género, la misma de la numérica.
 - **Criterio de selección libre.** Todavía no hay definición de negocio (ranking, marca, etc.);
-  el comité escoge a mano. La lista llega en el orden de la lista larga.
+  el comité escoge a mano. La lista llega en el orden de la lista larga, y ese es el orden con el que
+  «Completar cupo» y «Resolver pendientes» llenan los cupos (HU-NO-P09).
 - **Transparencia total:** al finalizar, el delegado ve promovidos y no promovidos con nombre.
 - **Topes por prueba** (ej. máximo 4 del Triatlón), aplazados desde la numérica (D14), se validan acá.
   **Fuera de la demo:** la lista larga ya registra las pruebas de cada persona (1-dic-2026), pero la
@@ -192,6 +194,54 @@ para autorizar excepciones puntuales sin cambiar la regla global.
 - **La bandeja también vive en el detalle:** el comité y el admin ven las solicitudes de esa delegación en su
   detalle; el admin puede responderlas desde ahí o desde la bandeja general.
 
+## HU-NO-P09 — Promover o no promover en lote y completar cupos (comité)
+
+> Origen: reunión de entrega del 1-dic-2026 (Juan Manuel Armero, Danna Arrieta, Jorge Guzmán). En
+> intercolegiados lo que más faltó fue aprobar y rechazar en lote a última hora.
+
+**Historia:** Como comité organizador, quiero decidir a varios deportistas de una vez y completar los
+cupos con un clic, para resolver a última hora sin saltarme las validaciones de la decisión individual.
+
+**Criterios de aceptación:**
+
+- En la tabla de cada modalidad, con la delegación en revisión, cada deportista tiene una casilla con su
+  nombre y sobre la tabla está «Seleccionar todos», que se ve marcada, sin marcar o a medias.
+- Con una o más personas seleccionadas aparecen el conteo («3 seleccionados»), «Quitar selección» y tres
+  acciones: **Promover como atleta**, **Promover como suplente** y **No promover**.
+- Cada acción aplica solo si caben **todas** las personas seleccionadas, con la misma validación de la
+  decisión individual: el cupo de la fila, los límites que cruzan modalidades, el límite conjunto H+M y
+  el cupo ampliado por una excepción aprobada. Si no caben, la acción no aplica y dice por qué
+  («Seleccionó 6, caben 4 atletas»).
+- Quien se inscribió como suplente solo puede quedar como suplente: si está en la selección,
+  «Promover como atleta» lo dice y no aplica.
+- **No promover** en lote pide una sola confirmación: «Estas N personas no viajarán a los Juegos.
+  Mientras la inscripción nominal siga abierta, podrá cambiar esta decisión».
+- Al aplicar, la selección se limpia y un aviso dice el resultado («4 promovidos como atleta»). La
+  selección también se limpia al cambiar de modalidad, de delegación o de filtro.
+- **Completar cupo** (en la modalidad) y **Resolver pendientes** (en toda la delegación) aparecen solo si
+  queda gente «Por decidir». Recorren a esas personas en el orden de inscripción de la lista larga:
+  atleta si cabe, si no suplente, si no no promovido.
+- Antes de aplicar, un resumen dice cuántos quedan promovidos como atleta, como suplente y no promovidos.
+  **Lo que el comité ya decidió no cambia.**
+- «Resolver pendientes» **no finaliza** la delegación: «Finalizar delegación» sigue siendo un paso aparte
+  y una solicitud de sobreestimación pendiente lo sigue bloqueando.
+- Toda acción en lote deja la delegación en «Promoción en curso» y se puede cambiar con la decisión
+  individual. El delegado no ve nada hasta que el comité finalice.
+- No hay casillas ni acciones en lote si la fase aún no abre o está cerrada, para el admin y el
+  delegado, ni en una delegación finalizada hasta que se reabra.
+
+**Decisiones de implementación (2-dic-2026):**
+
+- **Alcance:** una modalidad (la tabla de la fila) y una delegación («Resolver pendientes»). Todas las
+  delegaciones a la vez queda como pregunta abierta.
+- **Criterio de «Completar cupo»:** el orden de inscripción en la lista larga, el mismo con el que la
+  demo ya completa al sembrar y al finalizar. Es una sola regla en el código, no una cuarta copia.
+- **Selección que no cabe:** se bloquea con el motivo; no se recorta a los primeros que quepan.
+- **Casillas del SDK** (`nwt-checkbox`), con el nombre como etiqueta. «Seleccionar todos» va sobre la
+  tabla y no en su encabezado, porque en modo tarjetas el encabezado no se ve.
+- **Vocabulario de la demo:** en la reunión se dijo «aprobar/rechazar»; acá son Promovido, Promovido
+  como suplente y No promovido.
+
 ## Preguntas abiertas
 
 - **Paso a suplente (pesa más desde que los suplentes no se sobreestiman):** la mayoría de delegaciones
@@ -202,3 +252,10 @@ para autorizar excepciones puntuales sin cambiar la regla global.
 - **Revocar una excepción aprobada:** ¿se puede, y qué pasa con los promovidos de más? Hoy (supuesto): no se revoca.
 - **El delegado y la excepción:** hoy (supuesto, por transparencia) ve la marca «Cupo ampliado por excepción».
 - **Límite de solicitudes o fecha tope** antes del cierre: hoy (supuesto) ninguno.
+- **Criterio de negocio para promover (HU-NO-P09):** ¿a quién se promueve primero cuando no caben todos?
+  Juanma dio como ejemplos los primeros inscritos, el orden alfabético y los más jóvenes. Hoy «Completar
+  cupo» usa el orden de inscripción.
+- **Promoción en lote para todas las delegaciones:** ¿el comité puede resolver los pendientes de las 34 a
+  la vez? Hoy llega a una modalidad y a una delegación.
+- **Registro de las acciones en lote:** ¿cada acción en lote deja un registro auditable (quién, cuándo,
+  a quiénes)? Hoy no se guarda.

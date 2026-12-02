@@ -55,6 +55,27 @@ Con tu respuesta, en estos deportes se declaran Hombres y Mujeres y el límite g
 
 Dónde verlo: Admin, pantalla A4 (Límites conjuntos, con el estado Definido, Por revisar o Sin límite definido); Comité, pantalla C1 (columna «Límite conjunto H+M»); Delegado, pantalla N2 (topes y notas de cada fila). Las tres pantallas leen la misma lista, así que muestran el mismo valor.
 
+### Inscripción nominal · promoción en lote (2-dic-2026)
+
+En la reunión de entrega del 1-dic-2026 se pidió aprobar y rechazar en lote en la nominal. Ya está en el
+demo (HU-NO-P09) con tres supuestos que necesitamos confirmar:
+
+**P8. Criterio para promover cuando no caben todos.**
+Juanma dio como ejemplos los primeros inscritos, el orden alfabético y los más jóvenes. ¿Cuál es el
+criterio de negocio, o lo escoge el comité en cada caso?
+Hoy asumimos: «Completar cupo» y «Resolver pendientes» siguen el orden de inscripción en la lista larga.
+
+**P9. Promoción en lote para todas las delegaciones.**
+¿El comité necesita resolver los pendientes de las 34 delegaciones a la vez, o basta por delegación?
+Hoy asumimos: por modalidad y por delegación.
+
+**P10. Registro de las acciones en lote.**
+¿Cada acción en lote debe dejar un registro auditable (quién la hizo, cuándo y a quiénes afectó)?
+Hoy asumimos: no se guarda; queda el estado final de cada deportista.
+
+Dónde verlo: Comité › Inscripciones › Nominal, en el detalle de una delegación (casillas sobre la tabla,
+«Completar cupo» y «Resolver pendientes»).
+
 ---
 
 ## Archivos que seguimos necesitando

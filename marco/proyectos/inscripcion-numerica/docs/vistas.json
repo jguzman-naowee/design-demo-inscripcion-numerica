@@ -340,6 +340,7 @@
         "Aún no abre",
         "Pendiente",
         "Promoción en curso",
+        "Selección para decidir en lote",
         "Finalizada",
         "Lista para cerrar",
         "Fase cerrada"
@@ -349,7 +350,8 @@
         "HU-NO-P02",
         "HU-NO-P03",
         "HU-NO-P04",
-        "HU-NO-P07"
+        "HU-NO-P07",
+        "HU-NO-P09"
       ]
     },
     "no-delegado": {

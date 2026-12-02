@@ -799,6 +799,29 @@
       "vistas": [
         "no-admin"
       ]
+    },
+    {
+      "id": "HU-NO-P09",
+      "grupo": "nominal",
+      "rol": "comite",
+      "titulo": "Promover o no promover en lote y completar cupos",
+      "texto": "Como comité organizador, quiero decidir a varios deportistas de una vez y completar los cupos con un clic, para resolver a última hora sin saltarme las validaciones de la decisión individual.",
+      "criterios": [
+        "En la tabla de cada modalidad, con la delegación en revisión, cada deportista tiene una casilla con su nombre y sobre la tabla está «Seleccionar todos», que se ve marcada, sin marcar o a medias.",
+        "Con una o más personas seleccionadas aparecen el conteo («3 seleccionados»), «Quitar selección» y tres acciones: **Promover como atleta**, **Promover como suplente** y **No promover**.",
+        "Cada acción aplica solo si caben todas las personas seleccionadas, con la misma validación de la decisión individual: el cupo de la fila, los límites que cruzan modalidades, el límite conjunto H+M y el cupo ampliado por una excepción aprobada. Si no caben, la acción no aplica y dice por qué («Seleccionó 6, caben 4 atletas»).",
+        "Quien se inscribió como suplente solo puede quedar como suplente: si está en la selección, «Promover como atleta» lo dice y no aplica.",
+        "**No promover** en lote pide una sola confirmación: «Estas N personas no viajarán a los Juegos. Mientras la inscripción nominal siga abierta, podrá cambiar esta decisión».",
+        "Al aplicar, la selección se limpia y un aviso dice el resultado («4 promovidos como atleta»). La selección también se limpia al cambiar de modalidad, de delegación o de filtro.",
+        "**Completar cupo** (en la modalidad) y **Resolver pendientes** (en toda la delegación) aparecen solo si queda gente «Por decidir». Recorren a esas personas en el orden de inscripción de la lista larga: atleta si cabe, si no suplente, si no no promovido.",
+        "Antes de aplicar, un resumen dice cuántos quedan promovidos como atleta, como suplente y no promovidos. Lo que el comité ya decidió no cambia.",
+        "«Resolver pendientes» no finaliza la delegación: «Finalizar delegación» sigue siendo un paso aparte y una solicitud de sobreestimación pendiente lo sigue bloqueando.",
+        "Toda acción en lote deja la delegación en «Promoción en curso» y se puede cambiar con la decisión individual. El delegado no ve nada hasta que el comité finalice.",
+        "No hay casillas ni acciones en lote si la fase aún no abre o está cerrada, para el admin y el delegado, ni en una delegación finalizada hasta que se reabra."
+      ],
+      "vistas": [
+        "no-comite"
+      ]
     }
   ]
 }

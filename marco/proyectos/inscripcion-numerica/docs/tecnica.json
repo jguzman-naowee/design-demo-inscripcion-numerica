@@ -86,6 +86,13 @@
       "titulo": "Sobreestimación por deporte, aprobada por el admin",
       "texto": "El comité la pide para una delegación y un deporte completo; mientras esté pendiente no deja finalizar esa delegación.",
       "fuente": "Jorge, 1-dic-2026 · HU-NO-P07/P08"
+    },
+    {
+      "grupo": "Inscripción nominal",
+      "id": "Lote",
+      "titulo": "Promoción en lote con las mismas validaciones",
+      "texto": "Alcance por modalidad y por delegación; completar sigue el orden de inscripción; una selección que no cabe se bloquea con el motivo, no se recorta. Resolver pendientes no finaliza.",
+      "fuente": "Jorge, 2-dic-2026 · HU-NO-P09"
     }
   ],
   "abiertos": [
@@ -147,7 +154,17 @@
     {
       "grupo": "Inscripción nominal",
       "titulo": "Criterio de selección",
-      "texto": "No hay definición de negocio (ranking, marca); el comité escoge a mano."
+      "texto": "No hay definición de negocio (ranking, marca, edad, orden alfabético); el comité escoge a mano y «Completar cupo» usa el orden de inscripción."
+    },
+    {
+      "grupo": "Inscripción nominal",
+      "titulo": "Promoción en lote para todas las delegaciones",
+      "texto": "Hoy llega a una modalidad y a una delegación. Falta definir si el comité puede resolver los pendientes de las 34 a la vez."
+    },
+    {
+      "grupo": "Inscripción nominal",
+      "titulo": "Registro de las acciones en lote",
+      "texto": "Falta definir si cada acción en lote deja un registro auditable (quién, cuándo, a quiénes). Hoy no se guarda."
     },
     {
       "grupo": "Inscripción nominal",
@@ -378,6 +395,8 @@
         "Con el cupo lleno, el comité puede **intercambiar** con quien ocupa ese rol en la misma fila: los totales no cambian.",
         "Un atleta no promovido puede pasar a **suplente** si hay cupo de suplentes.",
         "Quien no tiene decisión y ya no cabe en ningún rol queda **No promovido** sin que el comité lo marque.",
+        "**Completar cupos** usa una sola regla, la misma de la semilla y del cierre: en el orden de inscripción de la lista larga, atleta si cabe, si no suplente, si no no promovido. Nunca toca a quien ya tiene decisión.",
+        "**En lote** (HU-NO-P09), la acción se simula con la validación de cupo en secuencia sobre una copia de las decisiones: aplica solo si caben todos los seleccionados. Todo lote deja la delegación en promoción en curso.",
         "Finalizar exige: nadie por decidir, ningún límite superado y ninguna solicitud pendiente.",
         "Una delegación finalizada guardada antes de un cambio en la lista larga se completa al leerla con la misma regla."
       ]
