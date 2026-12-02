@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../shared/vendor/foundations/components.css">
 <link rel="stylesheet" href="../shared/vendor/foundations/icons.css">
 <script type="module" src="../shared/vendor/stencil/nwt.esm.js"></script>
-<link rel="stylesheet" href="../shared/sdk-ajustes.css">
+<link rel="stylesheet" href="../shared/sdk-ajustes.css?v=3">
 <style>
 /* Prototipo de una sola pantalla, siempre en claro. Estilos del SDK (foundations + nwt-*); aquí solo layout y tokens --naotech-*. */
 *{box-sizing:border-box}
@@ -48,7 +48,7 @@ body{margin:0;background:var(--naotech-app-color-100);color:var(--naotech-app-co
 /* El texto de la vista a la izquierda y su acción a la derecha, bajo las pestañas. */
 .ph-leadrow{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin:8px 0}
 @media (max-width:640px){.ph h1{font-size:22px;flex-basis:100%}.ph-act{width:100%;margin-left:0}.ph-act nwt-button .nwt-button{flex:1;justify-content:center}}
-.a1-tb{margin-bottom:20px}.gt{white-space:nowrap}.gt b{font-weight:600;color:var(--naotech-app-color-700)}
+.a1-tb{margin-bottom:20px}.gt{display:block}.gt b{font-weight:600;color:var(--naotech-app-color-700)}
 .toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 /* Filtros de A1 en una fila: el buscador toma el sobrante y los selectores van a su ancho. */
 .toolbar nwt-searchbox{flex:1 1 280px;min-width:200px;--naotech-searchbox-width:100%}
@@ -410,14 +410,14 @@ function cupoCell(r){var hm=GH.filter(function(g){return r.generos[g[0]]}),sin=h
  if(r.sinCupo||(hm.length&&sin.length===hm.length&&!r.mixtoAbierto))return '<span class="lk-row">'+nbadge('off','Sin tope definido','La delegación solo declara que va; no se valida un tope')+btn('lk','Poner tope',{'data-go':'a3','data-mx':r.id})+'</span>';
  var t=hm.map(function(g){return gTxt(r,g[0])});
  if(hm.length===2&&t[0]===t[1])out='<span class="gt"><b>'+t[0]+'</b></span><span class="sub">Hombres y Mujeres</span>';
- else out=hm.map(function(g,i){return '<span class="gt"><b>'+g[1].charAt(0)+':</b> '+t[i]+'</span>'}).join(' · ');
- if(r.mixtoAbierto){var m=sideOf(r,'X');out+=(out?' · ':'')+'<span class="gt"><b>Mixto:</b> '+(m.atletas==null?'abierto':gTxt(r,'X'))+'</span>'}
+ else out=hm.map(function(g,i){return '<span class="gt"><b>'+g[1].charAt(0)+':</b> '+t[i]+'</span>'}).join('');
+ if(r.mixtoAbierto){var m=sideOf(r,'X');out+='<span class="gt"><b>Mixto:</b> '+(m.atletas==null?'abierto':gTxt(r,'X'))+'</span>'}
  return out}
 function notasR(r){var n=(r.notas||[]).filter(function(t){return !/en blanco/i.test(t)});[r.masc,r.fem].forEach(function(sd,i){if(r.generos[i?'M':'H']&&sd&&sd.nota&&n.indexOf(sd.nota)<0)n.push(sd.nota)});return n.map(cl)}
 
 /* ---------- A1 ---------- */
 var PER=15,A1={p:1,q:'',s:'',g:'',e:''};
-var A1C=[['Deporte','120px'],['Modalidad','120px'],['Cupo Hombres / Mujeres','160px'],['Mínimo','80px',{num:1}],['Tope por delegación','110px'],['Notas','minmax(190px, 2fr)'],['','136px',{act:1}]];
+var A1C=[['Deporte','minmax(96px, 1fr)'],['Modalidad','minmax(88px, 1fr)'],['Cupo Hombres / Mujeres','168px'],['Mínimo','56px',{num:1}],['Tope por delegación','112px'],['Notas','minmax(104px, 2fr)'],['','88px',{act:1}]];
 function a1View(){
  return '<div class="page">'+a1Head(true)+
  alertB('informative','',{id:'a1-imp',role:'status',hidden:true})+
@@ -456,7 +456,7 @@ function a1Draw(){
  var im=$('#a1-imp');if(ST.imp){im.hidden=false;bt(im,'Última importación: '+ST.imp.n+' filas guardadas ('+ST.imp.a+' con alerta) y '+ST.imp.e+' omitidas por error.')}else im.hidden=true;
  var page=list.slice((A1.p-1)*PER,A1.p*PER);
  $('#a1-tbl').innerHTML=DT(A1C,page.map(function(r){var nt=nvNota(r).concat(notasR(r)),k=r.id+'|'+(gKeys(r)[0]||'H'),x={r:r,g:'H'},ln=lcNote(r);
-  return TR(A1C,['<b>'+esc(r.nombre.d)+'</b>',esc(r.nombre.m),cupoCell(r),minCell(x),topeCell(x),'<span class="mini">'+(ln||'')+(nt.length?'<span class="lcn">'+esc(nt.join(' · '))+'</span>':(ln?'':DIM))+'</span>',btn('lk','Editar cupo',{'data-go':'a3','data-mx':r.id})],{'data-k':k})}),{id:'a1-b'})+(page.length?'':emptyS('Sin resultados','Prueba con otro deporte, género o término.'));
+  return TR(A1C,['<b>'+esc(r.nombre.d)+'</b>',esc(r.nombre.m),cupoCell(r),minCell(x),topeCell(x),'<span class="mini">'+(ln||'')+(nt.length?'<span class="lcn">'+esc(nt.join(' · '))+'</span>':(ln?'':DIM))+'</span>',btn('lk','Editar cupo',{'data-go':'a3','data-mx':r.id})],{'data-k':k})}),{id:'a1-b','min-column-width':'56px'})+(page.length?'':emptyS('Sin resultados','Prueba con otro deporte, género o término.'));
  var pg=$('#a1-pg');pg.totalPages=pn;pg.currentPage=A1.p;
  $$('#a1-sum [data-e]').forEach(function(b){b.onclick=function(){A1.e=b.getAttribute('data-e');A1.p=1;$('#a1-e').value=A1.e;a1Draw()}});
  $('#a1-conf').onclick=function(){a1Conf(true)};$('#a1-niv').onclick=function(){a1Nv(true)};faseSync();
@@ -729,12 +729,12 @@ function nav(id,o){go(id,o)}
 /* ---------- A4 ---------- */
 /* D19: las modalidades con cupos mixtos por sus pruebas llevan un límite conjunto Hombres + Mujeres; Ecuestre es el único mixto abierto. */
 var MXSEL=null;
-function sideTxt(r,sd){if(r.sinCupo||!sd||sd.atletas==null)return '<span class="dim">Sin tope definido</span>';return pl(sd.atletas,'atleta','atletas')+(sd.suplentes?' + '+pl(sd.suplentes,'suplente','suplentes'):'')}
+function sideTxt(r,sd){if(r.sinCupo||!sd||sd.atletas==null)return '<span class="dim">Sin tope definido</span>';var nb=function(x){return x.replace(' ','\u00a0')};return nb(pl(sd.atletas,'atleta','atletas'))+(sd.suplentes?' + '+nb(pl(sd.suplentes,'suplente','suplentes')):'')}
 function sideLc(r,sd){if(sd&&sd.atletas==null&&lcDef(r)&&!r.sinCupo)return '<span class="dim">Solo límite conjunto</span>';return sideTxt(r,sd)}
 function lcBadge(r){if(!lcDef(r))return nbadge('off','Sin límite definido','Esta modalidad no tiene cupo mixto definido: no se valida un límite conjunto');
  return lcRev(r)?nbadge('warn','Por revisar','El límite conjunto es menor que el cupo de un género: ese cupo no se puede completar'):nbadge('pos','Definido')}
-var A4C=[['Deporte','minmax(110px, 1fr)'],['Modalidad','minmax(110px, 1fr)'],['Hombres','minmax(120px, 1fr)'],['Mujeres','minmax(120px, 1fr)'],['Límite atletas','90px',{num:1}],['Límite suplentes','100px',{num:1}],['Estado','130px'],['','110px',{act:1}]];
-var A4M=[['Deporte','minmax(120px, 1fr)'],['Modalidad','minmax(120px, 1fr)'],['Mixto','minmax(150px, 1fr)'],['Hombres','minmax(130px, 1fr)'],['Mujeres','minmax(130px, 1fr)'],['','136px',{act:1}]];
+var A4C=[['Deporte','minmax(92px, 1fr)'],['Modalidad','minmax(84px, 1fr)'],['Hombres','minmax(76px, 1fr)'],['Mujeres','minmax(76px, 1fr)'],['Límite atletas','80px',{num:1}],['Límite suplentes','96px',{num:1}],['Estado','116px'],['','92px',{act:1}]];
+var A4M=[['Deporte','minmax(96px, 1fr)'],['Modalidad','minmax(104px, 1fr)'],['Mixto','minmax(120px, 1fr)'],['Hombres','minmax(120px, 1fr)'],['Mujeres','minmax(120px, 1fr)'],['','96px',{act:1}]];
 function a4Mount(){
  var ab=ST.reglas.filter(function(r){return r.mixtoAbierto}),lm=ST.reglas.filter(function(r){return r.lc}),nd=lm.filter(lcDef).length;
  var h='<div class="page">'+header({title:'Límites conjuntos',sub:'En modalidades mixtas, Hombres y Mujeres comparten un límite general.',tab:'a4'})+

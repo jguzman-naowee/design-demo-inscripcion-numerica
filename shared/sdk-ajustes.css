@@ -16,6 +16,10 @@ nwt-button { display: inline-flex !important; }
 /* Hueco 7: en modo tarjeta (móvil) nwt-datatable-cell no pinta su «label»; se muestra desde data-label. */
 .nwt-datatable--cards .nwt-datatable__cell[data-label]::before { content: attr(data-label); display: block; margin-bottom: var(--naotech-sizing-2); font-size: var(--naotech-caption-font-size); font-weight: var(--naotech-font-weight-semibold); color: var(--naotech-app-color-700); }
 
+/* Hueco 6: la tabla mide max-content y una celda larga la saca de la card; llena el ancho y solo
+   crece (con scroll) si las columnas de verdad no caben. */
+.nwt-datatable.nwt-datatable:not(.nwt-datatable--native) .nwt-datatable__table > table { width: 100%; min-width: min-content; }
+
 /* F8: foundations 4.7.0 no trae los glifos `check` ni `minus` que pinta nwt-checkbox; sin ellos
    «marcada» e «indeterminada» se ven iguales. Se dibujan con borde, solo dentro de la casilla. */
 .nwt-checkbox__control .naotech-icon-check:before, .nwt-checkbox__control .naotech-icon-minus:before { content: ''; position: absolute; inset: 0; margin: auto; box-sizing: border-box; }

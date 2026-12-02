@@ -522,16 +522,16 @@ window.InscNumNom = (function () {
     return '<section class="ll-card ll-card--tabla" aria-labelledby="nm-tfila"><div class="ll-bar"><h2 id="nm-tfila" tabindex="-1">' + esc(filaTxt(f)) + '</h2>' +
       '<span class="nm-cupo">' + (f.exc ? bdg('informative', 'quiet', 'Cupo ampliado por excepción') : '') + '<span>Inscritos <b>' + f.todos.length + '</b></span><span>Atletas <b>' + a + '</b> de ' + capTxt(f.of.a) + '</span><span>Suplentes <b>' + s + '</b> de ' + capTxt(f.of.s) + '</span>' + comp + '</span></div>' + nota +
       (edit ? '<p class="ll-sr" role="status" aria-live="polite" data-vivo></p>' + barraSel(m, d, f, ids) : '') +
-      dtab('nm-table', cols, f.todos.map(function (p) {
+      dtab('nm-table' + (edit ? ' nm-table--edit' : ''), cols, f.todos.map(function (p) {
         var v = efectiva(m, d, p.id), nom = p.nombres + ' ' + p.apellidos;
         return fila(cols, [edit ? chk({ 'data-pick': p.id, 'aria-label': 'Seleccionar a ' + nom }, ids.indexOf(p.id) >= 0, false, nom) : esc(nom),
-          '<span class="tab">' + esc(p.doc) + '</span>', rolTxt(p)].concat(edit ? (function (c) { return [c[0], '<span class="nm-acc">' + verPerfil(p) + c[1] + '</span>']; })(control(m, d, p, v)) : ['<span class="nm-est">' + decBadge(v) + verPerfil(p) + '</span>']));
+          '<span class="tab">' + esc(p.doc) + '</span>', rolTxt(p)].concat(edit ? (function (c) { return [c[0], '<span class="nm-acc">' + verPerfil(p) + c[1] + '</span>']; })(control(m, d, p, v)) : [decBadge(v), '<span class="nm-acc">' + verPerfil(p) + '</span>']));
       }), '') + '</section>';
   }
   function filaTxt(f) { return f.dep + ' · ' + f.mod + ' · ' + GL[f.g]; }
   function PCOL(edit) {
-    // El nombre se lleva el ancho; inscrito como y estado se ajustan a su contenido (DC-181).
-    return [['Nombre completo', '3fr'], ['Documento', '104px'], ['Inscrito como', '84px'], [edit ? 'Estado de la decisión' : 'Estado', '1.2fr']].concat(edit ? [['Acción', '196px', 'nm-end', 1]] : []);
+    // Los anchos son los mínimos de la plantilla de nominal.css: así el SDK pasa a tarjetas justo cuando no caben (hueco 7).
+    return [['Nombre completo', '140px'], ['Documento', '100px'], ['Inscrito como', '84px'], [edit ? 'Estado de la decisión' : 'Estado', edit ? '110px' : '150px'], ['Acción', edit ? '188px' : '96px', 'nm-ac', 1]];
   }
 
   /* ── HU-NO-P09: decisión en lote, completar cupo y resolver pendientes ── */
@@ -714,14 +714,15 @@ window.InscNumNom = (function () {
         var nd = vis.filter(function (y) { return y.f.dep === x.f.dep; }).length;
         var gr = i && vis[i - 1].f.dep === x.f.dep ? '' : '<div class="nwt-datatable__subheader nm-gr" role="row"><b>' + esc(x.f.dep) + '</b><span>' + nd + (nd === 1 ? ' persona' : ' personas') + '</span></div>';
         return gr + fila(GCOL, [esc(x.p.nombres + ' ' + x.p.apellidos), '<span class="tab">' + esc(x.p.doc) + '</span>', '<span class="nm-est">' + esc(x.f.mod + ' · ' + GL[x.f.g]) + (exc && exc.indexOf(x.f.dep) >= 0 ? bdg('informative', 'quiet', 'Cupo ampliado por excepción') : '') + '</span>', rolTxt(x.p),
-          '<span class="nm-est">' + (d ? decBadge(x.v) : off(pRev)) + verPerfil(x.p) + '</span>']);
+          d ? decBadge(x.v) : off(pRev), verPerfil(x.p)]);
       }), l.length ? 'Nadie coincide con la búsqueda.' : 'Su delegación no inscribió deportistas en la lista larga.') + (LIGERO = false, '') + '</section>';
   }
-  var GCOL = [['Nombre completo', 'minmax(170px, 2fr)'], ['Documento', '120px'], ['Información deportiva', 'minmax(170px, 2fr)'], ['Inscrito como', '110px'], ['Estado', 'minmax(150px, 1.2fr)']];
+  // Mínimos de la plantilla .nm-pers (nominal.css), para que el SDK pase a tarjetas cuando no caben.
+  var GCOL = [['Nombre completo', '150px'], ['Documento', '112px'], ['Información deportiva', '170px'], ['Inscrito como', '100px'], ['Estado', '150px'], ['Acción', '56px', 'nm-ac', 1]];
 
   /* ── Perfil del deportista: réplica de athlete-detail de SUID (Eventos → Deportistas → «Ver perfil»).
      Etiquetas literales de su es.json; lo que la demo no trae va con «-», como hace SUID. ── */
-  // Sin columna propia: una columna más manda la tabla a tarjetas a 1280 px (hueco 7).
+  // Siempre en su columna, después del estado y al inicio: mismo lugar en edición, lectura y delegado.
   function verPerfil(p) {
     var a = { 'data-ficha': p.id, title: 'Ver perfil', 'nwt-variant': 'mute', 'nwt-size': 'small', 'nwt-theme': 'neutral' }, lb = esc('Ver perfil de ' + p.nombres + ' ' + p.apellidos);
     // En la tabla ligera del delegado va el marcado del SDK sin hidratar, como el resto de esa tabla.

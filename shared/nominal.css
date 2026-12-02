@@ -172,8 +172,9 @@
 /* DC-181: el nombre no se trunca; parte en dos líneas si hace falta. */
 .nm-dt .nm-chk .nwt-checkbox__label { white-space: normal; overflow: visible; text-overflow: clip; }
 /* DC-181: nwt-datatable reparte las columnas por igual e ignora `size`; se fija la plantilla aquí. */
-.nm-dt.nm-table { --nwt-datatable-fallback-columns: minmax(170px, 3fr) 104px 84px minmax(116px, 1.2fr) !important; }
-.nm-dt.nm-table:has(nwt-datatable-title.nm-end) { --nwt-datatable-fallback-columns: minmax(140px, 3fr) 100px 84px minmax(110px, 1fr) 188px !important; }
+.nm-dt.nm-table { --nwt-datatable-fallback-columns: minmax(140px, 3fr) 100px 84px minmax(150px, 1.2fr) 96px !important; }
+.nm-dt.nm-table--edit { --nwt-datatable-fallback-columns: minmax(140px, 3fr) 100px 84px minmax(110px, 1fr) 188px !important; }
+.nm-dt.nm-pers { --nwt-datatable-fallback-columns: minmax(150px, 2fr) 112px minmax(170px, 2fr) 100px minmax(150px, 1.2fr) 56px !important; }
 /* DC-182: los botones de acción no parten su texto. */
 .nm-acc nwt-button, .nm-acc .nwt-button, .nm-acc .nwt-button__content { white-space: nowrap; }
 .nm-acc { display: inline-flex; align-items: center; gap: 8px; flex-wrap: nowrap; }

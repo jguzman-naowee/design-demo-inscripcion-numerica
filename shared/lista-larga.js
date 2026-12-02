@@ -296,7 +296,7 @@ window.InscNumLL = (function () {
   }
   /* DC-018: la tabla de delegaciones cabe en la card sin scroll lateral. */
   var COLS_DEL = [{ t: 'Delegación', size: '2fr' }, { t: 'Inscritos', size: '1fr', cls: 'll-num' }, { t: 'Cupos declarados', size: '1fr', cls: 'll-num' },
-    { t: 'Avance', size: '140px' }, { t: 'Modalidades completas', size: '96px' }, { t: 'Última inscripción', size: '1fr' }, { t: '<span class="ll-sr">Acción</span>', l: 'Acción', size: '128px', cls: 'll-go' }];
+    { t: 'Avance', size: '140px' }, { t: 'Modalidades completas', size: '96px' }, { t: 'Última inscripción', size: '1fr' }, { t: '<span class="ll-sr">Acción</span>', l: 'Acción', size: '112px', cls: 'll-go' }];
   function kpi(l, v, s) { return '<div class="ll-kpi"><span class="ll-kpi__l">' + l + '</span><span class="ll-kpi__v">' + v + (s ? ' <small>' + s + '</small>' : '') + '</span></div>'; }
   function estadoBadge() { var f = fase(); return '<nwt-badge nwt-size="medium" nwt-variant="quiet" nwt-theme="' + ({ abierta: 'positive', antes: 'informative', cerrada: 'neutral' }[f.st] || 'neutral') + '">' + f.label + '</nwt-badge>'; }
   /* Cabecera con el mismo formato que la de la fase numérica (DC-011): card, título, estado e indicadores. */

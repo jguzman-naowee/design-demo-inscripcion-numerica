@@ -292,4 +292,4 @@
 /* En modo tarjeta (móvil) el SDK no pinta el «label» de la celda: se muestra desde data-label. */
 .ll-dt.nwt-datatable--cards .nwt-datatable__cell[data-label]:not(.ll-go)::before { content: attr(data-label); display: block; margin-bottom: var(--naotech-sizing-2); font-size: var(--naotech-caption-font-size); font-weight: var(--naotech-font-weight-semibold); color: var(--text-secondary); }
 /* DC-161: nwt-datatable ignora `size` y reparte igual; plantilla fija con «Modalidades completas» angosta. */
-.ll-dt.ll-dt--del { --nwt-datatable-fallback-columns: minmax(150px, 2.2fr) minmax(72px, 1fr) minmax(88px, 1fr) 140px 96px minmax(96px, 1fr) 128px !important; }
+.ll-dt.ll-dt--del { --nwt-datatable-fallback-columns: minmax(150px, 2.2fr) minmax(72px, 1fr) minmax(88px, 1fr) 140px 96px minmax(96px, 1fr) 112px !important; }
