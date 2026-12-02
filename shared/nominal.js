@@ -81,9 +81,9 @@ window.InscNumNom = (function () {
     if (fr) return 'flex:' + fr[1] + ' 0 ' + mn + ';min-width:' + mn;
     return z ? 'flex:0 0 ' + z + ';min-width:max(' + mn + ', ' + z + ')' : null;
   }
-  /* El host de nwt-button no recibe foco: se enfoca su <button> interno, y se reintenta porque
-     Stencil oculta (visibility) a los ancestros nwt-* hasta que terminan de hidratar. */
-  function foco(h, n) { if (!h || !h.isConnected) return; n = n || 0; var b = h.querySelector('button, input'); if (b) { try { b.focus({ preventScroll: true }); } catch (_) { b.focus(); } }
+  /* El host de nwt-button no recibe foco: se enfoca su <button> interno (nwt-checkbox sí lo recibe).
+     Se reintenta porque Stencil oculta (visibility) a los ancestros nwt-* hasta que terminan de hidratar. */
+  function foco(h, n) { if (!h || !h.isConnected) return; n = n || 0; var b = h.tagName === 'NWT-BUTTON' ? h.querySelector('button, input') : h; if (b) { try { b.focus({ preventScroll: true }); } catch (_) { b.focus(); } }
     if ((!b || document.activeElement !== b) && n < 20) setTimeout(function () { foco(h, n + 1); }, 50); }
 
   /* ─── Cupo oficial: misma resolución que el consolidado del comité (fase.html, cupos()) ─── */
@@ -168,7 +168,7 @@ window.InscNumNom = (function () {
     if (m.idx === atl || h < 2) return { est: 'pend', dec: null, fin: null };
     var d = porDefecto(m);
     // El comité escoge en el orden de la lista larga; el resto pasa a suplente si cabe.
-    Object.keys(d).forEach(function (id) { if (d[id] === null) d[id] = puede(m, d, id, 'A') ? 'A' : puede(m, d, id, 'S') ? 'S' : 'N'; });
+    completar(m, d, Object.keys(d));
     if (h < 4) { var parcial = {}; Object.keys(d).forEach(function (id, i) { parcial[id] = i % 3 ? d[id] : null; }); return { est: 'borr', dec: parcial, fin: null }; }
     return { est: 'fin', dec: d, fin: { dec: d, fecha: '0' + (1 + h) + '/09/2027 1' + h + ':30' } };
   }
@@ -178,8 +178,7 @@ window.InscNumNom = (function () {
   function sana(m, r) {
     if (!r || r.est !== 'fin' || !r.dec || !r.fin) return r;
     var ids = Object.keys(m.porId), d = r.dec; if (ids.every(function (id) { return d[id]; })) return r;
-    d = JSON.parse(JSON.stringify(d));
-    ids.forEach(function (id) { if (!d[id]) d[id] = puede(m, d, id, 'A') ? 'A' : puede(m, d, id, 'S') ? 'S' : 'N'; });
+    d = completar(m, JSON.parse(JSON.stringify(d)), ids);
     return { est: r.est, dec: d, fin: { dec: d, fecha: r.fin.fecha, exc: r.fin.exc }, reab: r.reab, sim: r.sim };
   }
   function decActual(st, m) { var r = reg(st, m); return r.dec || porDefecto(m); }
@@ -194,6 +193,9 @@ window.InscNumNom = (function () {
     if (cap != null && cuenta(m, d, [e.f], rol, id) >= cap) return false;
     return !m.grupos.some(function (g) { return g.rol === rol && g.filas.indexOf(e.f) >= 0 && cuenta(m, d, g.filas, rol, id) >= g.cap; });
   }
+  /* Regla única para completar cupos (semilla, sana, finalizarTodas y HU-NO-P09): en el orden dado,
+     atleta si cabe, si no suplente, si no no promovido. Nunca toca a quien ya tiene decisión. */
+  function completar(m, d, ids) { ids.forEach(function (id) { if (!d[id]) d[id] = puede(m, d, id, 'A') ? 'A' : puede(m, d, id, 'S') ? 'S' : 'N'; }); return d; }
   /* Con el cupo lleno se puede intercambiar con quien ocupa ese rol en la misma fila: los totales no cambian. */
   function ocupan(m, d, id, rol) {
     var e = m.porId[id]; if (!e || (rol === 'A' && e.p.rol === 'S')) return [];
@@ -214,7 +216,7 @@ window.InscNumNom = (function () {
   /* ─── Vista ─── */
   // DC-118: oculto por ahora; poner en true para volver a mostrar «Solicitar sobreestimación».
   var MOSTRAR_SOLICITUD = false;
-  var S = { el: null, code: null, deleg: null, fila: null, q: '', est: '', sest: '', soloDec: false, mq: '', gen: '', ord: 'az', dlg: null, F: {}, toast: '', back: null };
+  var S = { el: null, code: null, deleg: null, fila: null, q: '', est: '', sest: '', soloDec: false, mq: '', gen: '', ord: 'az', dlg: null, F: {}, toast: '', back: null, pick: [], pickF: null, backSel: null };
   function ro() { return S.code !== 'comite' || !!leer().cerrada || antes(); }
 
   /* ─── Ciclo de vida en «Simular»: «Lista para cerrar» es abierta con las 34 finalizadas ─── */
@@ -236,7 +238,7 @@ window.InscNumNom = (function () {
       var m = modelo(i), r = reg(st, m); if (r.est === 'fin' && r.dec && !resumen(m, r.dec).dec) continue;
       // Se recorre todo el modelo, no las llaves guardadas: un borrador viejo puede no traer a todos.
       var d = JSON.parse(JSON.stringify(r.dec || porDefecto(m))), f = {}, ex = [];
-      Object.keys(m.porId).forEach(function (id) { if (!d[id]) d[id] = puede(m, d, id, 'A') ? 'A' : puede(m, d, id, 'S') ? 'S' : 'N'; });
+      completar(m, d, Object.keys(m.porId));
       Object.keys(m.porId).forEach(function (k) { f[k] = d[k]; });
       m.filas.forEach(function (x) { if (x.exc && ex.indexOf(x.dep) < 0) ex.push(x.dep); });
       st.d[i] = { est: 'fin', dec: f, fin: { dec: f, fecha: ahora(), exc: ex }, sim: 1 };
@@ -252,7 +254,7 @@ window.InscNumNom = (function () {
     }
     if (v === 'lista' || v === 'cerrada') finalizarTodas(st);
     if (v === 'cerrada') st.cerrada = { fecha: ahora() };
-    guardar(st); S.dlg = null; S.F = {};
+    guardar(st); S.dlg = null; S.F = {}; S.pick = [];
     if (S.code !== 'delegado') S.deleg = null;
     render();
     try { window.dispatchEvent(new CustomEvent('inscnum-ciclo')); } catch (_) { }
@@ -268,7 +270,7 @@ window.InscNumNom = (function () {
     /* Variante pedida por ?v= (mapa de flujos): detalle de Atlántico, un diálogo o un filtro, sin clics. */
     var V = window.InscNumV ? window.InscNumV() : {};
     if (code !== 'delegado' && V.nom === 'detalle' && LL()) S.deleg = LL().ATL;
-    if (code === 'comite' && /^(fin|sol|cerrar)$/.test(V.dlg || '')) { if (V.dlg !== 'cerrar' && LL()) S.deleg = LL().ATL; S.dlg = V.dlg; }
+    if (code === 'comite' && /^(fin|sol|cerrar|resolver)$/.test(V.dlg || '')) { if (V.dlg !== 'cerrar' && LL()) S.deleg = LL().ATL; S.dlg = V.dlg; }
     if (/^(pend|borr|fin)$/.test(V.est || '')) S.est = V.est;
     OVER = /^(antes|abierta|lista|cerrada)$/.test(V.ciclo || '') ? { v: V.ciclo } : null;
     el.addEventListener('click', onClick); el.addEventListener('input', onInput); el.addEventListener('change', onCampo); el.addEventListener('nwtChange', onNwt);
@@ -277,9 +279,11 @@ window.InscNumNom = (function () {
   /* Buscadores y selects del SDK avisan con nwtChange (valor en e.detail), no con input/change nativos. */
   function onNwt(e) {
     var h = e.target; if (!h || !h.hasAttribute) return;
+    if (h.hasAttribute('data-pick')) { var id = h.getAttribute('data-pick'); S.pick = S.pick.filter(function (x) { return x !== id; }).concat(e.detail ? [id] : []); return pintarSel(); }
+    if (h.hasAttribute('data-pick-all')) { S.pick = e.detail ? null : []; return pintarSel(true); }
     if (h.hasAttribute('data-q')) { S.q = e.detail || ''; return render(); }
-    if (h.hasAttribute('data-mq')) { S.mq = e.detail || ''; return render(); }
-    if (h.hasAttribute('data-sel')) { var k = h.getAttribute('data-sel'), v = String(e.detail == null ? '' : e.detail); if (k === 'solo') S.soloDec = v === '1'; else S[k] = v; return render(); }
+    if (h.hasAttribute('data-mq')) { S.mq = e.detail || ''; S.pick = []; return render(); }
+    if (h.hasAttribute('data-sel')) { var k = h.getAttribute('data-sel'), v = String(e.detail == null ? '' : e.detail); if (k === 'solo') S.soloDec = v === '1'; else S[k] = v; S.pick = []; return render(); }
   }
   /* Las opciones de nwt-select son una propiedad (arreglo): el HTML las trae en data-opts y aquí se cargan. */
   function selects() {
@@ -308,6 +312,8 @@ window.InscNumNom = (function () {
     // El foco vuelve al botón que abrió el modal; dentro del modal arranca en la opción marcada.
     var op = S.el.querySelector('dialog .nm-opt input:checked, dialog .nm-opt input:not(:disabled)'); if (op) op.focus();
     if (!S.dlg && S.back) { foco(S.el.querySelector('[data-decidir="' + String(S.back).replace(/"/g, '\\"') + '"]')); S.back = null; }
+    // Acciones en lote: el foco vuelve a quien abrió el modal o, si ya no está, al título de la fila.
+    if (!S.dlg && S.backSel) { foco(S.el.querySelector(S.backSel) || S.el.querySelector('#nm-tfila')); S.backSel = null; }
   }
   function nombre(i) { var ll = LL(), n = CON.delegaciones[i] || ''; return ll && ll.corto ? ll.corto(n) : n; }
 
@@ -422,7 +428,8 @@ window.InscNumNom = (function () {
       : st.cerrada ? '<span class="ll-lock">' + I.lock + 'Inscripción nominal cerrada</span>'
       : antes() ? '<span class="ll-lock">' + I.lock + 'Abre el ' + dmy(ciclo().abre) + '</span>'
       : pedir + (r.est === 'fin' ? btn('mute', 'Reabrir', { 'data-act': 'reabrir' })
-      : btn('loud', 'Finalizar delegación', { 'data-act': 'finalizar', icon: 'positive', 'aria-disabled': listo ? null : 'true' }));
+      : (edit && rs.dec ? btn('mute', 'Resolver pendientes', { 'data-act': 'resolver' }) : '') +
+        btn('loud', 'Finalizar delegación', { 'data-act': 'finalizar', icon: 'positive', 'aria-disabled': listo ? null : 'true' }));
     var avSol = ps ? nota('neutral', 'info') + '<b>Solicitud de sobreestimación pendiente para ' + esc(ps.dep) + '</b><span>' +
       (S.code === 'admin' ? 'El comité no puede finalizar esta delegación hasta que usted responda la solicitud.' : 'Puede seguir decidiendo, pero no podrá finalizar la delegación hasta que el administrador responda.') + '</span>' + NOTA_FIN : '';
     var tSol = sols.length ? '<section class="ll-card" aria-labelledby="nm-tsold"><div class="ll-bar"><h2 id="nm-tsold">Solicitudes de sobreestimación <span class="ll-count">' + sols.length + '</span></h2></div>' + solTabla(sols.slice().reverse(), S.code === 'admin' && !st.cerrada, false) + '</section>' : '';
@@ -501,14 +508,92 @@ window.InscNumNom = (function () {
       (gA && edit ? '<p class="ll-hint nm-hint">Inscribió ' + f.A.length + ' atletas, pero el límite conjunto «' + esc(g2txt(gA)) + '» es de ' + gA.cap + ' atletas en total: escoja a quiénes promueve.</p>' : '') +
       (edit && mot.length ? '<p class="ll-hint nm-hint">' + mot.join(' ') + '</p>' : '') +
       (gs.length ? '<p class="ll-hint nm-hint">' + gs.map(function (g) { return gTxt(m, d, g) + '.'; }).join('<br>') + '</p>' : '');
-    return '<section class="ll-card ll-card--tabla" aria-labelledby="nm-tfila"><div class="ll-bar"><h2 id="nm-tfila">' + esc(f.dep + ' · ' + f.mod + ' · ' + GL[f.g]) + '</h2>' +
-      '<span class="nm-cupo">' + (f.exc ? bdg('informative', 'quiet', 'Cupo ampliado por excepción') : '') + '<span>Inscritos <b>' + f.todos.length + '</b></span><span>Atletas <b>' + a + '</b> de ' + capTxt(f.of.a) + '</span><span>Suplentes <b>' + s + '</b> de ' + capTxt(f.of.s) + '</span></span></div>' + nota +
-      dtab('nm-table', PCOL(edit), f.todos.map(function (p) {
-        var v = efectiva(m, d, p.id);
-        return fila(PCOL(edit), [esc(p.nombres + ' ' + p.apellidos), '<span class="tab">' + esc(p.doc) + '</span>', rolTxt(p)].concat(edit ? control(m, d, p, v) : [decBadge(v)]));
+    var ids = pickIds(f, edit), cols = PCOL(edit);
+    var comp = edit && filaDec(m, d, f) ? btn('mute', 'Completar cupo', { 'data-act': 'completar', class: 'nm-comp' }, 'small') : '';
+    return '<section class="ll-card ll-card--tabla" aria-labelledby="nm-tfila"><div class="ll-bar"><h2 id="nm-tfila" tabindex="-1">' + esc(filaTxt(f)) + '</h2>' +
+      '<span class="nm-cupo">' + (f.exc ? bdg('informative', 'quiet', 'Cupo ampliado por excepción') : '') + '<span>Inscritos <b>' + f.todos.length + '</b></span><span>Atletas <b>' + a + '</b> de ' + capTxt(f.of.a) + '</span><span>Suplentes <b>' + s + '</b> de ' + capTxt(f.of.s) + '</span>' + comp + '</span></div>' + nota +
+      (edit ? '<p class="ll-sr" role="status" aria-live="polite" data-vivo></p>' + barraSel(m, d, f, ids) : '') +
+      dtab('nm-table', cols, f.todos.map(function (p) {
+        var v = efectiva(m, d, p.id), nom = p.nombres + ' ' + p.apellidos;
+        return fila(cols, [edit ? chk({ 'data-pick': p.id, 'aria-label': 'Seleccionar a ' + nom }, ids.indexOf(p.id) >= 0, false, nom) : esc(nom),
+          '<span class="tab">' + esc(p.doc) + '</span>', rolTxt(p)].concat(edit ? control(m, d, p, v) : [decBadge(v)]));
       }), '') + '</section>';
   }
-  function PCOL(edit) { return [['Nombre completo', 'minmax(150px, 2fr)'], ['Documento', '120px'], ['Inscrito como', '110px'], [edit ? 'Estado de la decisión' : 'Estado', 'minmax(150px, 1.4fr)']].concat(edit ? [['Acción', '112px', 'nm-end', 1]] : []); }
+  function filaTxt(f) { return f.dep + ' · ' + f.mod + ' · ' + GL[f.g]; }
+  function PCOL(edit) {
+    return [['Nombre completo', 'minmax(150px, 2fr)'], ['Documento', '120px'], ['Inscrito como', '110px'], [edit ? 'Estado de la decisión' : 'Estado', 'minmax(150px, 1.4fr)']].concat(edit ? [['Acción', '112px', 'nm-end', 1]] : []);
+  }
+
+  /* ── HU-NO-P09: decisión en lote, completar cupo y resolver pendientes ── */
+  // checked siempre explícito: nwt-checkbox pinta «indeterminado» cuando checked queda sin valor.
+  function chk(a, on, mixed, tx) { return '<nwt-checkbox class="nm-chk" nwt-size="medium"' + at(a) + ' checked="' + !!on + '"' + (mixed ? ' indeterminate' : '') + '>' + esc(tx) + '</nwt-checkbox>'; }
+  /* La selección vive en S y solo dentro de la fila editable; se devuelve en orden de inscripción. */
+  function pickIds(f, edit) {
+    if (!edit || S.pickF !== f.k) { S.pick = []; S.pickF = f.k; }
+    var todos = S.pick === null;
+    S.pick = f.todos.filter(function (p) { return todos || S.pick.indexOf(p.id) >= 0; }).map(function (p) { return p.id; });
+    return S.pick;
+  }
+  function cuantos(n, rol) { return n + (rol === 'N' ? (n === 1 ? ' no promovido' : ' no promovidos') : (n === 1 ? ' promovido' : ' promovidos') + (rol === 'A' ? ' como atleta' : ' como suplente')); }
+  function resTxt(c) { var l = ['A', 'S', 'N'].filter(function (k) { return c[k]; }).map(function (k) { return cuantos(c[k], k); }); return l.length > 1 ? l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1] : l[0] || 'nadie cambia'; }
+  /* Se simula con puede() sobre una copia, en orden de inscripción: el lote aplica solo si caben todos. */
+  function lote(m, d, ids, rol) {
+    var q = rol === 'A' ? 'atletas' : 'suplentes';
+    if (ids.every(function (id) { return efectiva(m, d, id) === rol; })) return { why: (ids.length === 1 ? 'Ya está' : 'Ya están') + ' como ' + DEC_OP[rol].toLowerCase() + '.' };
+    if (rol === 'N') return {};
+    var sup = ids.filter(function (id) { return m.porId[id].p.rol === 'S'; }).length;
+    if (rol === 'A' && sup) return { ver: 1, why: (sup === 1 ? 'hay 1 suplente' : 'hay ' + sup + ' suplentes') + ' en la selección y quien se inscribió como suplente solo puede quedar como suplente.' };
+    var d2 = Object.assign({}, d), caben = 0; ids.forEach(function (id) { d2[id] = null; });
+    var mot = lleno(m, d2, m.porId[ids[0]].f, rol);
+    ids.forEach(function (id) { if (puede(m, d2, id, rol)) { d2[id] = rol; caben++; } });
+    if (caben === ids.length) return {};
+    return { ver: 1, why: caben ? 'seleccionó ' + ids.length + ', ' + (caben === 1 ? 'cabe 1 ' + q.slice(0, -1) : 'caben ' + caben + ' ' + q) + '.' : (mot || 'no queda cupo de ' + q + '.').replace(/^./, function (x) { return x.toLowerCase(); }) };
+  }
+  var ACC = [['A', 'Promover como atleta', 'loud'], ['S', 'Promover como suplente', 'mute'], ['N', 'No promover', 'mute']];
+  /* La casilla va en la celda del nombre, que le sirve de etiqueta, y «Seleccionar todos» sobre la tabla:
+     en modo tarjetas (móvil y esta tabla a 1280 px, hueco 7) el encabezado no se ve. */
+  function barraSel(m, d, f, ids) {
+    var n = ids.length, t = f.todos.length;
+    return '<div class="nm-masiva' + (n ? ' is-on' : '') + '" role="group" aria-label="Decidir en lote">' + chk({ 'data-pick-all': '' }, n > 0 && n === t, n > 0 && n < t, 'Seleccionar todos') +
+      '<div class="nm-masiva__sel" data-masiva>' + accionesSel(m, d, ids) + '</div></div>';
+  }
+  function accionesSel(m, d, ids) {
+    var n = ids.length; if (!n) return '';
+    var why = [], bs = ACC.map(function (o) {
+      var x = lote(m, d, ids, o[0]); if (x.ver) why.push('<span><b>' + o[1] + ':</b> ' + esc(x.why) + '</span>');
+      return btn(o[2], o[1], { 'data-act': 'mas-' + o[0], 'nwt-theme': o[0] === 'N' ? 'negative' : null, 'aria-disabled': x.why ? 'true' : null, 'data-why': x.why ? o[1] + ': ' + x.why : null });
+    }).join('');
+    return '<span class="nm-masiva__n"><b>' + n + (n === 1 ? ' seleccionado' : ' seleccionados') + '</b>' + btn('mute', 'Quitar selección', { 'data-act': 'mas-limpiar' }, 'small') + '</span>' +
+      '<span class="nm-masiva__acts">' + bs + '</span>' + (why.length ? '<p class="ll-hint nm-hint nm-masiva__why">' + why.join('') + '</p>' : '');
+  }
+  /* Marcar casillas no repinta la vista: solo la barra, la casilla «todos» y el conteo, sin perder foco ni scroll. */
+  function pintarSel(todos) {
+    var m = modelo(S.deleg), d = decActual(leer(), m), f = m.filas.filter(function (x) { return x.k === S.fila; })[0];
+    var box = S.el.querySelector('.nm-masiva'), bar = S.el.querySelector('[data-masiva]'), all = S.el.querySelector('[data-pick-all]'), vivo = S.el.querySelector('[data-vivo]');
+    if (!f || !box || !bar || !all) return render();
+    var ids = pickIds(f, true), n = ids.length, t = f.todos.length;
+    if (todos) Array.prototype.forEach.call(S.el.querySelectorAll('[data-pick]'), function (c) { c.checked = n > 0; });
+    all.checked = n > 0 && n === t; all.indeterminate = n > 0 && n < t;
+    box.classList.toggle('is-on', n > 0); bar.innerHTML = accionesSel(m, d, ids);
+    if (vivo) vivo.textContent = n ? n + (n === 1 ? ' seleccionado' : ' seleccionados') + ' de ' + t + '.' : 'Selección vacía.';
+  }
+  /* «Completar cupo» y «Resolver pendientes»: la regla de siempre, simulada para el resumen del modal. */
+  function filasLote(m, todas) { return todas ? m.filas : m.filas.filter(function (x) { return x.k === S.fila; }); }
+  function plan(m, d, fs) {
+    var ids = [], pend = []; fs.forEach(function (f) { f.todos.forEach(function (p) { ids.push(p.id); if (!efectiva(m, d, p.id)) pend.push(p.id); }); });
+    var d2 = completar(m, Object.assign({}, d), ids), c = { A: 0, S: 0, N: 0, n: pend.length, ids: ids, filas: fs.filter(function (f) { return filaDec(m, d, f); }).length };
+    pend.forEach(function (id) { c[d2[id]]++; });
+    return c;
+  }
+  function editable() { return S.deleg !== null && !ro() && reg(leer(), modelo(S.deleg)).est !== 'fin'; }
+  function lotear(rol, ids) {
+    var m = modelo(S.deleg), d = decActual(leer(), m), f = m.filas.filter(function (x) { return x.k === S.fila; })[0];
+    if (!f || !editable()) return;
+    ids = ids || pickIds(f, true); if (!ids.length) return;
+    var x = lote(m, d, ids, rol); if (x.why) { S.toast = x.why.replace(/^./, function (c) { return c.toUpperCase(); }); return; }
+    mutar(function (r) { ids.forEach(function (id) { r.dec[id] = rol; }); r.est = 'borr'; });
+    S.toast = cuantos(ids.length, rol) + '. Guardado en borrador.'; S.pick = []; S.backSel = '[data-pick-all]';
+  }
   var DEC_OP = { A: 'Atleta', S: 'Suplente', N: 'No promovido' };
   /* La decisión se toma en un modal; la fila solo muestra su estado y abre el modal. */
   function control(m, d, p, v) {
@@ -610,6 +695,19 @@ window.InscNumNom = (function () {
     } else if (S.dlg === 'dec') {
       var dd = dlgDec(); if (!dd) return '';
       t = [dd.t, dd.sub, null, 'Aplicar promoción']; body = dd.body;
+    } else if (S.dlg === 'masN') {
+      // Mismo tono que la confirmación individual (DC-120), una sola vez para todo el lote.
+      var nn = (S.F.ids || []).length, fx = filasLote(modelo(S.deleg))[0];
+      t = ['¿Confirmas no promover a ' + nn + (nn === 1 ? ' persona?' : ' personas?'), fx ? esc(filaTxt(fx)) : '',
+        (nn === 1 ? 'Esta persona no viajará' : 'Estas ' + nn + ' personas no viajarán') + ' a los Juegos. Mientras la inscripción nominal siga abierta, podrá cambiar esta decisión.', 'Confirmar'];
+    } else if (S.dlg === 'completar' || S.dlg === 'resolver') {
+      var res = S.dlg === 'resolver', m4 = modelo(S.deleg), c4 = plan(m4, decActual(leer(), m4), filasLote(m4, res)), f4 = filasLote(m4)[0];
+      var cel = function (k, tx) { return '<div><dt>' + tx + '</dt><dd>' + c4[k] + '</dd></div>'; };
+      t = [res ? 'Resolver pendientes' : 'Completar cupo', res ? esc(nombre(S.deleg)) : f4 ? esc(filaTxt(f4)) : '', null, res ? 'Resolver pendientes' : 'Completar cupo'];
+      body = '<div class="nm-dlg"><p class="nm-dlg__txt">' + (c4.n === 1 ? 'La persona por decidir' : 'Las ' + c4.n + ' personas por decidir') + (res ? ' de ' + c4.filas + (c4.filas === 1 ? ' modalidad' : ' modalidades') : '') +
+        (c4.n === 1 ? ' se resuelve' : ' se resuelven') + ' en el orden de inscripción: atleta si cabe, si no suplente, si no no promovido.</p>' +
+        '<dl class="nm-cupos nm-cupos--3">' + cel('A', 'Promovidos como atleta') + cel('S', 'Promovidos como suplente') + cel('N', 'No promovidos') + '</dl>' +
+        '<p class="ll-hint nm-hint">Lo que el comité ya decidió no cambia.' + (res ? ' La delegación no se finaliza: «Finalizar delegación» sigue siendo un paso aparte.' : '') + '</p></div>';
     } else {
       sol = solPorId(S.F.id) || {};
       t = ['Rechazar solicitud', esc(nombre(sol.deleg) + ' · ' + sol.dep), null, 'Rechazar solicitud'];
@@ -618,6 +716,7 @@ window.InscNumNom = (function () {
     // «No promover» y «Confirmar» van con el tema negativo del SDK en vez de un rojo propio.
     var bt = function (c, act, tx, x) { return btn(c, tx, { 'data-act': act, 'nwt-theme': /neg/.test(x || '') ? 'negative' : null, class: x ? x.replace('nm-btn--neg', '').trim() || null : null, disabled: act === 'dlg-ok' && S.dlg === 'dec' && (!S.F.sel || S.F.sel === S.F.cur) }); };
     var foot = S.dlg === 'dec' && S.F.conf ? bt('mute', 'dec-n-no', 'Volver') + bt('loud', 'dec-n-ok', 'Confirmar', 'nm-btn--neg')
+      : S.dlg === 'masN' ? bt('mute', 'dlg-x', 'Volver') + bt('loud', 'dlg-ok', 'Confirmar', 'nm-btn--neg')
       : (S.dlg === 'dec' && dd.puedeN ? bt('mute', 'dec-n', 'No promover', 'nm-btn--neg nm-foot__l') : '') + bt('mute', 'dlg-x', 'Cancelar') + bt('loud', 'dlg-ok', t[3]);
     return '<dialog class="ll-dlg nm-dlgw" aria-labelledby="nm-dlg"><div class="ll-dlg__head"><div><h2 id="nm-dlg">' + t[0] + '</h2>' + (t[1] ? '<p>' + t[1] + '</p>' : '') + '</div><button type="button" class="ll-icon" data-act="dlg-x" aria-label="Cerrar">' + I.x + '</button></div>' +
       (body || '<p class="ll-dlg__txt">' + t[2] + '</p>') + '<div class="ll-dlg__foot">' + foot + '</div></dialog>';
@@ -647,11 +746,12 @@ window.InscNumNom = (function () {
     // Los data-* van en el host de nwt-button; el clic llega al <button> interno o al host (casos del marco).
     var t = e.target.closest('nwt-button') || e.target.closest('button'); if (!t || !S.el.contains(t)) return;
     if (t.getAttribute('aria-disabled') === 'true') {
+      if (t.hasAttribute('data-why')) return toast(t.getAttribute('data-why'));
       var ps = S.deleg !== null && pendiente(leer(), S.deleg);
       S.toast = t.getAttribute('data-act') !== 'finalizar' ? 'Faltan delegaciones por finalizar.' : ps ? 'No puede finalizar mientras la solicitud de sobreestimación para ' + ps.dep + ' esté pendiente.' : 'Para finalizar no puede quedar nadie por decidir ni un límite superado.'; return render();
     }
-    if (t.hasAttribute('data-deleg')) { S.deleg = +t.getAttribute('data-deleg'); S.fila = null; S.soloDec = false; return arriba(), render(); }
-    if (t.hasAttribute('data-fila')) { S.fila = t.getAttribute('data-fila'); return render(); }
+    if (t.hasAttribute('data-deleg')) { S.deleg = +t.getAttribute('data-deleg'); S.fila = null; S.soloDec = false; S.pick = []; return arriba(), render(); }
+    if (t.hasAttribute('data-fila')) { S.fila = t.getAttribute('data-fila'); S.pick = []; return render(); }
     if (t.hasAttribute('data-gen')) { S.gen = t.getAttribute('data-gen'); return render(); }
     if (t.hasAttribute('data-ord')) { S.ord = t.getAttribute('data-ord'); return render(); }
     if (t.hasAttribute('data-solo')) { S.soloDec = t.getAttribute('data-solo') === '1'; return render(); }
@@ -661,7 +761,11 @@ window.InscNumNom = (function () {
     if (t.hasAttribute('data-rech')) { S.dlg = 'rech'; S.F = { id: t.getAttribute('data-rech') }; return render(); }
     if (t.hasAttribute('data-decidir')) { S.dlg = 'dec'; S.F = { id: t.getAttribute('data-decidir') }; S.back = S.F.id; return render(); }
     switch (t.getAttribute('data-act')) {
-      case 'volver': S.deleg = null; S.q = ''; S.est = ''; arriba(); return render();
+      case 'volver': S.deleg = null; S.q = ''; S.est = ''; S.pick = []; arriba(); return render();
+      case 'mas-limpiar': S.pick = []; S.backSel = '[data-pick-all]'; return render();
+      case 'mas-A': case 'mas-S': lotear(t.getAttribute('data-act').slice(4)); return render();
+      case 'mas-N': S.dlg = 'masN'; S.F = { ids: S.pick.slice() }; S.backSel = '[data-act="mas-N"]'; return render();
+      case 'completar': case 'resolver': S.dlg = t.getAttribute('data-act'); S.F = {}; S.backSel = '[data-act="' + S.dlg + '"]'; return render();
       case 'finalizar': S.dlg = 'fin'; return render();
       case 'solicitar': S.dlg = 'sol'; S.F = {}; return render();
       case 'cerrar-fase': S.dlg = 'cerrar'; return render();
@@ -698,6 +802,15 @@ window.InscNumNom = (function () {
         var dx = px ? efectiva(mm, decActual(leer(), mm), px.id) : null;
         S.toast = 'Decisión aplicada: ' + pe.p.nombres + ' ' + pe.p.apellidos + ' queda como ' + DEC_OP[F.sel].toLowerCase() + '.' + (px ? ' ' + px.nombres + ' ' + px.apellidos + ' sale de ' + (F.sel === 'A' ? 'atletas' : 'suplentes') + ' y queda ' + (dx === 'N' ? 'no promovido' : 'por decidir') + '.' : '') + ' Guardada en borrador.';
       }
+    } else if (S.dlg === 'masN') {
+      lotear('N', F.ids);
+    } else if (S.dlg === 'completar' || S.dlg === 'resolver') {
+      var res = S.dlg === 'resolver', m5 = modelo(S.deleg), c5 = plan(m5, decActual(leer(), m5), filasLote(m5, res));
+      if (editable() && c5.n) {
+        mutar(function (r, m) { completar(m, r.dec, c5.ids); r.est = 'borr'; });
+        S.toast = (res ? 'Pendientes resueltos: ' : 'Cupo completado: ') + resTxt(c5) + '. Guardado en borrador.' + (res ? ' La delegación lo verá cuando la finalice.' : '');
+      }
+      S.pick = []; S.backSel = '#nm-tfila';
     } else if (S.dlg === 'rech') {
       if (!String(F.motivo || '').trim()) { F.err = { motivo: 'Escriba el motivo del rechazo.' }; return render(); }
       rechazar(F.id, F.motivo.trim()); S.toast = 'Solicitud rechazada. El comité verá el motivo.';

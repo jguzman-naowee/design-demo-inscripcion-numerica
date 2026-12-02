@@ -99,3 +99,19 @@
 @media (max-width: 1000px) { .nm-ctl { flex-wrap: wrap; } }
 /* Envoltorio único de las filas dentro de nwt-datatable (ver dtab en nominal.js). */
 .nm .nm-filas { display: contents; }
+
+/* HU-NO-P09: barra de la selección dentro de la tarjeta de la fila; nada fijo que tape la tabla en móvil (CH-023). */
+/* A 768 px y menos la tarjeta queda angosta por el menú y el panel: lo que no quepa se desplaza aquí, no la página. */
+.nm-masiva { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; min-width: 0; padding: 4px 12px; overflow-x: auto; border: 1px solid var(--naotech-app-color-200); border-radius: var(--naotech-radius-xl); }
+.nm-masiva.is-on { padding: 8px 12px; border-color: var(--naotech-primary-color-200); background: var(--naotech-primary-color-050); }
+/* Fila 1: «Seleccionar todos» y el conteo; fila 2: las acciones; fila 3: por qué alguna no aplica. */
+.nm-masiva__sel { display: contents; }
+.nm-masiva__acts { flex-basis: 100%; }
+.nm-masiva__n { display: inline-flex; align-items: center; gap: 12px; font-size: 14px; color: var(--naotech-app-color-900); }
+.nm-masiva__n b { font-weight: var(--naotech-font-weight-semibold); font-variant-numeric: tabular-nums; }
+.nm-masiva__acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.nm .nm-masiva__why { flex-basis: 100%; display: flex; flex-direction: column; gap: 2px; margin: 0; }
+.nm-masiva__why b { font-weight: var(--naotech-font-weight-semibold); color: var(--naotech-app-color-900); }
+.nm-cupos--3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 560px) { .nm-cupos--3 { grid-template-columns: 1fr; } }
+.nm-dlg__txt { margin: 0; font-size: 14px; line-height: 1.55; color: var(--naotech-app-color-700); }
