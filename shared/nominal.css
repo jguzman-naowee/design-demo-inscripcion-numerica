@@ -100,18 +100,80 @@
 /* Envoltorio único de las filas dentro de nwt-datatable (ver dtab en nominal.js). */
 .nm .nm-filas { display: contents; }
 
-/* HU-NO-P09: barra de la selección dentro de la tarjeta de la fila; nada fijo que tape la tabla en móvil (CH-023). */
-/* A 768 px y menos la tarjeta queda angosta por el menú y el panel: lo que no quepa se desplaza aquí, no la página. */
-.nm-masiva { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; min-width: 0; padding: 4px 12px; overflow-x: auto; border: 1px solid var(--naotech-app-color-200); border-radius: var(--naotech-radius-xl); }
+/* HU-NO-P09 / DC-164: barra de la selección dentro de la tarjeta de la fila; nada fijo que tape la tabla en móvil (CH-023). */
+/* Fila 1: qué está seleccionado; fila 2: qué hacer; fila 3: bloqueos con su salida. Sin overflow: recortaría el menú. */
+.nm-masiva { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; min-width: 0; padding: 6px 12px; border: 1px solid var(--naotech-app-color-200); border-radius: var(--naotech-radius-xl); }
 .nm-masiva.is-on { padding: 8px 12px; border-color: var(--naotech-primary-color-200); background: var(--naotech-primary-color-050); }
-/* Fila 1: «Seleccionar todos» y el conteo; fila 2: las acciones; fila 3: por qué alguna no aplica. */
 .nm-masiva__sel { display: contents; }
-.nm-masiva__acts { flex-basis: 100%; }
-.nm-masiva__n { display: inline-flex; align-items: center; gap: 12px; font-size: 14px; color: var(--naotech-app-color-900); }
-.nm-masiva__n b { font-weight: var(--naotech-font-weight-semibold); font-variant-numeric: tabular-nums; }
-.nm-masiva__acts { display: flex; flex-wrap: wrap; gap: 8px; }
-.nm .nm-masiva__why { flex-basis: 100%; display: flex; flex-direction: column; gap: 2px; margin: 0; }
-.nm-masiva__why b { font-weight: var(--naotech-font-weight-semibold); color: var(--naotech-app-color-900); }
+.nm-masiva__all { display: inline-flex; align-items: center; gap: 2px; }
+.nm-masiva__vacio { font-size: 13px; color: var(--naotech-app-color-700); }
+.nm-masiva__n { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--naotech-app-color-700); }
+.nm-masiva__n b { font-weight: var(--naotech-font-weight-semibold); font-variant-numeric: tabular-nums; color: var(--naotech-app-color-900); }
+.nm-masiva__acts { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 8px; }
+.nm-masiva__fixes { flex-basis: 100%; display: flex; flex-direction: column; gap: 4px; padding-top: 8px; border-top: 1px solid var(--naotech-primary-color-200); }
+.nm .nm-masiva__fix { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; font-size: 13px; line-height: 1.4; color: var(--naotech-app-color-700); }
+.nm-masiva__fix b { font-weight: var(--naotech-font-weight-semibold); color: var(--naotech-app-color-900); }
+/* DC-165: menú «Seleccionar por grupo» con las piezas de nwt-dropdown de foundations. */
+.nm-pickm { position: relative; }
+.nm-pickm__t { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: var(--naotech-radius-lg); color: var(--naotech-app-color-700); cursor: pointer; list-style: none; }
+.nm-pickm__t::-webkit-details-marker { display: none; }
+.nm-pickm__t:hover, .nm-pickm[open] .nm-pickm__t { background: var(--naotech-app-color-100); color: var(--naotech-app-color-900); }
+.nm-pickm__t:focus-visible { outline: 2px solid var(--naotech-primary-color-700); outline-offset: 2px; }
+.nm-pickm__t svg { width: 16px; height: 16px; }
+.nm-pickm[open] .nm-pickm__t svg { transform: rotate(180deg); }
+/* A 640 px o menos foundations lo vuelve hoja inferior fija: ahí sí se puede desplazar la barra sin recortarlo. */
+@media (min-width: 641px) { .nm .nm-pickm__l { top: calc(100% + 4px); left: 0; width: max-content; min-width: 240px; } }
+@media (max-width: 640px) { .nm-masiva { overflow-x: auto; } }
+.nm-pickm__l .nwt-dropdown__option { width: 100%; border: 0; background: none; font: inherit; color: var(--naotech-app-color-900); text-align: left; }
+.nm-pickm__l .nwt-dropdown__option:hover:not(:disabled) { --pvt-signal-background: var(--naotech-primary-color-700); background: var(--naotech-primary-color-050); }
+.nm-pickm__l .nwt-dropdown__option:disabled { color: var(--naotech-app-color-500); }
+.nm-pickm__l .nwt-dropdown__option > span:first-of-type { flex: 1; }
+.nm-pickm__c { font-variant-numeric: tabular-nums; color: var(--naotech-app-color-700); }
 .nm-cupos--3 { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 560px) { .nm-cupos--3 { grid-template-columns: 1fr; } }
 .nm-dlg__txt { margin: 0; font-size: 14px; line-height: 1.55; color: var(--naotech-app-color-700); }
+
+/* Perfil del deportista: réplica de athlete-detail de SUID con piezas del SDK. */
+.nm-pf { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.nm-pf__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.nm-pf__row { display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch; }
+.nm-pf__card { flex: 999 1 520px; min-width: 0; }
+.nm-pf__met { flex: 1 1 220px; display: flex; flex-direction: column; gap: 12px; }
+.nm-pf__met h3, .nm-pf__sec h3 { margin: 0; font-size: 16px; font-weight: var(--naotech-font-weight-semibold); color: var(--naotech-app-color-900); }
+.nm-pf__met .nm-pf__grid { grid-template-columns: 1fr; gap: 10px; }
+.nm-pf__badges { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
+.nm-pf__tabs { gap: 20px; }
+.nm-pf__panel { display: flex; flex-direction: column; gap: 24px; }
+.nm-pf__panel[hidden] { display: none; }
+.nm-pf__sec { display: flex; flex-direction: column; gap: 14px; }
+.nm-pf__sec + .nm-pf__sec { padding-top: 20px; border-top: 1px solid var(--naotech-app-color-200); }
+.nm-pf__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px 24px; margin: 0; }
+.nm-pf__grid > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.nm-pf__grid dt { font-size: 12.5px; color: var(--naotech-app-color-700); }
+.nm-pf__grid dd { margin: 0; font-size: 14px; color: var(--naotech-app-color-900); overflow-wrap: anywhere; }
+.nm-pf__sport { display: flex; flex-direction: column; gap: 8px; max-width: 520px; padding: 16px 20px; border: 1px solid var(--naotech-app-color-200); border-radius: var(--naotech-radius-xl); }
+.nm-pf__sport .nm-pf__badges { margin-left: 0; }
+.nm-pf__sport h4 { margin: 0; font-size: 15px; font-weight: var(--naotech-font-weight-semibold); }
+.nm-pf__sport .nm-pf__grid { margin-top: 8px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.nm-pf__meta { margin: 0; font-size: 13px; color: var(--naotech-app-color-700); }
+.nm-pf__empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 32px 16px; text-align: center; }
+.nm-pf__empty h3 { margin: 0; font-size: 16px; font-weight: var(--naotech-font-weight-semibold); }
+.nm-pf__empty p { margin: 0 0 8px; color: var(--naotech-app-color-700); }
+.nm-pf__tl { list-style: none; margin: 0; padding: 0; }
+.nm-pf__tl li { display: flex; gap: 14px; align-items: flex-start; }
+.nm-pf__tl p { margin: 0; font-size: 14px; color: var(--naotech-app-color-900); }
+.nm-pf__ini { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--naotech-primary-color-100); color: var(--naotech-primary-color-800); font-weight: var(--naotech-font-weight-semibold); }
+.nm-pf__tl .nm-pf__tt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+.nm-pf__tl .nm-pf__by { margin-top: 4px; font-size: 12.5px; color: var(--naotech-app-color-700); }
+@container (max-width: 640px) { .nm-pf__card .nm-pf__badges { flex-basis: 100%; margin-left: 0; } }
+
+/* El estado «Promoción en curso» va en una línea (DC-179). */
+.ll-table--del nwt-badge, .ll-table--del .nwt-badge, .ll-table--del .nt-badge { white-space: nowrap; }
+/* DC-181: el nombre no se trunca; parte en dos líneas si hace falta. */
+.nm-dt .nm-chk .nwt-checkbox__label { white-space: normal; overflow: visible; text-overflow: clip; }
+/* DC-181: nwt-datatable reparte las columnas por igual e ignora `size`; se fija la plantilla aquí. */
+.nm-dt.nm-table { --nwt-datatable-fallback-columns: minmax(170px, 3fr) 104px 84px minmax(116px, 1.2fr) !important; }
+.nm-dt.nm-table:has(nwt-datatable-title.nm-end) { --nwt-datatable-fallback-columns: minmax(140px, 3fr) 100px 84px minmax(110px, 1fr) 188px !important; }
+/* DC-182: los botones de acción no parten su texto. */
+.nm-acc nwt-button, .nm-acc .nwt-button, .nm-acc .nwt-button__content { white-space: nowrap; }
+.nm-acc { display: inline-flex; align-items: center; gap: 8px; flex-wrap: nowrap; }

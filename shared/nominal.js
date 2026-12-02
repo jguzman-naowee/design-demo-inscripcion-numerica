@@ -83,7 +83,7 @@ window.InscNumNom = (function () {
   }
   /* El host de nwt-button no recibe foco: se enfoca su <button> interno (nwt-checkbox sí lo recibe).
      Se reintenta porque Stencil oculta (visibility) a los ancestros nwt-* hasta que terminan de hidratar. */
-  function foco(h, n) { if (!h || !h.isConnected) return; n = n || 0; var b = h.tagName === 'NWT-BUTTON' ? h.querySelector('button, input') : h; if (b) { try { b.focus({ preventScroll: true }); } catch (_) { b.focus(); } }
+  function foco(h, n) { if (!h || !h.isConnected) return; n = n || 0; var b = /^NWT-(ICON-)?BUTTON$/.test(h.tagName) || h.classList.contains('nwt-icon-button') ? h.querySelector('button, input') : h; if (b) { try { b.focus({ preventScroll: true }); } catch (_) { b.focus(); } }
     if ((!b || document.activeElement !== b) && n < 20) setTimeout(function () { foco(h, n + 1); }, 50); }
 
   /* ─── Cupo oficial: misma resolución que el consolidado del comité (fase.html, cupos()) ─── */
@@ -216,7 +216,7 @@ window.InscNumNom = (function () {
   /* ─── Vista ─── */
   // DC-118: oculto por ahora; poner en true para volver a mostrar «Solicitar sobreestimación».
   var MOSTRAR_SOLICITUD = false;
-  var S = { el: null, code: null, deleg: null, fila: null, q: '', est: '', sest: '', soloDec: false, mq: '', gen: '', ord: 'az', dlg: null, F: {}, toast: '', back: null, pick: [], pickF: null, backSel: null };
+  var S = { el: null, code: null, deleg: null, fila: null, q: '', est: '', sest: '', soloDec: false, mq: '', gen: '', ord: 'az', dlg: null, F: {}, toast: '', back: null, pick: [], pickF: null, backSel: null, perfil: null, ptab: 'datos' };
   function ro() { return S.code !== 'comite' || !!leer().cerrada || antes(); }
 
   /* ─── Ciclo de vida en «Simular»: «Lista para cerrar» es abierta con las 34 finalizadas ─── */
@@ -266,7 +266,7 @@ window.InscNumNom = (function () {
   }
 
   function mount(el, code) {
-    S.el = el; S.code = code; S.deleg = code === 'delegado' ? (LL() ? LL().ATL : 0) : null; S.fila = null; S.q = ''; S.est = ''; S.mq = ''; S.gen = ''; S.ord = 'az'; S.dlg = null;
+    S.el = el; S.code = code; S.deleg = code === 'delegado' ? (LL() ? LL().ATL : 0) : null; S.fila = null; S.q = ''; S.est = ''; S.mq = ''; S.gen = ''; S.ord = 'az'; S.dlg = null; S.perfil = null;
     /* Variante pedida por ?v= (mapa de flujos): detalle de Atlántico, un diálogo o un filtro, sin clics. */
     var V = window.InscNumV ? window.InscNumV() : {};
     if (code !== 'delegado' && V.nom === 'detalle' && LL()) S.deleg = LL().ATL;
@@ -284,6 +284,15 @@ window.InscNumNom = (function () {
     if (h.hasAttribute('data-q')) { S.q = e.detail || ''; return render(); }
     if (h.hasAttribute('data-mq')) { S.mq = e.detail || ''; S.pick = []; return render(); }
     if (h.hasAttribute('data-sel')) { var k = h.getAttribute('data-sel'), v = String(e.detail == null ? '' : e.detail); if (k === 'solo') S.soloDec = v === '1'; else S[k] = v; S.pick = []; return render(); }
+    // Pestañas del perfil: solo se alterna el panel, sin repintar, para no perder el foco del nwt-tabs.
+    if (h.hasAttribute('data-ptab')) { S.ptab = String(e.detail); Array.prototype.forEach.call(S.el.querySelectorAll('[data-pp]'), function (x) { x.hidden = x.getAttribute('data-pp') !== S.ptab; }); }
+  }
+  /* Arreglos de los nwt-* (items de pestañas y del perfil) son propiedades: llegan en data-props. */
+  function props() {
+    Array.prototype.forEach.call(S.el.querySelectorAll('[data-props]'), function (h) {
+      var o = JSON.parse(h.getAttribute('data-props')), tag = h.tagName.toLowerCase(), set = function () { Object.keys(o).forEach(function (k) { h[k] = o[k]; }); };
+      if (window.customElements && !customElements.get(tag)) customElements.whenDefined(tag).then(set); else set();
+    });
   }
   /* Las opciones de nwt-select son una propiedad (arreglo): el HTML las trae en data-opts y aquí se cargan. */
   function selects() {
@@ -301,10 +310,10 @@ window.InscNumNom = (function () {
     var wy = window.scrollY, ae = document.activeElement, vivo = ae && ae.closest ? ae.closest('nwt-searchbox') : null;
     // El buscador con foco se reinserta vivo: rehidratar uno nuevo perdería teclas mientras carga.
     var clave = vivo && S.el.contains(vivo) ? (vivo.hasAttribute('data-mq') ? '[data-mq]' : '[data-q="' + vivo.getAttribute('data-q') + '"]') : null, pos = clave ? ae.selectionStart : null;
-    var html = S.code === 'delegado' ? vistaDelegado() : S.deleg === null ? vistaLista() : vistaDetalle();
+    var html = (S.perfil && S.deleg !== null && vistaPerfil()) || (S.code === 'delegado' ? vistaDelegado() : S.deleg === null ? vistaLista() : vistaDetalle());
     S.el.innerHTML = '<div class="ll nm">' + html + '</div>' + dlgHtml() + '<div class="ll-toast" role="status" aria-live="polite"></div>';
     if (clave) { var nv = S.el.querySelector(clave); if (nv) { nv.replaceWith(vivo); var qi = vivo.querySelector('input'); if (qi) { qi.focus({ preventScroll: true }); try { qi.setSelectionRange(pos, pos); } catch (_) { } } } }
-    selects();
+    selects(); props();
     var dl = S.el.querySelector('dialog'); if (dl && !dl.open) { try { dl.showModal(); } catch (_) { dl.setAttribute('open', ''); } }
     sc.forEach(function (x) { x[0].scrollTop = x[1]; }); window.scrollTo(0, wy);
     if (S.toast) { toast(S.toast); S.toast = ''; }
@@ -416,7 +425,8 @@ window.InscNumNom = (function () {
           x.m.total ? btn('mute', S.code === 'comite' && !ro() && x.r.est !== 'fin' ? 'Revisar' : 'Ver detalle', { 'data-deleg': x.i, 'icon-end': 'chevron-right' }, 'small') : '']);
       }), 'Ninguna delegación coincide con la búsqueda.') + '</section>';
   }
-  var DCOL = [['Delegación', 'minmax(180px, 2fr)'], ['Estado', 'minmax(170px, 1.4fr)'], ['Inscritos', '92px', 'nm-num'], ['Promovidos', '104px', 'nm-num'], ['Por decidir', '104px', 'nm-num'], ['Finalizada el', '150px'], ['Acción', '140px', 'nm-end', 1]];
+  /* Mínimos que suman < 890px para que a 1280 siga como tabla y no pase a tarjetas (DC-179). */
+  var DCOL = [['Delegación', 'minmax(150px, 2fr)'], ['Estado', 'minmax(150px, 1.4fr)'], ['Inscritos', '84px', 'nm-num'], ['Promovidos', '96px', 'nm-num'], ['Por decidir', '96px', 'nm-num'], ['Finalizada el', '132px'], ['Acción', '128px', 'nm-end', 1]];
 
   /* ── Detalle de una delegación (comité edita; admin solo ve) ── */
   function vistaDetalle() {
@@ -516,12 +526,13 @@ window.InscNumNom = (function () {
       dtab('nm-table', cols, f.todos.map(function (p) {
         var v = efectiva(m, d, p.id), nom = p.nombres + ' ' + p.apellidos;
         return fila(cols, [edit ? chk({ 'data-pick': p.id, 'aria-label': 'Seleccionar a ' + nom }, ids.indexOf(p.id) >= 0, false, nom) : esc(nom),
-          '<span class="tab">' + esc(p.doc) + '</span>', rolTxt(p)].concat(edit ? control(m, d, p, v) : [decBadge(v)]));
+          '<span class="tab">' + esc(p.doc) + '</span>', rolTxt(p)].concat(edit ? (function (c) { return [c[0], '<span class="nm-acc">' + verPerfil(p) + c[1] + '</span>']; })(control(m, d, p, v)) : ['<span class="nm-est">' + decBadge(v) + verPerfil(p) + '</span>']));
       }), '') + '</section>';
   }
   function filaTxt(f) { return f.dep + ' · ' + f.mod + ' · ' + GL[f.g]; }
   function PCOL(edit) {
-    return [['Nombre completo', 'minmax(150px, 2fr)'], ['Documento', '120px'], ['Inscrito como', '110px'], [edit ? 'Estado de la decisión' : 'Estado', 'minmax(150px, 1.4fr)']].concat(edit ? [['Acción', '112px', 'nm-end', 1]] : []);
+    // El nombre se lleva el ancho; inscrito como y estado se ajustan a su contenido (DC-181).
+    return [['Nombre completo', '3fr'], ['Documento', '104px'], ['Inscrito como', '84px'], [edit ? 'Estado de la decisión' : 'Estado', '1.2fr']].concat(edit ? [['Acción', '196px', 'nm-end', 1]] : []);
   }
 
   /* ── HU-NO-P09: decisión en lote, completar cupo y resolver pendientes ── */
@@ -536,47 +547,83 @@ window.InscNumNom = (function () {
   }
   function cuantos(n, rol) { return n + (rol === 'N' ? (n === 1 ? ' no promovido' : ' no promovidos') : (n === 1 ? ' promovido' : ' promovidos') + (rol === 'A' ? ' como atleta' : ' como suplente')); }
   function resTxt(c) { var l = ['A', 'S', 'N'].filter(function (k) { return c[k]; }).map(function (k) { return cuantos(c[k], k); }); return l.length > 1 ? l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1] : l[0] || 'nadie cambia'; }
-  /* Se simula con puede() sobre una copia, en orden de inscripción: el lote aplica solo si caben todos. */
+  /* Se simula con puede() sobre una copia, en orden de inscripción: el lote aplica solo si caben todos.
+     sup y ok solo alimentan las salidas de la barra (DC-165); la regla no cambia. */
   function lote(m, d, ids, rol) {
     var q = rol === 'A' ? 'atletas' : 'suplentes';
     if (ids.every(function (id) { return efectiva(m, d, id) === rol; })) return { why: (ids.length === 1 ? 'Ya está' : 'Ya están') + ' como ' + DEC_OP[rol].toLowerCase() + '.' };
     if (rol === 'N') return {};
-    var sup = ids.filter(function (id) { return m.porId[id].p.rol === 'S'; }).length;
-    if (rol === 'A' && sup) return { ver: 1, why: (sup === 1 ? 'hay 1 suplente' : 'hay ' + sup + ' suplentes') + ' en la selección y quien se inscribió como suplente solo puede quedar como suplente.' };
-    var d2 = Object.assign({}, d), caben = 0; ids.forEach(function (id) { d2[id] = null; });
+    var sup = ids.filter(function (id) { return m.porId[id].p.rol === 'S'; });
+    if (rol === 'A' && sup.length) return { ver: 1, sup: sup, why: sup.length === 1 ? '1 inscrito como suplente no puede quedar como atleta.' : sup.length + ' inscritos como suplente no pueden quedar como atletas.' };
+    var d2 = Object.assign({}, d), ok = []; ids.forEach(function (id) { d2[id] = null; });
     var mot = lleno(m, d2, m.porId[ids[0]].f, rol);
-    ids.forEach(function (id) { if (puede(m, d2, id, rol)) { d2[id] = rol; caben++; } });
-    if (caben === ids.length) return {};
-    return { ver: 1, why: caben ? 'seleccionó ' + ids.length + ', ' + (caben === 1 ? 'cabe 1 ' + q.slice(0, -1) : 'caben ' + caben + ' ' + q) + '.' : (mot || 'no queda cupo de ' + q + '.').replace(/^./, function (x) { return x.toLowerCase(); }) };
+    ids.forEach(function (id) { if (puede(m, d2, id, rol)) { d2[id] = rol; ok.push(id); } });
+    if (ok.length === ids.length) return {};
+    return { ver: 1, ok: ok, why: ok.length ? 'Solo ' + (ok.length === 1 ? 'cabe 1' : 'caben ' + ok.length) + ' de los ' + ids.length + ' como ' + (ok.length === 1 ? q.slice(0, -1) : q) + '.' : mot || 'No queda cupo de ' + q + '.' };
+  }
+  /* Salida de un clic que solo achica la selección; se ofrece si con ella el lote ya aplica tal cual. */
+  function salida(m, d, ids, rol, x) {
+    var keep = x.sup ? ids.filter(function (id) { return x.sup.indexOf(id) < 0; }) : x.ok || [];
+    if (!keep.length || lote(m, d, keep, rol).why && !x.sup) return null;
+    return { keep: keep, tx: x.sup ? (x.sup.length === 1 ? 'Quitarlo de la selección' : 'Quitarlos de la selección') : keep.length === 1 ? 'Dejar solo el que cabe' : 'Dejar solo los ' + keep.length + ' que caben' };
   }
   var ACC = [['A', 'Promover como atleta', 'loud'], ['S', 'Promover como suplente', 'mute'], ['N', 'No promover', 'mute']];
+  var QSEL = [['todos', 'Todos'], ['A', 'Inscritos como atleta'], ['S', 'Inscritos como suplente'], ['P', 'Por decidir']];
+  function grupoSel(m, d, f, k) { return f.todos.filter(function (p) { return k === 'todos' || (k === 'P' ? !efectiva(m, d, p.id) : p.rol === k); }).map(function (p) { return p.id; }); }
   /* La casilla va en la celda del nombre, que le sirve de etiqueta, y «Seleccionar todos» sobre la tabla:
      en modo tarjetas (móvil y esta tabla a 1280 px, hueco 7) el encabezado no se ve. */
   function barraSel(m, d, f, ids) {
     var n = ids.length, t = f.todos.length;
-    return '<div class="nm-masiva' + (n ? ' is-on' : '') + '" role="group" aria-label="Decidir en lote">' + chk({ 'data-pick-all': '' }, n > 0 && n === t, n > 0 && n < t, 'Seleccionar todos') +
-      '<div class="nm-masiva__sel" data-masiva>' + accionesSel(m, d, ids) + '</div></div>';
+    // Menú de selección por grupo junto a la casilla maestra (DC-165); fuera de [data-masiva] para que no se cierre al marcar.
+    var menu = '<details class="nm-pickm" data-pickm><summary class="nm-pickm__t" aria-label="Seleccionar por grupo" title="Seleccionar por grupo">' + I.chev + '</summary>' +
+      '<div class="nwt-dropdown__list nm-pickm__l" role="menu" aria-label="Seleccionar por grupo"><div class="nwt-dropdown__options">' + QSEL.map(function (o) {
+        var c = grupoSel(m, d, f, o[0]).length;
+        return '<button type="button" role="menuitem" class="nwt-dropdown__option' + (c ? '' : ' nwt-dropdown__option--disabled') + '" data-pick-q="' + o[0] + '"' + (c ? '' : ' disabled') + '><span>' + o[1] + '</span><span class="nm-pickm__c">' + c + '</span></button>';
+      }).join('') + '</div></div></details>';
+    return '<div class="nm-masiva' + (n ? ' is-on' : '') + '" role="group" aria-label="Decidir en lote"><span class="nm-masiva__all">' + chk({ 'data-pick-all': '' }, n > 0 && n === t, n > 0 && n < t, 'Seleccionar todos') + menu + '</span>' +
+      '<div class="nm-masiva__sel" data-masiva>' + accionesSel(m, d, ids, t) + '</div></div>';
   }
-  function accionesSel(m, d, ids) {
-    var n = ids.length; if (!n) return '';
-    var why = [], bs = ACC.map(function (o) {
-      var x = lote(m, d, ids, o[0]); if (x.ver) why.push('<span><b>' + o[1] + ':</b> ' + esc(x.why) + '</span>');
-      return btn(o[2], o[1], { 'data-act': 'mas-' + o[0], 'nwt-theme': o[0] === 'N' ? 'negative' : null, 'aria-disabled': x.why ? 'true' : null, 'data-why': x.why ? o[1] + ': ' + x.why : null });
+  /* Contador, acciones con su motivo en el propio botón y, debajo, solo los bloqueos que tienen salida o que dejan sin opción. */
+  function accionesSel(m, d, ids, t) {
+    var n = ids.length; if (!n) return '<span class="nm-masiva__vacio">Marque personas en la tabla para decidir varias a la vez.</span>';
+    var xs = {}, lin = [];
+    var bs = ACC.map(function (o) {
+      var x = xs[o[0]] = lote(m, d, ids, o[0]), qn = { A: 'atletas', S: 'suplentes', N: 'no promovidos' }[o[0]];
+      var res = n === 1 ? 'Queda como ' + DEC_OP[o[0]].toLowerCase() + '.' : 'Los ' + n + ' quedan como ' + qn + '.';
+      return btn(o[2], o[1], { 'data-act': 'mas-' + o[0], 'nwt-theme': o[0] === 'N' ? 'negative' : null, 'aria-disabled': x.why ? 'true' : null, 'data-why': x.why || null, title: x.why || res });
     }).join('');
-    return '<span class="nm-masiva__n"><b>' + n + (n === 1 ? ' seleccionado' : ' seleccionados') + '</b>' + btn('mute', 'Quitar selección', { 'data-act': 'mas-limpiar' }, 'small') + '</span>' +
-      '<span class="nm-masiva__acts">' + bs + '</span>' + (why.length ? '<p class="ll-hint nm-hint nm-masiva__why">' + why.join('') + '</p>' : '');
+    // La línea de atleta manda; la de suplente sale solo si atleta tampoco aplica.
+    ['A', 'S'].forEach(function (r) {
+      var x = xs[r]; if (!x.ver || (r === 'S' && !xs.A.why)) return;
+      var s = salida(m, d, ids, r, x);
+      lin.push('<p class="nm-masiva__fix"><span><b>Como ' + (r === 'A' ? 'atleta' : 'suplente') + ':</b> ' + esc(x.why) + '</span>' +
+        (s ? btn('mute', s.tx, { 'data-act': 'mas-fix', 'data-rol': r, 'data-keep': s.keep.join(',') }, 'small') : '') + '</p>');
+    });
+    return '<span class="nm-masiva__n"><span><b>' + n + '</b> de ' + t + (n === 1 ? ' seleccionado' : ' seleccionados') + '</span>' + btn('mute', 'Quitar selección', { 'data-act': 'mas-limpiar' }, 'small') + '</span>' +
+      '<span class="nm-masiva__acts">' + bs + '</span>' + (lin.length ? '<div class="nm-masiva__fixes">' + lin.join('') + '</div>' : '');
   }
   /* Marcar casillas no repinta la vista: solo la barra, la casilla «todos» y el conteo, sin perder foco ni scroll. */
-  function pintarSel(todos) {
+  function pintarSel(sync) {
     var m = modelo(S.deleg), d = decActual(leer(), m), f = m.filas.filter(function (x) { return x.k === S.fila; })[0];
     var box = S.el.querySelector('.nm-masiva'), bar = S.el.querySelector('[data-masiva]'), all = S.el.querySelector('[data-pick-all]'), vivo = S.el.querySelector('[data-vivo]');
     if (!f || !box || !bar || !all) return render();
     var ids = pickIds(f, true), n = ids.length, t = f.todos.length;
-    if (todos) Array.prototype.forEach.call(S.el.querySelectorAll('[data-pick]'), function (c) { c.checked = n > 0; });
+    if (sync) Array.prototype.forEach.call(S.el.querySelectorAll('[data-pick]'), function (c) { c.checked = ids.indexOf(c.getAttribute('data-pick')) >= 0; });
     all.checked = n > 0 && n === t; all.indeterminate = n > 0 && n < t;
-    box.classList.toggle('is-on', n > 0); bar.innerHTML = accionesSel(m, d, ids);
+    box.classList.toggle('is-on', n > 0); bar.innerHTML = accionesSel(m, d, ids, t);
     if (vivo) vivo.textContent = n ? n + (n === 1 ? ' seleccionado' : ' seleccionados') + ' de ' + t + '.' : 'Selección vacía.';
   }
+  /* Selección por grupo y salidas: cambian S.pick y nada más; la decisión sigue siendo un clic aparte. */
+  function fijarSel(ids, foc) {
+    var mn = S.el.querySelector('[data-pickm]'); if (mn) mn.open = false;
+    S.pick = ids.slice(); pintarSel(true); foco(foc && S.el.querySelector(foc));
+  }
+  function pickGrupo(k) {
+    var m = modelo(S.deleg), d = decActual(leer(), m), f = m.filas.filter(function (x) { return x.k === S.fila; })[0];
+    if (f) fijarSel(grupoSel(m, d, f, k), '[data-pick-all]');
+  }
+  document.addEventListener('click', function (e) { var mn = S.el && S.el.querySelector('[data-pickm][open]'); if (mn && !mn.contains(e.target)) mn.open = false; }, true);
+  document.addEventListener('keydown', function (e) { var mn = e.key === 'Escape' && S.el && S.el.querySelector('[data-pickm][open]'); if (mn) { mn.open = false; mn.querySelector('summary').focus(); } });
   /* «Completar cupo» y «Resolver pendientes»: la regla de siempre, simulada para el resumen del modal. */
   function filasLote(m, todas) { return todas ? m.filas : m.filas.filter(function (x) { return x.k === S.fila; }); }
   function plan(m, d, fs) {
@@ -668,10 +715,68 @@ window.InscNumNom = (function () {
         var nd = vis.filter(function (y) { return y.f.dep === x.f.dep; }).length;
         var gr = i && vis[i - 1].f.dep === x.f.dep ? '' : '<div class="nwt-datatable__subheader nm-gr" role="row"><b>' + esc(x.f.dep) + '</b><span>' + nd + (nd === 1 ? ' persona' : ' personas') + '</span></div>';
         return gr + fila(GCOL, [esc(x.p.nombres + ' ' + x.p.apellidos), '<span class="tab">' + esc(x.p.doc) + '</span>', '<span class="nm-est">' + esc(x.f.mod + ' · ' + GL[x.f.g]) + (exc && exc.indexOf(x.f.dep) >= 0 ? bdg('informative', 'quiet', 'Cupo ampliado por excepción') : '') + '</span>', rolTxt(x.p),
-          d ? decBadge(x.v) : off(pRev)]);
+          '<span class="nm-est">' + (d ? decBadge(x.v) : off(pRev)) + verPerfil(x.p) + '</span>']);
       }), l.length ? 'Nadie coincide con la búsqueda.' : 'Su delegación no inscribió deportistas en la lista larga.') + (LIGERO = false, '') + '</section>';
   }
   var GCOL = [['Nombre completo', 'minmax(170px, 2fr)'], ['Documento', '120px'], ['Información deportiva', 'minmax(170px, 2fr)'], ['Inscrito como', '110px'], ['Estado', 'minmax(150px, 1.2fr)']];
+
+  /* ── Perfil del deportista: réplica de athlete-detail de SUID (Eventos → Deportistas → «Ver perfil»).
+     Etiquetas literales de su es.json; lo que la demo no trae va con «-», como hace SUID. ── */
+  // Sin columna propia: una columna más manda la tabla a tarjetas a 1280 px (hueco 7).
+  function verPerfil(p) {
+    var a = { 'data-ficha': p.id, title: 'Ver perfil', 'nwt-variant': 'mute', 'nwt-size': 'small', 'nwt-theme': 'neutral' }, lb = esc('Ver perfil de ' + p.nombres + ' ' + p.apellidos);
+    // En la tabla ligera del delegado va el marcado del SDK sin hidratar, como el resto de esa tabla.
+    if (LIGERO) return '<span class="nwt-icon-button"' + at(a) + '><button type="button" class="nwt-icon-button__content" aria-label="' + lb + '"><span class="nwt-icon"><i class="naotech-icon-visibility-on"></i></span></button></span>';
+    // Botón con texto y no ícono suelto: «Ver perfil» se lee antes de decidir (DC-180).
+    return btn('mute', 'Ver perfil', { 'data-ficha': p.id, 'aria-label': lb }, 'small');
+  }
+  var TDOC = { TI: 'Tarjeta de identidad', CC: 'Cédula de ciudadanía' }, SXN = { H: 'Hombre', M: 'Mujer' };
+  function partir(s) { var x = String(s || '').trim().match(/^((?:de (?:la |los |las )?|del )?\S+)\s*(.*)$/i); return x ? [x[1], x[2]] : ['', '']; }
+  function edad(nac) {
+    var a = String(nac || '').split('/'), h = ciclo().hoy; if (a.length < 3) return '-';
+    var n = +h.slice(0, 4) - +a[2], mm = +h.slice(5, 7) - +a[1];
+    if (mm < 0 || (mm === 0 && +h.slice(8, 10) < +a[0])) n--;
+    return n >= 0 ? String(n) : '-';
+  }
+  function campos(l) { return '<dl class="nm-pf__grid">' + l.map(function (c) { return '<div><dt>' + c[0] + '</dt><dd>' + esc(c[1] == null || c[1] === '' ? '-' : c[1]) + '</dd></div>'; }).join('') + '</dl>'; }
+  function seccion(t, l) { return '<section class="nm-pf__sec"><h3>' + t + '</h3>' + campos(l) + '</section>'; }
+  function vistaPerfil() {
+    var st = leer(), m = modelo(S.deleg), e = m.porId[S.perfil];
+    if (!e) { S.perfil = null; return ''; }
+    var r = reg(st, m), p = e.p, f = e.f, gestor = S.code !== 'delegado';
+    // El delegado solo ve la última versión finalizada (HU-NO-P05), igual que en su tabla.
+    var d = gestor ? r.dec || porDefecto(m) : r.fin ? r.fin.dec : null, v = d ? efectiva(m, d, p.id) : null;
+    var edit = gestor && !ro() && r.est !== 'fin', ctl = edit ? control(m, d, p, v) : null;
+    var est = ctl ? ctl[0] : d ? decBadge(v) : off(antes() ? 'Por revisar' : 'En revisión');
+    var n = partir(p.nombres), a = partir(p.apellidos), nom = p.nombres + ' ' + p.apellidos;
+    var tabs = [{ id: 'datos', label: 'Datos', value: 'datos' }, { id: 'deportes', label: 'Deportes', value: 'deportes', count: 1 }, { id: 'support', label: 'Personal de apoyo', value: 'support', count: 0 }];
+    // Promociones solo para quien gestiona la promoción, como canManagePromotions en SUID.
+    if (gestor) tabs.push({ id: 'promociones', label: 'Promociones', value: 'promociones' });
+    if (!tabs.some(function (t) { return t.value === S.ptab; })) S.ptab = 'datos';
+    var info = [{ label: 'Delegación', value: nombre(S.deleg) }, { label: 'Deporte', value: f.dep }, { label: 'Modalidad', value: f.mod + ' · ' + GL[f.g] }, { label: 'Inscrito como', value: rolTxt(p) }];
+    var pp = function (id, h) { return '<div class="nm-pf__panel" role="tabpanel" data-pp="' + id + '"' + (S.ptab === id ? '' : ' hidden') + '>' + h + '</div>'; };
+    var datos = seccion('Datos personales', [['Nombre', n[0]], ['Segundo nombre', n[1]], ['Apellido', a[0]], ['Segundo apellido', a[1]], ['Correo electrónico'], ['Teléfono'],
+        ['Tipo de documento', TDOC[p.tipo] || p.tipo], ['Número de documento', p.doc], ['Sexo', SXN[p.sexo]], ['Fecha de nacimiento', p.nac], ['Edad', edad(p.nac)], ['Identidad de género'],
+        ['Tipo de sangre'], ['EPS'], ['Nacionalidad'], ['Talla uniforme'], ['Peso (kg)'], ['Grado escolar'], ['Estatura (cm)']]) +
+      seccion('Datos adicionales', [['Pertenencia a un cabildo o resguardo indígena'], ['Discapacidad'], ['Grupo étnico'], ['Orientación sexual'], ['Víctima de conflicto armado'], ['Niños en protección']]) +
+      seccion('Lugar de nacimiento', [['País de nacimiento'], ['Departamento de nacimiento'], ['Municipio de nacimiento']]) +
+      seccion('Datos de ubicación', [['Dirección'], ['Departamento'], ['Municipio'], ['Zona']]) +
+      seccion('Contacto de emergencia', [['Nombre'], ['Parentesco'], ['Teléfono']]);
+    var deportes = '<section class="nm-pf__sec"><h3>Deportes inscritos</h3><article class="nm-pf__sport"><div class="nm-pf__badges">' + est + '</div><h4>' + esc(nom) + '</h4>' +
+      '<p class="nm-pf__meta">' + esc([GL[f.g], f.dep, f.mod].join(' · ')) + '</p>' +
+      campos([['Inscrito como', rolTxt(p)], ['Pruebas', (p.pr || []).join(' · ')], ['Inscrito el', p.fecha]]) + '</article></section>';
+    var apoyo = '<section class="nm-pf__sec"><h3>Personal de apoyo</h3><p class="ll-empty">No se encontró personal de apoyo asignado.</p></section>';
+    var promo = !gestor ? '' : !v ? '<div class="nm-pf__empty"><h3>Gestionar promociones</h3><p>Aún no hay registros de una promoción.</p>' + (ctl ? ctl[1] : '') + '</div>'
+      : '<ol class="nm-pf__tl"><li><span class="nm-pf__ini" aria-hidden="true">N</span><div><p class="nm-pf__tt"><b>Promoción</b>' + decBadge(v) + '</p>' +
+        '<p>' + (v === 'N' ? 'No fue promovido a la fase' : 'Fue promovido a la fase') + ' <b>Inscripción nominal</b>' + (v === 'S' ? ' como suplente' : v === 'A' ? ' como atleta' : '') + '</p>' +
+        '<p class="nm-pf__by">Por el comité organizador · ' + (r.est === 'fin' ? 'finalizada el ' + esc(r.fin.fecha) : 'sin finalizar') + '</p></div></li></ol>';
+    var met = '<nwt-card class="nm-pf__met" bordered><h3>Métricas</h3>' + campos([['Altura'], ['Peso'], ['Sangre']]) + '</nwt-card>';
+    return '<div class="nm-pf"><div class="nm-pf__top">' + btn('mute', 'Volver', { 'data-act': 'perfil-x', icon: 'chevron-left' }, 'small') + (ctl ? ctl[1] : '') + '</div>' +
+      '<div class="nm-pf__row"><nwt-profile-card class="nm-pf__card"' + at({ initials: (n[0][0] || '') + (a[0][0] || ''), heading: nom, subtitle: (TDOC[p.tipo] || p.tipo) + ' ' + p.doc, 'data-props': JSON.stringify({ itemsInformation: info }) }) + '>' +
+      '<span class="nm-pf__badges">' + est + bdg('informative', 'quiet', 'Inscrito el ' + esc(p.fecha)) + '</span></nwt-profile-card>' + met + '</div>' +
+      '<section class="ll-card nm-pf__tabs"><nwt-tabs data-ptab' + at({ 'data-props': JSON.stringify({ items: tabs, value: S.ptab }) }) + '></nwt-tabs>' +
+      pp('datos', datos) + pp('deportes', deportes) + pp('support', apoyo) + (gestor ? pp('promociones', promo) : '') + '</section></div>';
+  }
 
   /* ─── Diálogos ─── */
   function campo(lab, input, err) { return '<label class="ll-f' + (err ? ' has-err' : '') + '"><span>' + lab + '</span>' + input + (err ? '<small>' + esc(err) + '</small>' : '') + '</label>'; }
@@ -744,6 +849,9 @@ window.InscNumNom = (function () {
   function rechazar(id, mot) { var st = leer(), s = st.sol.filter(function (x) { return x.id === id; })[0]; if (!s || s.est !== 'pend') return; s.est = 'rech'; s.motivo = mot; s.fechaRes = ahora(); guardar(st); }
   function onClick(e) {
     // Los data-* van en el host de nwt-button; el clic llega al <button> interno o al host (casos del marco).
+    // El ojo de la tabla ligera no es nwt-*: su data-ficha está en el envoltorio, no en el <button>.
+    var fi = e.target.closest('[data-ficha]');
+    if (fi && S.el.contains(fi)) { S.perfil = fi.getAttribute('data-ficha'); S.ptab = 'datos'; S.backSel = '[data-act="perfil-x"]'; arriba(); return render(); }
     var t = e.target.closest('nwt-button') || e.target.closest('button'); if (!t || !S.el.contains(t)) return;
     if (t.getAttribute('aria-disabled') === 'true') {
       if (t.hasAttribute('data-why')) return toast(t.getAttribute('data-why'));
@@ -759,11 +867,17 @@ window.InscNumNom = (function () {
     if (t.hasAttribute('data-sest')) { S.sest = t.getAttribute('data-sest'); return render(); }
     if (t.hasAttribute('data-apr')) { S.dlg = 'apr'; S.F = { id: t.getAttribute('data-apr') }; return render(); }
     if (t.hasAttribute('data-rech')) { S.dlg = 'rech'; S.F = { id: t.getAttribute('data-rech') }; return render(); }
+    if (t.hasAttribute('data-pick-q')) return pickGrupo(t.getAttribute('data-pick-q'));
     if (t.hasAttribute('data-decidir')) { S.dlg = 'dec'; S.F = { id: t.getAttribute('data-decidir') }; S.back = S.F.id; return render(); }
     switch (t.getAttribute('data-act')) {
-      case 'volver': S.deleg = null; S.q = ''; S.est = ''; S.pick = []; arriba(); return render();
+      case 'perfil-x':
+        var pid = S.perfil; S.perfil = null; render();
+        var ojo = S.el.querySelector('[data-ficha="' + String(pid).replace(/"/g, '\\"') + '"]'); if (ojo) { ojo.scrollIntoView({ block: 'center' }); foco(ojo); }
+        return;
+      case 'volver': S.deleg = null; S.q = ''; S.est = ''; S.pick = []; S.perfil = null; arriba(); return render();
       case 'mas-limpiar': S.pick = []; S.backSel = '[data-pick-all]'; return render();
       case 'mas-A': case 'mas-S': lotear(t.getAttribute('data-act').slice(4)); return render();
+      case 'mas-fix': return fijarSel(t.getAttribute('data-keep').split(','), '[data-masiva] [data-act="mas-' + t.getAttribute('data-rol') + '"]');
       case 'mas-N': S.dlg = 'masN'; S.F = { ids: S.pick.slice() }; S.backSel = '[data-act="mas-N"]'; return render();
       case 'completar': case 'resolver': S.dlg = t.getAttribute('data-act'); S.F = {}; S.backSel = '[data-act="' + S.dlg + '"]'; return render();
       case 'finalizar': S.dlg = 'fin'; return render();

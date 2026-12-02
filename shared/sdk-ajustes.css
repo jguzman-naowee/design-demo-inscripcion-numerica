@@ -21,3 +21,13 @@ nwt-button { display: inline-flex !important; }
 .nwt-checkbox__control .naotech-icon-check:before, .nwt-checkbox__control .naotech-icon-minus:before { content: ''; position: absolute; inset: 0; margin: auto; box-sizing: border-box; }
 .nwt-checkbox__control .naotech-icon-check:before { width: 35%; height: 65%; border: solid var(--naotech-icon-color); border-width: 0 2px 2px 0; transform: translateY(-10%) rotate(45deg); }
 .nwt-checkbox__control .naotech-icon-minus:before { width: 60%; height: 2px; background: var(--naotech-icon-color); }
+
+/* F11: nwt-banner-information y la fila de nwt-card-information no se adaptan a anchos chicos:
+   la banda se recorta y lo que va en el slot tapa el nombre (perfil del deportista en la nominal). */
+@container (max-width: 640px) {
+  .nwt-card-information__profile { flex-wrap: wrap; }
+  .nwt-banner-information { padding: var(--naotech-sizing-16); }
+  .nwt-banner-information__grid { flex-wrap: wrap; gap: var(--naotech-sizing-16); }
+  .nwt-banner-information__item { flex: 1 1 40%; }
+  .nwt-banner-information__divider { display: none; }
+}

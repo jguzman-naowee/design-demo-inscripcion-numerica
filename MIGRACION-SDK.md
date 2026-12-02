@@ -110,6 +110,7 @@ visible o de accesibilidad; **C** es mejora.
 | F8 | C | Faltan glifos: hombre, mujer, mixto, `menu`, `check` (stepper y `nwt-checkbox`), `minus` (`nwt-checkbox` indeterminado) y punto de fase pendiente. Sin `check` ni `minus`, una casilla marcada y una indeterminada se ven iguales. | Agregarlos a `icons.css`. | SVG en línea y pseudo-elementos; los de `nwt-checkbox`, dibujados con borde en `sdk-ajustes.css` |
 | F9 | C | Sin tokens de documento (verde y resaltado del certificado oficial). | `--naotech-document-brand` y `--naotech-document-highlight`, o asumir que un documento externo lleva sus literales. | Literales comentados |
 | F10 | C | Las sombras son solo neutras; no hay sombra con tinte de marca. | Opcional: `--naotech-shadow-primary-*`. | `color-mix` sobre `--naotech-primary-color-700` donde hacía falta |
+| F11 | B | `nwt-profile-card` no se adapta a anchos chicos: la banda de `nwt-banner-information` queda en una fila y se recorta, y lo que va en el slot de `nwt-card-information` tapa el nombre. | Banda que envuelve a dos columnas sin divisores y fila del perfil con `flex-wrap` bajo un breakpoint o container query. | `@container (max-width: 640px)` en `sdk-ajustes.css` (perfil del deportista de la nominal) |
 
 ## Para el equipo del SDK: lo que más rinde
 
