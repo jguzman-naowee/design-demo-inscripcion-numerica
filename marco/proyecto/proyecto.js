@@ -1661,6 +1661,8 @@
     if (t && t.fija) { S.d = t.id; ({ casos: pintarCasos, roles: pintarRoles, cambios: pintarCambios })[t.id]($("#docFija")); }
     else if (sec) { S.d = t.id; pintarSeccion(t, $("#docFija")); }
     ts.filter((x) => x.final).forEach((x) => { const bt = $('.dt button[data-d="' + x.id + '"]', vista); if (bt) bt.classList.add("tab-final"); });
+    /* «transversal»: no depende de la fase; la primera lleva un divisor a su izquierda (DC-188). */
+    ts.filter((x) => x.transversal).forEach((x, i) => { const bt = $('.dt button[data-d="' + x.id + '"]', vista); if (bt) bt.classList.add("tab-transv", ...(i ? [] : ["tab-transv--1"])); });
     M.indicadores(vista);
     faseEventos();
     controlesTabs();

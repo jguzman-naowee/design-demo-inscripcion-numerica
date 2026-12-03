@@ -310,6 +310,10 @@
                       "type": "boolean",
                       "description": "Va al final, después de las pestañas fijas, alineada a la derecha."
                     },
+                    "transversal": {
+                      "type": "boolean",
+                      "description": "No depende de la fase (p. ej. Changelog); la primera transversal lleva un divisor a su izquierda."
+                    },
                     "comunes": {
                       "enum": [true, false, "solo"],
                       "description": "Lo que no trae grupo en la fuente. true (por defecto) sale junto a lo de la fase; false deja solo lo de la fase (y quita el alcance de tecnica); \"solo\" deja solo lo común, para una pestaña del proyecto."

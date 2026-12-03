@@ -582,13 +582,15 @@ window.PROYECTOS = [
               "id": "cambios",
               "etiqueta": "Changelog",
               "seccion": "cambios",
-              "final": true
+              "final": true,
+              "transversal": true
             },
             {
               "id": "sdk-app",
               "etiqueta": "Demo → SDK App",
               "url": "../../../demo-sdk-app.html",
-              "final": true
+              "final": true,
+              "transversal": true
             }
           ]
         },
@@ -689,13 +691,15 @@ window.PROYECTOS = [
               "id": "cambios",
               "etiqueta": "Changelog",
               "seccion": "cambios",
-              "final": true
+              "final": true,
+              "transversal": true
             },
             {
               "id": "sdk-app",
               "etiqueta": "Demo → SDK App",
               "url": "../../../demo-sdk-app.html",
-              "final": true
+              "final": true,
+              "transversal": true
             }
           ]
         },
@@ -796,13 +800,15 @@ window.PROYECTOS = [
               "id": "cambios",
               "etiqueta": "Changelog",
               "seccion": "cambios",
-              "final": true
+              "final": true,
+              "transversal": true
             },
             {
               "id": "sdk-app",
               "etiqueta": "Demo → SDK App",
               "url": "../../../demo-sdk-app.html",
-              "final": true
+              "final": true,
+              "transversal": true
             }
           ]
         }

@@ -4,6 +4,7 @@ Versión en `motor/motor.json`. Patch: arreglo · minor: función nueva · major
 
 ## 1.12.1 · sin publicar
 
+- Documentación: las pestañas con `"transversal": true` (no dependen de la fase) se separan con un divisor a su izquierda; las «final» ya no se reparten el ancho entre ellas.
 - Cambios: dentro de cada versión y de «Sin publicar» los cambios van del más reciente al más antiguo, en la vista y en el `CHANGELOG.md` que genera `npm run cambio`.
 - Regla del marco: cualquier enlace a un `.md` (Changelog, Anexos, docs) se abre en el modal de lectura, no en pestaña nueva.
 - Un enlace con `caso=` (p. ej. al recargar con un caso elegido) abre la superficie en su primer paso, en modo paso a paso. Antes la dejaba en `about:blank` hasta pulsar «Reproducir» o «Paso a paso».
