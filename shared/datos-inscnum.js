@@ -1323,41 +1323,6 @@ window.INSCNUM_DATA = {
    "restriccionesEdad": 1
   },
   {
-   "id": "ciclismo--bmx-freestyle",
-   "deporte": "CICLISMO",
-   "modalidad": "BMX FREESTYLE",
-   "generos": {
-    "H": true,
-    "M": true,
-    "X": false
-   },
-   "masc": {
-    "atletas": 4,
-    "suplentes": 1,
-    "nota": null
-   },
-   "fem": {
-    "atletas": 4,
-    "suplentes": 1,
-    "nota": null
-   },
-   "mixtaComposicion": null,
-   "notas": [],
-   "minimo": null,
-   "topeDelegacion": null,
-   "heredado": false,
-   "sinCupo": false,
-   "matriz": {
-    "pruebas": 1,
-    "sedes": [
-     "Montería"
-    ],
-    "estado": "SIN PARAMETRIZAR",
-    "parametrizadas": 0
-   },
-   "restriccionesEdad": 0
-  },
-  {
    "id": "ciclismo--pista",
    "deporte": "CICLISMO",
    "modalidad": "PISTA",
@@ -1529,6 +1494,41 @@ window.INSCNUM_DATA = {
      ]
     }
    ]
+  },
+  {
+   "id": "ciclismo--bmx-freestyle",
+   "deporte": "CICLISMO BMX FREESTYLE",
+   "modalidad": "ÚNICA",
+   "generos": {
+    "H": true,
+    "M": true,
+    "X": false
+   },
+   "masc": {
+    "atletas": 4,
+    "suplentes": 1,
+    "nota": null
+   },
+   "fem": {
+    "atletas": 4,
+    "suplentes": 1,
+    "nota": null
+   },
+   "mixtaComposicion": null,
+   "notas": [],
+   "minimo": null,
+   "topeDelegacion": null,
+   "heredado": false,
+   "sinCupo": false,
+   "matriz": {
+    "pruebas": 1,
+    "sedes": [
+     "Montería"
+    ],
+    "estado": "SIN PARAMETRIZAR",
+    "parametrizadas": 0
+   },
+   "restriccionesEdad": 0
   },
   {
    "id": "ecuestre--salto",
@@ -2872,7 +2872,7 @@ window.INSCNUM_DATA = {
   {
    "id": "patinaje--skateboarding-park",
    "deporte": "PATINAJE",
-   "modalidad": "SKATEBOARDING - PARK",
+   "modalidad": "SKATEBOARDING PARK",
    "generos": {
     "H": true,
     "M": true,
@@ -2907,7 +2907,7 @@ window.INSCNUM_DATA = {
   {
    "id": "patinaje--skateboarding-street",
    "deporte": "PATINAJE",
-   "modalidad": "SKATEBOARDING - STREET",
+   "modalidad": "SKATEBOARDING STREET",
    "generos": {
     "H": true,
     "M": true,
@@ -4753,6 +4753,16 @@ window.INSCNUM_DATA = {
    "sinRegla": false
   },
   {
+   "deporte": "Ciclismo BMX Freestyle",
+   "modalidad": "Única",
+   "reglaId": "ciclismo--bmx-freestyle",
+   "reglaIds": [
+    "ciclismo--bmx-freestyle"
+   ],
+   "confianza": "alta",
+   "sinRegla": false
+  },
+  {
    "deporte": "Ecuestre",
    "modalidad": "Adiestramiento",
    "reglaId": "ecuestre--adiestramiento",
@@ -5048,15 +5058,23 @@ window.INSCNUM_DATA = {
   },
   {
    "deporte": "Patinaje",
-   "modalidad": "Skateboarding",
-   "reglaId": "grupo--patinaje-skateboarding",
+   "modalidad": "Skateboarding Park",
+   "reglaId": "patinaje--skateboarding-park",
    "reglaIds": [
-    "patinaje--skateboarding-park",
+    "patinaje--skateboarding-park"
+   ],
+   "confianza": "alta",
+   "sinRegla": false
+  },
+  {
+   "deporte": "Patinaje",
+   "modalidad": "Skateboarding Street",
+   "reglaId": "patinaje--skateboarding-street",
+   "reglaIds": [
     "patinaje--skateboarding-street"
    ],
    "confianza": "alta",
-   "sinRegla": false,
-   "equivalencia": "agrupacion"
+   "sinRegla": false
   },
   {
    "deporte": "Patinaje",
@@ -5822,6 +5840,22 @@ window.INSCNUM_DATA = {
    "sinRegla": false
   },
   {
+   "deporte": "Ciclismo BMX Freestyle",
+   "modalidad": "Única",
+   "sexo": "Hombres",
+   "fecha": "2026-08-24",
+   "reglaId": "ciclismo--bmx-freestyle",
+   "sinRegla": false
+  },
+  {
+   "deporte": "Ciclismo BMX Freestyle",
+   "modalidad": "Única",
+   "sexo": "Mujeres",
+   "fecha": "2026-08-24",
+   "reglaId": "ciclismo--bmx-freestyle",
+   "sinRegla": false
+  },
+  {
    "deporte": "Ecuestre",
    "modalidad": "Adiestramiento",
    "sexo": "Mixto",
@@ -6266,18 +6300,34 @@ window.INSCNUM_DATA = {
   },
   {
    "deporte": "Patinaje",
-   "modalidad": "Skateboarding",
+   "modalidad": "Skateboarding Park",
    "sexo": "Hombres",
    "fecha": "2026-08-24",
-   "reglaId": "grupo--patinaje-skateboarding",
+   "reglaId": "patinaje--skateboarding-park",
    "sinRegla": false
   },
   {
    "deporte": "Patinaje",
-   "modalidad": "Skateboarding",
+   "modalidad": "Skateboarding Street",
+   "sexo": "Hombres",
+   "fecha": "2026-08-24",
+   "reglaId": "patinaje--skateboarding-street",
+   "sinRegla": false
+  },
+  {
+   "deporte": "Patinaje",
+   "modalidad": "Skateboarding Park",
    "sexo": "Mujeres",
    "fecha": "2026-08-24",
-   "reglaId": "grupo--patinaje-skateboarding",
+   "reglaId": "patinaje--skateboarding-park",
+   "sinRegla": false
+  },
+  {
+   "deporte": "Patinaje",
+   "modalidad": "Skateboarding Street",
+   "sexo": "Mujeres",
+   "fecha": "2026-08-24",
+   "reglaId": "patinaje--skateboarding-street",
    "sinRegla": false
   },
   {
@@ -7258,7 +7308,7 @@ window.INSCNUM_DATA = {
   },
   {
    "nombre": "INSTITUTO DEPARTAMENTAL DE RECREACIÓN Y DEPORTE DEL ATLÁNTICO",
-   "filas": 176,
+   "filas": 180,
    "deportes": [
     "Actividades Subacuáticas",
     "Ajedrez",
@@ -7274,6 +7324,7 @@ window.INSCNUM_DATA = {
     "Canotaje",
     "Canotaje Velocidad",
     "Ciclismo",
+    "Ciclismo BMX Freestyle",
     "Ecuestre",
     "Esgrima",
     "Esquí Náutico",
@@ -8138,13 +8189,6 @@ window.INSCNUM_DATA = {
    "porque": "La hoja usa celdas combinadas."
   },
   {
-   "id": "sin-declaraciones",
-   "tipo": "observacion",
-   "tema": "Regla sin declaraciones",
-   "criterio": "Ciclismo · BMX Freestyle no tiene ninguna declaración en V3.",
-   "porque": "Ninguna delegación la declaró."
-  },
-  {
    "id": "intenciones-tardias",
    "tipo": "decision",
    "tema": "Intenciones posteriores al 30-08",
@@ -8393,31 +8437,6 @@ window.INSCNUM_DATA = {
     "porrismo-exhibicion--performance-cheer-hiphop"
    ],
    "regla": "Agrupación: la fila de V3 usa el mayor cupo documentado del grupo, para no bloquear de más; el detalle por modalidad va en el tooltip"
-  },
-  {
-   "v3": {
-    "deporte": "Patinaje",
-    "modalidad": "Skateboarding"
-   },
-   "hoja": [
-    {
-     "deporte": "PATINAJE",
-     "modalidad": "SKATEBOARDING - PARK",
-     "cupo": "MASC 4+2, FEM 4+2"
-    },
-    {
-     "deporte": "PATINAJE",
-     "modalidad": "SKATEBOARDING - STREET",
-     "cupo": "MASC 4+2, FEM 4+2"
-    }
-   ],
-   "tipo": "agrupacion",
-   "reglaId": "grupo--patinaje-skateboarding",
-   "reglaIds": [
-    "patinaje--skateboarding-park",
-    "patinaje--skateboarding-street"
-   ],
-   "regla": "Agrupación: la fila de V3 usa el mayor cupo documentado del grupo, para no bloquear de más; el detalle por modalidad va en el tooltip"
   }
  ],
  "reglasGrupo": [
@@ -8640,47 +8659,6 @@ window.INSCNUM_DATA = {
      "citaHoja": "Performance Cheer Pomp: MASC 6 + 1 suplentes · Performance Cheer Hip Hop: MASC 6 + 1 suplentes"
     }
    ]
-  },
-  {
-   "id": "grupo--patinaje-skateboarding",
-   "deporte": "Patinaje",
-   "modalidad": "Skateboarding",
-   "grupo": true,
-   "agrupa": [
-    {
-     "id": "patinaje--skateboarding-park",
-     "modalidad": "Skateboarding Park",
-     "cupo": "MASC 4+2, FEM 4+2"
-    },
-    {
-     "id": "patinaje--skateboarding-street",
-     "modalidad": "Skateboarding Street",
-     "cupo": "MASC 4+2, FEM 4+2"
-    }
-   ],
-   "criterio": "Tope = mayor cupo documentado del grupo, para no bloquear de más",
-   "generos": {
-    "H": true,
-    "M": true,
-    "X": false
-   },
-   "masc": {
-    "atletas": 4,
-    "suplentes": 2,
-    "nota": null
-   },
-   "fem": {
-    "atletas": 4,
-    "suplentes": 2,
-    "nota": null
-   },
-   "mixtaComposicion": null,
-   "notas": [],
-   "minimo": null,
-   "topeDelegacion": null,
-   "heredado": false,
-   "sinCupo": false,
-   "composicion": []
   }
  ]
 };

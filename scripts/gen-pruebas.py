@@ -21,7 +21,7 @@ MAP = {
  'Balonmano|Conjunto':[('BALONMANO','')],'Bowling|Única':[('BOWLING','')],'Boxeo|Única':[('BOXEO','')],
  'Bádminton|Única':[('BADMINTON','')],'Béisbol|Conjunto':[('BEISBOL','')],
  'Canotaje|Kayak Cross':[('CANOTAJE','KAYAK CROSS')],'Canotaje|Slalom':[('CANOTAJE','SLALOM')],'Canotaje Velocidad|Única':[('CANOTAJE','VELOCIDAD')],
- 'Ciclismo|BMX':[('CICLISMO','BMX'),('CICLISMO','BMX FREESTYLE')],'Ciclismo|MTB':[('CICLISMO','MTB')],'Ciclismo|Pista':[('CICLISMO','PISTA')],'Ciclismo|Ruta':[('CICLISMO','RUTA')],
+ 'Ciclismo|BMX':[('CICLISMO','BMX')],'Ciclismo BMX Freestyle|Única':[('CICLISMO','BMX FREESTYLE')],'Ciclismo|MTB':[('CICLISMO','MTB')],'Ciclismo|Pista':[('CICLISMO','PISTA')],'Ciclismo|Ruta':[('CICLISMO','RUTA')],
  'Ecuestre|Adiestramiento':[('ECUESTRE','ADIESTRAMIENTO')],'Ecuestre|Prueba Completa':[('ECUESTRE','PRUEBA COMPLETA')],'Ecuestre|Salto':[('ECUESTRE','SALTO')],
  'Esgrima|Espada':[('ESGRIMA','ESPADA')],'Esgrima|Florete':[('ESGRIMA','FLORETE')],'Esgrima|Sable':[('ESGRIMA','SABLE')],
  'Esquí Náutico|Clásicos':[('ESQUI NAUTICO','CLASICOS')],'Esquí Náutico|Wakeboard':[('ESQUI NAUTICO','WAKEBOARD')],
@@ -32,7 +32,7 @@ MAP = {
  'Lucha|Greco':[('LUCHA','GRECOROMANA')],'Lucha|Libre':[('LUCHA','LIBRE')],
  'Natación|Aguas Abiertas':[('NATACION','AGUAS ABIERTAS')],'Natación|Artística':[('NATACION','ARTISTICA')],'Natación|Carreras':[('NATACION','CARRERAS')],
  'Natación|Clavados':[('NATACION','CLAVADOS')],'Natación|Polo Acuático':[('NATACION','POLO ACUATICO')],
- 'Patinaje|Artístico':[('PATINAJE','ARTISTICO')],'Patinaje|Skateboarding':[('PATINAJE','SKATEBOARDING')],
+ 'Patinaje|Artístico':[('PATINAJE','ARTISTICO')],
  'Patinaje|Velocidad':[('PATINAJE','VELOCIDAD PISTA'),('PATINAJE','VELOCIDAD RUTA')],
  'Porrismo (exhibición)|Cheer':[('PORRISMO','CHEER')],'Porrismo (exhibición)|Performance Cheer':[('PORRISMO','PERFORMANCE CHEER')],
  'Rugby 7|Único':[('RUGBY','')],'Softbol|Único':[('SOFTBOL','')],'Squash|Única':[('SQUASH','')],
@@ -44,6 +44,7 @@ MAP = {
  'Voleibol|Conjunto Coliseo':[('VOLEIBOL','COLISEO')],'Voleibol|Conjunto Playa':[('VOLEIBOL','PLAYA')],
 }
 SUB = {  # modalidades de la lista larga que en la matriz son solo algunas filas de una modalidad
+ 'Patinaje|Skateboarding Park':('PATINAJE','SKATEBOARDING','Park'),'Patinaje|Skateboarding Street':('PATINAJE','SKATEBOARDING','Street'),
  'Surf|Shortboard':('SURF','CLASICO','Shortboard'),'Surf|Longboard':('SURF','CLASICO','Longboard'),
  'Surf|Bodyboard':('SURF','BODYBOARD',None),'Surf|SUP Racing':('SURF','SUP','Sup Race'),'Surf|Sup surf':('SURF','SUP','Sup Surf'),
 }

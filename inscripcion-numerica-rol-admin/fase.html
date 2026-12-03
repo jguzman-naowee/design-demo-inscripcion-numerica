@@ -208,10 +208,10 @@ nwt-modal.mw2{--naotech-modal-max-width:35rem}
 </head><body>
 <script src="../shared/preview.js?v=0.2.0"></script>
 <script src="../shared/config-demo.js?v=0.1.0"></script>
-<script src="../shared/datos-inscnum.js?v=0.2.0"></script>
-<script src="../shared/datos-consolidado.js?v=0.2.0"></script>
+<script src="../shared/datos-inscnum.js?v=0.3.0"></script>
+<script src="../shared/datos-consolidado.js?v=0.3.0"></script>
 <script src="../shared/limites-conjuntos.js?v=0.2.0"></script>
-<script src="../shared/pruebas-catalogo.js?v=0.2.0"></script>
+<script src="../shared/pruebas-catalogo.js?v=0.3.0"></script>
 <script src="../shared/nivel-cupo.js?v=0.2.0"></script>
 <script src="../shared/sobreestimacion.js"></script>
 <main>
@@ -378,7 +378,6 @@ var CFIX={'Criterio oficial':['Manda lo documentado: primero las reglas oficiale
  'Suplentes en blanco':['Si una modalidad tiene atletas y deja los suplentes sin definir, no tiene suplentes (cupo 0). Excepciones: Surf Shortboard (1 por género) y Natación artística (2 reservas).'],
  'Nombres V3 → hoja':['Las combinaciones declaradas con otro nombre se resuelven con la tabla de equivalencias: renombres (mismo cupo) y agrupaciones (mayor cupo del grupo, detalle en el tooltip). Filas sin regla por nombre: 0.',null,'Equivalencias de nombres'],
  'Cupos prellenados en V3':['Hay filas declaradas con un cupo prellenado distinto del oficial: manda el cupo oficial; ninguno lo supera, las declaraciones prellenan valores menores.','Manda el cupo oficial.','Cupos prellenados en las declaraciones'],
- 'Regla sin declaraciones':['Ciclismo · BMX Freestyle no tiene ninguna declaración.'],
  'Boxeo':[null,'Dato oficial sin contraste.']};
 var CRIT=(DATA.criteriosAplicados||[]).filter(function(k){return k.id!=='heredados'}).map(function(k){var o=clone(k),f=CFIX[k.tema];
  if(f){if(f[0])o.criterio=f[0];if(f[1]!=null)o.porque=f[1];if(f[2])o.tema=f[2];if(f[0]&&f.length>1)o.citas=null}
