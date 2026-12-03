@@ -53,7 +53,7 @@ La demo elige Google Sans con la opción de foundations (`fonts/google-sans.scss
 
 ## Cambios visibles (sin lógica nueva)
 
-- La tipografía sigue en Google Sans, ahora con la opción `fonts/google-sans` de foundations y no con Google Fonts (decisión de Jorge, 2-dic-2026). El marco (portada, panel y Documentación) sigue en Inter, la fuente por defecto del motor.
+- La tipografía sigue en Google Sans, ahora con la opción `fonts/google-sans` de foundations y no con Google Fonts (decisión de Jorge, 2-dic-2026). El marco (portada, panel y Documentación) también, desde el motor 1.12.0 (`motor.json → fuente`).
 - La paleta de género pasa al azul y el rosa de foundations.
 - La X del toast ahora cierra el aviso.
 - En la vista de cupos, el deporte pasa de columna a subencabezado.
