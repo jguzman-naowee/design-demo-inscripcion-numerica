@@ -122,7 +122,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .grp.here::before{left:0}
 .grp.here .grp-h{color:var(--ink)}
 .fx-c.here,.round-card.here{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.op.here{border-style:solid;border-color:var(--ink)}
 .toc .toc-here{margin-left:auto;display:inline-flex;align-items:center;gap:7px;background:var(--bg);color:var(--ink);font-weight:600}
 .toc .toc-here::before{content:'';flex:none;width:7px;height:7px;border-radius:50%;background:var(--sob-2);box-shadow:0 0 0 3px color-mix(in srgb,var(--sob-2) 25%,transparent)}
 
@@ -298,7 +297,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .persona .pt{font-size:13px;color:var(--mut)}
 .abierto{display:flex;gap:10px;margin-top:12px;padding:10px 12px;border-radius:14px;border:1.5px dashed var(--mut-2);font-size:13px;color:var(--ink-2)}
 .abierto[hidden]{display:none}
-.tag-ab{flex:none;align-self:flex-start;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--ink);color:#fff}
 
 /* ─── Línea del tiempo ─── */
 .chart-card{padding:18px 18px 12px}
@@ -412,13 +410,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .fx-c h3{margin:0 0 4px;font-size:15px}
 .fx-c p{margin:0;font-size:13.5px;color:var(--mut)}
 
-/* ─── Abiertos ─── */
-.open{display:grid;gap:10px}
-.op{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:16px 18px;border-radius:18px;border:1.5px dashed var(--line-2);background:var(--card)}
-.op h3{margin:0 0 3px;font-size:15px}
-.op p{margin:0;font-size:13.5px;color:var(--mut)}
-.op a{color:var(--sup);font-weight:600}
-
 footer{padding:48px 0 56px;font-size:12.5px;color:var(--mut)}
 footer .wrap{border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:var(--mut)}
@@ -472,7 +463,6 @@ footer a{color:var(--mut)}
     <a href="#numeros">Juega con los números</a>
     <a href="#sube-baja">Cuándo sube y cuándo baja</a>
     <a href="#fijo">Lo que no se mueve</a>
-    <a href="#abiertos">Abiertos</a>
     <a class="toc-here" id="tocHere" href="#recorrido"></a>
   </div>
 </nav>
@@ -585,18 +575,6 @@ footer a{color:var(--mut)}
     </div>
   </section>
 
-  <section class="sec" id="abiertos">
-    <div class="wrap">
-      <div class="sec-h"><span class="sec-n">6</span><div><h2>Abiertos</h2><p>Puntos sin decisión de producto. La demo no les inventa comportamiento.</p></div></div>
-      <div class="open">
-        <div class="op" data-aqui="6 7" data-pin="Aplica en este paso"><span class="tag-ab">Por alinear</span><div><h3>Deshacer el cambio de suplente al aprobar el cupo ampliado</h3><p>Decisión del 2-12-2026: si el comité cambió un suplente por un atleta no promovido y después se aprueba el cupo ampliado, el cambio se deshace y el suplente vuelve. La demo y la HU-NO-P08 (decisión del 1-12) todavía dicen lo contrario: lo ya decidido no cambia solo. Falta confirmar si el atleta que había entrado pasa solo a atleta o vuelve a no promovido para que el comité decida. <a href="#recorrido" data-go="7">Verlo en el recorrido</a></p></div></div>
-        <div class="op" data-aqui="1" data-pin="Aplica en este paso"><span class="tag-ab">Abierto</span><div><h3>Redondeo en los cupos chicos</h3><p>Con 40 %, un cupo de 1 sube a 2 (+100 %) y uno de 3 a 5 (+67 %). ¿Es lo esperado o hay que acotarlo? <a href="#numeros">Ver la curva</a></p></div></div>
-        <div class="op" data-aqui="5" data-pin="Aplica en este paso"><span class="tag-ab">Abierto</span><div><h3>Cierre de la nominal por fecha</h3><p>Si llega el 30-09-2027 con delegaciones sin finalizar, ¿qué pasa con ellas? Hoy la nominal la cierra el comité a mano.</p></div></div>
-        <div class="op" data-aqui="7" data-pin="Aplica en este paso"><span class="tag-ab">Abierto</span><div><h3>El cupo ampliado</h3><p>¿Se puede revocar uno aprobado? ¿Hay un límite de solicitudes o una fecha tope? ¿La delegación ve la marca? (supuesto actual: sí).</p></div></div>
-        <div class="op" data-aqui="3" data-pin="Aplica en este paso"><span class="tag-ab">Abierto</span><div><h3>Topes por prueba</h3><p>Se aplazaron desde la numérica (D14). La lista larga ya registra las pruebas de cada persona, pero la nominal todavía no valida esos topes.</p></div></div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer><div class="wrap"><span>Reglas al 2-12-2026: historias de la lista larga y la nominal, y <code>shared/sobreestimacion.js</code>. Ejemplo ilustrativo de 10 + 2. Avatares: Avataaars de Pablo Stanley, de uso libre.</span><a class="f-back" href="marco/index.html">Volver a la demo</a></div></footer>
@@ -811,7 +789,7 @@ footer a{color:var(--mut)}
       ['k-none', 'Todavía no está en el sistema.'], ['k-none', 'Todavía no está en el sistema.'], ['k-qty', 'Es una de las 12 cantidades que declaró la delegación.'],
       ['k-a', 'Inscrita como atleta en el puesto 12, por encima del oficial.'], ['k-dec', 'Por decidir, como las otras 11: la modalidad pasa del oficial.'],
       ['k-no', 'No promovida: los puestos de suplente están llenos.'], ['k-sup', 'Promovida como suplente, en el puesto de María Paulina.'],
-      ['k-prom', 'Pasa a atleta al deshacerse el cambio (por confirmar: ¿sola o la decide el comité?).']] },
+      ['k-prom', 'Pasa a atleta al deshacerse el cambio: no vuelve a no promovida.']] },
     S2: { n: 'María Paulina Barrios', s: true, i: 2, t: [null, null, null,
       ['k-sup', 'Inscrita como suplente.'], ['k-sup', 'Promovida sola: los suplentes caben en su cupo.'], ['k-sup', 'Promovida como suplente. Los dos puestos están ocupados.'],
       ['k-no', 'El comité la saca para darle su puesto a Valentina: no viaja.'], ['k-sup', 'Vuelve como suplente: con el cupo ampliado el cambio se deshace.']] }
@@ -839,7 +817,7 @@ footer a{color:var(--mut)}
       ['El comité prefiere a Valentina como suplente: <b>saca a María Paulina</b>, que ya estaba inscrita y promovida, y <b>le da su puesto</b>. María Paulina queda no promovida.',
         'El cambio es uno por uno: siguen siendo 10 atletas y 2 suplentes, y quien entra es alguien que quedó por fuera del cupo oficial.'],
       ['El comité pide el cupo ampliado para <b>ese deporte de esa delegación</b> y el admin lo aprueba: el tope vuelve a <b>14</b>. El cambio se deshace: <b>María Paulina vuelve</b> a su puesto de suplente y Valentina pasa a atleta. Luciana ya cabe y el comité la promueve a mano.',
-        'Solo se deshace el cambio de suplente: lo demás que el comité ya decidió no cambia solo (HU-NO-P08). Mientras la solicitud está pendiente no se puede finalizar la delegación. <b>Hoy la solicitud está oculta en la demo (DC-118)</b> y la demo no deshace el cambio sola: está en Abiertos.']
+        'Solo se deshace el cambio de suplente: lo demás que el comité ya decidió no cambia solo (HU-NO-P08). Mientras la solicitud está pendiente no se puede finalizar la delegación. Una solicitud aprobada no se revoca. <b>Hoy la solicitud está oculta en la demo (DC-118)</b>.']
     ][step];
     var k3 = [['Personas', '—', ''], ['Personas', '—', ''], ['Declarados', '12', '+ 2 sup.'], ['Inscritos', '12', '+ 2 sup.'],
       ['Por decidir', '12', 'para 10 puestos'], ['Promovidos', '10', '2 no viajan'], ['Cambios', '1', 'suplente por atleta'], ['Promovidos', '12', 'Luciana, a mano']][step];

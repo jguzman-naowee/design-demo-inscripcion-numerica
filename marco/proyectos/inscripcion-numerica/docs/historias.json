@@ -709,7 +709,9 @@
       "criterios": [
         "Los suplentes se promueven contra el cupo oficial de suplentes, separado del de atletas, y respetan la composición (ej. 1 suplente por arma en Tiro Deportivo).",
         "Un atleta no promovido puede pasar a «Promovido como suplente» si queda cupo de suplentes. Como la lista larga ya no deja inscribir suplentes por encima del oficial, solo hay espacio cuando la delegación inscribió menos suplentes que el cupo.",
-        "Si el cupo de suplentes está lleno, la acción no está disponible y se dice por qué.",
+        "Si el cupo de suplentes está lleno, el comité puede sacar a un suplente ya inscrito para darle el puesto a un atleta no promovido, uno por uno: el total no cambia y el diálogo dice quién sale y cómo queda.",
+        "Ese cambio se deshace si después se aprueba el cupo ampliado de ese deporte (HU-NO-P08).",
+        "Si el cupo está lleno y no hay a quién sacar, la acción no está disponible y se dice por qué.",
         "El cambio es reversible mientras la promoción de la delegación esté en curso."
       ],
       "recorrido": false,
@@ -747,7 +749,9 @@
         "Antes de que la fase abra no hay botón de cerrar: en su lugar se ve «Abre el <fecha>».",
         "Una delegación sin inscritos en la lista larga (ej. Vichada) cuenta como finalizada («Sin inscritos»).",
         "Pide confirmación con un aviso explícito: el cierre es definitivo y nadie podrá cambiar nada.",
-        "Al cerrar, ninguna delegación se puede reabrir y todos los roles quedan en solo lectura."
+        "Al cerrar, ninguna delegación se puede reabrir y todos los roles quedan en solo lectura.",
+        "Cierre por fecha: si llega la fecha de cierre (30-09-2027) con delegaciones sin finalizar, la fase cierra sola y a esas delegaciones se les completan los pendientes con la regla de siempre (atleta si cabe, si no suplente, si no no promovido).",
+        "El cierre manual y el de fecha dejan la fase igual: en firme y en solo lectura."
       ],
       "recorrido": false,
       "vistas": [
@@ -818,7 +822,9 @@
         "Bandeja «Solicitudes de sobreestimación»: delegación, deporte, justificación, fecha y estado (Pendiente, Aprobada, Rechazada).",
         "Aprobar sube el cupo de atletas de cada fila de ese deporte a `ceil(oficial × (1 + %))`; los límites que cruzan modalidades (Esgrima, H+M) suben igual. Suplentes no cambian.",
         "Rechazar pide un motivo, que el comité ve.",
-        "Las filas con la excepción aprobada muestran «Cupo ampliado por excepción» a los tres roles."
+        "Las filas con la excepción aprobada muestran «Cupo ampliado por excepción» a los tres roles.",
+        "Al aprobar se deshacen los cambios de suplente de ese deporte: el suplente que salió vuelve y el atleta que había entrado pasa a atleta, no a no promovido.",
+        "Una solicitud aprobada no se revoca; solo se puede solicitar mientras la nominal esté abierta."
       ],
       "recorrido": false,
       "vistas": [

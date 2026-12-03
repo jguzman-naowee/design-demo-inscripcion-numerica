@@ -125,8 +125,8 @@
     {
       "grupo": "Inscripción nominal",
       "id": "Ciclo de la nominal",
-      "titulo": "La nominal tiene cuatro momentos y el cierre es del comité",
-      "texto": "Aún no abre · Abierta · Lista para cerrar · Cerrada. Fechas y «hoy» en shared/ciclo.js (naowee-inscnum-nom-ventana); «Lista para cerrar» es abierta con las 34 finalizadas y «Cerrada» es el cierre guardado por el comité (naowee-inscnum-nominal → cerrada), no la fecha. Se simula en «Ciclo de vida de la fase» de los tres roles; ?v=ciclo:<estado> lo simula solo en memoria para el mapa de flujos.",
+      "titulo": "La nominal tiene cuatro momentos y cierra a mano o por fecha",
+      "texto": "Aún no abre · Abierta · Lista para cerrar · Cerrada. Fechas y «hoy» en shared/ciclo.js (naowee-inscnum-nom-ventana); «Lista para cerrar» es abierta con las 34 finalizadas y «Cerrada» es el cierre guardado (naowee-inscnum-nominal → cerrada), del comité o, con `auto: true`, por la fecha: al vencer el cierre se completan las delegaciones sin finalizar con la misma regla y la fase queda en firme. Se simula en «Ciclo de vida de la fase» de los tres roles; ?v=ciclo:<estado> lo simula solo en memoria para el mapa de flujos.",
       "fuente": "Decisión del 1-dic-2026"
     },
     {
@@ -161,8 +161,8 @@
       "grupo": "Inscripción nominal",
       "id": "Excepción",
       "titulo": "Sobreestimación por deporte, aprobada por el admin",
-      "texto": "El comité la pide para una delegación y un deporte completo; mientras esté pendiente no deja finalizar esa delegación.",
-      "fuente": "Jorge, 1-dic-2026 · HU-NO-P07/P08"
+      "texto": "El comité la pide para una delegación y un deporte completo; mientras esté pendiente no deja finalizar esa delegación. Una aprobada no se revoca, solo se pide con la nominal abierta y el delegado ve la marca. Al aprobarla se deshacen los cambios de suplente de ese deporte: el suplente vuelve y el atleta que había entrado pasa a atleta (se guardan en naowee-inscnum-nominal → cambios).",
+      "fuente": "Jorge, 1-dic y 3-dic-2026 · HU-NO-P07/P08"
     },
     {
       "grupo": "Inscripción nominal",
@@ -197,11 +197,6 @@
       "grupo": "Lista larga",
       "titulo": "Marcha",
       "texto": "¿«Marcha» es «Media Maratón Marcha» en la matriz? ¿Los deportes por peso se limitan a una sola categoría?"
-    },
-    {
-      "grupo": "Inscripción nominal",
-      "titulo": "Excepción de sobreestimación",
-      "texto": "Falta definir si se puede revocar, si el delegado ve la marca y si hay fecha tope."
     },
     {
       "grupo": "Inscripción nominal",

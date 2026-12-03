@@ -49,7 +49,8 @@
   - **Abierta:** el comité promueve y finaliza delegación por delegación.
   - **Lista para cerrar:** sigue abierta, con las 34 finalizadas; el comité ya puede cerrar y todavía
     puede reabrir una delegación.
-  - **Cerrada:** la cierra el comité a mano (HU-NO-P04), no la fecha. Todo queda en solo lectura.
+  - **Cerrada:** la cierra el comité a mano o sola al llegar la fecha de cierre (HU-NO-P04, decisión del
+    3-dic-2026). Todo queda en solo lectura.
   - Una delegación finalizada no puede quedar con nadie «Por decidir»: si la lista larga cambió
     después, quien falte se resuelve con la misma regla (promovido si cabe, si no suplente, si no
     no promovido).
@@ -87,7 +88,10 @@ pasar a suplente a un atleta que se quedó por fuera, para no perder deportistas
 - Un atleta no promovido puede pasar a «Promovido como suplente» si queda cupo de suplentes.
   Como la lista larga ya no deja inscribir suplentes por encima del oficial, solo hay espacio cuando
   la delegación inscribió menos suplentes que el cupo.
-- Si el cupo de suplentes está lleno, la acción no está disponible y se dice por qué.
+- Si el cupo de suplentes está lleno, el comité puede sacar a un suplente ya inscrito para darle el puesto a
+  un atleta no promovido, uno por uno: el total no cambia y el diálogo dice quién sale y cómo queda.
+- Ese cambio se deshace si después se aprueba el cupo ampliado de ese deporte (HU-NO-P08).
+- Si el cupo está lleno y no hay a quién sacar, la acción no está disponible y se dice por qué.
 - El cambio es reversible mientras la promoción de la delegación esté en curso.
 
 ## HU-NO-P03 — Promoción en curso y finalización por delegación
@@ -120,6 +124,10 @@ delegaciones estén finalizadas, para dejar en firme la lista oficial de quienes
 - Una delegación sin inscritos en la lista larga (ej. Vichada) cuenta como finalizada («Sin inscritos»).
 - Pide confirmación con un aviso explícito: el cierre es definitivo y nadie podrá cambiar nada.
 - Al cerrar, ninguna delegación se puede reabrir y todos los roles quedan en solo lectura.
+- **Cierre por fecha:** si llega la fecha de cierre (30-09-2027) con delegaciones sin finalizar, la fase cierra
+  sola. A esas delegaciones se les completan los pendientes con la regla de siempre (atleta si cabe, si no
+  suplente, si no no promovido). El aviso del comité lo anticipa y, ya cerrada, dice «Cerró sola el <fecha>».
+- Los dos cierres, el manual y el de fecha, dejan la fase igual: en firme y en solo lectura.
 - (Por definir) Si el cierre genera un listado oficial o certificado descargable, como en la numérica.
 
 ## HU-NO-P05 — Consultar el resultado de su delegación (delegado)
@@ -184,13 +192,20 @@ para autorizar excepciones puntuales sin cambiar la regla global.
 
 **Decisiones de implementación (1-dic-2026):**
 
-- **Al aprobar, solo cambia lo que seguía «Por decidir».** Si con el cupo ampliado una fila ya no se
-  pasa, sus atletas sin decisión quedan «Promovido». Lo que el comité ya decidió, incluido el
-  «No promovido» de una delegación que estaba finalizada y se reabrió al solicitar, no cambia: el comité
-  promueve a mano a quienes ahora caben.
+- **Al aprobar cambia lo que seguía «Por decidir» y se deshacen los cambios de suplente.** Si con el cupo
+  ampliado una fila ya no se pasa, sus atletas sin decisión quedan «Promovido». Lo demás que el comité ya
+  decidió, incluido el «No promovido» de una delegación que estaba finalizada y se reabrió al solicitar,
+  no cambia: el comité promueve a mano a quienes ahora caben.
+- **Cambio de suplente (decisión del 2-dic, cerrada el 3-dic-2026):** si el comité había sacado a un suplente
+  inscrito para darle el puesto a un atleta no promovido en ese deporte, al aprobar el cupo ampliado el
+  suplente vuelve y ese atleta **pasa a atleta**; no vuelve a «No promovido». Si el atleta ya no cabe como
+  atleta, el cambio se deja como estaba.
 - **El delegado ve la marca solo en la versión finalizada que la usó.** Si la excepción se aprueba con la
   delegación reabierta, el delegado sigue viendo la versión anterior sin marca hasta que el comité vuelva
   a finalizar.
+- **Una solicitud aprobada no se revoca (3-dic-2026).** No hay más límite de solicitudes que una por deporte
+  y delegación, y la fecha tope es el cierre de la nominal: con la fase cerrada no se puede solicitar. El
+  delegado ve la marca «Cupo ampliado por excepción» en la versión finalizada que la usó.
 - **Una solicitud rechazada no bloquea el deporte:** el comité puede volver a pedirla con otra justificación.
 - **La bandeja también vive en el detalle:** el comité y el admin ven las solicitudes de esa delegación en su
   detalle; el admin puede responderlas desde ahí o desde la bandeja general.
@@ -280,14 +295,8 @@ la tabla de la nominal, para ver sus datos y su deporte antes de decidir o al co
 
 ## Preguntas abiertas
 
-- **Paso a suplente (pesa más desde que los suplentes no se sobreestiman):** la mayoría de delegaciones
-  llegará con el cupo de suplentes lleno, así que el paso a suplente casi nunca tendrá espacio libre.
-  ¿El comité puede sacar a un suplente de la lista larga para meter a un atleta no promovido? Hoy: solo con espacio libre.
-- **Cierre por fecha:** si llega el 30-09-2027 con delegaciones sin finalizar, ¿qué pasa con ellas?
+- **Topes por prueba:** se aplazaron desde la numérica (D14); la nominal todavía no los valida y no se ha hablado de ellos.
 - **Salida del cierre:** ¿listado oficial, certificado, o ambos?
-- **Revocar una excepción aprobada:** ¿se puede, y qué pasa con los promovidos de más? Hoy (supuesto): no se revoca.
-- **El delegado y la excepción:** hoy (supuesto, por transparencia) ve la marca «Cupo ampliado por excepción».
-- **Límite de solicitudes o fecha tope** antes del cierre: hoy (supuesto) ninguno.
 - **Criterio de negocio para promover (HU-NO-P09):** ¿a quién se promueve primero cuando no caben todos?
   Juanma dio como ejemplos los primeros inscritos, el orden alfabético y los más jóvenes. Hoy «Completar
   cupo» usa el orden de inscripción.
