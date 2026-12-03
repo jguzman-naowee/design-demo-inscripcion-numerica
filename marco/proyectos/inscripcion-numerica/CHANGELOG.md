@@ -2,6 +2,12 @@
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
 
+## Sin publicar
+
+### Demo
+
+- `CH-039` **Ajuste**: La demo vuelve a Google Sans, elegida con la opción oficial de foundations — Se carga fonts/google-sans de foundations 4.7.0 después de styles.css en vez de Google Fonts. El marco (portada, panel y Documentación) sigue en Inter, la fuente por defecto del motor. · **Dónde:** Toda la demo · 2026-12-02 · [.md de contexto](../../../MIGRACION-SDK.md)
+
 ## v0.7.0 · 2026-12-02 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/compare/d67fa01...2360e62)
 
 ### Demo

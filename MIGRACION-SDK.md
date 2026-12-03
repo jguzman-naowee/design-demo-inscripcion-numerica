@@ -15,12 +15,13 @@ Todo queda vendorizado en `shared/vendor/` (ver `VERSIONES.txt`); no depende de 
 
 Orden en cada página: import map → foundations → Stencil → `shared/sdk-ajustes.css` (parches locales, cada uno con su hueco) → CSS propio.
 Ojo: `shared/vendor/foundations` es una segunda copia junto a `marco/motor/vendor/foundations`; `sync-foundations` solo actualiza la del marco.
+La demo elige Google Sans con la opción de foundations (`fonts/google-sans.scss` → `google-sans.css`, cargado justo después de `styles.css`). `sync-foundations` solo trae la fuente por defecto: al volver a copiar, conservar `google-sans.css` y `fonts/google-sans/`.
 `shared/tokens.css` traduce los alias viejos de la demo (`--accent`, `--text-primary`…) a `--naotech-*`.
 
 ## Estado
 
 - **Verificación, después de rebasar sobre `main`:**
-  - Humo: 16 vistas (3 shells, lista larga y nominal por rol, 3 `fase.html`, portada, flujos, comparativo y el marco) con 0 errores de consola o red, 0 componentes sin hidratar y tipografía Inter.
+  - Humo: 16 vistas (3 shells, lista larga y nominal por rol, 3 `fase.html`, portada, flujos, comparativo y el marco) con 0 errores de consola o red, 0 componentes sin hidratar y tipografía Inter (antes de volver a Google Sans).
   - Flujos con Playwright, todos OK y sin errores:
     - 85 chequeos de Delegado (fase, lista larga y recorrido por HU).
     - Nominal en los 3 roles y C1–C6 de Comité.
@@ -52,7 +53,7 @@ Ojo: `shared/vendor/foundations` es una segunda copia junto a `marco/motor/vendo
 
 ## Cambios visibles (sin lógica nueva)
 
-- La tipografía pasa de Google Sans a Inter.
+- La tipografía sigue en Google Sans, ahora con la opción `fonts/google-sans` de foundations y no con Google Fonts (decisión de Jorge, 2-dic-2026). El marco (portada, panel y Documentación) sigue en Inter, la fuente por defecto del motor.
 - La paleta de género pasa al azul y el rosa de foundations.
 - La X del toast ahora cierra el aviso.
 - En la vista de cupos, el deporte pasa de columna a subencabezado.

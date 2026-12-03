@@ -810,7 +810,18 @@ window.PROYECTOS = [
       "vistas": "docs/vistas.json"
     },
     "cambios": {
-      "pendiente": [],
+      "pendiente": [
+        {
+          "id": "CH-039",
+          "tipo": "ajuste",
+          "texto": "La demo vuelve a Google Sans, elegida con la opción oficial de foundations",
+          "ambito": "demo",
+          "detalle": "Se carga fonts/google-sans de foundations 4.7.0 después de styles.css en vez de Google Fonts. El marco (portada, panel y Documentación) sigue en Inter, la fuente por defecto del motor.",
+          "donde": "Toda la demo",
+          "fecha": "2026-12-02",
+          "doc": "../../../MIGRACION-SDK.md"
+        }
+      ],
       "versiones": [
         {
           "version": "0.7.0",
