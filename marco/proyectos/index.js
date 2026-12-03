@@ -837,6 +837,49 @@ window.PROYECTOS = [
           ],
           "fecha": "2026-12-03",
           "ver": "../../../comparativo-descargas.html"
+        },
+        {
+          "id": "CH-044",
+          "tipo": "ajuste",
+          "texto": "Ciclismo BMX Freestyle es un deporte aparte, con la intención de BMX y 4 + 1 por género",
+          "ambito": "demo",
+          "detalle": "Ajuste de la intención que pidió Daniel el 2-dic («Ajuste declaraciones intención de participación»): las 26 delegaciones con BMX lo tienen también en Freestyle. La prueba Freestyle pasa al deporte nuevo y BMX queda con RIN 20. Al abrir la demo se reinician la declaración y la lista larga guardadas en el navegador.",
+          "donde": "Delegado › Numérica · Comité › Consolidado · Admin › Cupos",
+          "hu": [
+            "HU-IN-01",
+            "HU-IN-04"
+          ],
+          "fecha": "2026-12-03",
+          "ver": "../../proyecto/?p=inscripcion-numerica&app=delegado&rol=delegado"
+        },
+        {
+          "id": "CH-045",
+          "tipo": "ajuste",
+          "texto": "Skateboarding se divide en Skateboarding Park y Skateboarding Street, cada una con 4 + 2 por género",
+          "ambito": "demo",
+          "detalle": "Mismo correo del 2-dic: las 24 delegaciones con Skateboarding quedan en las dos modalidades y cada una lleva su prueba. Patinaje deja de ofrecer «Por prueba» en el Nivel del cupo.",
+          "donde": "Delegado › Numérica · Comité › Consolidado · Admin › Cupos y Nivel del cupo",
+          "hu": [
+            "HU-IN-01",
+            "HU-IN-04",
+            "HU-IN-P11"
+          ],
+          "fecha": "2026-12-03",
+          "ver": "../../proyecto/?p=inscripcion-numerica&app=admin&rol=admin&pant=a1"
+        },
+        {
+          "id": "CH-046",
+          "tipo": "ajuste",
+          "texto": "Técnica: decisiones de BMX Freestyle y Skateboarding según el ajuste de la intención del 2-dic",
+          "ambito": "documentacion",
+          "detalle": "Cada decisión cita el correo de Daniel y la de BMX Freestyle deja escrita la lectura sobre la prueba Freestyle. El pendiente «Cupo por prueba donde la hoja no lo trae» ya no cuenta a Patinaje.",
+          "donde": "Documentación › Base técnica",
+          "hu": [
+            "HU-IN-01",
+            "HU-IN-P11"
+          ],
+          "fecha": "2026-12-03",
+          "ver": "../../proyecto/?p=inscripcion-numerica&v=docs&d=tecnica"
         }
       ],
       "versiones": [

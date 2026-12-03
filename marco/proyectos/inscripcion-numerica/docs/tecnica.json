@@ -109,6 +109,20 @@
       "fuente": "Daniel, correo del 2-dic-2026"
     },
     {
+      "grupo": "Inscripción numérica",
+      "id": "BMX Freestyle",
+      "titulo": "Ciclismo BMX Freestyle es un deporte aparte",
+      "texto": "Cada delegación con intención en Ciclismo BMX la tiene también en Ciclismo BMX Freestyle, con modalidad Única y 4 + 1 por género. La prueba Freestyle pasa al deporte nuevo y BMX queda con RIN 20 (lectura de Jorge: el correo no lo dice explícito).",
+      "fuente": "Daniel, correo «Ajuste declaraciones intención de participación» del 2-dic-2026 · Jorge, 3-dic-2026"
+    },
+    {
+      "grupo": "Inscripción numérica",
+      "id": "Skateboarding",
+      "titulo": "Skateboarding se divide en Park y Street",
+      "texto": "Skateboarding deja de existir: la intención queda en Skateboarding Park y en Skateboarding Street, cada una con 4 + 2 por género y su prueba. Patinaje ya no ofrece el nivel Prueba.",
+      "fuente": "Daniel, correo «Ajuste declaraciones intención de participación» del 2-dic-2026"
+    },
+    {
       "grupo": "Inscripción nominal",
       "id": "Ciclo de la nominal",
       "titulo": "La nominal tiene cuatro momentos y el cierre es del comité",
@@ -167,7 +181,7 @@
     {
       "grupo": "Inscripción numérica",
       "titulo": "Cupo por prueba donde la hoja no lo trae",
-      "texto": "La demo ofrece el nivel Prueba solo donde la hoja trae cupo por prueba (Vela, Porrismo y Patinaje Skateboarding). Para el resto falta saber de dónde sale ese cupo: en 0, el deporte quedaría oculto para el Delegado."
+      "texto": "La demo ofrece el nivel Prueba solo donde la hoja trae cupo por prueba (Vela y Porrismo). Para el resto falta saber de dónde sale ese cupo: en 0, el deporte quedaría oculto para el Delegado."
     },
     {
       "grupo": "Inscripción numérica",
