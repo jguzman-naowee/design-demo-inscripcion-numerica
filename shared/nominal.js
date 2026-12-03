@@ -4,7 +4,7 @@ window.InscNumNom = (function () {
   'use strict';
 
   var KEY = 'naowee-inscnum-nominal', N_DEL = 34;
-  /* Fechas y «hoy» de la etapa salen de su ciclo de vida (shared/ciclo.js); el cierre lo hace el comité a mano. */
+  /* Fechas y «hoy» salen del ciclo de vida (shared/ciclo.js). La fase cierra a mano (comité) o sola al pasar la fecha. */
   var CI = window.InscNumCiclo;
   function ciclo() {
     var c = CI ? CI.cfg('nominal') : { st: 'abierta', abre: '2027-09-01T08:00', cierra: '2027-09-30T23:59', hoy: '2027-09-15T12:00' };
@@ -220,7 +220,7 @@ window.InscNumNom = (function () {
 
   /* ─── Ciclo de vida en «Simular»: «Lista para cerrar» es abierta con las 34 finalizadas ─── */
   function estado() {
-    if (leer().cerrada) return 'cerrada';
+    if (leer().cerrada) return leer().cerrada.auto ? 'fecha' : 'cerrada';
     if (ciclo().st === 'antes') return 'antes';
     return todas().every(function (x) { return x.r.est === 'fin'; }) ? 'lista' : 'abierta';
   }
@@ -229,10 +229,11 @@ window.InscNumNom = (function () {
       ['antes', 'Aún no abre', 'Nadie promueve todavía; se ve la fecha de apertura.'],
       ['abierta', 'Abierta', 'El comité promueve y finaliza delegación por delegación.'],
       ['lista', 'Lista para cerrar', 'Las 34 delegaciones finalizadas: el comité ya puede cerrar.'],
-      ['cerrada', 'Cerrada', 'La lista de quienes viajan quedó en firme.']] };
+      ['cerrada', 'Cerrada por el comité', 'El comité cerró: la lista de quienes viajan quedó en firme.'],
+      ['fecha', 'Cerrada por fecha', 'Llegó el cierre: la fase cerró sola y completó las delegaciones sin finalizar.']] };
   }
   // Las finalizadas por la simulación llevan `sim`: «Abierta» las quita y vuelve la mezcla sembrada.
-  function finalizarTodas(st) {
+  function finalizarTodas(st, fecha) {
     for (var i = 0; i < N_DEL; i++) {
       var m = modelo(i), r = reg(st, m); if (r.est === 'fin' && r.dec && !resumen(m, r.dec).dec) continue;
       // Se recorre todo el modelo, no las llaves guardadas: un borrador viejo puede no traer a todos.
@@ -240,12 +241,19 @@ window.InscNumNom = (function () {
       completar(m, d, Object.keys(m.porId));
       Object.keys(m.porId).forEach(function (k) { f[k] = d[k]; });
       m.filas.forEach(function (x) { if (x.exc && ex.indexOf(x.dep) < 0) ex.push(x.dep); });
-      st.d[i] = { est: 'fin', dec: f, fin: { dec: f, fecha: ahora(), exc: ex }, sim: 1 };
+      st.d[i] = { est: 'fin', dec: f, fin: { dec: f, fecha: fecha || ahora(), exc: ex }, sim: 1 };
     }
   }
+  /* Al pasar la fecha de cierre la fase cierra sola; a las delegaciones sin finalizar se les completa con la regla de siempre. */
+  function cierrePorFecha(st) {
+    var z = ciclo().cierra, f = z.slice(8, 10) + '/' + z.slice(5, 7) + '/' + z.slice(0, 4) + ' ' + z.slice(11);
+    finalizarTodas(st, f); st.cerrada = { fecha: f, auto: true }; guardar(st);
+  }
+  function autoCierre() { if (OVER) return; var st = leer(); if (!st.cerrada && ciclo().st === 'cerrada') cierrePorFecha(st); }
   function simular(v) {
-    if (CI) CI.simular('nominal', v === 'antes' ? 'antes' : 'abierta');
+    if (CI) CI.simular('nominal', v === 'antes' ? 'antes' : v === 'fecha' ? 'cerrada' : 'abierta');
     var st = leer(); st.cerrada = null;
+    if (v === 'fecha') { Object.keys(st.d).forEach(function (k) { if (st.d[k].sim) delete st.d[k]; }); cierrePorFecha(st); }
     if (v === 'abierta') {
       Object.keys(st.d).forEach(function (k) { if (st.d[k].sim) delete st.d[k]; });
       guardar(st);
@@ -309,6 +317,7 @@ window.InscNumNom = (function () {
   function render() {
     if (!S.el) return;
     if (!LL() || !LL().datos) { S.el.innerHTML = '<div class="ll nm">' + nota('neutral', 'info') + '<b>Falta la lista larga</b><span>La nominal parte de lo inscrito en la lista larga.</span>' + NOTA_FIN + '</div>'; return; }
+    autoCierre();
     // Reemplazar el DOM resetea scroll y foco; se restauran para que tocar o filtrar no suba la página.
     var sc = [], n0 = S.el; while (n0) { if (n0.scrollTop) sc.push([n0, n0.scrollTop]); n0 = n0.parentElement; }
     var wy = window.scrollY, ae = document.activeElement, vivo = ae && ae.closest ? ae.closest('nwt-searchbox') : null;
@@ -339,7 +348,7 @@ window.InscNumNom = (function () {
   function leyenda(l) { return '<span class="ll-lg">' + l.map(function (g) { return '<span><i style="background:' + g[1] + '"></i>' + g[0] + '</span>'; }).join('') + '</span>'; }
   function indCierre() {
     var c = ciclo(), cer = leer().cerrada, dd = function (a, b) { return Math.round((new Date(b.slice(0, 10)) - new Date(a.slice(0, 10))) / 864e5); };
-    if (cer) return ind('Cierre de la etapa', esc(cer.fecha.slice(0, 10)), '', '<span class="ll-d">' + I.lock + 'Cerrada por el comité</span>', 'cz');
+    if (cer) return ind('Cierre de la etapa', esc(cer.fecha.slice(0, 10)), '', '<span class="ll-d">' + I.lock + (cer.auto ? 'Cerrada por fecha' : 'Cerrada por el comité') + '</span>', 'cz');
     if (c.st === 'antes') { var a = dd(c.hoy, c.abre); return ind('Apertura de la etapa', Math.max(a, 0), a === 1 ? 'día restante' : 'días restantes', '<span class="ll-d">' + I.cal + dmy(c.abre) + ' · ' + c.abre.slice(11) + '</span>', 'cz'); }
     var d = dd(c.hoy, c.cierra);
     return ind('Cierre de la etapa', Math.max(d, 0), d === 1 ? 'día restante' : 'días restantes', '<span class="ll-d">' + I.cal + dmy(c.cierra) + ' · ' + c.cierra.slice(11) + '</span>', 'cz');
@@ -411,10 +420,10 @@ window.InscNumNom = (function () {
       if (S.est && (S.est === 'fin' ? x.r.est !== 'fin' : x.r.est !== S.est)) return false;
       return !q || norm(x.nom + ' ' + x.full).indexOf(q) >= 0;
     });
-    var aviso = st.cerrada ? nota('positive', 'positive') + '<b>Inscripción nominal cerrada</b><span>Se cerró el ' + esc(st.cerrada.fecha) + '. La lista de quienes van a los Juegos quedó en firme y nadie puede cambiarla.</span>' + NOTA_FIN
+    var aviso = st.cerrada ? nota('positive', 'positive') + '<b>Inscripción nominal cerrada</b><span>' + (st.cerrada.auto ? 'Cerró sola el ' + esc(st.cerrada.fecha) + ' al llegar la fecha de cierre; las delegaciones sin finalizar se completaron con la regla de siempre. ' : 'Se cerró el ' + esc(st.cerrada.fecha) + '. ') + 'La lista de quienes van a los Juegos quedó en firme y nadie puede cambiarla.</span>' + NOTA_FIN
       : antes() ? nota('neutral', 'calendar') + '<b>' + abreTxt() + '</b><span>Desde ese día el comité organizador promueve, dentro del cupo oficial, a quienes cada delegación inscribió en la lista larga.</span>' + NOTA_FIN
       : !faltan.length ? nota('positive', 'positive') + '<b>Las ' + l.length + ' delegaciones están finalizadas</b><span>' + (S.code === 'comite' ? 'Ya puede cerrar la inscripción nominal. Al cerrarla, la lista de quienes van a los Juegos queda en firme.' : 'Falta que el comité organizador cierre la inscripción nominal.') + '</span>' + NOTA_FIN
-      : S.code === 'comite' && faltan.length ? nota('neutral', 'info') + '<b>Para cerrar la inscripción nominal faltan ' + faltan.length + ' delegaciones por finalizar</b><span>' + esc(faltan.slice(0, 6).map(function (x) { return x.nom; }).join(', ') + (faltan.length > 6 ? ' y ' + (faltan.length - 6) + ' más' : '')) + '.</span>' + NOTA_FIN : '';
+      : S.code === 'comite' && faltan.length ? nota('neutral', 'info') + '<b>Para cerrar la inscripción nominal faltan ' + faltan.length + ' delegaciones por finalizar</b><span>' + esc(faltan.slice(0, 6).map(function (x) { return x.nom; }).join(', ') + (faltan.length > 6 ? ' y ' + (faltan.length - 6) + ' más' : '')) + '. Si llega el ' + dmy(ciclo().cierra) + ' sin finalizarlas, la fase cierra sola y se les completan los pendientes: atleta si cabe, si no suplente, si no no promovido.</span>' + NOTA_FIN : '';
     var EST = [['', 'Todas'], ['pend', 'Pendientes'], ['borr', 'Promoción en curso'], ['fin', 'Finalizadas']];
     return cabecera({ title: 'Inscripción nominal por delegación', pill: faseBadge(), acts: acts,
       p: 'El comité organizador define, dentro del cupo oficial, quiénes de la lista larga viajan a los Juegos.',
@@ -674,8 +683,9 @@ window.InscNumNom = (function () {
       var q = o === 'A' ? 'atletas' : 'suplentes', nm = function (x) { return esc(x.nombres + ' ' + x.apellidos); };
       var va = function (x) { var d2 = Object.assign({}, d); d2[x.id] = null; d2[p.id] = o; return efectiva(m, d2, x.id) === 'N' ? 'no promovido' : 'por decidir'; };
       if (!oc.some(function (x) { return x.id === S.F.sale; })) S.F.sale = oc[0].id;
-      if (oc.length === 1) return '<p class="ll-hint nm-hint nm-sale">' + nm(oc[0]) + ' sale de ' + q + ' y queda ' + va(oc[0]) + '.</p>';
-      return '<label class="ll-f nm-sale"><span>¿Quién sale de ' + q + '?</span><select data-f="sale">' + oc.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === S.F.sale ? ' selected' : '') + '>' + nm(x) + ' (queda ' + va(x) + ')</option>'; }).join('') + '</select></label>';
+      var x0 = oc.filter(function (x) { return x.id === S.F.sale; })[0] || oc[0], dz = o === 'S' && p.rol !== 'S' && x0.rol === 'S' ? '<p class="ll-hint nm-hint">Si después se aprueba el cupo ampliado de ' + esc(f.dep) + ', el cambio se deshace: vuelve quien sale y esta persona pasa a atleta.</p>' : '';
+      if (oc.length === 1) return '<p class="ll-hint nm-hint nm-sale">' + nm(oc[0]) + ' sale de ' + q + ' y queda ' + va(oc[0]) + '.</p>' + dz;
+      return '<label class="ll-f nm-sale"><span>¿Quién sale de ' + q + '?</span><select data-f="sale">' + oc.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === S.F.sale ? ' selected' : '') + '>' + nm(x) + ' (queda ' + va(x) + ')</option>'; }).join('') + '</select></label>' + dz;
     }
   }
 
@@ -695,7 +705,7 @@ window.InscNumNom = (function () {
     }
     var rs = resumen(m, d);
     var lista = !st.cerrada && estado() === 'lista';
-    var aviso = st.cerrada ? nota('positive', 'positive') + '<b>Inscripción nominal cerrada</b><span>Se cerró el ' + esc(st.cerrada.fecha) + '. Este es el resultado definitivo: quienes aparecen como promovidos viajan a los Juegos.</span>' + NOTA_FIN
+    var aviso = st.cerrada ? nota('positive', 'positive') + '<b>Inscripción nominal cerrada</b><span>' + (st.cerrada.auto ? 'Cerró sola el ' : 'Se cerró el ') + esc(st.cerrada.fecha) + '. Este es el resultado definitivo: quienes aparecen como promovidos viajan a los Juegos.</span>' + NOTA_FIN
       : lista ? nota('neutral', 'info') + '<b>Todas las delegaciones están finalizadas</b><span>Falta que el comité organizador cierre la inscripción nominal. Hasta entonces todavía puede reabrir su delegación y hacer cambios.</span>' + NOTA_FIN
       : r.est === 'borr' ? nota('neutral', 'info') + '<b>El comité está revisando cambios</b><span>Esta es la versión finalizada el ' + esc(fin.fecha) + '. Si el comité cambia algo, lo verá aquí cuando vuelva a finalizar.</span>' + NOTA_FIN : '';
     return cabecera({ title: 'Inscripción nominal', pill: pl, p: 'Resultado de la revisión del comité organizador (finalizada el ' + esc(fin.fecha) + ').',
@@ -801,7 +811,7 @@ window.InscNumNom = (function () {
         campo('Justificación', area('just', 'Explique por qué esta delegación necesita más cupos de atletas en este deporte'), e.just) + '</div>';
     } else if (S.dlg === 'apr') {
       sol = solPorId(S.F.id) || {};
-      t = ['Aprobar solicitud', esc(nombre(sol.deleg) + ' · ' + sol.dep), 'En ' + esc(sol.dep) + ', el cupo de atletas de cada modalidad de esta delegación sube con la sobreestimación de la fase (' + pct() + ' %). Los suplentes siguen en el oficial y las decisiones que el comité ya tomó no cambian.', 'Aprobar solicitud'];
+      t = ['Aprobar solicitud', esc(nombre(sol.deleg) + ' · ' + sol.dep), 'En ' + esc(sol.dep) + ', el cupo de atletas de cada modalidad de esta delegación sube con la sobreestimación de la fase (' + pct() + ' %). Los suplentes siguen en el oficial. Si el comité había cambiado a un suplente por un atleta de ese deporte, el cambio se deshace: vuelve el suplente y el atleta queda como atleta. Las demás decisiones del comité no cambian.', 'Aprobar solicitud'];
     } else if (S.dlg === 'dec') {
       var dd = dlgDec(); if (!dd) return '';
       t = [dd.t, dd.sub, null, 'Aplicar promoción']; body = dd.body;
@@ -844,12 +854,23 @@ window.InscNumNom = (function () {
     guardar(st);
     return 'Solicitud enviada al administrador.' + (fin ? ' La delegación se reabrió.' : '');
   }
-  /* Al aprobar, quien seguía por decidir y ahora cabe queda promovido; lo ya decidido no cambia. */
+  /* Al aprobar: se deshacen los cambios de suplente de ese deporte y luego quien seguía por decidir y ahora cabe queda promovido. */
   function aprobar(id) {
-    var st = leer(), s = st.sol.filter(function (x) { return x.id === id; })[0]; if (!s || s.est !== 'pend') return;
+    var st = leer(), s = st.sol.filter(function (x) { return x.id === id; })[0], hechos = []; if (!s || s.est !== 'pend') return hechos;
     s.est = 'ok'; s.fechaRes = ahora(); guardar(st);
-    var m = modelo(s.deleg); st = leer(); var r = st.d[s.deleg];
-    if (r && r.dec) { m.filas.forEach(function (f) { if (f.dep === s.dep && !excede(m, f, 'A')) f.A.forEach(function (p) { if (r.dec[p.id] == null) r.dec[p.id] = 'A'; }); }); guardar(st); }
+    var m = modelo(s.deleg); st = leer(); var r = st.d[s.deleg], cs = st.cambios || [];
+    if (r && r.dec) {
+      cs.forEach(function (c) {
+        if (c.deleg !== s.deleg || c.dep !== s.dep || r.dec[c.entra] !== 'S' || r.dec[c.sale] === 'S') return;
+        r.dec[c.entra] = null;
+        if (!puede(m, r.dec, c.entra, 'A')) { r.dec[c.entra] = 'S'; return; }
+        r.dec[c.entra] = 'A'; r.dec[c.sale] = 'S';
+        hechos.push(m.porId[c.sale].p.nombres + ' ' + m.porId[c.sale].p.apellidos + ' vuelve como suplente y ' + m.porId[c.entra].p.nombres + ' ' + m.porId[c.entra].p.apellidos + ' queda como atleta.');
+      });
+      m.filas.forEach(function (f) { if (f.dep === s.dep && !excede(m, f, 'A')) f.A.forEach(function (p) { if (r.dec[p.id] == null) r.dec[p.id] = 'A'; }); });
+    }
+    st.cambios = cs.filter(function (c) { return !(c.deleg === s.deleg && c.dep === s.dep); }); guardar(st);
+    return hechos;
   }
   function rechazar(id, mot) { var st = leer(), s = st.sol.filter(function (x) { return x.id === id; })[0]; if (!s || s.est !== 'pend') return; s.est = 'rech'; s.motivo = mot; s.fechaRes = ahora(); guardar(st); }
   function onClick(e) {
@@ -910,7 +931,7 @@ window.InscNumNom = (function () {
       if (err.dep || err.just) { F.err = err; return render(); }
       S.toast = solicitar();
     } else if (S.dlg === 'apr') {
-      aprobar(F.id); S.toast = 'Solicitud aprobada: el cupo de atletas quedó ampliado.';
+      var hz = aprobar(F.id); S.toast = 'Solicitud aprobada: el cupo de atletas quedó ampliado.' + (hz.length ? ' Se deshizo el cambio de suplente: ' + hz.join(' ') : '');
     } else if (S.dlg === 'dec') {
       var mm = modelo(S.deleg), rr = reg(leer(), mm), dd0 = rr.dec || porDefecto(mm), pe = mm.porId[F.id];
       if (!pe || !F.sel) return;
@@ -918,6 +939,8 @@ window.InscNumNom = (function () {
       if (!px && !puede(mm, dd0, F.id, F.sel)) { S.toast = 'Ya no hay cupo para esa opción.'; }
       else {
         mutar(function (r) { if (px) r.dec[px.id] = null; r.dec[F.id] = F.sel; r.est = 'borr'; });
+        // Un suplente inscrito que sale por un atleta: se anota para deshacerlo si se aprueba el cupo ampliado.
+        if (px && F.sel === 'S' && pe.p.rol !== 'S' && px.rol === 'S') { var sc = leer(); sc.cambios = (sc.cambios || []).concat([{ deleg: S.deleg, dep: pe.f.dep, entra: F.id, sale: px.id }]); guardar(sc); }
         var dx = px ? efectiva(mm, decActual(leer(), mm), px.id) : null;
         S.toast = 'Decisión aplicada: ' + pe.p.nombres + ' ' + pe.p.apellidos + ' queda como ' + DEC_OP[F.sel].toLowerCase() + '.' + (px ? ' ' + px.nombres + ' ' + px.apellidos + ' sale de ' + (F.sel === 'A' ? 'atletas' : 'suplentes') + ' y queda ' + (dx === 'N' ? 'no promovido' : 'por decidir') + '.' : '') + ' Guardada en borrador.';
       }

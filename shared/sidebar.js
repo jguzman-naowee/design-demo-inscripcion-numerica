@@ -191,10 +191,11 @@
         k = ll.st === 'cerrada' ? 'done' : (ll.st === 'antes' ? 'soon' : 'cur');
         sub = ll.st === 'cerrada' ? 'Cerró el ' + dmy(ll.cierra) : (ll.st === 'antes' ? 'Abre el ' + dmy(ll.abre) : 'En curso');
       }
-      // La nominal se cierra a mano (comité): «Cerrada» es el cierre guardado, no la fecha.
+      // La nominal cierra a mano (comité) o sola al pasar la fecha: «Cerrada» es el cierre guardado o la fecha vencida.
       if (f.id === 'nominal' && view === 'nominal' && window.InscNumCiclo) {
         var nm = window.InscNumCiclo.cfg('nominal'), nc = null; try { nc = (JSON.parse(localStorage.getItem('naowee-inscnum-nominal') || 'null') || {}).cerrada; } catch (_) { }
         var vc = (window.InscNumV ? window.InscNumV() : {}).ciclo; if (vc) nc = vc === 'cerrada' ? { fecha: nm.hoy.slice(8, 10) + '/' + nm.hoy.slice(5, 7) + '/' + nm.hoy.slice(0, 4) } : null;
+        if (!vc && !nc && nm.st === 'cerrada') nc = { fecha: nm.cierra.slice(8, 10) + '/' + nm.cierra.slice(5, 7) + '/' + nm.cierra.slice(0, 4) };
         k = nc ? 'done' : (nm.st === 'antes' ? 'soon' : 'cur');
         sub = nc ? 'Cerró el ' + nc.fecha.slice(0, 10).replace(/\//g, '-') : (nm.st === 'antes' ? 'Abre el ' + dmy(nm.abre) : 'En curso');
       }
