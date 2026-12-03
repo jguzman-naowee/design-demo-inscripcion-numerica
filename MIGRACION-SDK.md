@@ -62,6 +62,7 @@ La demo elige Google Sans con la opción de foundations (`fonts/google-sans.scss
 - **El sidebar es 100 % `nwt-sidebar` (decisión de Jorge, 2-dic-2026):** el SDK decide forma y comportamiento. La demo solo le pasa los menús, el logo y la clave donde guarda el colapso.
   Esto reemplaza DC-076 (Eventos y Calendario ahora tienen hover y foco aunque no navegan) y DC-078 (colapsado, las fases salen en un menú flotante con monogramas).
   Las fases pendientes van sin icono, como las pinta el SDK.
+  Debajo de 1024 px (el breakpoint del SDK) arranca compacto con `defaultCollapsed` y no guarda el colapso; expandido corre el contenido a la derecha sin apretarlo (`.main` conserva su ancho en `shell.css`; decisión de Jorge, 3-dic-2026).
 
 ---
 

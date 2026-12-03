@@ -96,7 +96,7 @@
     window.location.href = 'index.html';
   }
 
-  var frame = null;
+  var frame = null, compactarFuera = function () { };
   /* Navega la maqueta: kind 'fase' = pantalla (hash), 'hu' = recorrido de la HU. */
   function go(code, kind, id) {
     if (!frame && current.code) render('numerica');
@@ -272,6 +272,8 @@
         frame.src = faseInicial(code);
         var fr = frame; fr.addEventListener('load', function () {
           railEnFrame(fr);
+          // Los clics dentro de la maqueta no llegan al documento del shell.
+          try { fr.contentDocument.addEventListener('click', function (e) { compactarFuera(e); }, true); } catch (_) { }
           // La pantalla de la fase también viaja en la ruta (#numerica/a5) para sobrevivir al refresco.
           try { var w = fr.contentWindow; reportar('numerica', w.location.hash); w.addEventListener('hashchange', function () { if (current.view === 'numerica') reportar('numerica', w.location.hash); }); } catch (_) { }
         });
@@ -310,12 +312,26 @@
     var shell = document.querySelector('.shell');
     var aside = document.createElement('nwt-sidebar');
     aside.id = 'nsb'; aside.className = 'nsb';
-    aside.persistKey = SB_KEY;
+    // Bajo el breakpoint del SDK (1024) arranca compacto y no guarda el colapso: si lo guardara,
+    // abrirlo en angosto dejaría expandido el escritorio.
+    var angosto = window.matchMedia ? window.matchMedia('(max-width: 1023px)') : null;
+    if (angosto && angosto.matches) aside.defaultCollapsed = true; else aside.persistKey = SB_KEY;
+    if (angosto && angosto.addEventListener) angosto.addEventListener('change', function (e) {
+      aside.persistKey = e.matches ? undefined : SB_KEY;
+      aside.setCollapsed(e.matches || lsGet(SB_KEY) === 'true');
+    });
+    // En angosto, tocar fuera del menú expandido lo vuelve a compactar.
+    compactarFuera = function (e) {
+      if (angosto && angosto.matches && !aside.contains(e.target) && !aside.classList.contains('nwt-sidebar--collapsed')) aside.setCollapsed(true);
+    };
+    document.addEventListener('click', compactarFuera, true);
     aside.innerHTML = '<img src="shared/logos/juegos-nacionales.png" alt="XXIII Juegos Deportivos Nacionales y VII Juegos Paranacionales" class="nsb-logo">';
     shell.insertBefore(aside, shell.firstChild);
     aside.addEventListener('nwtMenuClick', function (e) {
       var id = e.detail && e.detail.id;
-      if (FASES.some(function (f) { return f.id === id; })) render(id);
+      if (!FASES.some(function (f) { return f.id === id; })) return;
+      render(id);
+      if (angosto && angosto.matches) aside.setCollapsed(true);
     });
     document.addEventListener('nwtLogout', function () { window.location.href = 'index.html'; });
   }

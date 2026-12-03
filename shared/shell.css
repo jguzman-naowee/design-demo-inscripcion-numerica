@@ -11,6 +11,8 @@ a:hover { text-decoration: none; }
 /* ═══ SHELL ═══ */
 .shell { display: flex; height: 100vh; overflow: hidden; }
 .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; min-width: 0; }
+/* En angosto el menú expandido corre el contenido a la derecha sin apretarlo: conserva el ancho que deja el riel (64 px). */
+@media (max-width: 1023px) { .main { min-width: calc(100vw - var(--naotech-sizing-64)); } }
 
 /* ═══ TOP HEADER: contenedor fijo del nwt-toolbar (hu-launcher desplaza .main) ═══ */
 .top-header { flex-shrink: 0; position: relative; z-index: var(--naotech-z-toolbar); }
