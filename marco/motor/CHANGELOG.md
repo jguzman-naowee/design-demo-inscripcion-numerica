@@ -2,6 +2,11 @@
 
 Versión en `motor/motor.json`. Patch: arreglo · minor: función nueva · major: cambia el contrato de `proyecto.json` (con migración en `registrar`).
 
+## 1.12.1 · sin publicar
+
+- Regla del marco: cualquier enlace a un `.md` (Changelog, Anexos, docs) se abre en el modal de lectura, no en pestaña nueva.
+- Un enlace con `caso=` (p. ej. al recargar con un caso elegido) abre la superficie en su primer paso, en modo paso a paso. Antes la dejaba en `about:blank` hasta pulsar «Reproducir» o «Paso a paso».
+
 ## 1.12.0 · sin publicar
 
 - Tipografía: el marco pasa a Google Sans con la opción oficial de foundations (`fonts/google-sans`). `motor.json → fuente` elige la fuente y `sync-foundations` copia esa en vez de la del tema; sin el campo, sigue la de foundations (Inter).

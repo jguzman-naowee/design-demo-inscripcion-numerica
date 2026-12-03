@@ -706,7 +706,8 @@
     casosApp = cs;
     if (!R) R = M.Runner({ target, goto, say, paint, dev: S.dev, onLine: (l) => { const t = $("#lineas"); if (t) t.value += l + "\n"; } });
     repintar("tabs", "hist"); repaint();
-    if (S.caso) { abrir(true); elegirTab("hist"); elegirCaso(S.caso); }
+    /* Un enlace con caso= corre el primer paso: si no, la superficie queda en about:blank. */
+    if (S.caso) { abrir(true); elegirTab("hist"); jugar(S.caso, "paso"); }
   }
   /* Reproducir corre solo; «Paso a paso» arranca el caso y cada toque avanza un paso. */
   async function jugar(id, modo) {
@@ -823,7 +824,7 @@
     const codigo = (x) => { const cs = c.repo ? x.commits || [] : [], u = (h) => c.repo + "/commit/" + h;
       return !cs.length ? "" : cs.length === 1 ? enl(u(cs[0]), "Ver el código en GitHub ↗") : "Código en GitHub: " + cs.map((h, i) => enl(u(h), "parte " + (i + 1) + " ↗")).join(" · "); };
     const fila = (x) => { const t = TIPO[x.tipo] || [x.tipo, "neutral"];
-      const links = [x.ver && enl(sitio(x.ver), "Abrir en la demo ↗"), x.doc && enl(sitio(x.doc), "Abrir .md de contexto ↗"), codigo(x)].filter(Boolean);
+      const links = [x.ver && enl(sitio(x.ver), "Abrir en la demo ↗"), x.doc && enl(sitio(x.doc), "Abrir .md de contexto ↗").replace("<a ", '<a data-md="' + esc((x.id ? x.id + " · " : "") + x.texto) + '" '), codigo(x)].filter(Boolean);
       return "<li>" + M.insignia(esc(t[0]), t[1]) + '<span class="cuerpo"><span class="tt">' + (x.id ? "<code>" + esc(x.id) + "</code> " : "") + esc(x.texto) + (x.app ? ' <span class="mu">· ' + esc(app(x.app)) + "</span>" : "") + "</span>" +
         (x.detalle ? '<span class="detalle mu">' + esc(x.detalle) + "</span>" : "") +
         (x.donde ? '<span class="donde"><b>Dónde:</b> ' + esc(x.donde) + "</span>" : "") +
@@ -1118,10 +1119,11 @@
     const f = fl.find((x) => x.id === S.fxF), cs = f.carriles || [];
     if (S.fxC !== "todos" && !cs.some((c) => c.id === S.fxC)) S.fxC = cs.length > 1 ? "todos" : (cs[0] || {}).id;
     if (S.fxL !== "tecnica") S.fxL = "producto";
-    const barra = '<div class="fx-barra">' + (fl.length > 1 ? M.selector("fxFlujo", "Flujo", fl.map((x) => [x.id, x.titulo || x.id]), f.id, "fxf") : "<b>" + esc(f.titulo || "Flujo") + "</b>") +
+    const barra = '<div class="fx-barra">' + (fl.length > 1 ? M.selector("fxFlujo", "Flujo", fl.map((x) => [x.id, x.titulo || x.id]), f.id, "fxf") : "") +
       (cs.length > 1 ? M.segmento("Carril", [["todos", "Todos"]].concat(cs.map((c) => [c.id, esc(c.titulo || c.id)])), S.fxC, (x) => ({ "data-fxc": x[0] })) : "") +
-      M.segmento("Lente", [["producto", "Producto"], ["tecnica", "Técnica"]], S.fxL, (x) => ({ "data-fxl": x[0] })) +
-      '<div class="fx-zoom" role="group" aria-label="Zoom"><button type="button" data-z="-1" aria-label="Alejar">−</button><output>100%</output><button type="button" data-z="1" aria-label="Acercar">+</button><button type="button" class="fx-fit" data-z="0">Ajustar</button></div></div>';
+      /* Lente y zoom juntos a la derecha: son controles del lienzo (DC-186). */
+      '<div class="fx-der">' + M.segmento("Lente", [["producto", "Producto"], ["tecnica", "Técnica"]], S.fxL, (x) => ({ "data-fxl": x[0] })) +
+      '<div class="fx-zoom" role="group" aria-label="Zoom"><button type="button" data-z="-1" aria-label="Alejar">−</button><output>100%</output><button type="button" data-z="1" aria-label="Acercar">+</button><button type="button" class="fx-fit" data-z="0">Ajustar</button></div></div></div>';
     dst.innerHTML = '<div class="fx-sec">' + barra + '<div class="fx-vp" tabindex="-1" aria-label="Lienzo del flujo"><div class="fx-world"></div></div>' +
       '<p class="fx-st mu" role="status"></p><p class="fx-ayuda mu">Arrastra para moverte · ⌘/Ctrl + rueda para zoom · clic en una vista para abrirla en la demo</p></div>';
     M.indicadores(dst);
@@ -1452,8 +1454,15 @@
   }
   const iconoCopiar = (t) => '<button type="button" class="cp-sec" aria-label="Copiar la sección «' + esc(t) + '»" title="Copiar sección">' + M.ICON.copy + "</button>";
   /* Los .md de Anexos y los .html del sitio abren en un <dialog> nativo; el enlace queda como alternativa en pestaña nueva. */
+  /* Regla del marco (DC-184): todo enlace a un .md se abre en el modal, en cualquier vista. */
+  document.addEventListener("click", (e) => {
+    const a = e.defaultPrevented ? null : e.target.closest("a[href]");
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    try { if (!/\.md$/i.test(new URL(a.getAttribute("href"), location.href).pathname)) return; } catch (err) { return; }
+    e.preventDefault(); modalMd(a);
+  });
   function modalMd(a) {
-    const url = new URL(a.getAttribute("href"), location.href).href, titulo = a.dataset.md, html = /\.html?$/i.test(new URL(url).pathname);
+    const url = new URL(a.getAttribute("href"), location.href).href, titulo = a.dataset.md || a.textContent.replace(/[↗→]/g, "").trim(), html = /\.html?$/i.test(new URL(url).pathname);
     const dlg = document.createElement("dialog");
     dlg.className = "md-modal";
     dlg.setAttribute("aria-labelledby", "mdTit");
