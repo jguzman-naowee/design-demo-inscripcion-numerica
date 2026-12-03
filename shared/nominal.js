@@ -213,8 +213,8 @@ window.InscNumNom = (function () {
   function filaDec(m, d, f) { return f.todos.filter(function (p) { return !efectiva(m, d, p.id); }).length; }
 
   /* ─── Vista ─── */
-  // DC-118: oculto por ahora; poner en true para volver a mostrar «Solicitar sobreestimación».
-  var MOSTRAR_SOLICITUD = false;
+  // DC-118: visible desde el 3-dic-2026; en false vuelve a ocultar «Solicitar sobreestimación».
+  var MOSTRAR_SOLICITUD = true;
   var S = { el: null, code: null, deleg: null, fila: null, q: '', est: '', sest: '', soloDec: false, mq: '', gen: '', ord: 'az', dlg: null, F: {}, toast: '', back: null, pick: [], pickF: null, backSel: null, perfil: null, ptab: 'datos' };
   function ro() { return S.code !== 'comite' || !!leer().cerrada || antes(); }
 

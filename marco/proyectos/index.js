@@ -919,7 +919,7 @@ window.PROYECTOS = [
           "tipo": "ajuste",
           "texto": "Nominal: al aprobar el cupo ampliado de un deporte se deshace el cambio de suplente; el suplente vuelve y el atleta que entró queda como atleta, no como no promovido",
           "ambito": "demo",
-          "detalle": "El diálogo de decisión avisa de esto al cambiar un suplente por un atleta, y el mensaje de aprobación del Admin dice quién vuelve y quién queda como atleta. La solicitud sigue oculta en la demo (DC-118).",
+          "detalle": "El diálogo de decisión avisa de esto al cambiar un suplente por un atleta, y el mensaje de aprobación del Admin dice quién vuelve y quién queda como atleta.",
           "donde": "Comité › Nominal › Decisión · Admin › Solicitudes de sobreestimación",
           "hu": [
             "HU-NO-P02",
@@ -930,6 +930,20 @@ window.PROYECTOS = [
           "commits": [
             "9eef4d2"
           ]
+        },
+        {
+          "id": "CH-049",
+          "tipo": "ajuste",
+          "texto": "Nominal: el comité vuelve a ver «Solicitar sobreestimación» en el detalle de cada delegación",
+          "ambito": "demo",
+          "detalle": "Pide el cupo ampliado de un deporte con una justificación y el Admin lo aprueba desde la bandeja. Estaba oculta desde DC-118.",
+          "donde": "Comité › Nominal › Delegación",
+          "hu": [
+            "HU-NO-P07",
+            "HU-NO-P08"
+          ],
+          "fecha": "2026-12-03",
+          "ver": "../../../comite.html#nominal"
         }
       ],
       "versiones": [
