@@ -823,6 +823,20 @@ window.PROYECTOS = [
           "commits": [
             "67ad1d0"
           ]
+        },
+        {
+          "id": "CH-043",
+          "tipo": "arreglo",
+          "texto": "Descargas: la nota de Ecuestre en el reporte consolidado dice «10 + 6 suplentes», igual que la celda",
+          "ambito": "demo",
+          "detalle": "El texto decía «5 + 3 suplentes», de cuando Ecuestre solo tenía cupo de hombres; ahora sale de los datos.",
+          "donde": "Descargas: cómo quedaría y qué falta › Reporte consolidado",
+          "hu": [
+            "HU-IN-14",
+            "HU-IN-17"
+          ],
+          "fecha": "2026-12-03",
+          "ver": "../../../comparativo-descargas.html"
         }
       ],
       "versiones": [

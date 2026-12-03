@@ -7,6 +7,7 @@ Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a m
 ### Demo
 
 - `CH-039` **Ajuste**: La demo vuelve a Google Sans, elegida con la opción oficial de foundations — Se carga fonts/google-sans de foundations 4.7.0 después de styles.css en vez de Google Fonts. La portada, el panel y la Documentación del marco también, desde el motor 1.12.0. · **Dónde:** Toda la demo · 2026-12-02 · [.md de contexto](../../../MIGRACION-SDK.md) · código en GitHub: [67ad1d0](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/67ad1d0)
+- `CH-043` **Arreglo**: Descargas: la nota de Ecuestre en el reporte consolidado dice «10 + 6 suplentes», igual que la celda — El texto decía «5 + 3 suplentes», de cuando Ecuestre solo tenía cupo de hombres; ahora sale de los datos. · **Dónde:** Descargas: cómo quedaría y qué falta › Reporte consolidado · **Documentado en:** HU-IN-14, HU-IN-17 · 2026-12-03 · [abrir en la demo](../../../comparativo-descargas.html)
 
 ## v0.7.0 · 2026-12-02 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/compare/d67fa01...2360e62)
 

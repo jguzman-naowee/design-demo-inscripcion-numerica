@@ -417,7 +417,7 @@ h1 { font-size: 30px; line-height: 1.2; font-weight: 700; margin: 0 0 8px; lette
   leg('leg-xl', [
     { n: 1, t: 'Membrete gráfico con logos en las filas 1 a 4.', s: 'Imagen insertada en el .xlsx; los logos en vector salen del Manual de Marca.', who: ['Brand Book', 'Backend'] },
     { n: 2, t: 'Doce columnas fijas, con cabecera verde, filtros automáticos y panel congelado.', s: 'El orden es el acordado: de Delegación a Correo electrónico. El Rol registrador y el correo son los de quien registró la intención.', who: ['Diseño', 'Backend'] },
-    { n: 3, t: '«Cupos Mixtos» queda vacía salvo en Ecuestre.', s: 'Las modalidades con límite conjunto salen con cupos y suplentes de hombres y de mujeres, y el Sexo va por fila. En Ecuestre el número queda en la celda y la nota («5 + 3 suplentes») va como comentario (triángulo rojo).', who: ['Diseño', 'Backend'] },
+    { n: 3, t: '«Cupos Mixtos» queda vacía salvo en Ecuestre.', s: 'Las modalidades con límite conjunto salen con cupos y suplentes de hombres y de mujeres, y el Sexo va por fila. En Ecuestre el número queda en la celda y la nota («' + (MIXROW < 0 ? '—' : filas[MIXROW].c.mx) + '») va como comentario (triángulo rojo).', who: ['Diseño', 'Backend'] },
     { n: 4, t: 'Numeración de páginas e impresión.', s: 'El «N» de «Pág 1 de N» es una estimación con las ' + F.length.toLocaleString('es-CO') + ' filas reales.', who: ['Backend'] },
     { n: 5, t: 'Logo de Naowee en el pie.', s: 'Se inserta en el .xlsx; el logo en vector sale del Manual de Marca.', who: ['Brand Book', 'Backend'] }
   ]);
