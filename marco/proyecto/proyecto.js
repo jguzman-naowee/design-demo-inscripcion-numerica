@@ -830,7 +830,8 @@
         (x.donde ? '<span class="donde"><b>Dónde:</b> ' + esc(x.donde) + "</span>" : "") +
         ((x.hu || []).length ? '<span class="donde"><b>Documentado en:</b> ' + x.hu.map((h) => M.insignia(esc(h), "primary", { variante: "quiet", clase: "num" })).join(" ") + "</span>" : "") +
         '<span class="enlaces mu">' + [x.fecha && esc(x.fecha)].concat(links).filter(Boolean).join(" · ") + "</span></span></li>"; };
-    const grupos = (xs) => Object.keys(AMB).map((k) => { const l = xs.filter((x) => amb(x) === k);
+    // Se anotan en orden de aparición; se muestran del más reciente al más antiguo.
+    const grupos = (xs) => Object.keys(AMB).map((k) => { const l = xs.filter((x) => amb(x) === k).reverse();
       return l.length ? '<h3 class="cl-g">' + AMB[k] + ' <span class="mu">' + l.length + '</span></h3><ul class="cambios">' + l.map(fila).join("") + "</ul>" : ""; }).join("");
     const todos = pend.concat(...vs.map((v) => v.cambios || [])), nd = todos.filter((x) => amb(x) === "demo").length;
     let h = '<div class="wrap"><h1 class="titulo">Cambios' + (vs[0] ? M.insignia("v" + esc(vs[0].version), "neutral", { variante: "loud" }) : "") + "</h1>" +
