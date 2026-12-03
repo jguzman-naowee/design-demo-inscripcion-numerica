@@ -572,12 +572,6 @@ window.PROYECTOS = [
               "final": true
             },
             {
-              "id": "sdk-app",
-              "etiqueta": "Demo → SDK App",
-              "url": "../../../demo-sdk-app.html",
-              "final": true
-            },
-            {
               "id": "anexos",
               "etiqueta": "Anexos",
               "seccion": "anexos",
@@ -588,6 +582,12 @@ window.PROYECTOS = [
               "id": "cambios",
               "etiqueta": "Changelog",
               "seccion": "cambios",
+              "final": true
+            },
+            {
+              "id": "sdk-app",
+              "etiqueta": "Demo → SDK App",
+              "url": "../../../demo-sdk-app.html",
               "final": true
             }
           ]
@@ -679,12 +679,6 @@ window.PROYECTOS = [
               "final": true
             },
             {
-              "id": "sdk-app",
-              "etiqueta": "Demo → SDK App",
-              "url": "../../../demo-sdk-app.html",
-              "final": true
-            },
-            {
               "id": "anexos",
               "etiqueta": "Anexos",
               "seccion": "anexos",
@@ -695,6 +689,12 @@ window.PROYECTOS = [
               "id": "cambios",
               "etiqueta": "Changelog",
               "seccion": "cambios",
+              "final": true
+            },
+            {
+              "id": "sdk-app",
+              "etiqueta": "Demo → SDK App",
+              "url": "../../../demo-sdk-app.html",
               "final": true
             }
           ]
@@ -786,12 +786,6 @@ window.PROYECTOS = [
               "final": true
             },
             {
-              "id": "sdk-app",
-              "etiqueta": "Demo → SDK App",
-              "url": "../../../demo-sdk-app.html",
-              "final": true
-            },
-            {
               "id": "anexos",
               "etiqueta": "Anexos",
               "seccion": "anexos",
@@ -802,6 +796,12 @@ window.PROYECTOS = [
               "id": "cambios",
               "etiqueta": "Changelog",
               "seccion": "cambios",
+              "final": true
+            },
+            {
+              "id": "sdk-app",
+              "etiqueta": "Demo → SDK App",
+              "url": "../../../demo-sdk-app.html",
               "final": true
             }
           ]
@@ -823,6 +823,23 @@ window.PROYECTOS = [
           "commits": [
             "67ad1d0"
           ]
+        },
+        {
+          "id": "CH-040",
+          "tipo": "ajuste",
+          "texto": "En pantallas angostas el menú lateral arranca compacto; al expandirlo corre el contenido a la derecha sin apretarlo y se compacta al tocar fuera o al elegir una fase",
+          "detalle": "Por debajo de 1024 px y en los tres roles; en escritorio sigue recordando si quedó compacto o expandido.",
+          "fecha": "2026-12-03",
+          "ver": "../../../admin.html#nominal",
+          "commits": [
+            "b1864fb"
+          ]
+        },
+        {
+          "id": "CH-042",
+          "tipo": "ajuste",
+          "texto": "Nominal: el detalle de cada modalidad muestra el nombre completo con «Ver perfil» antes de Promover, y la tabla de delegaciones del Admin se ve como tabla a 1280 px",
+          "fecha": "2026-12-03"
         },
         {
           "id": "CH-043",
@@ -880,6 +897,39 @@ window.PROYECTOS = [
           ],
           "fecha": "2026-12-03",
           "ver": "../../proyecto/?p=inscripcion-numerica&v=docs&d=tecnica"
+        },
+        {
+          "id": "CH-047",
+          "tipo": "nuevo",
+          "texto": "Nominal: la inscripción cierra sola al llegar la fecha de cierre; el comité también puede cerrarla a mano",
+          "ambito": "demo",
+          "detalle": "Al pasar el 30-09-2027 la fase queda en firme y en solo lectura. A las delegaciones sin finalizar se les completan los pendientes: atleta si cabe, si no suplente, si no no promovido. El aviso del comité lo anticipa y, ya cerrada, dice «Cerró sola el 30/09/2027 23:59». El paso Nominal del avance queda como cerrado y Simular suma la opción «Cerrada por fecha».",
+          "donde": "Comité › Nominal · Admin › Nominal · Delegado › Nominal",
+          "hu": [
+            "HU-NO-P04"
+          ],
+          "fecha": "2026-12-03",
+          "ver": "../../../comite.html#nominal",
+          "commits": [
+            "9eef4d2"
+          ]
+        },
+        {
+          "id": "CH-048",
+          "tipo": "ajuste",
+          "texto": "Nominal: al aprobar el cupo ampliado de un deporte se deshace el cambio de suplente; el suplente vuelve y el atleta que entró queda como atleta, no como no promovido",
+          "ambito": "demo",
+          "detalle": "El diálogo de decisión avisa de esto al cambiar un suplente por un atleta, y el mensaje de aprobación del Admin dice quién vuelve y quién queda como atleta. La solicitud sigue oculta en la demo (DC-118).",
+          "donde": "Comité › Nominal › Decisión · Admin › Solicitudes de sobreestimación",
+          "hu": [
+            "HU-NO-P02",
+            "HU-NO-P08"
+          ],
+          "fecha": "2026-12-03",
+          "ver": "../../../admin.html#nominal",
+          "commits": [
+            "9eef4d2"
+          ]
         }
       ],
       "versiones": [
