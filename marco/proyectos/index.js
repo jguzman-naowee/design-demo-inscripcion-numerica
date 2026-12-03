@@ -943,7 +943,10 @@ window.PROYECTOS = [
             "HU-NO-P08"
           ],
           "fecha": "2026-12-03",
-          "ver": "../../../comite.html#nominal"
+          "ver": "../../../comite.html#nominal",
+          "commits": [
+            "22fc523"
+          ]
         }
       ],
       "versiones": [
