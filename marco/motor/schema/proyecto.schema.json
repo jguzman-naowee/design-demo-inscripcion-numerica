@@ -30,6 +30,7 @@
       "type": "string",
       "description": "Cliente o vertical."
     },
+    "orden": { "type": "integer", "description": "Lugar en la portada (1 primero). Sin él, va después de los que lo traen, por nombre de carpeta." },
     "descripcion": {
       "type": "string",
       "description": "Texto corto de la tarjeta."
@@ -283,7 +284,6 @@
                       "enum": [
                         "para",
                         "historias",
-                        "roles",
                         "superficie",
                         "flujos",
                         "datos",
@@ -324,13 +324,13 @@
                     },
                     "junta": {
                       "type": "array",
-                      "description": "Otras secciones que esta pestaña absorbe. Se apilan debajo; con como: \"lente\" alternan con la principal. Casos junto a historias va dentro de cada historia. Una sección fija (casos, roles, cambios) absorbida ya no sale como pestaña propia.",
+                      "description": "Otras secciones que esta pestaña absorbe. Se apilan debajo; con como: \"lente\" alternan con la principal. Casos junto a historias va dentro de cada historia. Una sección fija (casos, cambios) absorbida ya no sale como pestaña propia; Roles es siempre fija y no se absorbe.",
                       "items": {
                         "type": "object",
                         "required": ["seccion"],
                         "properties": {
                           "id": { "type": "string", "description": "Para enlazar con ?d=<id>. Por defecto, la sección." },
-                          "seccion": { "enum": ["para", "historias", "roles", "superficie", "flujos", "datos", "tecnica", "anexos", "responsive", "cambios", "casos"] },
+                          "seccion": { "enum": ["para", "historias", "superficie", "flujos", "datos", "tecnica", "anexos", "responsive", "cambios", "casos"] },
                           "etiqueta": { "type": "string" },
                           "titulo": { "type": "string", "description": "Reemplaza el título de la sección en este contexto." },
                           "sub": { "type": "string", "description": "Reemplaza el subtítulo de la sección en este contexto." },

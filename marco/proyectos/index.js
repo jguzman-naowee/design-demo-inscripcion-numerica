@@ -471,11 +471,6 @@ window.PROYECTOS = [
                 "admin",
                 "comite",
                 "Inscripción numérica"
-              ],
-              "junta": [
-                {
-                  "seccion": "roles"
-                }
               ]
             },
             {
@@ -607,11 +602,6 @@ window.PROYECTOS = [
               "grupos": [
                 "lista-larga",
                 "Lista larga"
-              ],
-              "junta": [
-                {
-                  "seccion": "roles"
-                }
               ]
             },
             {
@@ -716,11 +706,6 @@ window.PROYECTOS = [
               "grupos": [
                 "nominal",
                 "Inscripción nominal"
-              ],
-              "junta": [
-                {
-                  "seccion": "roles"
-                }
               ]
             },
             {

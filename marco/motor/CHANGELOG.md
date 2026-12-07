@@ -2,12 +2,119 @@
 
 Versión en `motor/motor.json`. Patch: arreglo · minor: función nueva · major: cambia el contrato de `proyecto.json` (con migración en `registrar`).
 
-## 1.12.1 · sin publicar
+## 1.20.0 · sin publicar
+
+- Panel: la pestaña «Pantallas» se llama «Vistas» y sus elementos van numerados (DC-230, DC-231 de Juegos Nacionales).
+- Demo: Full page view ya no llena el ancho de la ventana con el celular ni con un ancho fijo: conservan el del dispositivo elegido (celular: 390 px), centrados. Solo «Ajustar» ocupa toda la ventana (DC-232).
+
+## 1.19.2 · sin publicar
+
+- Demo: el indicador de inicio del teléfono flota sobre la app en vez de ocupar su propia franja blanca. Le dice a la app su alto con `--marco-zona-inferior` y la barra de pestañas de la app se extiende bajo él, con su mismo fondo (DC-186 de Juegos Nacionales).
+
+## 1.19.1 · sin publicar
+
+- Demo: una línea clara de 1 px aparecía a la derecha de la app dentro del teléfono cuando el ancho no era entero; el iframe ahora desborda 1 px bajo el recorte del chasis (DC-143).
+
+## 1.19.0 · sin publicar
+
+- Demo: la barra de estado del teléfono flota transparente sobre la app en vez de ocupar su propia franja. Le dice a la app su alto con `--marco-zona-superior` (la app ya lo recoge) y el color de la hora y los iconos sigue al fondo que queda debajo; `data-barra-estado="claro"|"oscuro"` en el `<html>` o `<body>` de la app manda si existe. Reemplaza el `--tel-fondo` de 1.16.3 (DC-105 de Juegos Nacionales).
+
+## 1.18.0 · sin publicar
+
+- Demo: junto a «Viendo como <rol>» hay un chevrón que abre un menú para cambiar de rol sin ir al panel (solo si hay más de una opción; Esc, clic afuera o elegir lo cierran; las flechas mueven el foco) (DC-187).
+- Demo: en Full page view un Esc suelto ya no sale; hacen falta tres seguidos con menos de 800 ms entre cada uno. Si la app usó el Esc, no cuenta (DC-188).
+- Portada: con más de un rol, «Entrar» pasa a botón dividido: el cuerpo entra con el primer rol y el chevrón abre «Otros roles» con los demás. Con un solo rol sigue el botón normal (DC-172). Viene de una copia; la plantilla lo lleva sin el rol en el texto del botón. Una copia solo necesita `update-motor`.
+
+## 1.17.2 · sin publicar
+
+- Demo: con la ventana más baja el teléfono se dibuja más chico, pero las barras tenían medidas fijas y la isla tapaba la hora y los iconos. Ahora la barra de estado, la isla y el indicador de inicio miden en proporción al ancho del teléfono (unidades de contenedor sobre 390 px). Una copia solo necesita `update-motor`.
+
+## 1.17.1 · sin publicar
+
+- Portada: `proyecto.json → orden` (entero) fija el lugar de cada tarjeta; sin él, el proyecto va después, por nombre de carpeta, como hasta ahora. Opcional y sin cambio de contrato. Viene de una copia que lo había hecho dentro de su motor como 1.17.0; por eso la plantilla salta a 1.17.1, para que esa copia reciba también 1.16.2 y 1.16.3. Qué tiene que hacer una copia: solo `update-motor`, y después `orden` en los `proyecto.json` que quiera ordenar.
+
+## 1.16.3 · sin publicar
+
+- Demo: la barra de estado del teléfono respeta lo que pide la app. Con `data-barra-estado="claro"` en su `<html>` o `<body>` (se observa y puede cambiar por pantalla), la hora y los iconos pasan a blanco; sin él, oscuros. La barra toma el fondo del `<body>` (o `<html>`) de la app para verse continua con ella; con iconos claros y sin fondo legible, usa el chasis. Funciona en el visor y en la previa de la portada. Qué tiene que hacer una copia: solo `update-motor`; una app que antes pintaba su propia barra la quita (el marco ya la trae) y, si tiene portada oscura, declara `data-barra-estado="claro"` y fondo en `<body>`.
+
+## 1.16.2 · sin publicar
+
+- Demo: el teléfono de la vista del proyecto lleva las barras del visor móvil (estado con isla arriba, indicador de inicio abajo) y la app ocupa el alto entre ellas, como en un teléfono real. Al presentar se ocultan. Las barras viven en `Marco.TEL` y la portada usa las mismas. Una copia solo necesita `update-motor`.
+
+## 1.16.1 · sin publicar
+
+- Portada: la previa de una app móvil va dentro del mismo teléfono del visor (isla, barra de estado e indicador de inicio), entero y escalado al alto de la tarjeta. Una copia solo necesita `update-motor`.
+
+## 1.16.0 · sin publicar
+
+- Portada: deja de agrupar por fase. Es una sola fila de proyectos y las flechas van a la derecha del filtro, solo cuando hay más de los que caben. La fase queda dentro de cada proyecto y de su documentación.
+- Portada: la previa tiene alto fijo (200 px), así una tarjeta estirada no crece hacia abajo y en escritorio caben hasta 4 proyectos sin scroll vertical (medido a 1440×900 y 1280×800). Una copia solo necesita `update-motor`.
+
+## 1.15.4 · sin publicar
+
+- Portada: cuando el contenido pasaba del alto de la ventana no se podía bajar. El `#root` de `index.html` rompía el layout de alto fijo (cabecera + vista con scroll); ahora usa `display:contents`, como `proyecto/index.html`, y la vista scrollea con la cabecera fija arriba. Una copia solo necesita `update-motor`.
+
+## 1.15.3 · sin publicar
+
+- Portada: con uno o dos proyectos la tarjeta ya no se estira a media página o a todo el ancho; la fila nunca tiene menos de 3 columnas en escritorio. La previa de una app móvil se escala al alto de la tarjeta, así se ve la pantalla entera del teléfono. Una copia solo necesita `update-motor`.
+
+## 1.15.2 · sin publicar
+
+- Portada: con menos proyectos que columnas, las tarjetas se estiran y ocupan el ancho disponible en vez de dejar un hueco a la derecha. Los avatares de rol pasan de 26 a 34 px. Una copia solo necesita `update-motor`.
+
+## 1.15.1 · sin publicar
+
+- Portada más compacta: la página usa hasta 1440 px y las columnas se cuentan (4, 3, 2 o 1 según el ancho), así que las tarjetas que se ven entran completas y no queda una cortada en el borde. Tarjeta en tamaño medium, apps, versión y roles en una sola línea, «Entrar» en medium y «Docs pendientes» en una línea. Las flechas se apagan en los extremos de la fila. Una copia solo necesita `update-motor`.
+
+## 1.15.0 · sin publicar
+
+- Portada: los proyectos van en una fila por fase con scroll horizontal (flechas solo si hay más de los que caben), en tarjetas de ancho fijo con la previa en 16:10. Con muchos proyectos la página crece a lo ancho y no se desarma.
+- Portada: un solo botón «Entrar». Con un rol entra directo; con varios abre «Entrar como» sobre la tarjeta, con cada rol y su app. Antes salía un botón por rol con el nombre adentro, que no cabía y desalineaba los pies.
+- Portada: la tarjeta muestra los roles como avatares («4 roles»), y la documentación pasa a enlace o a «Documentación pendiente» en texto, en vez de un botón deshabilitado. Una copia solo necesita `update-motor`.
+- Accesibilidad: pestañas de la barra, botones de icono de la barra, migas y documento llegan a 44 px de área de clic sin cambiar su dibujo (subido desde una copia, donde se había hecho dentro del motor).
+
+## 1.14.2 · sin publicar
+
+- Caché: el `?v=` de `index.html` y `proyecto/index.html` estaba fijo (1.4.4 y 1.8.0), así que en Pages un navegador seguía sirviendo el motor viejo tras `update-motor`. Ahora `npm run registrar` lo iguala a `motor.json → version` en todos los archivos de esas páginas, incluidos los de foundations, que no lo llevaban. `update-motor`, `new-demo` y `npm run dev` ya lo corren, así que una copia queda sellada sola. Qué tiene que hacer una copia: solo `update-motor`.
+
+## 1.14.1 · sin publicar
+
+- La plantilla no cita proyectos reales: `RULES.md`, los docs y los comentarios del motor usan nombres genéricos (el ejemplo trabajado de `ADAPTAR-DEMO.md` ahora es una demo ficticia). Sin cambio de contrato ni de comportamiento; una copia solo necesita `update-motor` para recibir los textos.
+- La plantilla deja de traer una app y un proyecto reales del marco anterior (`web/apps/`, `proyectos/`). Es contenido: las copias no se tocan.
+
+## 1.14.0 · sin publicar
+
+- Servidor local: en una demo adaptada (`RAIZ=..`), `/` es el home de la demo y sirve el marco directo, sin `/marco` en la URL; `/marco/` sigue respondiendo. Las carpetas `motor`, `proyecto`, `proyectos`, `web` y `mobile` también responden desde la raíz, salvo que el repo tenga una propia con ese nombre. Una copia solo necesita `update-motor`.
+- Servidor local: al arrancar imprime la URL raíz. GitHub Pages sigue sirviendo bajo `/marco/`; para entrar desde la raíz del sitio, el repo puede dejar un `index.html` que redirija a `marco/`.
+
+## 1.13.4 · sin publicar
+
+- Servidor local: `npm run dev` acepta el prefijo de Pages (`/<repo>/`, del remoto `origin` o del nombre de la carpeta) y lo quita, así que las URLs locales son las mismas que en Pages y una foto exportada con ese prefijo se ve con estilos sin `RAIZ`. Sin prefijo sigue respondiendo igual.
+- Servidor local: al arrancar imprime la URL del marco y la de cada app de cada proyecto (Web / Móvil).
+
+## 1.13.3 · sin publicar
+
+- Portada: el título sale de `demo.json → titulo` (o del nombre de la demo) en vez de un texto fijo heredado de otra demo.
+- Portada: un proyecto solo móvil muestra su app en la previa de la tarjeta, en una columna de teléfono, en vez del recuadro «Vista previa».
+- Demo: «Reproducir» cierra el panel de Configuraciones Demo para que el caso se vea completo.
+
+## 1.13.2 · sin publicar
+
+- Roles: sin roles declarados, la pestaña ya no queda solo con la tabla de Apps; añade la tarjeta «Público» con las vistas del catálogo por grupo y lo que se hace en cada una.
+
+## 1.13.1 · sin publicar
+
+- Flujos: el selector de flujo deja de ser el `<select>` nativo y pasa a una lista emergente del SDK (`Marco.menu`, `nwt-dropdown`), con la altura de los demás controles de la barra (36 px) y teclado (flechas, Enter, Esc).
+- Documentación: bajo el nombre del proyecto en la cabecera sale la etiqueta de plataforma (Web / Móvil), como ya ocurría en la vista Demo.
+
+## 1.13.0 · sin publicar
 
 - Documentación: las pestañas con `"transversal": true` (no dependen de la fase) se separan con un divisor a su izquierda; las «final» ya no se reparten el ancho entre ellas.
+- Un enlace con `caso=` (p. ej. al recargar con un caso elegido) abre la superficie en su primer paso, en modo paso a paso. Antes la dejaba en `about:blank` hasta pulsar «Reproducir» o «Paso a paso».
 - Cambios: dentro de cada versión y de «Sin publicar» los cambios van del más reciente al más antiguo, en la vista y en el `CHANGELOG.md` que genera `npm run cambio`.
 - Regla del marco: cualquier enlace a un `.md` (Changelog, Anexos, docs) se abre en el modal de lectura, no en pestaña nueva.
-- Un enlace con `caso=` (p. ej. al recargar con un caso elegido) abre la superficie en su primer paso, en modo paso a paso. Antes la dejaba en `about:blank` hasta pulsar «Reproducir» o «Paso a paso».
+- **Roles es siempre fija**: sale en cada fase y ya no se declara como sección ni se absorbe con `junta`. Sale del enum del schema y `registrar` avisa si un proyecto lo declara. Se va «Roles de la fase» (por `grupos`) y la vista de tarjetas con historias (`secRoles`), que no tenía otro uso.
+- Qué tiene que hacer una copia: tras `update-motor`, quitar `{ "seccion": "roles" }` de cada `junta` o pestaña (`registrar` lo lista). El contrato sigue en 1.
 
 ## 1.12.0 · sin publicar
 
@@ -43,7 +150,7 @@ Versión en `motor/motor.json`. Patch: arreglo · minor: función nueva · major
 
 ## 1.7.0 · sin publicar
 
-- Cambios al modelo de IVC SVN: cada cambio lleva `ambito` (demo · documentación), `donde` (dónde se ve) y `hu` (dónde quedó documentado), y la pestaña los agrupa así, con un resumen arriba y la fecha de cada uno. `npm run cambio` suma `--ambito`, `--donde`, `--hu` y el comando `regenerar`; al cerrar ya no se borra la fecha. Campos opcionales: los proyectos viejos se ven igual.
+- Cambios al modelo de una demo previa: cada cambio lleva `ambito` (demo · documentación), `donde` (dónde se ve) y `hu` (dónde quedó documentado), y la pestaña los agrupa así, con un resumen arriba y la fecha de cada uno. `npm run cambio` suma `--ambito`, `--donde`, `--hu` y el comando `regenerar`; al cerrar ya no se borra la fecha. Campos opcionales: los proyectos viejos se ven igual.
 
 ## 1.6.0 · sin publicar
 
@@ -86,7 +193,7 @@ Versión en `motor/motor.json`. Patch: arreglo · minor: función nueva · major
 
 ## 1.3.0 · sin publicar
 
-- **Secciones del modelo IVC SVN** (fase 4 del plan): **Para qué existe** (`trabajos.json`: trabajo de fondo y JTBD con cuándo, quiero, para y «lo hacemos bien si»), **Roles** rehecha (tarjeta por rol con lo que puede, sus historias y «Ver la demo como…»; matriz rol × acción con `origen`), **Datos** (`datos.json`: entidades, campos, obligatoriedad y reglas), **Base técnica** (`tecnica.json`: alcance, decisiones y por confirmar), **Anexos** (`anexos.json`), **Responsive** (`responsive.json`: cada vista en vivo a 375, 768 y 1280 px más hallazgos), y **Cambios** y **Casos** como sección. Una sección declarada reemplaza a la pestaña fija del mismo nombre.
+- **Secciones del modelo de una demo previa** (fase 4 del plan): **Para qué existe** (`trabajos.json`: trabajo de fondo y JTBD con cuándo, quiero, para y «lo hacemos bien si»), **Roles** rehecha (tarjeta por rol con lo que puede, sus historias y «Ver la demo como…»; matriz rol × acción con `origen`), **Datos** (`datos.json`: entidades, campos, obligatoriedad y reglas), **Base técnica** (`tecnica.json`: alcance, decisiones y por confirmar), **Anexos** (`anexos.json`), **Responsive** (`responsive.json`: cada vista en vivo a 375, 768 y 1280 px más hallazgos), y **Cambios** y **Casos** como sección. Una sección declarada reemplaza a la pestaña fija del mismo nombre.
 - Qué hace una copia: `npm run update-motor`; para aprovecharlo, declarar en cada fase las pestañas `para`, `datos`, `tecnica`, `anexos` y `responsive` con su `fuente`, y `capacidades[].desc`/`.origen`.
 
 ## 1.2.0 · sin publicar
@@ -99,7 +206,7 @@ Versión en `motor/motor.json`. Patch: arreglo · minor: función nueva · major
 - `registrar` avisa de pestañas sin `url` ni `seccion`, fuentes inexistentes, vistas con app, pantalla, rol o historia desconocidas, y nodos de flujo con carril, vista o padre desconocidos.
 - **Panel en pestañas**: contexto fijo arriba (rol con su perfil y la pantalla abierta) y Simular · Historias · Pantallas abajo. En Simular el orden es fijo (estado de la fase, Ver como, escenario, mapa); las opciones de simulación pueden traer `detalle` y se pintan como tarjetas. Con el panel abierto, un velo cubre la app y tocarlo lo cierra en cualquier modo.
 - **Presentar** reemplaza a «Abrir solo»: la app llena la ventana en la misma página (`&modo=presentar`); «Abrir en pestaña nueva ↗» queda al pie del panel.
-- Del trabajo en la copia de inscripción numérica (DC-083 a DC-100): título del panel en dos líneas, «Ver como» pegado al rol, vista previa en vivo y entrada por rol en la tarjeta de la portada, Documentación antes que Demo, barras sin radio. Los archivos del motor se piden con `?v=<versión del motor>` para no servir caché vieja tras `update-motor`.
+- Del trabajo en una copia (DC-083 a DC-100): título del panel en dos líneas, «Ver como» pegado al rol, vista previa en vivo y entrada por rol en la tarjeta de la portada, Documentación antes que Demo, barras sin radio. Los archivos del motor se piden con `?v=<versión del motor>` para no servir caché vieja tras `update-motor`.
 - Qué hace una copia: `npm run update-motor`; para aprovecharlo, declarar `docs.vistas` y las pestañas con `seccion`.
 
 ## 1.1.0 · sin publicar

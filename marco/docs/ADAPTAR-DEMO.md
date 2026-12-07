@@ -37,7 +37,7 @@ El script deja `roles: []`, `docs.fases: []` y el `nombre` de cada app igual a s
 - `apps[].nombre`, y por plataforma `rolParam` / `escenarioParam` si la app no usa `rol` / `hoy`.
 - `roles[]` y, por plataforma, `roles[]` con los ids que consume.
 - `apps[].casos` (`casos/<app>.js`), `docs.fases[]` y `diferencias` solo donde cambie algo.
-- `inicio` puede llevar hash: `"../../../svn/index.html#/ruta"`.
+- `inicio` puede llevar hash: `"../../../app/index.html#/ruta"`.
 - Un micro-frontend con dev server: `proxy` (ver «Problemas frecuentes»).
 
 Después, `npm run registrar` avisa de rutas rotas.
@@ -53,19 +53,20 @@ Todos son opcionales. Sin ellos el marco funciona con menos comodidad.
 | Ocultar el panel propio si llega `?marco=1` | Que el panel del marco sea el único (regla 25). «Abrir en pestaña nueva» no manda el parámetro: la app sola sigue con su panel. |
 | `parent.postMessage({ type: "demo-sim", grupos: [{ id, etiqueta, valor, opciones: [{ valor, etiqueta }] }] }, "*")` | Controles de simulación de la pantalla en el panel. El marco responde `{ type: "demo-sim-set", id, valor }` y pide el estado con `{ type: "demo-sim-get" }`; una pantalla sin simulación manda `grupos: []`. |
 | `parent.postMessage({ demo: "abrir-panel" }, "*")` | Que la app abra Configuraciones. |
+| `data-barra-estado="claro"` en `<html>` o `<body>` | Iconos y hora blancos en la barra de estado del teléfono (por defecto, oscuros). La barra toma el fondo del `<body>` de la app. La app no dibuja su propia barra: el marco ya la trae. |
 
 ## 5. Correr
 
 ```bash
 cd <repo>/marco && RAIZ=.. npm run dev
-# http://localhost:8770/marco/
+# http://localhost:8770/   (también /marco/)
 ```
 
-`RAIZ=..` sirve el repo entero (la app y el marco en el mismo origen); `/` redirige a `/marco/`.
+`RAIZ=..` sirve el repo entero (la app y el marco en el mismo origen); `/` es el home de la demo (el marco, sin `/marco` en la URL); en Pages, que es estático, el marco queda en `/marco/` y un `index.html` en la raíz puede redirigir a él.
 
 ## 6. GitHub Pages
 
-Publicar el repo completo, no solo `marco/`: la app y el marco deben salir del mismo origen. Con `RAIZ` el origen es local; en Pages es el del sitio. La app sigue abriéndose sola en su ruta de siempre. Publicar es otra aprobación (`ship-gate`).
+Publicar el repo completo, no solo `marco/`: la app y el marco deben salir del mismo origen. Con `RAIZ` el origen es local; en Pages es el del sitio. Pages sirve bajo `/<repo>/`: una app que use rutas absolutas (un export de Next, p. ej.) se construye con ese prefijo, y `npm run dev` lo acepta igual, así que se prueba en local con la misma URL. La app sigue abriéndose sola en su ruta de siempre. Publicar es otra aprobación (`ship-gate`).
 
 ## 7. Qué NO hacer
 
@@ -87,43 +88,41 @@ Publicar el repo completo, no solo `marco/`: la app y el marco deben salir del m
 | Micro-frontend federado | No corre solo: arrancarlo con su arnés y declarar `proxy` en la plataforma; `npm run dev` enruta la carpeta del `inicio` a ese dev server (mismo origen). |
 | `RAIZ debe contener al marco` | `RAIZ` no es la carpeta que contiene a `marco/`. |
 
-## 9. Ejemplo trabajado: IVC SVN
+## 9. Ejemplo trabajado: una demo con web y móvil
 
-**Ejemplo, sin probar.** Repo `design-demo-ivc-svn`, que no se modifica. Superficies: IVC web en `suid/app.html` (roles por `?rol=profesional|coordinador|director`, ruta `#/control-acceso/infractores`); SVN en `svn/index.html` (`#/compra` móvil, `#/puerta` móvil + tablet + consola, `#/policia` tablet y escritorio); documentación en `docs/index.html`, visor con 9 pestañas (`trabajos`, `hu`, `roles`, `superficie`, `flujos`, `datos`, `arquitectura`, `anexos`, `responsive`), cada una en `docs/<x>.html`.
+**Ejemplo ilustrativo, sin probar.** Repo `design-demo-mi-demo`, que no se modifica. Superficies: una web en `web/app.html` (roles por `?rol=admin|editor`, ruta `#/inicio`); una móvil en `mobile/index.html` (`#/inicio`); documentación en `docs/index.html`, un visor con pestañas, cada una en `docs/<x>.html`.
 
 Instalar (desde el marco):
 
 ```bash
-npm run new-demo -- ivc-svn --sobre <ruta>/design-demo-ivc-svn \
-  --nombre "IVC SVN" --cliente "Ministerio del Deporte" --sdk original \
-  --web ivc=suid/app.html --mobile compra=svn/index.html#/compra
+npm run new-demo -- mi-demo --sobre <ruta>/design-demo-mi-demo \
+  --nombre "Mi demo" --cliente "Cliente" --sdk original \
+  --web app-web=web/app.html --mobile app-movil=mobile/index.html#/inicio
 ```
 
-`proyectos/ivc-svn/proyecto.json` completado (resumen):
+`proyectos/mi-demo/proyecto.json` completado (resumen):
 
 ```json
 {
-  "nombre": "IVC SVN", "fase": "Fase 1", "etiqueta": "Ministerio del Deporte",
+  "nombre": "Mi demo", "fase": "Fase 1", "etiqueta": "Cliente",
   "roles": [
-    { "id": "profesional", "etiqueta": "Profesional", "ini": "PR" },
-    { "id": "coordinador", "etiqueta": "Coordinador", "ini": "CO" },
-    { "id": "director", "etiqueta": "Director", "ini": "DI" }
+    { "id": "admin", "etiqueta": "Administrador", "ini": "AD" },
+    { "id": "editor", "etiqueta": "Editor", "ini": "ED" }
   ],
   "apps": [
-    { "id": "ivc", "nombre": "IVC · Control de acceso",
-      "web": { "inicio": "../../../suid/app.html#/control-acceso/infractores",
-               "roles": ["profesional", "coordinador", "director"] } },
-    { "id": "compra", "nombre": "SVN · Compra",
-      "mobile": { "inicio": "../../../svn/index.html#/compra" } }
+    { "id": "app-web", "nombre": "App web",
+      "web": { "inicio": "../../../web/app.html#/inicio", "roles": ["admin", "editor"] } },
+    { "id": "app-movil", "nombre": "App móvil",
+      "mobile": { "inicio": "../../../mobile/index.html#/inicio" } }
   ],
   "docs": { "fases": [
     { "id": "f1", "nombre": "Fase 1", "actual": true,
       "pestanas": [
-        { "id": "trabajos", "etiqueta": "Trabajos", "url": "../../../docs/trabajos.html" },
+        { "id": "contexto", "etiqueta": "Contexto", "url": "../../../docs/contexto.html" },
         { "id": "hu", "etiqueta": "Historias de usuario", "url": "../../../docs/hu.html" }
       ] }
   ] }
 }
 ```
 
-Las demás pestañas (`roles`, `superficie`, `flujos`, `datos`, `arquitectura`, `anexos`, `responsive`) siguen el mismo patrón. `#/puerta` y `#/policia` se agregan como apps con sus plataformas. Correr: `cd <repo>/marco && RAIZ=.. npm run dev` → `http://localhost:8770/marco/`.
+Las demás pestañas siguen el mismo patrón. Otra pantalla se agrega como app con su plataforma. Correr: `cd <repo>/marco && RAIZ=.. npm run dev` → `http://localhost:8770/marco/`.

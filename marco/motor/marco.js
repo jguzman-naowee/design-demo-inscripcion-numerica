@@ -54,6 +54,37 @@
     '<select class="nwt-select__input" id="' + id + '" aria-label="' + esc(etiqueta) + '"' + (foco ? ' data-foco="' + esc(foco) + '"' : "") + ">" +
     opts.map((o) => '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(actual) ? " selected" : "") + ">" + esc(o[1]) + "</option>").join("") +
     '</select><span class="nwt-select__chevron" aria-hidden="true">' + ICON.chev + "</span></div></div></div></div></div>";
+  /* NwtDropdown de una opción: lista emergente del SDK en vez del <select> nativo. Avisa con «change» en la raíz; el valor va en data-valor. */
+  const menu = (id, etiqueta, opts, actual, foco) => {
+    const cur = opts.find((o) => String(o[0]) === String(actual)) || opts[0] || ["", ""];
+    return '<div class="nwt-dropdown mnu" id="' + id + '" nwt-size="large" data-valor="' + esc(cur[0]) + '"><div class="nwt-input-box"><div class="nwt-input-box__content"><div class="nwt-input-box__control">' +
+      '<button type="button" class="nwt-dropdown__content mnu-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="' + esc(etiqueta) + ": " + esc(cur[1]) + '"' + (foco ? ' data-foco="' + esc(foco) + '"' : "") + '><span class="mnu-tx">' + esc(cur[1]) + '</span><span class="mnu-chev" aria-hidden="true">' + ICON.chev + "</span></button></div></div></div>" +
+      '<div class="nwt-dropdown__list nwt-dropdown__list--bottom" hidden><ul class="nwt-dropdown__options" role="listbox" aria-label="' + esc(etiqueta) + '">' +
+      opts.map((o) => '<li class="nwt-dropdown__option" role="option" tabindex="-1" data-v="' + esc(o[0]) + '" aria-selected="' + (o === cur) + '"><span>' + esc(o[1]) + "</span></li>").join("") + "</ul></div></div>";
+  };
+  const menuAbrir = (m, on) => {
+    const l = m.querySelector(".nwt-dropdown__list"), b = m.querySelector(".mnu-btn");
+    l.hidden = !on; b.setAttribute("aria-expanded", String(on)); b.classList.toggle("abierto", on);
+    if (on) (l.querySelector('[aria-selected="true"]') || l.querySelector("li")).focus();
+  };
+  const menuElegir = (m, li) => { m.dataset.valor = li.dataset.v; menuAbrir(m, false); m.querySelector(".mnu-btn").focus(); m.dispatchEvent(new Event("change", { bubbles: true })); };
+  document.addEventListener("click", (e) => {
+    const m = e.target.closest && e.target.closest(".mnu");
+    document.querySelectorAll(".mnu").forEach((x) => { if (x !== m) menuAbrir(x, false); });
+    if (!m) return;
+    const li = e.target.closest("li[data-v]");
+    if (li) menuElegir(m, li);
+    else if (e.target.closest(".mnu-btn")) menuAbrir(m, m.querySelector(".nwt-dropdown__list").hidden);
+  });
+  document.addEventListener("keydown", (e) => {
+    const m = e.target.closest && e.target.closest(".mnu");
+    if (!m) return;
+    const lis = [...m.querySelectorAll("li")], i = lis.indexOf(e.target), abierto = !m.querySelector(".nwt-dropdown__list").hidden;
+    if (e.key === "Escape" && abierto) { e.preventDefault(); e.stopPropagation(); menuAbrir(m, false); m.querySelector(".mnu-btn").focus(); }
+    else if (e.key === "Tab" && abierto) menuAbrir(m, false);
+    else if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!abierto) menuAbrir(m, true); else lis[Math.max(0, Math.min(lis.length - 1, i + (e.key === "ArrowDown" ? 1 : -1)))].focus(); }
+    else if ((e.key === "Enter" || e.key === " ") && i >= 0) { e.preventDefault(); menuElegir(m, lis[i]); }
+  });
   /* NwtTabs. items = [[id, etiqueta, htmlExtra]]; el activo lleva la clase del SDK y aria-current. */
   const pestanas = (etiqueta, items, actual, dato) =>
     '<nav class="nwt-tabs" aria-label="' + esc(etiqueta) + '"><div class="nwt-tabs__list"><div class="nwt-tabs__divider"></div>' +
@@ -120,9 +151,56 @@
     (tabs ? '<div class="nwt-toolbar__actions">' + tabs + "</div>" : "") + ((o && o.acciones) ? '<div class="top-acc">' + o.acciones + "</div>" : "") +
     '<img class="logo-nao" src="' + raiz + 'motor/img/naowee-logo.svg" alt="Naowee" width="106" height="20">' + "</div></header>";
 
+  /* Barras del teléfono (las del visor móvil): estado con isla arriba e indicador de inicio abajo. La app no sabe que existen. */
+  const TEL = {
+    sup: '<span class="tel-sbar" aria-hidden="true"><span>9:30</span><span class="tel-isla"></span><span class="tel-ind">' +
+      '<svg viewBox="0 0 18 12" width="18" height="12"><path d="M1 9h2.4v2H1zM5.2 6.5h2.4V11H5.2zM9.4 4h2.4v7H9.4zM13.6 1h2.4v10h-2.4z" fill="currentColor"/></svg>' +
+      '<svg viewBox="0 0 16 12" width="16" height="12"><path d="M8 11.2 5.6 8.6a3.4 3.4 0 0 1 4.8 0L8 11.2zM3.7 6.3a6.1 6.1 0 0 1 8.6 0l-1.2 1.3a4.3 4.3 0 0 0-6.2 0L3.7 6.3zM1.3 3.8a9.5 9.5 0 0 1 13.4 0l-1.2 1.3a7.7 7.7 0 0 0-11 0L1.3 3.8z" fill="currentColor"/></svg>' +
+      '<svg viewBox="0 0 26 12" width="26" height="12"><rect x=".6" y=".6" width="21.8" height="10.8" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="16" height="7.6" rx="1.6" fill="currentColor"/></svg></span></span>',
+    inf: '<span class="tel-hbar" aria-hidden="true"><span></span></span>'
+  };
+
+  /* La barra de estado flota sobre la app. A la app le dice su alto con --marco-zona-superior y el color de hora e iconos sigue al fondo
+     que queda debajo (o a data-barra-estado="claro"|"oscuro" en su <html> o <body>, que manda si existe). */
+  function barraEstado(fr) {
+    const caja = fr.parentElement && fr.parentElement.classList.contains("tel-vp") ? fr.parentElement.parentElement : null;
+    const barra = caja && caja.querySelector(".tel-sbar");
+    if (!barra) return;
+    try {
+      const doc = fr.contentDocument, raiz = doc.documentElement, vista = doc.defaultView;
+      const oscuroPorFondo = () => {
+        for (let n = doc.elementFromPoint(Math.floor(vista.innerWidth / 2), 2); n; n = n.parentElement) {
+          const c = vista.getComputedStyle(n).backgroundColor;
+          const m = c.match(/rgba?\(([^)]+)\)/) || c.match(/color\(srgb ([^)]+)\)/);
+          if (!m) continue;
+          const [r, g, b, a = 1] = m[1].split(/[\s,\/]+/).filter(Boolean).map(Number);
+          const k = c.startsWith("color(") ? 255 : 1;
+          if (a > 0.5) return (0.2126 * r + 0.7152 * g + 0.0722 * b) * k < 140;
+        }
+        return false;
+      };
+      const leer = () => {
+        raiz.style.setProperty("--marco-zona-superior", barra.offsetHeight + "px");
+        const inf = caja.querySelector(".tel-hbar");
+        if (inf) raiz.style.setProperty("--marco-zona-inferior", inf.offsetHeight + "px");
+        const v = raiz.getAttribute("data-barra-estado") || (doc.body && doc.body.getAttribute("data-barra-estado"));
+        caja.dataset.estado = v === "claro" || (v !== "oscuro" && oscuroPorFondo()) ? "claro" : "oscuro";
+      };
+      leer();
+      const mo = new MutationObserver(leer), op = { attributes: true, attributeFilter: ["data-barra-estado", "class", "style"] };
+      mo.observe(raiz, op);
+      if (doc.body) mo.observe(doc.body, op);
+      vista.addEventListener("scroll", leer, { passive: true });
+      vista.addEventListener("hashchange", () => setTimeout(leer, 150));
+      new ResizeObserver(leer).observe(caja);
+      new MutationObserver(leer).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    } catch (e) { /* otro origen */ }
+  }
+  document.addEventListener("load", (e) => { if (e.target.tagName === "IFRAME") barraEstado(e.target); }, true);
+
   const plataformas = (p) => ["web", "mobile"].filter((k) => (p.apps || []).some((a) => a[k]));
   const insigniaPlat = (k) => (k === "web" ? insignia("Web", "informative") : insignia("Móvil", "secondary"));
   const badges = (ks) => (ks.length ? '<span class="fila">' + ks.map(insigniaPlat).join("") + "</span>" : "");
 
-  window.Marco = { esc, ICON, DEMO, PROYECTOS: window.PROYECTOS || [], header, plataformas, badges, boton, botonIcono, insignia, segmento, activarSegmento, selector, pestanas, activarPestana, vacio, pendiente, tarjeta, divisor, migas, indicadores };
+  window.Marco = { esc, ICON, TEL, DEMO, PROYECTOS: window.PROYECTOS || [], header, plataformas, badges, boton, botonIcono, insignia, segmento, activarSegmento, selector, menu, pestanas, activarPestana, vacio, pendiente, tarjeta, divisor, migas, indicadores };
 })();

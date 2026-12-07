@@ -462,11 +462,6 @@
               "admin",
               "comite",
               "Inscripción numérica"
-            ],
-            "junta": [
-              {
-                "seccion": "roles"
-              }
             ]
           },
           {
@@ -598,11 +593,6 @@
             "grupos": [
               "lista-larga",
               "Lista larga"
-            ],
-            "junta": [
-              {
-                "seccion": "roles"
-              }
             ]
           },
           {
@@ -707,11 +697,6 @@
             "grupos": [
               "nominal",
               "Inscripción nominal"
-            ],
-            "junta": [
-              {
-                "seccion": "roles"
-              }
             ]
           },
           {

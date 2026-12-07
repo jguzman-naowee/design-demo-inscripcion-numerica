@@ -205,7 +205,7 @@
       let h = "";
       if (v.web) h += '<div class="surf" data-surf="web">' + cap(cmp ? "Escritorio" : "Web", "web") + ifr("web") + "</div>";
       if (cmp) h += '<div class="surf" data-surf="web" data-sec style="width:375px">' + cap("375", "web") + ifr("web", "375") + "</div>";
-      if (v.mobile) h += '<div class="phone"><div class="surf" data-surf="mobile">' + cap("Móvil", "mobile") + ifr("mobile") + "</div></div>";
+      if (v.mobile) h += '<div class="phone"><div class="surf" data-surf="mobile">' + cap("Móvil", "mobile") + M.TEL.sup + '<div class="tel-vp">' + ifr("mobile") + "</div>" + M.TEL.inf + "</div></div>";
       st.innerHTML = h || M.vacio("Sin pantallas");
       frames().forEach((fr) => fr.addEventListener("load", () => {
         try { fr.contentDocument.addEventListener("keydown", atajo); } catch (e) { /* otro origen */ }
@@ -230,7 +230,7 @@
     const cmpOn = S.w === "cmp", cmpOk = ver().web && S.plat !== "ambos";
     /* Enlaces de texto con ícono, no botones, para tenerlos juntos (DC-094); «Full page view» (DC-095). */
     const acc = (cmpOk ? '<button type="button" class="acc-l" id="comparar" aria-pressed="' + cmpOn + '" title="Ver escritorio y 375 px lado a lado">' + IC_CMP + "Comparar</button>" : "") +
-      '<button type="button" class="acc-l" id="presentar" title="Llenar la ventana con la app (Esc para volver)">' + IC_PRESENTAR + "Full page view</button>";
+      '<button type="button" class="acc-l" id="presentar" title="Llenar la ventana con la app (Esc tres veces para volver)">' + IC_PRESENTAR + "Full page view</button>";
     /* Plegador a la izquierda; plegada, solo asoma una franja con un botón de 16 px para volver a abrirla (DC-059). */
     const ICP = (d) => '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
     const plegar = M.botonIcono(ICP("M6 15l6-6 6 6"), "Ocultar la barra de la demo", { attrs: { id: "plegar", title: "Ocultar la barra de la demo" } });
@@ -238,9 +238,37 @@
       '<div class="nwt-subheader__content"><div class="nwt-subheader__body">' + plegar + h + "</div>" + '<div class="nwt-subheader__actions">' + acc + "</div></div>";
   }
   /* Con qué rol se está viendo la demo: en la cabecera, a la derecha de la plataforma (DC-068, DC-080). */
-  const viendo = () => { const r = roles.find((x) => x.id === S.rol); return r ? '<span class="viendo" aria-live="polite">Viendo como <b>' + esc(r.etiqueta) + "</b></span>" : ""; };
+  /* DC-187: un chevrón junto al rol abre un menú para cambiarlo sin ir al panel. */
+  const viendo = () => {
+    const r = roles.find((x) => x.id === S.rol);
+    if (!r) return "";
+    const ops = opcionesRol(), cur = S.app + "|" + S.rol;
+    const menu = ops.length > 1 ? '<button type="button" class="viendo-chev" id="viendoBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Cambiar de rol">' + M.ICON.chev + "</button>" +
+      '<div class="nwt-button-dropdown__menu viendo-menu" id="viendoMenu" role="menu" hidden>' +
+      ops.map((o) => '<button type="button" class="nwt-button-dropdown__option" role="menuitemradio" aria-checked="' + (o.v === cur) + '" data-viendo="' + esc(o.v) + '">' + esc(o.t) + "</button>").join("") + "</div>" : "";
+    return '<span class="viendo"><span aria-live="polite">Viendo como <b>' + esc(r.etiqueta) + "</b></span>" + menu + "</span>";
+  };
+  const viendoAbrir = (on) => {
+    const b = document.getElementById("viendoBtn"), m = document.getElementById("viendoMenu");
+    if (!b || !m) return;
+    m.hidden = !on; b.setAttribute("aria-expanded", String(on));
+    if (on) (m.querySelector('[aria-checked="true"]') || m.querySelector("button")).focus();
+  };
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("#viendoBtn")) return viendoAbrir(document.getElementById("viendoMenu").hidden);
+    const op = e.target.closest("[data-viendo]");
+    if (op) { viendoAbrir(false); return elegirRol(op.dataset.viendo); }
+    if (!e.target.closest("#viendoMenu")) viendoAbrir(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    const m = document.getElementById("viendoMenu");
+    if (!m || m.hidden || !m.contains(document.activeElement)) return;
+    const ops = Array.from(m.querySelectorAll("button")), i = ops.indexOf(document.activeElement);
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); viendoAbrir(false); document.getElementById("viendoBtn").focus(); }
+    else if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); ops[(i + (e.key === "ArrowDown" ? 1 : -1) + ops.length) % ops.length].focus(); }
+  });
   const pintarBarra = () => { conFoco(() => { tool.innerHTML = barra(); }); M.indicadores(tool); actualizarSolo(); platHdr(); };
-  const platHdr = () => { const el = $("#platHdr"), a = appActual(); if (el) el.innerHTML = a && S.v === "demo" ? M.badges(platsApp(a)) + viendo() : ""; };
+  const platHdr = () => { const el = $("#platHdr"), a = appActual(); if (el) el.innerHTML = S.v === "demo" ? (a ? M.badges(platsApp(a)) + viendo() : "") : M.badges(M.plataformas(P)); };
 
   tool.addEventListener("click", (e) => {
     if (e.target.closest("#plegar")) { tool.classList.add("plegada"); $("#desplegar").focus(); return; }
@@ -348,7 +376,7 @@
 
   function seccTabs() {
     const np = pantallasDe(appActual()).length, nh = hayHist() ? (hist && !hist.cargando && !hist.error ? histRol().length : "") : null;
-    const ts = [["sim", "Simular", null], nh !== null && ["hist", "Historias", nh], np && ["pant", "Pantallas", np]].filter(Boolean);
+    const ts = [["sim", "Simular", null], nh !== null && ["hist", "Historias", nh], np && ["pant", "Vistas", np]].filter(Boolean);
     if (!ts.some((t) => t[0] === S.tab)) S.tab = "sim";
     return '<div class="ptabs" role="tablist" aria-label="Contenido del panel">' + ts.map((t) => '<button type="button" role="tab" id="tb-' + t[0] + '" aria-controls="tp-' + t[0] + '" aria-selected="' + (S.tab === t[0]) + '" tabindex="' + (S.tab === t[0] ? 0 : -1) + '" data-tab="' + t[0] + '" data-foco="tab:' + t[0] + '">' + t[1] +
       (t[2] !== null && t[2] !== "" ? '<span class="cnt">' + t[2] + "</span>" : "") + "</button>").join("") + "</div>";
@@ -361,7 +389,7 @@
   function seccPant() {
     const ps = pantallasDe(appActual());
     if (!ps.length) return "";
-    return sinTitulo("pant", '<ul class="lista">' + ps.map((x) => '<li><button type="button" class="item" data-pant="' + esc(x.id) + '" aria-pressed="' + (x.id === S.pant) + '">' +
+    return sinTitulo("pant", '<ul class="lista">' + ps.map((x, i) => '<li><button type="button" class="item" data-pant="' + esc(x.id) + '" aria-pressed="' + (x.id === S.pant) + '"><span class="n" aria-hidden="true">' + (i + 1) + "</span>" +
       (x.codigo ? M.insignia(esc(x.codigo), x.id === S.pant ? "primary" : "neutral", { variante: "loud", clase: "num" }) : "") + "<span>" + esc(x.titulo) + "</span></button></li>").join("") + "</ul>");
   }
   /* Los casos se reproducen desde su historia: mismo id, o la historia en «hu» del caso (una sola forma de animar). */
@@ -515,7 +543,7 @@
     else if (b.dataset.ir) { const [ap, id] = b.dataset.ir.split(":"); S.pant = ""; irPantalla(ap, id); }
     else if (b.dataset.sim) { const g = sim.grupos.find((x) => x.id === b.dataset.sim); if (g) g.valor = b.dataset.val; aFrames({ type: "demo-sim-set", id: b.dataset.sim, valor: b.dataset.val }); repintar("perfil", "vercomo", "sim"); }
     else if (b.dataset.tab) elegirTab(b.dataset.tab);
-    else if (b.dataset.play) jugar(b.dataset.play, "auto");
+    else if (b.dataset.play) { abrir(false); jugar(b.dataset.play, "auto"); }
     else if (b.dataset.paso) jugar(b.dataset.paso, "paso");
     else if (b.id === "pick" && R) { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on));
       if (on) b.removeAttribute("nwt-variant"); else b.setAttribute("nwt-variant", "quiet"); R.picker(on); if (on) R.arm(); }
@@ -553,7 +581,7 @@
   const IC_ASA = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
   ctl.innerHTML = '<button type="button" class="asa" id="ctlAsa" aria-label="Mover el control: arrástrelo o use las flechas" title="Arrastre para moverlo">' + IC_ASA + "</button>" +
     M.botonIcono(M.ICON.sliders, "Configuraciones", { attrs: { id: "ctlCfg", title: "Configuraciones (⌘⇧L)" } }) +
-    M.botonIcono(IC_SALIR, "Salir de la presentación", { attrs: { id: "ctlSalir", title: "Salir de la presentación (Esc)" } });
+    M.botonIcono(IC_SALIR, "Salir de la presentación", { attrs: { id: "ctlSalir", title: "Salir de la presentación (Esc tres veces)" } });
   root.appendChild(ctl);
   /* El control flota pegado a cualquier borde y se arrastra libremente; al soltarlo se imanta al borde más cercano (DC-063). */
   const POS_KEY = "marco-ctl-pos", MARGEN = 16;
@@ -614,11 +642,16 @@
     if (f) f.focus();
   }
   /* El marco es otro documento: el atajo también se engancha dentro de cada iframe. */
+  /* DC-188: salir pide Esc tres veces seguidas; un Esc suelto en la app no rompe la presentación. */
+  let escs = 0, escT = 0;
   function atajo(e) {
     if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.code === "KeyL") { e.preventDefault(); abrir(!pnl.classList.contains("open")); }
     else if (e.key === "Escape" && pnl.classList.contains("open")) abrir(false);
     // Si la app ya usó el Esc (cerrar su modal), no saca de la presentación.
-    else if (e.key === "Escape" && S.modo && !e.defaultPrevented) presentar(false);
+    else if (e.key === "Escape" && S.modo && !e.defaultPrevented) {
+      const t = Date.now(); escs = t - escT < 800 ? escs + 1 : 1; escT = t;
+      if (escs >= 3) { escs = 0; presentar(false); }
+    }
   }
   document.addEventListener("keydown", atajo);
   window.addEventListener("message", (e) => {
@@ -779,22 +812,22 @@
 
   /* ── Vista Roles ── */
   /* t.grupos (pestaña de una fase): solo las capacidades de esos grupos, sin la tabla de apps. */
-  function pintarRoles(destino, t) {
+  function pintarRoles(destino) {
     let h = '<div class="wrap">';
-    const gs = t && t.grupos && t.grupos.length ? t.grupos : null;
     if (roles.length) {
       let ids = [];
       roles.forEach((r) => (r.puede || []).forEach((c) => { if (!ids.includes(c)) ids.push(c); }));
       const cap = (id) => caps.find((c) => c.id === id) || {};
-      if (gs) ids = ids.filter((id) => gs.includes(cap(id).grupo || ""));
-      /* Con grupos, las filas siguen el orden de capacidades[] para que cada grupo quede junto. */
+      /* Las filas siguen el orden de capacidades[] para que cada grupo quede junto. */
       if (caps.some((c) => c.grupo)) ids.sort((a, b) => caps.indexOf(cap(a)) - caps.indexOf(cap(b)));
       const et = (id) => cap(id).etiqueta || id;
       h += M.tarjeta('<div class="tw"><table><thead><tr><th scope="col">Capacidad</th>' + roles.map((r) => '<th scope="col">' + esc(r.etiqueta) + "</th>").join("") + "</tr></thead><tbody>" +
-        (ids.length ? ids.map((id, i) => (cap(id).grupo && cap(id).grupo !== (cap(ids[i - 1]) || {}).grupo && !gs ? '<tr class="sub"><th scope="rowgroup" colspan="' + (roles.length + 1) + '">' + esc(cap(id).grupo) + "</th></tr>" : "") + '<tr><th scope="row">' + esc(et(id)) + "</th>" + roles.map((r) => ((r.puede || []).includes(id) ? "<td><b>Sí</b></td>" : '<td class="mu">No</td>')).join("") + "</tr>").join("") : '<tr><td colspan="' + (roles.length + 1) + '" class="mu">Sin capacidades</td></tr>') +
+        (ids.length ? ids.map((id, i) => (cap(id).grupo && cap(id).grupo !== (cap(ids[i - 1]) || {}).grupo ? '<tr class="sub"><th scope="rowgroup" colspan="' + (roles.length + 1) + '">' + esc(cap(id).grupo) + "</th></tr>" : "") + '<tr><th scope="row">' + esc(et(id)) + "</th>" + roles.map((r) => ((r.puede || []).includes(id) ? "<td><b>Sí</b></td>" : '<td class="mu">No</td>')).join("") + "</tr>").join("") : '<tr><td colspan="' + (roles.length + 1) + '" class="mu">Sin capacidades</td></tr>') +
         "</tbody></table></div>", { tag: "section", cabeza: "<h2>Capacidades</h2>" });
     }
-    if (gs) { (destino || vista).innerHTML = h + "</div>"; return; }
+    /* Sin roles todo se ve como Público: su alcance sale del catálogo de vistas (o de apps[].pantallas). */
+    if (!roles.length) h += M.tarjeta('<p class="mu">Sin roles declarados, toda la demo se recorre como <b>Público</b>: no hay inicio de sesión ni perfiles.</p><div class="tw" id="rolPublico"></div>',
+      { tag: "section", cabeza: "<h2>" + M.insignia("Público", "primary", { variante: "loud" }) + " Qué puede ver y hacer</h2>" });
     const filas = [];
     apps.forEach((a) => {
       const ps = platsApp(a);
@@ -808,6 +841,19 @@
     h += M.tarjeta('<div class="tw"><table><thead><tr><th scope="col">App</th><th scope="col">Plataforma</th><th scope="col">Roles</th><th scope="col">Diferencias</th></tr></thead><tbody>' +
       (filas.join("") || '<tr><td colspan="4" class="mu">Sin apps</td></tr>') + "</tbody></table></div>", { tag: "section", cabeza: "<h2>Apps</h2>" }) + "</div>";
     (destino || vista).innerHTML = h;
+    const hueco = !roles.length && (destino || vista).querySelector("#rolPublico");
+    if (hueco) alcancePublico(hueco);
+  }
+  async function alcancePublico(el) {
+    const cat = P.docs && P.docs.vistas ? await cargarJSON(P.docs.vistas).catch(() => null) : null, vs = (cat && cat.vistas) || {};
+    const gs = ((cat && cat.grupos) || []).map((g) => [g.titulo, Object.values(vs).filter((v) => v.grupo === g.id)]).filter((g) => g[1].length);
+    if (!gs.length) {
+      const n = apps.reduce((t, a) => t + (a.pantallas || []).length, 0);
+      el.innerHTML = '<p class="mu">' + (n ? n + " pantallas declaradas en las apps." : "Sin vistas declaradas.") + "</p>"; return;
+    }
+    el.innerHTML = '<table><thead><tr><th scope="col">Grupo</th><th scope="col">Vistas</th><th scope="col">Qué hace</th></tr></thead><tbody>' + gs.map(([t, l]) =>
+      '<tr><th scope="row">' + esc(t) + "</th><td>" + l.length + " · " + esc(l.map((v) => v.titulo).join(", ")) + "</td><td>" +
+      esc([...new Set(l.flatMap((v) => v.acciones || []))].filter((x) => !/^(Ninguna|Lo mismo que)/i.test(x)).slice(0, 4).join(" · ") || "—") + "</td></tr>").join("") + "</tbody></table>";
   }
 
   /* ── Vista Cambios: proyecto.json → cambios, lo escribe npm run cambio ── */
@@ -846,7 +892,7 @@
   }
 
   /* ── Secciones de Documentación pintadas desde JSON (PLAN-DOCUMENTACION, fase 2) ── */
-  const SECCIONES = ["para", "historias", "roles", "superficie", "flujos", "datos", "tecnica", "anexos", "responsive", "cambios", "casos"];
+  const SECCIONES = ["para", "historias", "superficie", "flujos", "datos", "tecnica", "anexos", "responsive", "cambios", "casos"];
   const json = new Map();
   /* Las fuentes se cargan al abrir la sección, no en la portada: pueden pesar decenas de KB. */
   function cargarJSON(ruta) {
@@ -854,9 +900,9 @@
     return json.get(ruta);
   }
   const fuenteDe = (t) => t.fuente || (t.seccion === "historias" ? P.docs && P.docs.historias : t.seccion === "superficie" ? P.docs && P.docs.vistas : "");
-  /* Una sección declarada en la fase reemplaza a la pestaña fija del mismo nombre (Casos, Roles, Cambios). */
+  /* Una sección declarada reemplaza a la fija del mismo nombre (Casos, Cambios); Roles es siempre fija. */
   const absorbe = (p) => [p.seccion, p.id].concat((p.junta || []).map((j) => j.seccion));
-  const fijasDe = (ps) => DOC_FIJAS.filter((x) => !ps.some((p) => absorbe(p).includes(x[0])));
+  const fijasDe = (ps) => DOC_FIJAS.filter((x) => x[0] === "roles" || !ps.some((p) => absorbe(p).includes(x[0])));
   const nomRol = (id) => (roles.find((r) => r.id === id) || {}).etiqueta || id;
   const nomApp = (id) => { const a = apps.find((x) => x.id === id); return a ? a.nombre || a.id : id; };
 
@@ -915,11 +961,6 @@
   function pintarUna(t, dst) {
     if (t.seccion === "cambios") return pintarCambios(dst);
     if (t.seccion === "casos") return pintarCasos(dst, t);
-    if (t.seccion === "roles") {
-      const h = P.docs && P.docs.historias ? cargarJSON(P.docs.historias).catch(() => null) : Promise.resolve(null);
-      dst.innerHTML = '<div class="wrap"><p class="mu">Cargando…</p></div>';
-      return h.then((hd) => { if (dst.isConnected) secRoles(t, dst, hd); });
-    }
     const ruta = fuenteDe(t), nombre = (t.etiqueta || t.seccion).toLowerCase();
     if (!ruta) { dst.innerHTML = M.vacio("Sin " + nombre, "Falta la fuente en <code>proyecto.json</code>"); return; }
     dst.innerHTML = '<div class="wrap"><p class="mu">Cargando…</p></div>';
@@ -1120,7 +1161,7 @@
     const f = fl.find((x) => x.id === S.fxF), cs = f.carriles || [];
     if (S.fxC !== "todos" && !cs.some((c) => c.id === S.fxC)) S.fxC = cs.length > 1 ? "todos" : (cs[0] || {}).id;
     if (S.fxL !== "tecnica") S.fxL = "producto";
-    const barra = '<div class="fx-barra">' + (fl.length > 1 ? M.selector("fxFlujo", "Flujo", fl.map((x) => [x.id, x.titulo || x.id]), f.id, "fxf") : "") +
+    const barra = '<div class="fx-barra">' + (fl.length > 1 ? M.menu("fxFlujo", "Flujo", fl.map((x) => [x.id, x.titulo || x.id]), f.id, "fxf") : "") +
       (cs.length > 1 ? M.segmento("Carril", [["todos", "Todos"]].concat(cs.map((c) => [c.id, esc(c.titulo || c.id)])), S.fxC, (x) => ({ "data-fxc": x[0] })) : "") +
       /* Lente y zoom juntos a la derecha: son controles del lienzo (DC-186). */
       '<div class="fx-der">' + M.segmento("Lente", [["producto", "Producto"], ["tecnica", "Técnica"]], S.fxL, (x) => ({ "data-fxl": x[0] })) +
@@ -1267,11 +1308,11 @@
       else if (b.dataset.fxl) { S.fxL = b.dataset.fxl; M.activarSegmento($("[data-fxl]", dst).closest(".nwt-tag-group"), (x) => x.dataset.fxl === S.fxL); M.indicadores(dst); nodos.forEach((dn) => { $(".nd-info", dn.el).outerHTML = info(dn); }); }
       else if (b.dataset.gid) { if (movio) { movio = false; return; } const dn = nodos.find((x) => x.gid === b.dataset.gid); if (dn) abrirEnDemo(vistaDe(dn.n)); }
     };
-    const sel = $("#fxFlujo", dst); if (sel) sel.addEventListener("change", () => { S.fxF = sel.value; S.fxC = ""; secFlujos(d, dst, cat); });
+    const sel = $("#fxFlujo", dst); if (sel) sel.addEventListener("change", () => { S.fxF = sel.dataset.valor; S.fxC = ""; secFlujos(d, dst, cat); });
     construir();
   }
 
-  /* ── Secciones de la fase 4 del plan: Para qué existe, Datos, Base técnica, Anexos, Responsive (modelo IVC SVN) ── */
+  /* ── Secciones de la fase 4 del plan: Para qué existe, Datos, Base técnica, Anexos, Responsive (modelo de una demo previa) ── */
   const md = (x) => esc(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>");
   const cab = (tit, sub) => '<div class="sec-cab"><h1 class="titulo">' + esc(tit) + "</h1>" + (sub ? '<p class="mu">' + md(sub) + "</p>" : "") + "</div>";
   const chipsHU = (xs) => ((xs || []).length ? '<p class="hus">' + xs.map((h) => M.insignia(esc(h), "primary", { variante: "quiet", clase: "num" })).join("") + "</p>" : "");
@@ -1339,30 +1380,6 @@
     const mw = $(".mapa-w", dst);
     REC.frame = $(".rec-frame", dst);
     REC.pintar = mw ? (o) => { mw.innerHTML = mapaHtml(d.mapa, t, o); M.indicadores(mw); } : null;
-  }
-
-  /* Roles: quién es cada uno, qué puede (filtrado por fase), sus historias y la matriz rol × acción con su origen. */
-  function secRoles(t, dst, hd) {
-    const gs = t.grupos && t.grupos.length ? t.grupos : null, ok = (g) => !gs || gs.includes(g || "");
-    const cs = caps.filter((c) => ok(c.grupo)), hs = ((hd && hd.historias) || []).filter((h) => ok(h.grupo));
-    if (!roles.length) { dst.innerHTML = M.vacio("Sin roles"); return; }
-    const appDe = (r) => apps.find((a) => rolesApp(a).some((x) => x.id === r.id));
-    const tarjeta = (r) => { const pu = cs.filter((c) => (r.puede || []).includes(c.id)), mh = hs.filter((h) => h.rol === r.id || (!h.rol && (r.puede || []).length)), a = appDe(r);
-      return '<article class="rol-c"><header><span class="nwt-avatar" nwt-size="medium" nwt-variant="loud"><span class="nwt-avatar__content"><span>' + esc(r.ini || r.etiqueta.slice(0, 2)) + "</span></span></span>" +
-        "<div><h3>" + esc(r.etiqueta) + "</h3>" + (r.quien ? '<span class="mu">' + esc(r.quien) + "</span>" : "") + "</div></header>" + (r.desc ? "<p>" + esc(r.desc) + "</p>" : "") +
-        "<h4>Puede</h4>" + (pu.length ? '<ul class="chips">' + pu.map((c) => "<li>" + esc(c.etiqueta) + "</li>").join("") + "</ul>" : '<p class="mu">Nada en esta fase.</p>') +
-        "<h4>Sus historias · " + mh.length + "</h4>" + (mh.length ? '<ul class="rol-hu">' + mh.map((h) => "<li>" + M.insignia(esc(h.id), "primary", { variante: "quiet", clase: "num" }) + "<span>" + esc(h.titulo) + "</span></li>").join("") + "</ul>" : '<p class="mu">Sin historias en esta fase.</p>') +
-        (a ? '<div class="acts">' + M.boton("Ver la demo como " + esc(r.etiqueta) + " →", { variante: "quiet", attrs: { "data-rolv": a.id + "|" + r.id, "nwt-size": "small" } }) + "</div>" : "") + "</article>"; };
-    const matriz = cs.length ? '<div class="tw"><table><thead><tr><th scope="col">Acción</th>' + roles.map((r) => '<th scope="col">' + esc(r.etiqueta) + "</th>").join("") + '<th scope="col">Origen</th></tr></thead><tbody>' +
-      cs.map((c, i) => (!gs && c.grupo && c.grupo !== (cs[i - 1] || {}).grupo ? '<tr class="sub"><th scope="rowgroup" colspan="' + (roles.length + 2) + '">' + esc(c.grupo) + "</th></tr>" : "") +
-        '<tr><th scope="row">' + esc(c.etiqueta) + (c.desc ? '<small class="mu">' + esc(c.desc) + "</small>" : "") + "</th>" +
-        roles.map((r) => ((r.puede || []).includes(c.id) ? '<td><b aria-label="Sí">✓</b></td>' : '<td class="mu" aria-label="No">—</td>')).join("") +
-        '<td class="mu">' + esc(c.origen || "—") + "</td></tr>").join("") + "</tbody></table></div>" : "";
-    dst.innerHTML = '<div class="wrap sec-doc">' + cab(t.titulo || (t.etiqueta && t.seccion === "roles" && gs ? "Roles de la fase" : "Roles"), t.sub || "Quién interviene, qué puede hacer y qué historias le tocan.") +
-      '<h2 class="sec-h2">Los ' + roles.length + ' roles</h2><div class="rol-grid">' + roles.map(tarjeta).join("") + "</div>" +
-      (matriz ? M.tarjeta(matriz, { tag: "section", cabeza: "<h2>Matriz rol × acción</h2>" }) : "") + "</div>";
-    M.indicadores(dst);
-    dst.onclick = (e) => { const b = e.target.closest("button[data-rolv]"); if (!b) return; const [ap, r] = b.dataset.rolv.split("|"); abrirEnDemo({ app: ap, rol: r }); };
   }
 
   /* Datos: entidades con sus campos, obligatoriedad y catálogos. */
