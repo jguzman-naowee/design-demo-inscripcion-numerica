@@ -103,6 +103,13 @@
     },
     {
       "grupo": "Inscripción numérica",
+      "id": "Prueba",
+      "titulo": "Cupo por prueba: cada persona cuenta una vez",
+      "texto": "Al activar Prueba en un deporte, el cupo de cada modalidad se reparte parejo entre sus pruebas (el resto va a las primeras) y el Admin lo ajusta; cada género debe sumar el total de la modalidad, con atletas y suplentes por separado. Una prueba mixta toma parte en el reparto de los dos géneros, como en la lista larga. Una prueba sin cupo de atletas no se muestra al Delegado y el modal la lista. Sin pruebas en la matriz (Baloncesto, Balonmano, Béisbol, Billar, BMX Freestyle, Fútbol Salón, Golf, Rugby 7, Surf, Voleibol y Marcha) no se ofrece. El cupo se cubre por persona, no por participaciones: cada persona ocupa el cupo de la prueba en la que se inscribe, aunque compita en varias. El máximo de pruebas por deportista y el de la delegación por prueba son otro tipo de tope (D14).",
+      "fuente": "Daniel López, 7-dic-2026 · HU-IN-P11"
+    },
+    {
+      "grupo": "Inscripción numérica",
       "id": "Canotaje",
       "titulo": "Canotaje Velocidad es un deporte aparte",
       "texto": "Canotaje Velocidad queda con modalidad Única y Canotaje con Slalom y Kayak Cross.",
@@ -180,11 +187,6 @@
     },
     {
       "grupo": "Inscripción numérica",
-      "titulo": "Cupo por prueba en todos los deportes con pruebas",
-      "texto": "Al activar Prueba en un deporte, el cupo de cada modalidad se reparte parejo entre sus pruebas (el resto va a las primeras) y el Admin lo ajusta; cada género debe sumar el total de la modalidad, con atletas y suplentes por separado. Una prueba mixta toma parte en el reparto de los dos géneros, como en la lista larga. Una prueba sin cupo de atletas no se muestra al Delegado y el modal la lista. Sin pruebas en la matriz (Baloncesto, Balonmano, Béisbol, Billar, BMX Freestyle, Fútbol Salón, Golf, Rugby 7, Surf, Voleibol y Marcha) no se ofrece. Decidido el 7-dic (Jorge): el tope es por cupo, no por persona. Quien corre dos pruebas ocupa un cupo en cada una; contarlo una sola vez le daría más gente a una delegación que a las demás."
-    },
-    {
-      "grupo": "Inscripción numérica",
       "titulo": "Archivos que faltan",
       "texto": "Las demás pestañas de Inscripción_Numérica_V3.xlsx y DEPORTES MODALIDADES JN 2027.xlsx; los instructivos de Tenis, Atletismo, Natación artística, Patinaje, Triatlón/Duatlón, Boxeo, Surf, Esgrima y Vela; un certificado de varias páginas de la fase anterior; el acta del 25-08-2026 y la Resolución 001258 de 2024, artículo 69."
     },
@@ -197,6 +199,11 @@
       "grupo": "Lista larga",
       "titulo": "Marcha",
       "texto": "¿«Marcha» es «Media Maratón Marcha» en la matriz? ¿Los deportes por peso se limitan a una sola categoría?"
+    },
+    {
+      "grupo": "Lista larga",
+      "titulo": "Otras pruebas con el cupo por prueba",
+      "texto": "Con el cupo por prueba, cada persona ocupa el cupo de una sola prueba y la lista larga no tiene dónde anotar las otras pruebas en las que compite. Falta definir dónde se registran. El máximo de pruebas por deportista y el de la delegación por prueba siguen aplazados a la nominal (D14)."
     },
     {
       "grupo": "Inscripción nominal",

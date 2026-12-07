@@ -803,21 +803,6 @@ window.PROYECTOS = [
     "cambios": {
       "pendiente": [
         {
-          "id": "CH-050",
-          "tipo": "nuevo",
-          "texto": "Admin: el cupo se puede asignar por prueba en todos los deportes que tienen pruebas",
-          "ambito": "demo",
-          "detalle": "«Nivel del cupo» ofrece tres opciones por deporte: Deporte, Modalidad o Prueba. Por defecto es Modalidad. Por prueba, cada prueba tiene su propio cupo de atletas y suplentes, por género. Los cupos de las pruebas suman el total de la modalidad, por género, con atletas y suplentes por separado, y no se puede aplicar si la suma no coincide. Quien participa en dos pruebas ocupa un cupo en cada una. Una prueba sin cupo de atletas no se muestra al Delegado y se avisa en el modal. Se ofrece en los deportes que tienen pruebas en la matriz; no en Baloncesto, Balonmano, Béisbol, Billar, BMX Freestyle, Fútbol Salón, Golf, Rugby 7, Surf ni Voleibol. Solo se cambia mientras la fase está en Aún no abre.",
-          "donde": "Admin › Numérica › Cupos › Nivel del cupo",
-          "hu": [
-            "HU-IN-P11"
-          ],
-          "fecha": "2026-12-07",
-          "commits": [
-            "bced9d8"
-          ]
-        },
-        {
           "id": "CH-051",
           "tipo": "ajuste",
           "texto": "Admin: el porcentaje de sobreestimación se aplica con «Guardar», ya no al escribirlo",
@@ -838,6 +823,21 @@ window.PROYECTOS = [
           "ver": "../../../admin.html#numerica/a5",
           "commits": [
             "b76c646"
+          ]
+        },
+        {
+          "id": "CH-053",
+          "tipo": "nuevo",
+          "texto": "Admin: el cupo se puede asignar por prueba en todos los deportes que tienen pruebas",
+          "ambito": "demo",
+          "detalle": "«Nivel del cupo» ofrece tres opciones por deporte: Deporte, Modalidad o Prueba. Por defecto es Modalidad. Por prueba, cada prueba tiene su propio cupo de atletas y suplentes, por género. Los cupos de las pruebas suman el total de la modalidad, por género, con atletas y suplentes por separado, y no se puede aplicar si la suma no coincide. Cada persona cuenta una sola vez: ocupa el cupo de la prueba en la que se inscribe, aunque compita en varias. Una prueba sin cupo de atletas no se muestra al Delegado y se avisa en el modal. Se ofrece en los deportes que tienen pruebas en la matriz; no en Baloncesto, Balonmano, Béisbol, Billar, BMX Freestyle, Fútbol Salón, Golf, Rugby 7, Surf ni Voleibol. Solo se cambia mientras la fase está en Aún no abre.",
+          "donde": "Admin › Numérica › Cupos › Nivel del cupo",
+          "hu": [
+            "HU-IN-P11"
+          ],
+          "fecha": "2026-12-07",
+          "commits": [
+            "bced9d8"
           ]
         }
       ],

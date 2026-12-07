@@ -506,7 +506,7 @@ function a1NvDraw(){var lk=winSt()!=='Aún no abre',os=IN.opciones(NV.d),rg=$('#
  $('#a1-nv-no').innerHTML=os.filter(function(o){return !o.ok}).map(function(o){return '<li>Por '+NVL[o.v].toLowerCase()+' no está disponible: '+esc(o.why.charAt(0).toLowerCase()+o.why.slice(1))+'</li>'}).join('');
  var l=$('#a1-nv-lk');l.hidden=!lk;if(lk)l.innerHTML='<span class="bt"><b>La numérica ya '+(winSt()==='Cerrada'?'cerró':'abrió')+'.</b> El nivel del cupo se fija antes de abrir, porque cambia las filas que declaran las delegaciones. Para probarlo, en Ventana elige «Aún no abre» desde Simular.</span>';
  var tb=NV.n==='prueba'?nvDraft():[],W=$('#a1-nv');W.classList.toggle('nv-w',!!tb.length);
- if(tb.length){$('#a1-nv-t').textContent='Cupo por prueba. Cada género debe sumar el total de su modalidad; se reparte parejo y puedes ajustarlo:';
+ if(tb.length){$('#a1-nv-t').textContent='Cupo por prueba. Cada persona ocupa el cupo de una sola prueba, aunque compita en varias. Cada género debe sumar el total de su modalidad; se reparte parejo y puedes ajustarlo:';
   var u=$('#a1-nv-u');u.className='';u.innerHTML=nvTablas()+(NV.sin.length?'<p class="mini">Sin pruebas en la matriz, siguen con el cupo de la modalidad: '+esc(NV.sin.join(', '))+'.</p>':'');
   u.oninput=function(e){var el=e.target.closest&&e.target.closest('nwt-text-field[data-t]');if(!el)return;var v=String(V(el)).replace(/\D/g,''),x=NV.t[el.dataset.t].filas[el.dataset.j].v[el.dataset.f];x[Number(el.dataset.k)]=v===''?0:Number(v);NV.dirty=true;nvUpd()};
   nvUpd();return}

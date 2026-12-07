@@ -185,4 +185,4 @@
 
 - **Reabre D14.1 solo para el cupo:** el nivel «Prueba» (HU-IN-P11) se puede activar en cualquier deporte con pruebas en la matriz; el Admin decide por deporte y por defecto sigue por modalidad. Los topes por delegación por prueba siguen aplazados a la nominal (D14).
 - **La suma manda:** las pruebas de una modalidad suman su total por género, atletas y suplentes. La inscripción es la misma, solo más específica.
-- **El tope es por cupo, no por persona (Jorge):** quien corre dos pruebas ocupa un cupo en cada una; contarlo una vez le daría más gente a una delegación que a las demás.
+- **Cada persona cuenta una vez (Daniel López, 7-dic; reemplaza lo anotado en la mañana):** el cupo se cubre por persona, no por participaciones. Con el cupo por prueba, cada persona ocupa el cupo de la prueba en la que se inscribe, aunque compita en varias; por eso las pruebas suman el total de la modalidad. El máximo de pruebas por deportista y el de la delegación por prueba son otro tipo de tope (D14). Antes decía: «el tope es por cupo, no por persona: quien corre dos pruebas ocupa un cupo en cada una».
