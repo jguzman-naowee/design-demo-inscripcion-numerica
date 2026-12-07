@@ -6,7 +6,7 @@ Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a m
 
 ### Demo
 
-- `CH-050` **Nuevo**: Admin: el cupo se puede asignar por prueba en todos los deportes con pruebas — En «Nivel del cupo», Prueba se ofrece en todo deporte cuya matriz traiga pruebas (antes solo Vela y Porrismo). El cupo de cada modalidad se reparte parejo entre sus pruebas y el Admin lo ajusta en una tabla; Hombres y Mujeres suman cada uno el total de la modalidad, con atletas y suplentes por separado, y no se aplica mientras no cuadre. Una prueba sin cupo de atletas se avisa y no se muestra al Delegado. Sigue siendo opcional: por defecto va por modalidad. · **Dónde:** Admin › Numérica › Cupos › Nivel del cupo · **Documentado en:** HU-IN-P11 · 2026-12-07
+- `CH-050` **Nuevo**: Admin: el cupo se puede asignar por prueba en todos los deportes con pruebas — En «Nivel del cupo», Prueba se ofrece en todo deporte cuya matriz traiga pruebas (antes solo Vela y Porrismo). El cupo de cada modalidad se reparte parejo entre sus pruebas y el Admin lo ajusta en una tabla; Hombres y Mujeres suman cada uno el total de la modalidad, con atletas y suplentes por separado, y no se aplica mientras no cuadre. Una prueba sin cupo de atletas se avisa y no se muestra al Delegado. Sigue siendo opcional: por defecto va por modalidad. · **Dónde:** Admin › Numérica › Cupos › Nivel del cupo · **Documentado en:** HU-IN-P11 · 2026-12-07 · código en GitHub: [bced9d8](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/bced9d8)
 
 ## v0.8.0 · 2026-12-03 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/compare/2360e62...b74226d)
 
