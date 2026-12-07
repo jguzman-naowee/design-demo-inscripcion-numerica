@@ -2,6 +2,10 @@
 
 Versión en `motor/motor.json`. Patch: arreglo · minor: función nueva · major: cambia el contrato de `proyecto.json` (con migración en `registrar`).
 
+## 1.20.2 · sin publicar
+
+- Portada: con varios roles, «Entrar» vuelve a ser un solo botón que abre «Entrar como» con todos los roles; ya no entra por defecto con el primero (el botón dividido de 1.18.0 hacía que Admin fuera el rol por defecto). Con un solo rol sigue el botón normal. Una copia solo necesita `update-motor`.
+
 ## 1.20.1 · sin publicar
 
 - Demo: con la ventana baja el teléfono se dibujaba más chico y la app móvil se maquetaba a ~300 px en vez de 390, así que splash, login y todo se veían ~20 % más grandes que la app sola. Ahora la app se maqueta siempre a 390 px y se escala al tamaño del teléfono (DC-205 de demo-coc). Regla 26 y `npm run check-telefono`, que mide `innerWidth` del iframe móvil en ventana baja y alta.
