@@ -153,9 +153,9 @@ window.CASOS = [
         "body": "Las 34 delegaciones con su estado: pendiente, promoción en curso o finalizada."
       },
       {
-        "t": "click",
-        "sel": "[data-est=\"pend\"]",
-        "body": "Filtramos las pendientes."
+        "t": "note",
+        "sel": "[aria-label=\"Estado de la delegación\"]",
+        "body": "Se puede filtrar por estado: pendientes, promoción en curso o finalizadas. Seguimos con Atlántico."
       },
       {
         "t": "click",
@@ -187,9 +187,9 @@ window.CASOS = [
         "body": "A última hora el comité necesita decidir a muchos deportistas de una vez, sin saltarse los cupos."
       },
       {
-        "t": "click",
-        "sel": "[data-est=\"pend\"]",
-        "body": "Filtramos las pendientes."
+        "t": "note",
+        "sel": "[aria-label=\"Estado de la delegación\"]",
+        "body": "Se puede filtrar por estado: pendientes, promoción en curso o finalizadas. Seguimos con Atlántico."
       },
       {
         "t": "click",
@@ -288,6 +288,16 @@ window.CASOS = [
         "t": "goto",
         "url": "../../../comite.html#lista-larga",
         "body": "Lo inscrito por cada delegación frente a lo que declaró, en solo lectura."
+      },
+      {
+        "t": "note",
+        "sel": ".ll-hd",
+        "body": "Arriba, el avance global: deportistas inscritos frente a los cupos declarados y delegaciones con inscritos."
+      },
+      {
+        "t": "note",
+        "sel": "section[aria-labelledby=\"ll-tdel\"]",
+        "body": "Cada fila es una delegación; «Ver detalle» abre su lista en solo lectura. «Descargar consolidado» baja todo."
       }
     ],
     "grupo": "Lista larga"

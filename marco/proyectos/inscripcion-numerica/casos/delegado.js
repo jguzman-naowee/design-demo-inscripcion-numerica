@@ -8,7 +8,7 @@ window.CASOS = [
       {
         "t": "goto",
         "url": "../../../delegado.html?p=n2",
-        "body": "Como Gestor de una Delegación, quiero ver los deportes y modalidades en los que mi delegación declaró intención de participación y registrar allí las cantidades, para declarar el tamaño de mi delegación sin salirme de lo"
+        "body": "Como Gestor de una Delegación, quiero ver los deportes y modalidades en los que mi delegación declaró intención de participación y registrar allí las cantidades, para declarar el tamaño de mi delegación sin salirme de lo que ya manifesté."
       },
       {
         "t": "note",
@@ -56,7 +56,7 @@ window.CASOS = [
       {
         "t": "goto",
         "url": "../../../delegado.html?p=n6",
-        "body": "Pasamos a N6."
+        "body": "Siguiente pantalla: la confirmación de la declaración."
       },
       {
         "t": "note",
@@ -74,7 +74,7 @@ window.CASOS = [
       {
         "t": "goto",
         "url": "../../../delegado.html?p=n3",
-        "body": "Como sistema, quiero validar que la cantidad de atletas no exceda el máximo declarable (cupo oficial más la sobreestimación) y la de suplentes no exceda el cupo oficial para esa combinación de deporte, modalidad y género"
+        "body": "Como sistema, quiero validar que la cantidad de atletas no exceda el máximo declarable (cupo oficial más la sobreestimación) y la de suplentes no exceda el cupo oficial para esa combinación de deporte, modalidad y género, para que ninguna delegación declare por encima de ese tope."
       },
       {
         "t": "note",
@@ -182,7 +182,7 @@ window.CASOS = [
       },
       {
         "t": "note",
-        "sel": "iframe[name=\"maqueta\"] >> #n7 .tbar [data-act=\"cert\"]",
+        "sel": "iframe[name=\"maqueta\"] >> #n7 .tbar [data-act=\"cert\"] button",
         "body": "Aparece Descargar certificado (PDF) al terminar la fase: un documento por delegación, descargable las veces que se quiera y siempre el mismo."
       },
       {
@@ -212,7 +212,7 @@ window.CASOS = [
       },
       {
         "t": "note",
-        "sel": "iframe[name=\"maqueta\"] >> #n2 .sidep [data-act=\"avance\"]",
+        "sel": "iframe[name=\"maqueta\"] >> #n2 .sidep [data-act=\"avance\"] button",
         "body": "Mientras la declaración es un borrador, Descargar avance está en el panel «Revisión» de la barra inferior. También aparece en el inicio, junto al botón principal de la tarjeta «Inscripción numérica».",
         "abrir": "iframe[name=\"maqueta\"] >> #n2 [data-act=\"caps\"]"
       },
@@ -236,7 +236,7 @@ window.CASOS = [
       },
       {
         "t": "note",
-        "sel": "iframe[name=\"maqueta\"] >> #n2 [data-act=\"avxlsx\"]",
+        "sel": "iframe[name=\"maqueta\"] >> #n2 [data-act=\"avxlsx\"] button",
         "body": "Descargar Excel genera un .xlsx con una hoja «Membrete» y otra con las columnas Delegación, Deporte, Modalidad, Sexo, cupos y suplentes masculinos y femeninos, cupos mixtos (solo Ecuestre), fecha de registro, rol registrador y correo. La vista previa PDF sigue disponible con «Imprimir / Guardar como PDF».",
         "abrir": "iframe[name=\"maqueta\"] >> #n2 .sidep [data-act=\"avance\"] || iframe[name=\"maqueta\"] >> #n2 [data-act=\"avance\"] || iframe[name=\"maqueta\"] >> #n2 [data-act=\"caps\"]"
       }
@@ -335,6 +335,16 @@ window.CASOS = [
         "t": "goto",
         "url": "../../../delegado.html#nominal",
         "body": "El delegado solo ve la última versión finalizada por el comité: promovidos y no promovidos, con nombre."
+      },
+      {
+        "t": "note",
+        "sel": ".ll-hd",
+        "body": "Arriba, el estado de la revisión del comité y, cuando la finaliza, cuántos quedaron como atleta, como suplente y no promovidos."
+      },
+      {
+        "t": "note",
+        "sel": "section[aria-labelledby=\"nm-tdep\"]",
+        "body": "La lista de deportistas con el resultado de cada uno. Mientras el comité revisa, aquí no hay nada que hacer."
       }
     ],
     "grupo": "Inscripción nominal"

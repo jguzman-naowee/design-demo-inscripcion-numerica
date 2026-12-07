@@ -8,16 +8,16 @@ window.CASOS = [
       {
         "t": "goto",
         "url": "../../../admin.html?p=a1",
-        "body": "Como administrador de la plataforma, quiero que el sistema tenga cargado el cupo máximo de atletas y de suplentes de cada deporte, modalidad y género según las reglas oficiales de cada deporte, para que toda cantidad que"
+        "body": "Como administrador de la plataforma, quiero que el sistema tenga cargado el cupo máximo de atletas y de suplentes de cada deporte, modalidad y género según las reglas oficiales de cada deporte, para que toda cantidad que registre una delegación se valide contra el tope oficial."
       },
       {
         "t": "note",
-        "sel": "iframe[name=\"maqueta\"] >> #a1 .ph-tabs .nwt-tabs__list .nwt-tabs__tab--active",
+        "sel": "iframe[name=\"maqueta\"] >> #a1 .ph-tabs",
         "body": "Los cupos viven en una pestaña «Cupos» del catálogo deportivo del evento, junto a las modalidades."
       },
       {
         "t": "note",
-        "sel": "iframe[name=\"maqueta\"] >> #a1-app thead",
+        "sel": "iframe[name=\"maqueta\"] >> #a1-app nwt-datatable-header",
         "body": "Por cada combinación deporte + modalidad + género el sistema guarda el cupo máximo de atletas y el de suplentes."
       },
       {
@@ -33,7 +33,7 @@ window.CASOS = [
       {
         "t": "goto",
         "url": "../../../admin.html?p=a2",
-        "body": "Pasamos a A2."
+        "body": "Siguiente pantalla: la carga de cupos por archivo Excel."
       },
       {
         "t": "note",
@@ -43,7 +43,7 @@ window.CASOS = [
       {
         "t": "goto",
         "url": "../../../admin.html?p=a3",
-        "body": "Pasamos a A3."
+        "body": "Siguiente pantalla: el formulario para editar el cupo de una modalidad."
       },
       {
         "t": "note",
@@ -92,7 +92,7 @@ window.CASOS = [
       {
         "t": "goto",
         "url": "../../../admin.html?p=a3",
-        "body": "Pasamos a A3."
+        "body": "Abrimos el formulario de cupo con el ejemplo de Cheer Nivel 4, que tiene límite conjunto."
       },
       {
         "t": "note",
@@ -103,7 +103,7 @@ window.CASOS = [
       {
         "t": "goto",
         "url": "../../../admin.html?p=a4",
-        "body": "Pasamos a A4."
+        "body": "Volvemos a la lista de modalidades mixtas."
       },
       {
         "t": "note",
@@ -113,7 +113,7 @@ window.CASOS = [
       {
         "t": "goto",
         "url": "../../../admin.html?p=a3",
-        "body": "Pasamos a A3."
+        "body": "Otra vez el formulario de cupo, ahora con el ejemplo de Ecuestre."
       },
       {
         "t": "note",
@@ -132,7 +132,7 @@ window.CASOS = [
       {
         "t": "goto",
         "url": "../../../admin.html?p=a5",
-        "body": "Como administrador de la plataforma, quiero definir la fecha y hora de apertura y de cierre de la fase de inscripción numérica, para que las delegaciones solo registren dentro del plazo oficial y el cierre dispare la emi"
+        "body": "Como administrador de la plataforma, quiero definir la fecha y hora de apertura y de cierre de la fase de inscripción numérica, para que las delegaciones solo registren dentro del plazo oficial y el cierre dispare la emisión de certificados."
       },
       {
         "t": "note",
@@ -218,8 +218,8 @@ window.CASOS = [
       },
       {
         "t": "note",
-        "sel": "[data-sest=\"\"]",
-        "body": "Las solicitudes del comité se aprueban o rechazan aquí; mientras estén pendientes, esa delegación no se puede finalizar."
+        "sel": "section[aria-labelledby=\"nm-tsol\"]",
+        "body": "Aquí llegan las solicitudes de sobreestimación que pide el comité, y el admin las aprueba o rechaza. Mientras una esté pendiente, esa delegación no se puede finalizar. Si todavía no hay ninguna, la tabla lo indica."
       }
     ],
     "grupo": "Inscripción nominal"
@@ -234,6 +234,16 @@ window.CASOS = [
         "t": "goto",
         "url": "../../../admin.html#lista-larga",
         "body": "Lo inscrito por cada delegación, sin editar."
+      },
+      {
+        "t": "note",
+        "sel": ".ll-hd",
+        "body": "Arriba, el estado de la fase y el avance de todas las delegaciones: deportistas inscritos frente a los cupos declarados."
+      },
+      {
+        "t": "note",
+        "sel": "section[aria-labelledby=\"ll-tdel\"]",
+        "body": "Cada fila es una delegación con lo inscrito, lo declarado y el avance. «Ver detalle» abre su lista, sin editar."
       }
     ],
     "grupo": "Lista larga"
