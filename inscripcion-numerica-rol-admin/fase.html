@@ -27,8 +27,10 @@ body{margin:0;background:var(--naotech-app-color-100);color:var(--naotech-app-co
 .ph-back:hover{text-decoration:underline}
 .ph-card{display:flex;flex-direction:column;gap:8px;background:var(--naotech-app-background);border:1px solid var(--naotech-app-color-200);border-radius:var(--naotech-radius-xl);box-shadow:var(--naotech-shadow-small);padding:28px 32px}
 .ph-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-width:0}
-/* DC-193: título compacto, sin aire debajo y centrado con la píldora de estado. */
-.ph h1{flex:0 1 auto;min-width:0;margin:0;font-size:20px;line-height:var(--naotech-smalltext-line-height);font-weight:600;letter-spacing:-.02em;color:var(--naotech-app-color-900)}
+/* DC-198: con píldora, título y estado van en una sola línea que abraza su contenido. */
+.ph-row:has(.ph-st){flex-wrap:nowrap;gap:14px}.ph-row .ph-st{flex:none}
+/* DC-193/196/198: foundations da a todo h1 un min-height de heading1; sin anularlo la fila crece y el texto queda alto. */
+.ph h1{flex:0 1 auto;min-width:0;min-height:0;margin:0;font-size:var(--naotech-heading6-font-size);line-height:var(--naotech-heading6-line-height);font-weight:600;letter-spacing:-.02em;color:var(--naotech-app-color-900)}
 /* Píldora de estado del hero: par de .ph-st en shell.css (la etapa y la fase se leen igual). */
 .ph-st{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:var(--naotech-radius-pill);font-size:13px;font-weight:700}
 .ph-st.wa{background:var(--naotech-caution-color-100);color:var(--naotech-caution-color-900)}.ph-st.ok{background:var(--naotech-positive-color-100);color:var(--naotech-positive-color-800)}.ph-st.gr{background:var(--naotech-app-color-100);color:var(--naotech-app-color-900)}.ph-st.inf{background:var(--naotech-informative-color-100);color:var(--naotech-informative-color-900)}
@@ -48,7 +50,7 @@ body{margin:0;background:var(--naotech-app-color-100);color:var(--naotech-app-co
 .ph-lead{margin:0;color:var(--naotech-app-color-700);font-size:15px;line-height:1.5}
 /* El texto de la vista a la izquierda y su acción a la derecha, bajo las pestañas. */
 .ph-leadrow{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin:8px 0}
-@media (max-width:640px){.ph h1{line-height:1.2;flex-basis:100%}.ph-act{width:100%;margin-left:0}.ph-act nwt-button .nwt-button{flex:1;justify-content:center}}
+@media (max-width:640px){.ph-row:not(:has(.ph-st)) h1{flex-basis:100%}.ph-act{width:100%;margin-left:0}.ph-act nwt-button .nwt-button{flex:1;justify-content:center}}
 .a1-tb{margin-bottom:20px}.gt{display:block}.gt b{font-weight:600;color:var(--naotech-app-color-700)}
 .toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 /* Filtros de A1 en una fila: el buscador toma el sobrante y los selectores van a su ancho. */
