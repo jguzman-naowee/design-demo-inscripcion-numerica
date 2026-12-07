@@ -852,7 +852,10 @@ window.PROYECTOS = [
             "HU-IN-01",
             "HU-IN-04"
           ],
-          "fecha": "2026-12-07"
+          "fecha": "2026-12-07",
+          "commits": [
+            "243b58b"
+          ]
         }
       ],
       "versiones": [
