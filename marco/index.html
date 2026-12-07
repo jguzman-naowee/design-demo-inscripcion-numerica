@@ -96,6 +96,8 @@
     '<main class="vista"><div class="wrap portada"><h1>' + esc(M.DEMO.titulo || M.DEMO.nombre) + '</h1><div class="fila-h"><div id="filtro" class="filtro">' + M.segmento("Filtrar por plataforma", FILTROS, filtro, (o) => ({ "data-f": o[0] })) + "</div>" +
     '<div class="fila-fl" id="flechas" hidden>' + M.botonIcono(M.ICON.chevI, "Proyectos anteriores", { attrs: { "data-mover": "-1" } }) + M.botonIcono(M.ICON.chevD, "Proyectos siguientes", { attrs: { "data-mover": "1" } }) + "</div></div>" +
     '<div class="filas" id="grid"></div></div></main>';
+  // DC-197: con una sola plataforma entre todos los proyectos el filtro no filtra nada.
+  if (new Set(P.flatMap((p) => M.plataformas(p))).size < 2) document.getElementById("filtro").hidden = true;
   document.getElementById("filtro").addEventListener("click", (e) => { const b = e.target.closest("button[data-f]"); if (b) { filtro = b.dataset.f; pintar(); } });
   document.addEventListener("click", (e) => {
     const mv = e.target.closest("[data-mover]");
