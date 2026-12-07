@@ -27,10 +27,10 @@ body{margin:0;background:var(--naotech-app-color-100);color:var(--naotech-app-co
 .ph-back:hover{text-decoration:underline}
 .ph-card{display:flex;flex-direction:column;gap:8px;background:var(--naotech-app-background);border:1px solid var(--naotech-app-color-200);border-radius:var(--naotech-radius-xl);box-shadow:var(--naotech-shadow-small);padding:28px 32px}
 .ph-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-width:0}
-.ph h1{flex:0 1 auto;min-width:0;margin:0;font-size:24px;line-height:1.15;font-weight:600;letter-spacing:-.02em;color:var(--naotech-app-color-900)}
+/* DC-193: título compacto, sin aire debajo y centrado con la píldora de estado. */
+.ph h1{flex:0 1 auto;min-width:0;margin:0;font-size:20px;line-height:var(--naotech-smalltext-line-height);font-weight:600;letter-spacing:-.02em;color:var(--naotech-app-color-900)}
 /* Píldora de estado del hero: par de .ph-st en shell.css (la etapa y la fase se leen igual). */
 .ph-st{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:var(--naotech-radius-pill);font-size:13px;font-weight:700}
-.ph-st::before{content:'';width:6px;height:6px;border-radius:var(--naotech-radius-circle);background:currentColor}
 .ph-st.wa{background:var(--naotech-caution-color-100);color:var(--naotech-caution-color-900)}.ph-st.ok{background:var(--naotech-positive-color-100);color:var(--naotech-positive-color-800)}.ph-st.gr{background:var(--naotech-app-color-100);color:var(--naotech-app-color-900)}.ph-st.inf{background:var(--naotech-informative-color-100);color:var(--naotech-informative-color-900)}
 .ph-act{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
 .ph-sub{margin:0;color:var(--naotech-app-color-700);font-size:15px;line-height:1.5}
@@ -48,7 +48,7 @@ body{margin:0;background:var(--naotech-app-color-100);color:var(--naotech-app-co
 .ph-lead{margin:0;color:var(--naotech-app-color-700);font-size:15px;line-height:1.5}
 /* El texto de la vista a la izquierda y su acción a la derecha, bajo las pestañas. */
 .ph-leadrow{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin:8px 0}
-@media (max-width:640px){.ph h1{font-size:22px;flex-basis:100%}.ph-act{width:100%;margin-left:0}.ph-act nwt-button .nwt-button{flex:1;justify-content:center}}
+@media (max-width:640px){.ph h1{line-height:1.2;flex-basis:100%}.ph-act{width:100%;margin-left:0}.ph-act nwt-button .nwt-button{flex:1;justify-content:center}}
 .a1-tb{margin-bottom:20px}.gt{display:block}.gt b{font-weight:600;color:var(--naotech-app-color-700)}
 .toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 /* Filtros de A1 en una fila: el buscador toma el sobrante y los selectores van a su ancho. */
@@ -134,11 +134,11 @@ nwt-modal.mw2{--naotech-modal-max-width:35rem}
 .in:disabled{background:var(--naotech-app-color-100);color:var(--naotech-app-color-700);cursor:not-allowed}
 .in:focus-visible{outline:2px solid var(--naotech-primary-color-700);outline-offset:1px}
 /* La explicación larga de la sobreestimación vive en un tooltip para no cargar la card (DC-029). */
-#w-sob{position:relative}#w-sob h4{padding-right:36px}
+/* DC-190/191/195: ayuda junto al título y «Guardar» en la misma línea, arriba a la derecha. */
+#w-sob .sob-hd{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}#w-sob .sob-hd h4{margin:0;flex:1 1 auto;min-width:0}#w-sob .sob-f{flex:0 0 auto}
 /* El porcentaje es el protagonista de la card: grande, editable en el lugar, con el ejemplo al lado (DC-096). */
 #w-sob .sob-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:16px 24px;margin-top:4px}
 #w-sob .sob-v{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
-#w-sob .sob-v label{font-size:13px;font-weight:600;color:var(--naotech-app-color-700)}
 #w-sob .sob-big{display:inline-flex;align-items:baseline;gap:2px;padding:4px 10px 6px;border:1px solid var(--naotech-app-color-200);border-radius:var(--naotech-radius-xl);background:var(--naotech-app-background)}
 #w-sob .sob-big:focus-within{border-color:var(--naotech-primary-color-700);box-shadow:var(--naotech-theme-focus-shadow)}
 #w-sob .sob-big input{width:2.6ch;height:auto;padding:0;border:0;background:none;box-shadow:none;font-size:44px;line-height:1.1;font-weight:700;color:var(--naotech-app-color-900);text-align:right;font-variant-numeric:tabular-nums}
@@ -160,7 +160,13 @@ nwt-modal.mw2{--naotech-modal-max-width:35rem}
 #w-sob .sob-ej .mini{margin:0;font-size:14px;color:var(--naotech-app-color-900)}
 /* El estado del porcentaje va dentro de «Así queda», como nota del ejemplo (DC-099). */
 #w-sob .sob-ej .sob-n{font-size:13px;color:var(--naotech-app-color-700)}#w-sob .sob-ej .sob-n:empty{display:none}
-.w-tip{position:absolute;top:10px;right:10px;display:inline-flex}
+#w-sob .sob-f{display:flex}#w-sob .sob-f[hidden]{display:none}
+.w-tip{display:inline-flex}
+/* DC-192: etiqueta y número forman una sola pieza, el dato protagonista de la card. */
+#w-sob .sob-big{flex-direction:column;align-items:center;gap:2px;padding:10px 16px 8px;border-color:var(--naotech-primary-color-200);background:var(--naotech-primary-color-050)}
+#w-sob .sob-big label{font-size:12px;font-weight:600;color:var(--naotech-primary-color-800);text-align:center}
+#w-sob .sob-num{display:inline-flex;align-items:baseline;gap:2px}
+#w-sob .sob-big:has(input:disabled){border-color:var(--naotech-app-color-200);background:var(--naotech-app-color-050)}#w-sob .sob-big:has(input:disabled) label{color:var(--naotech-app-color-700)}
 .w-tip nwt-tooltip{display:inline-flex}
 .w-tip button{all:unset;cursor:help;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--naotech-radius-circle);color:var(--naotech-app-color-700)}
 .w-tip button:hover{background:var(--naotech-app-color-100)}.w-tip button:focus-visible{outline:2px solid var(--naotech-primary-color-700)}
@@ -783,7 +789,7 @@ function wiz(){
  var h='<div class="page">'+header({title:'Ventana de la fase de inscripción numérica',tab:'a5'});
   h+='<div class="ini-row"><section class="card wiz" style="flex:999 1 560px"><div class="card-h"><h2 class="ini-k">Ventana de registro</h2></div>'+
 '<div class="win new"><h4>Inscripción numérica '+badge('inf','Nuevo')+badge('','Fechas de ejemplo')+'</h4><div class="g2">'+fld('Apertura (fecha)',VDEF.ao,'date','w-ao')+fld('Apertura (hora)',VDEF.ho,'time','w-ho')+fld('Cierre (fecha)',VDEF.ac,'date','w-ac')+fld('Cierre (hora)',VDEF.hc,'time','w-hc')+'</div><div class="fl" style="margin:0"><small class="e" id="w-err" hidden>El cierre debe ser posterior a la apertura.</small></div><p class="mini" id="w-pn" style="margin:10px 0 0"></p></div>'+
-'<div class="win" id="w-sob"><span class="w-tip"><nwt-tooltip position="bottom" content="'+esc(SOBTIP)+'"><button type="button" aria-label="Cómo funciona la sobreestimación" aria-describedby="w-sob-tip"><nwt-icon value="info" aria-hidden="true"></nwt-icon></button></nwt-tooltip><span id="w-sob-tip" hidden>Un solo porcentaje para todos los juegos: aplica a atletas y topes de delegación, y se redondea hacia arriba; suplentes y mínimos no cambian. La delegación ve el máximo ya elevado. Lo que declare es el máximo de su lista larga; en la nominal vuelve el cupo oficial y el comité organizador escoge quiénes quedan.</span></span><h4>Sobreestimación del cupo '+badge('','',{id:'w-sob-st'})+'</h4><div class="sob-row"><div class="sob-v"><label for="w-sp">Porcentaje de sobreestimación</label><div class="sob-big"><input class="in" id="w-sp" type="text" value="'+SOBR.pct()+'" inputmode="numeric" maxlength="3" aria-describedby="w-se w-sn"><span class="pc" aria-hidden="true">%</span></div></div>'+
+'<div class="win" id="w-sob"><div class="sob-hd"><h4>Sobreestimación del cupo <span class="w-tip"><nwt-tooltip position="bottom" content="'+esc(SOBTIP)+'"><button type="button" aria-label="Cómo funciona la sobreestimación" aria-describedby="w-sob-tip"><nwt-icon value="info" aria-hidden="true"></nwt-icon></button></nwt-tooltip><span id="w-sob-tip" hidden>Un solo porcentaje para todos los juegos: aplica a atletas y topes de delegación, y se redondea hacia arriba; suplentes y mínimos no cambian. La delegación ve el máximo ya elevado. Lo que declare es el máximo de su lista larga; en la nominal vuelve el cupo oficial y el comité organizador escoge quiénes quedan.</span></span>'+badge('','',{id:'w-sob-st'})+'</h4><div class="sob-f" id="w-sf">'+btn('pri','Guardar',{id:'w-ss',disabled:true,'aria-label':'Guardar porcentaje'},true)+'</div></div><div class="sob-row"><div class="sob-v"><div class="sob-big"><label for="w-sp">Porcentaje de sobreestimación</label><span class="sob-num"><input class="in" id="w-sp" type="text" value="'+SOBR.pct()+'" inputmode="numeric" maxlength="3" aria-describedby="w-se w-sn"><span class="pc" aria-hidden="true">%</span></span></div></div>'+
 '<div class="sob-ej"><span class="sob-ej-l">Así queda</span><p class="mini" id="w-sx"></p><p class="mini sob-n" id="w-sn"></p></div></div><small class="e" id="w-se" hidden>Ingresa un número entero entre 0 y 100.</small>'+
 '</div>';
  h+=
@@ -816,13 +822,20 @@ function a5Wire(){
  function readV(){try{var v=JSON.parse(localStorage.getItem(VKEY)),T=/^\d{4}-\d\d-\d\dT\d\d:\d\d$/;
   if(v&&T.test(v.abre)&&T.test(v.cierra)&&v.cierra>v.abre&&(v.hoy==null||/^\d{4}-\d\d-\d\d(T\d\d:\d\d)?$/.test(v.hoy))){if(v.hoy&&v.hoy.length===10)v.hoy+='T12:00';return v}}catch(_){}return null}
  var sv=readV();setV(sv?{ao:sv.abre.slice(0,10),ho:sv.abre.slice(11),ac:sv.cierra.slice(0,10),hc:sv.cierra.slice(11),hoy:sv.hoy}:VDEF);
- window.a5Reset=function(){pend=false;try{localStorage.removeItem(VKEY)}catch(_){}SOBR.reset();$('#w-sp').value=SOBR.pct();setV(VDEF);upd();saveV()};
+ window.a5Reset=function(){pend=false;try{localStorage.removeItem(VKEY)}catch(_){}SOBR.reset();sobD=null;$('#w-sp').value=SOBR.pct();$('#w-se').hidden=true;setV(VDEF);upd();saveV()};
  /* El % solo se edita antes de la apertura: con la fase abierta o cerrada queda bloqueado. */
- function sobUpd(st){var lock=st!=='Aún no abre'&&st!=='Revisar fechas',i=$('#w-sp'),p=SOBR.pct();i.disabled=lock;
+ /* DC-189: el % se edita como borrador y solo llega a la delegación al pulsar «Guardar porcentaje». */
+ var sobD=null;
+ function stNow(){return ($('#w-st .bt')||$('#w-st')).textContent}
+ function sobUpd(st){var lock=st!=='Aún no abre'&&st!=='Revisar fechas',i=$('#w-sp'),p=SOBR.pct();
+  if(lock&&sobD!=null){sobD=null;i.value=p;$('#w-se').hidden=true}
+  var d=sobD!=null?sobD:p,dirty=sobD!=null&&sobD!==p,bad=!$('#w-se').hidden;i.disabled=lock;
   var b=$('#w-sob-st');bt(b,lock?'Bloqueada':'Editable hasta la apertura');b.setAttribute('nwt-theme',lock?'neutral':'informative');
-  $('#w-sx').innerHTML='Atletas: cupo 10 → <b>'+SOBR.max(10)+'</b> · suplentes: sin cambio';
-  $('#w-sn').textContent=lock?(st==='Cerrada'?'La fase cerró':'La fase ya abrió')+': el '+p+' % quedó fijo.':'Se guarda al instante y la delegación lo toma de inmediato.'}
- $('#w-sp').oninput=function(){var t=this.value.trim(),ok=/^\d{1,3}$/.test(t)&&+t<=100;$('#w-se').hidden=ok;if(ok){SOBR.set(+t);sobUpd(($('#w-st .bt')||$('#w-st')).textContent)}};
+  $('#w-sx').innerHTML='Atletas: cupo 10 → <b>'+Math.ceil(10*(100+d)/100)+'</b> · suplentes: sin cambio';
+  $('#w-sn').textContent=lock?(st==='Cerrada'?'La fase cerró':'La fase ya abrió')+': el '+p+' % quedó fijo.':dirty?'Sin guardar: la delegación sigue viendo el '+p+' %.':'Guardado: la delegación ve el '+p+' %.';
+  $('#w-sf').hidden=lock;$('#w-ss').disabled=!dirty||bad}
+ $('#w-sp').oninput=function(){var t=this.value.trim(),ok=/^\d{1,3}$/.test(t)&&+t<=100;$('#w-se').hidden=ok;if(ok)sobD=+t;sobUpd(stNow())};
+ $('#w-ss').onclick=function(){if(this.disabled||sobD==null)return;SOBR.set(sobD);sobD=null;sobUpd(stNow());toast('Porcentaje de sobreestimación guardado: la delegación ya ve el '+SOBR.pct()+' %.')};
  function saveV(){var o=$('#w-ao').value+'T'+$('#w-ho').value,c=$('#w-ac').value+'T'+$('#w-hc').value;
   if(!$('#w-ao').value||!$('#w-ac').value||!$('#w-ho').value||!$('#w-hc').value||c<=o)return false;
   try{localStorage.setItem(VKEY,JSON.stringify({abre:o,cierra:c,hoy:nowVal()}));return true}catch(_){return false}}
@@ -852,7 +865,7 @@ function a5Wire(){
    :ab?'La fase abrió el '+fd(o)+' a las '+o.slice(11)+': la apertura ya no se cambia. El cierre se puede prorrogar hasta que llegue.'
    :'La apertura del '+fd(o)+' es presunta, sin confirmación oficial; el cierre del '+fd(c)+' es el oficial.';
   $('#w-wb').hidden=ci}
- /* Sin pie de «Guardar»: cada cambio válido se guarda al instante y el delegado lo toma de inmediato. */
+ /* Fechas sin «Guardar»: cada cambio válido se guarda al instante; el % sí usa botón (DC-189). */
  function chg(){AHOV=null;upd();if(saveV())pend=false;$('#w-sim').hidden=!pend;faseSync()}
  window.a5Upd=upd;
  ['w-ao','w-ho','w-ac','w-hc'].forEach(function(i){$('#'+i).oninput=chg;$('#'+i).onchange=chg});$('#w-now').onchange=chg;upd();

@@ -112,7 +112,7 @@ a:hover { text-decoration: none; }
 .ph-tt h1 { margin: 0; font-size: 24px; line-height: 1.15; font-weight: 600; letter-spacing: -.02em; }
 .ph-dc > p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--naotech-app-color-700); }
 .ph-st { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: var(--naotech-radius-pill); font-size: 13px; font-weight: 700; }
-.ph-st::before { content: ''; width: 6px; height: 6px; border-radius: var(--naotech-radius-circle); background: currentColor; }
+/* DC-194: la píldora de estado va sin punto. */
 .ph-st.gr { background: var(--naotech-app-color-100); color: var(--naotech-app-color-900); } .ph-st.inf { background: var(--naotech-informative-color-100); color: var(--naotech-informative-color-900); }
 .ph-st.ok { background: var(--naotech-positive-color-100); color: var(--naotech-positive-color-800); } .ph-st.wa { background: var(--naotech-caution-color-100); color: var(--naotech-caution-color-900); }
 /* Indicadores del hero oficial (DC-023): sin caja, con divisor vertical entre columnas. */
