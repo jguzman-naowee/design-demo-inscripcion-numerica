@@ -824,7 +824,10 @@ window.PROYECTOS = [
           "detalle": "El botón queda arriba a la derecha de la card y solo se activa si el valor cambió y es válido; mientras tanto la delegación sigue viendo el porcentaje guardado. Con la fase abierta o cerrada no aparece. La etiqueta va dentro del recuadro del número y la ayuda junto al título.",
           "fecha": "2026-12-07",
           "app": "admin",
-          "ver": "../../../admin.html#numerica/a5"
+          "ver": "../../../admin.html#numerica/a5",
+          "commits": [
+            "b76c646"
+          ]
         },
         {
           "id": "CH-052",
@@ -832,7 +835,10 @@ window.PROYECTOS = [
           "texto": "Admin: encabezado de la numérica más compacto, con el título centrado junto a la píldora de estado, que ya no lleva punto",
           "fecha": "2026-12-07",
           "app": "admin",
-          "ver": "../../../admin.html#numerica/a5"
+          "ver": "../../../admin.html#numerica/a5",
+          "commits": [
+            "b76c646"
+          ]
         }
       ],
       "versiones": [
