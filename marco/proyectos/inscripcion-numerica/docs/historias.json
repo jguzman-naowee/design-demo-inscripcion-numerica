@@ -492,7 +492,9 @@
       "texto": "Como administrador de la plataforma, quiero decidir por cada deporte si el cupo se asigna al deporte completo, a cada modalidad o a cada prueba, para que la numérica refleje cómo lo define cada reglamento.",
       "criterios": [
         "El nivel se elige por deporte: Deporte, Modalidad o Prueba. Por defecto es Modalidad; Canotaje va por deporte (Slalom y Kayak Cross comparten 6 + 2 por género) y Vela y Porrismo por prueba.",
-        "Solo se ofrecen los niveles que la hoja sostiene: Deporte cuando sus modalidades tienen el mismo cupo y Prueba cuando la hoja trae cupo por prueba. Un nivel no disponible dice por qué.",
+        "Deporte se ofrece cuando sus modalidades tienen el mismo cupo; Prueba, en todo deporte cuya matriz traiga pruebas (opcional: por defecto sigue por modalidad). Un nivel no disponible dice por qué.",
+        "Al elegir Prueba, el cupo de cada modalidad se reparte parejo entre sus pruebas y el Admin lo ajusta. Hombres y Mujeres suman cada uno el total de la modalidad, atletas y suplentes por separado, y no se puede aplicar mientras no cuadre.",
+        "Una prueba sin cupo de atletas se avisa en el modal y no se muestra al Delegado.",
         "Antes de aplicar se ven las filas de cupo que quedarían, con el cupo de cada una.",
         "El nivel se fija antes de abrir la numérica: con la fase abierta o cerrada queda bloqueado y dice por qué, porque cambia las filas que declaran las delegaciones.",
         "Al aplicar, Delegado, Comité, lista larga y nominal leen las mismas filas, y el cambio queda en el registro con quién y cuándo.",

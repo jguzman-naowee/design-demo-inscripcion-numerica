@@ -98,7 +98,7 @@
       "grupo": "Inscripción numérica",
       "id": "Nivel",
       "titulo": "Nivel del cupo por deporte",
-      "texto": "El Admin decide antes de abrir si el cupo de cada deporte va por deporte, modalidad o prueba. Canotaje va por deporte (Slalom y Kayak Cross comparten 6 + 2), Vela y Porrismo por prueba y el resto por modalidad. Solo se ofrece un nivel que la hoja sostiene.",
+      "texto": "El Admin decide antes de abrir si el cupo de cada deporte va por deporte, modalidad o prueba. Canotaje va por deporte (Slalom y Kayak Cross comparten 6 + 2), Vela y Porrismo por prueba y el resto por modalidad. Por prueba se puede activar en todo deporte cuya matriz traiga pruebas (7-dic, respuesta de Daniel López y Juanma); Deporte solo cuando sus modalidades tienen el mismo cupo.",
       "fuente": "Daniel, correo del 2-dic-2026 · HU-IN-P11"
     },
     {
@@ -180,8 +180,8 @@
     },
     {
       "grupo": "Inscripción numérica",
-      "titulo": "Cupo por prueba donde la hoja no lo trae",
-      "texto": "La demo ofrece el nivel Prueba solo donde la hoja trae cupo por prueba (Vela y Porrismo). Para el resto falta saber de dónde sale ese cupo: en 0, el deporte quedaría oculto para el Delegado."
+      "titulo": "Cupo por prueba en todos los deportes con pruebas",
+      "texto": "Al activar Prueba en un deporte, el cupo de cada modalidad se reparte parejo entre sus pruebas (el resto va a las primeras) y el Admin lo ajusta; cada género debe sumar el total de la modalidad, con atletas y suplentes por separado. Una prueba mixta toma parte en el reparto de los dos géneros, como en la lista larga. Una prueba sin cupo de atletas no se muestra al Delegado y el modal la lista. Sin pruebas en la matriz (Baloncesto, Balonmano, Béisbol, Billar, BMX Freestyle, Fútbol Salón, Golf, Rugby 7, Surf, Voleibol y Marcha) no se ofrece. Decidido el 7-dic (Jorge): el tope es por cupo, no por persona. Quien corre dos pruebas ocupa un cupo en cada una; contarlo una sola vez le daría más gente a una delegación que a las demás."
     },
     {
       "grupo": "Inscripción numérica",

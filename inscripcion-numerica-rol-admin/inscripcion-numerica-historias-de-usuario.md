@@ -180,3 +180,9 @@
 ### Decisión del 1-dic-2026 (Jorge): atletas y suplentes en la lista larga
 
 - En la lista larga cada inscrito se marca atleta o suplente; cada rol contra su máximo declarado. La nominal promueve contra los cupos oficiales de cada rol por separado.
+
+### Decisión del 7-dic-2026 (Daniel López y Juanma): cupo por prueba en todos los deportes
+
+- **Reabre D14.1 solo para el cupo:** el nivel «Prueba» (HU-IN-P11) se puede activar en cualquier deporte con pruebas en la matriz; el Admin decide por deporte y por defecto sigue por modalidad. Los topes por delegación por prueba siguen aplazados a la nominal (D14).
+- **La suma manda:** las pruebas de una modalidad suman su total por género, atletas y suplentes. La inscripción es la misma, solo más específica.
+- **El tope es por cupo, no por persona (Jorge):** quien corre dos pruebas ocupa un cupo en cada una; contarlo una vez le daría más gente a una delegación que a las demás.

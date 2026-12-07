@@ -792,7 +792,20 @@
     "vistas": "docs/vistas.json"
   },
   "cambios": {
-    "pendiente": [],
+    "pendiente": [
+      {
+        "id": "CH-050",
+        "tipo": "nuevo",
+        "texto": "Admin: el cupo se puede asignar por prueba en todos los deportes con pruebas",
+        "ambito": "demo",
+        "detalle": "En «Nivel del cupo», Prueba se ofrece en todo deporte cuya matriz traiga pruebas (antes solo Vela y Porrismo). El cupo de cada modalidad se reparte parejo entre sus pruebas y el Admin lo ajusta en una tabla; Hombres y Mujeres suman cada uno el total de la modalidad, con atletas y suplentes por separado, y no se aplica mientras no cuadre. Una prueba sin cupo de atletas se avisa y no se muestra al Delegado. Sigue siendo opcional: por defecto va por modalidad.",
+        "donde": "Admin › Numérica › Cupos › Nivel del cupo",
+        "hu": [
+          "HU-IN-P11"
+        ],
+        "fecha": "2026-12-07"
+      }
+    ],
     "versiones": [
       {
         "version": "0.8.0",

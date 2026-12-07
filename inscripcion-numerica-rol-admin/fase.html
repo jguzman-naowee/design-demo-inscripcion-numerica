@@ -80,7 +80,7 @@ nwt-button[aria-disabled="true"] .nwt-button{opacity:.5;cursor:not-allowed}
 .dt-wrap nwt-datatable-record.hl,.dt-wrap nwt-datatable-record.sel-r{background:var(--naotech-app-color-050)}
 .lcn{display:block}
 /* Nivel del cupo: unidades que quedarían con el nivel elegido. */
-#a1-nv .ul li{display:block}#a1-nv .ul .mini{display:block;margin-top:2px}#a1-nv-no{margin:0;padding-left:18px}
+#a1-nv.nv-w{--naotech-modal-max-width:56rem}#a1-nv .nvt{margin:0 0 14px}#a1-nv .nvt h4{margin:0 0 6px;font-size:15px;font-weight:600}#a1-nv .nvt .mini{display:block;margin:6px 0 0}#a1-nv .nvt .mini.e{color:var(--naotech-negative-color-700)}#a1-nv .nvt .mini.w{color:var(--naotech-caution-color-900)}#a1-nv .nvt nwt-text-field{width:76px}#a1-nv .ul li{display:block}#a1-nv .ul .mini{display:block;margin-top:2px}#a1-nv-no{margin:0;padding-left:18px}
 #a1-card{overflow:visible}
 /* ---------- Formularios ---------- */
 .fl{margin-bottom:14px}.fl>label{display:block;font-size:13px;font-weight:600;color:var(--naotech-app-color-700);margin-bottom:6px}
@@ -212,7 +212,7 @@ nwt-modal.mw2{--naotech-modal-max-width:35rem}
 <script src="../shared/datos-consolidado.js?v=0.3.0"></script>
 <script src="../shared/limites-conjuntos.js?v=0.2.0"></script>
 <script src="../shared/pruebas-catalogo.js?v=0.3.0"></script>
-<script src="../shared/nivel-cupo.js?v=0.2.0"></script>
+<script src="../shared/nivel-cupo.js?v=0.3.0"></script>
 <script src="../shared/sobreestimacion.js"></script>
 <main>
 <div class="board cur" id="a1" data-board><div class="app" id="a1-app"></div></div>
@@ -466,24 +466,50 @@ function a1Conf(on){
   return '<li style="display:block"><b>'+esc(k.tema)+'</b> '+badge('',esc({precedencia:'Precedencia',complementario:'Se complementan',equivalencia:'Equivalencia','sin-contraste':'Sin contraste',decision:'Decisión',genero:'Género',observacion:'Observación'}[k.tipo]||k.tipo))+'<br>Criterio aplicado: '+esc(k.criterio)+' <span class="mini">'+esc(k.porque||'')+'</span>'+'</li>'}).join('')+'</ul>';
  $('#a1-cm').visible=!!on}
 /* Nivel del cupo (correo de Daniel, 2-dic): se fija antes de abrir, porque cambia las filas que declaran las delegaciones. */
-var IN=window.InscNumNivel,NV={d:'',n:''},NVL={deporte:'Deporte',modalidad:'Modalidad',prueba:'Prueba'};
+var IN=window.InscNumNivel,NV={d:'',n:'',t:null,sin:[],dirty:false},NVL={deporte:'Deporte',modalidad:'Modalidad',prueba:'Prueba'};
 function nvDeps(){return IN?IN.deportes().filter(function(d){return IN.opciones(d).filter(function(o){return o.ok}).length>1}).sort(function(a,b){return a.localeCompare(b,'es')}):[]}
 function nvNota(r){if(r.nivel==='deporte')return ['Un solo cupo para '+(r.agrupaModalidades||[]).join(' y ')];if(r.nivel==='prueba')return ['Cupo por prueba'];return []}
 function nvCupo(r){if(!r)return '';var p=[];[['H','masc','Hombres'],['M','fem','Mujeres']].forEach(function(g){var x=r[g[1]];if((r.generos[g[0]]||r.generos.X)&&x&&x.atletas!=null)p.push(g[2]+' '+x.atletas+(x.suplentes?' + '+x.suplentes:''))});return p.join(' · ')}
 function a1Nv(on,dep){var m=$('#a1-nv');if(!on){m.visible=false;return}
  var ds=nvDeps(),f=ds.filter(function(d){return norm(d)===norm(dep||'')||norm(d)===norm(A1.s||'')})[0];
- NV.d=f||ds[0];NV.n=IN.nivel(NV.d);
+ NV.d=f||ds[0];NV.n=IN.nivel(NV.d);NV.t=null;NV.dirty=false;
  var sd=$('#a1-nv-d');sd.options=ds.map(function(d){return {label:d+(IN.nivel(d)!=='modalidad'?' · por '+IN.nivel(d):''),value:d}});sd.value=NV.d;
  a1NvDraw();m.visible=true}
+/* Cupo por prueba: el Admin edita una tabla por modalidad y cada género debe sumar el total de la modalidad. */
+function nvDraft(){if(!NV.t){var r=IN.tablaPrueba(NV.d);NV.t=JSON.parse(JSON.stringify(r.tablas));NV.sin=r.sin;NV.dirty=false}return NV.t}
+function nvSum(t,f,k){return t.filas.reduce(function(a,x){return a+(x.part[f]?(Number(x.v[f][k])||0):0)},0)}
+function nvEst(t){var G=[['masc','Hombres'],['fem','Mujeres']],bad=false,ps=[];
+ G.forEach(function(g){var f=g[0];if(!t.filas.some(function(x){return x.part[f]})||!(t.total[f][0]||t.total[f][1]))return;
+  var seg=[['atletas',0],['suplentes',1]].map(function(k){var s=nvSum(t,f,k[1]),T=t.total[f][k[1]],d=T-s;if(d)bad=true;return k[0]+' '+s+' de '+T+(d>0?' (faltan '+d+')':d<0?' (sobran '+(-d)+')':'')});
+  ps.push(g[1]+': '+seg.join(' · '))});
+ var z=t.filas.filter(function(x){return !((x.part.masc&&Number(x.v.masc[0])>0)||(x.part.fem&&Number(x.v.fem[0])>0))}).map(function(x){return x.prueba});
+ return {bad:bad,txt:ps.join(' — '),z:z}}
+function nvUpd(){var tb=NV.t||[],bad=false;
+ tb.forEach(function(t,i){var e=nvEst(t),s=$('#nv-s-'+i),z=$('#nv-z-'+i);if(e.bad)bad=true;if(s){s.textContent=(e.bad?'Debe sumar el total de la modalidad. ':'Suma el total de la modalidad. ')+e.txt;s.className='mini'+(e.bad?' e':'')}
+  if(z){z.hidden=!e.z.length;z.textContent=e.z.length?'Sin cupo de atletas (no se mostrará al Delegado): '+e.z.join(', ')+'.':''}});
+ var ok=$('#a1-nv-ok'),lk=winSt()!=='Aún no abre';if(lk||bad||(NV.n===IN.nivel(NV.d)&&!NV.dirty))ok.setAttribute('aria-disabled','true');else ok.removeAttribute('aria-disabled')}
+function nvTablas(){var G=[['masc','hombres','H'],['fem','mujeres','M']];
+ var cols=[['Prueba','minmax(150px, 1fr)'],['Atletas H','84px',{num:1}],['Suplentes H','84px',{num:1}],['Atletas M','84px',{num:1}],['Suplentes M','84px',{num:1}]];
+ return NV.t.map(function(t,i){
+  var rows=t.filas.map(function(x,j){var c=[esc(x.prueba)];G.forEach(function(g){[0,1].forEach(function(k){c.push(x.part[g[0]]?'<nwt-text-field'+at({'nwt-size':'small',value:String(x.v[g[0]][k]),'input-label':(k?'Suplentes ':'Atletas ')+g[1]+', '+x.prueba,inputmode:'numeric','data-t':i,'data-j':j,'data-f':g[0],'data-k':k})+'></nwt-text-field>':'<span class="mini">—</span>')})});return TR(cols,c)});
+  return '<div class="nvt"><h4>'+esc(t.mod)+'</h4>'+DT(cols,rows)+'<p class="mini" id="nv-s-'+i+'"></p><p class="mini w" id="nv-z-'+i+'" hidden></p></div>'}).join('')}
 function a1NvDraw(){var lk=winSt()!=='Aún no abre',os=IN.opciones(NV.d),rg=$('#a1-nv-n'),us=IN.unidadesDe(NV.d,NV.n),pa=us.filter(function(u){return u.regla&&u.regla.porAsignar}).length;
  rg.options=os.map(function(o){return {label:'Por '+NVL[o.v].toLowerCase(),value:o.v,disabled:!o.ok}});rg.value=NV.n;rg.disabled=lk;
  $('#a1-nv-no').innerHTML=os.filter(function(o){return !o.ok}).map(function(o){return '<li>Por '+NVL[o.v].toLowerCase()+' no está disponible: '+esc(o.why.charAt(0).toLowerCase()+o.why.slice(1))+'</li>'}).join('');
  var l=$('#a1-nv-lk');l.hidden=!lk;if(lk)l.innerHTML='<span class="bt"><b>La numérica ya '+(winSt()==='Cerrada'?'cerró':'abrió')+'.</b> El nivel del cupo se fija antes de abrir, porque cambia las filas que declaran las delegaciones. Para probarlo, en Ventana elige «Aún no abre» desde Simular.</span>';
+ var tb=NV.n==='prueba'?nvDraft():[],W=$('#a1-nv');W.classList.toggle('nv-w',!!tb.length);
+ if(tb.length){$('#a1-nv-t').textContent='Cupo por prueba. Cada género debe sumar el total de su modalidad; se reparte parejo y puedes ajustarlo:';
+  var u=$('#a1-nv-u');u.className='';u.innerHTML=nvTablas()+(NV.sin.length?'<p class="mini">Sin pruebas en la matriz, siguen con el cupo de la modalidad: '+esc(NV.sin.join(', '))+'.</p>':'');
+  u.oninput=function(e){var el=e.target.closest&&e.target.closest('nwt-text-field[data-t]');if(!el)return;var v=String(V(el)).replace(/\D/g,''),x=NV.t[el.dataset.t].filas[el.dataset.j].v[el.dataset.f];x[Number(el.dataset.k)]=v===''?0:Number(v);NV.dirty=true;nvUpd()};
+  nvUpd();return}
+ $('#a1-nv-u').className='ul';
  $('#a1-nv-t').textContent=(NV.n===IN.nivel(NV.d)?'Hoy':'Al aplicar')+', '+NV.d+' queda en '+pl(us.length,'fila','filas')+' de cupo:';
  $('#a1-nv-u').innerHTML=us.map(function(u){return '<li><b>'+esc(u.etq)+'</b><span class="mini">'+(u.regla&&u.regla.porAsignar?'Por asignar: la hoja no trae un cupo común':esc(nvCupo(u.regla)))+'</span></li>'}).join('');
  var ok=$('#a1-nv-ok');if(lk||NV.n===IN.nivel(NV.d)||pa)ok.setAttribute('aria-disabled','true');else ok.removeAttribute('aria-disabled')}
 function a1NvApply(){if($('#a1-nv-ok').getAttribute('aria-disabled'))return;
- var old=ST,by={},d=NV.d,n=NV.n;IN.fijar(d,n);
+ var old=ST,by={},d=NV.d,n=NV.n;
+ if(n==='prueba'&&NV.t&&NV.t.length){var tab={};NV.t.forEach(function(t){tab[t.mod]={};t.filas.forEach(function(x){tab[t.mod][x.prueba]={masc:x.v.masc,fem:x.v.fem}})});IN.fijarCupos(d,tab)}else IN.fijarCupos(d,null);
+ IN.fijar(d,n);
  /* Lo editado en la sesión sobrevive en las filas que siguen; las nuevas entran con el cupo de la hoja. */
  old.reglas.forEach(function(r){by[r.id]=r});ST=freshState();ST.reglas=ST.reglas.map(function(r){return by[r.id]||r});ST.imp=old.imp;ST.log=old.log;
  logIt('Nivel del cupo de '+d+': por '+NVL[n].toLowerCase());
@@ -499,7 +525,7 @@ function a1Fill(){
  $('#a1-q').addEventListener('nwtChange',function(e){A1.q=e.detail||'';A1.p=1;a1Draw()});
  $('#a1-pg').addEventListener('nwtChange',function(e){A1.p=e.detail;a1Draw()});
  $('#a1-cc').onclick=function(){a1Conf(false)};
- $('#a1-nv-d').addEventListener('nwtChange',function(e){if(e.detail){NV.d=e.detail;NV.n=IN.nivel(NV.d);a1NvDraw()}});
+ $('#a1-nv-d').addEventListener('nwtChange',function(e){if(e.detail){NV.d=e.detail;NV.n=IN.nivel(NV.d);NV.t=null;NV.dirty=false;a1NvDraw()}});
  $('#a1-nv-n').addEventListener('nwtValue',function(e){NV.n=e.detail;a1NvDraw()});
  $('#a1-nv-c').onclick=function(){a1Nv(false)};$('#a1-nv-ok').onclick=a1NvApply;
  $('#a1-nv').addEventListener('nwtClose',function(){a1Nv(false)});$('#a1-cm').addEventListener('nwtClose',function(){a1Conf(false)});

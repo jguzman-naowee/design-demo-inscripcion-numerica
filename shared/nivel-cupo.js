@@ -4,7 +4,8 @@
 (function () {
   var D = window.INSCNUM_DATA; if (!D || !D.reglas || window.InscNumNivel) return;
   var C = window.INSCNUM_CONSOLIDADO || null, PR = window.INSCNUM_PRUEBAS || {}, LC = window.INSCNUM_LC || {};
-  var KEY = 'naowee-inscnum-nivel-cupo', FIRMA = 'naowee-inscnum-datos-firma';
+  var KEY = 'naowee-inscnum-nivel-cupo', KP = 'naowee-inscnum-cupos-prueba', FIRMA = 'naowee-inscnum-datos-firma';
+  var PR0 = JSON.parse(JSON.stringify(PR)); // la matriz tal cual; PR se reescribe al aplicar el nivel
   // Canotaje (Slalom y Kayak Cross) comparte cupo; Vela y Porrismo lo asignan por prueba.
   var DEF = { 'Canotaje': 'deporte', 'Vela': 'prueba', 'Porrismo (exhibición)': 'prueba' };
   var NIV = ['deporte', 'modalidad', 'prueba'];
@@ -21,6 +22,38 @@
   (D.reglasGrupo || []).forEach(function (g) { SRC.grupo[g.id] = g; });
   var RS = {}; SRC.reglas.forEach(function (r) { RS[r.id] = r; });
 
+  function cuposGuardados() { try { return JSON.parse(lsGet(KP) || '{}') || {}; } catch (_) { return {}; } }
+  /* Reparte un total en n partes que suman exacto: el resto va a las primeras. */
+  function reparto(total, n) { var b = Math.floor(total / n), r = total % n, o = []; for (var i = 0; i < n; i++) o.push(b + (i < r ? 1 : 0)); return o; }
+  /* Cupo por prueba de una modalidad con 2+ pruebas en la matriz. Lo guardado por el Admin manda; si no, reparto parejo.
+     Una prueba mixta (X) toma parte en el reparto de los dos géneros, como en la lista larga. */
+  function filasPrueba(dep, m) {
+    var pr = PR0[dep + '|' + m.modalidad], r0 = RS[idsDe(m)[0]]; if (!pr || pr.length < 2 || !r0) return null;
+    var sg = (cuposGuardados()[dep] || {})[m.modalidad] || {}, part = { masc: [], fem: [] }, def = {}, tot = {};
+    pr.forEach(function (p) { part.masc.push(/H|X/.test(p[1])); part.fem.push(/M|X/.test(p[1])); });
+    ['masc', 'fem'].forEach(function (f) {
+      var ix = []; part[f].forEach(function (b, i) { if (b) ix.push(i); });
+      var a = (r0[f] && r0[f].atletas) || 0, su = (r0[f] && r0[f].suplentes) || 0, ra = reparto(a, ix.length || 1), rs = reparto(su, ix.length || 1);
+      tot[f] = [a, su]; def[f] = pr.map(function () { return [0, 0]; }); ix.forEach(function (i, k) { def[f][i] = [ra[k], rs[k]]; });
+    });
+    return { mod: m.modalidad, r0: r0, total: tot, guardado: !!Object.keys(sg).length, filas: pr.map(function (p, i) {
+      var o = sg[p[0]] || {};
+      return { prueba: p[0], g: p[1], part: { masc: part.masc[i], fem: part.fem[i] }, v: { masc: o.masc || def.masc[i], fem: o.fem || def.fem[i] } };
+    }) };
+  }
+  function porPrueba(dep, m) {
+    var t = filasPrueba(dep, m); if (!t) return null;
+    return t.filas.map(function (f) {
+      var r = copia(t.r0), etq = f.prueba.indexOf(m.modalidad) >= 0 ? f.prueba : m.modalidad + ' - ' + f.prueba;
+      r.id = slug(dep) + '--' + slug(m.modalidad) + '--' + slug(f.prueba); r.modalidad = etq; r.nivel = 'prueba';
+      r.generos = { H: f.part.masc, M: f.part.fem, X: false };
+      ['masc', 'fem'].forEach(function (g) { var x = copia(t.r0[g] || {}); x.atletas = f.v[g][0]; x.suplentes = f.v[g][1]; x.nota = null; delete x.sinSuplentes; if (!x.suplentes) x.sinSuplentes = true; r[g] = x; });
+      r.mixtaComposicion = null; r.notas = []; r.minimo = null; r.heredado = false; r.composicion = [];
+      var sin = !((f.part.masc && r.masc.atletas > 0) || (f.part.fem && r.fem.atletas > 0));
+      r.porAsignar = sin; r.sinCupo = sin;
+      return { etq: etq, regla: r, pruebas: null, reemplaza: idsDe(m), sinCupo: sin, prueba: f.prueba };
+    });
+  }
   function guardado() { try { return JSON.parse(lsGet(KEY) || '{}') || {}; } catch (_) { return {}; } }
   function nivel(dep) { var o = guardado(); return NIV.indexOf(o[dep]) >= 0 ? o[dep] : DEF[dep] || 'modalidad'; }
   // Modalidades en el orden de la hoja de reglas (Slalom antes que Kayak Cross), no en el alfabético del mapa.
@@ -63,8 +96,8 @@
       r.modalidad = e; r.nivel = 'prueba';
       return { etq: e, regla: r, pruebas: null, reemplaza: [] };
     });
-    // Sin cupo por prueba en la hoja, la modalidad sigue con el suyo: una prueba en 0 no se le mostraría al Delegado.
-    return null;
+    // Sin pruebas en la matriz (o una sola), la modalidad sigue con su cupo.
+    return porPrueba(dep, m);
   }
 
   /* Reescribe en sitio los datos globales con las unidades del nivel elegido; los consumidores leen después. */
@@ -141,7 +174,7 @@
   }
   /* La declaración del delegado se guarda por posición de fila: si cambian las unidades, se empieza de nuevo. */
   function firma() {
-    var f = 'u1:' + D.mapaNombres.map(function (m) { return m.deporte + '|' + m.modalidad; }).join(';').length + ':' + (D.atlantico || []).length + ':' + JSON.stringify(guardado());
+    var f = 'u1:' + D.mapaNombres.map(function (m) { return m.deporte + '|' + m.modalidad; }).join(';').length + ':' + (D.atlantico || []).length + ':' + JSON.stringify(guardado()) + JSON.stringify(cuposGuardados());
     var antes = lsGet(FIRMA); if (antes === f) return;
     if (antes !== null || lsGet('naowee-inscnum-declaracion') || lsGet('naowee-inscnum-lista-larga'))
       ['naowee-inscnum-declaracion', 'naowee-inscnum-decl-resumen', 'naowee-inscnum-avance', 'naowee-inscnum-lista-larga', 'naowee-inscnum-lista-larga-src'].forEach(lsDel);
@@ -158,10 +191,21 @@
   function opciones(dep) {
     var ms = modsDe(dep), conPr = ms.some(function (m) { var g = SRC.grupo[m.reglaId]; return g && g.agrupa && g.agrupa.length; });
     var d = ms.length < 2 ? 'El deporte tiene una sola modalidad.' : unidadesDe(dep, 'deporte')[0].regla.porAsignar ? 'Sus modalidades tienen cupos distintos y la hoja no trae uno común.' : '';
-    var p = conPr ? '' : 'La hoja no trae cupo por prueba para sus modalidades.';
+    var conCat = ms.some(function (m) { return (PR0[dep + '|' + m.modalidad] || []).length > 1; });
+    var p = conPr || conCat ? '' : 'La matriz no trae pruebas para sus modalidades.';
     return [{ v: 'deporte', ok: !d, why: d }, { v: 'modalidad', ok: true, why: '' }, { v: 'prueba', ok: !p, why: p }];
   }
+  function fijarCupos(dep, tabla) { var o = cuposGuardados(); if (tabla && Object.keys(tabla).length) o[dep] = tabla; else delete o[dep]; lsSet(KP, JSON.stringify(o)); }
+  /* Tablas de cupo por prueba de un deporte, para que el Admin las edite (solo modalidades con 2+ pruebas). */
+  function tablaPrueba(dep) {
+    var tablas = [], sin = [];
+    modsDe(dep).forEach(function (m) {
+      var g = SRC.grupo[m.reglaId], t = g && g.agrupa ? null : filasPrueba(dep, m);
+      if (t) tablas.push(t); else if (!(g && g.agrupa)) sin.push(m.modalidad);
+    });
+    return { tablas: tablas, sin: sin };
+  }
   function fijar(dep, n) { var o = guardado(); if (n === (DEF[dep] || 'modalidad')) delete o[dep]; else o[dep] = n; lsSet(KEY, JSON.stringify(o)); aplicar(); }
-  window.InscNumNivel = { nivel: nivel, defecto: function (dep) { return DEF[dep] || 'modalidad'; }, deportes: deportes, opciones: opciones, fijar: fijar, unidadesDe: unidadesDe };
+  window.InscNumNivel = { nivel: nivel, defecto: function (dep) { return DEF[dep] || 'modalidad'; }, deportes: deportes, opciones: opciones, fijar: fijar, fijarCupos: fijarCupos, tablaPrueba: tablaPrueba, unidadesDe: unidadesDe };
   aplicar();
 })();
