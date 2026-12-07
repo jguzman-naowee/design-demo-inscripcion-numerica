@@ -190,7 +190,8 @@
      desaparecería para el Delegado sin que nadie lo note. */
   function opciones(dep) {
     var ms = modsDe(dep), conPr = ms.some(function (m) { var g = SRC.grupo[m.reglaId]; return g && g.agrupa && g.agrupa.length; });
-    var d = ms.length < 2 ? 'El deporte tiene una sola modalidad.' : unidadesDe(dep, 'deporte')[0].regla.porAsignar ? 'Sus modalidades tienen cupos distintos y la hoja no trae uno común.' : '';
+    var ap = ms.filter(function (m) { return m.cupoAparte; })[0];
+    var d = ms.length < 2 ? 'El deporte tiene una sola modalidad.' : ap ? 'Una modalidad (' + ap.modalidad + ') lleva su propio cupo, aparte de las demás.' : unidadesDe(dep, 'deporte')[0].regla.porAsignar ? 'Sus modalidades tienen cupos distintos y la hoja no trae uno común.' : '';
     var conCat = ms.some(function (m) { return (PR0[dep + '|' + m.modalidad] || []).length > 1; });
     var p = conPr || conCat ? '' : 'La matriz no trae pruebas para sus modalidades.';
     return [{ v: 'deporte', ok: !d, why: d }, { v: 'modalidad', ok: true, why: '' }, { v: 'prueba', ok: !p, why: p }];

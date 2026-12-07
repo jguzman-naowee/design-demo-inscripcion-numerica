@@ -92,6 +92,8 @@ window.InscNumNom = (function () {
   function num(c) { return c == null ? null : typeof c === 'number' ? c : parseInt(String(c).split('–').pop(), 10); }
   function maxOf(rs, f, k) { var v = null; rs.forEach(function (r) { var x = r[f] && r[f][k]; if (typeof x === 'number' && (v == null || x > v)) v = x; }); return v; }
   function reglasDe(dep, mod) { var m = MAPA[dep + '|' + mod], ids = m ? (m.reglaIds && m.reglaIds.length ? m.reglaIds : [m.reglaId]) : []; return { ids: ids, rs: ids.map(function (i) { return RB[i]; }).filter(Boolean) }; }
+  // Modalidad con cupo aparte (BMX Freestyle en Ciclismo): su cupo ampliado se pide y aprueba por separado.
+  function gx(dep, mod) { var m = MAPA[dep + '|' + mod]; return m && m.cupoAparte ? mod : dep; }
   function oficial(dep, mod, g) {
     var rs = reglasDe(dep, mod).rs, a, s;
     if (g === 'X') {
@@ -120,7 +122,7 @@ window.InscNumNom = (function () {
       var k = p.dep + '|' + p.mod + '|' + p.g, f = filas[k];
       if (!f) {
         var of = oficial(p.dep, p.mod, p.g);
-        f = filas[k] = { k: k, dep: p.dep, mod: p.mod, g: p.g, of0: of, of: ap[p.dep] ? { a: sobre(of.a), s: of.s } : of, exc: ap[p.dep] || null, A: [], S: [], todos: [] }; orden.push(f);
+        var gk = gx(p.dep, p.mod); f = filas[k] = { k: k, dep: p.dep, mod: p.mod, g: p.g, gx: gk, of0: of, of: ap[gk] ? { a: sobre(of.a), s: of.s } : of, exc: ap[gk] || null, A: [], S: [], todos: [] }; orden.push(f);
       }
       f[p.rol === 'S' ? 'S' : 'A'].push(p); f.todos.push(p);
     });
@@ -142,7 +144,7 @@ window.InscNumNom = (function () {
       if (!ids.length) return;
       var a = Math.max.apply(null, ids.map(function (i) { return LC[i].a || 0; })), s = ids.map(function (i) { return LC[i].s; }).filter(function (x) { return x != null; });
       var etq = fs[0].dep + ' · ' + fs[0].mod + ' · Hombres + Mujeres';
-      grupo('lc:' + k + ':A', etq, a ? (ap[fs[0].dep] ? sobre(a) : a) : null, 'A', fs); if (s.length) grupo('lc:' + k + ':S', etq, Math.max.apply(null, s), 'S', fs);
+      grupo('lc:' + k + ':A', etq, a ? (ap[fs[0].gx] ? sobre(a) : a) : null, 'A', fs); if (s.length) grupo('lc:' + k + ':S', etq, Math.max.apply(null, s), 'S', fs);
     });
     var m = { idx: idx, filas: orden, grupos: grupos, total: dt.inscritos.length, porId: {} };
     orden.forEach(function (f) { f.todos.forEach(function (p) { m.porId[p.id] = { p: p, f: f }; }); });
@@ -240,7 +242,7 @@ window.InscNumNom = (function () {
       var d = JSON.parse(JSON.stringify(r.dec || porDefecto(m))), f = {}, ex = [];
       completar(m, d, Object.keys(m.porId));
       Object.keys(m.porId).forEach(function (k) { f[k] = d[k]; });
-      m.filas.forEach(function (x) { if (x.exc && ex.indexOf(x.dep) < 0) ex.push(x.dep); });
+      m.filas.forEach(function (x) { if (x.exc && ex.indexOf(x.gx) < 0) ex.push(x.gx); });
       st.d[i] = { est: 'fin', dec: f, fin: { dec: f, fecha: fecha || ahora(), exc: ex }, sim: 1 };
     }
   }
@@ -379,7 +381,7 @@ window.InscNumNom = (function () {
   // Solo deportes con atletas por fuera del cupo y sin otra solicitud pendiente o aprobada.
   function elegibles(st, m) {
     var ya = {}, o = []; solDe(st, m.idx).forEach(function (s) { if (s.est !== 'rech') ya[s.dep] = 1; });
-    m.filas.forEach(function (f) { if (!ya[f.dep] && o.indexOf(f.dep) < 0 && excede(m, f, 'A')) o.push(f.dep); });
+    m.filas.forEach(function (f) { if (!ya[f.gx] && o.indexOf(f.gx) < 0 && excede(m, f, 'A')) o.push(f.gx); });
     return o;
   }
   function solBadge(s) {
@@ -683,7 +685,7 @@ window.InscNumNom = (function () {
       var q = o === 'A' ? 'atletas' : 'suplentes', nm = function (x) { return esc(x.nombres + ' ' + x.apellidos); };
       var va = function (x) { var d2 = Object.assign({}, d); d2[x.id] = null; d2[p.id] = o; return efectiva(m, d2, x.id) === 'N' ? 'no promovido' : 'por decidir'; };
       if (!oc.some(function (x) { return x.id === S.F.sale; })) S.F.sale = oc[0].id;
-      var x0 = oc.filter(function (x) { return x.id === S.F.sale; })[0] || oc[0], dz = o === 'S' && p.rol !== 'S' && x0.rol === 'S' ? '<p class="ll-hint nm-hint">Si después se aprueba el cupo ampliado de ' + esc(f.dep) + ', el cambio se deshace: vuelve quien sale y esta persona pasa a atleta.</p>' : '';
+      var x0 = oc.filter(function (x) { return x.id === S.F.sale; })[0] || oc[0], dz = o === 'S' && p.rol !== 'S' && x0.rol === 'S' ? '<p class="ll-hint nm-hint">Si después se aprueba el cupo ampliado de ' + esc(f.gx) + ', el cambio se deshace: vuelve quien sale y esta persona pasa a atleta.</p>' : '';
       if (oc.length === 1) return '<p class="ll-hint nm-hint nm-sale">' + nm(oc[0]) + ' sale de ' + q + ' y queda ' + va(oc[0]) + '.</p>' + dz;
       return '<label class="ll-f nm-sale"><span>¿Quién sale de ' + q + '?</span><select data-f="sale">' + oc.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === S.F.sale ? ' selected' : '') + '>' + nm(x) + ' (queda ' + va(x) + ')</option>'; }).join('') + '</select></label>' + dz;
     }
@@ -728,7 +730,7 @@ window.InscNumNom = (function () {
         // Fila de grupo por deporte; no es una persona, por eso no entra en el conteo del encabezado.
         var nd = vis.filter(function (y) { return y.f.dep === x.f.dep; }).length;
         var gr = i && vis[i - 1].f.dep === x.f.dep ? '' : '<div class="nwt-datatable__subheader nm-gr" role="row"><b>' + esc(x.f.dep) + '</b><span>' + nd + (nd === 1 ? ' persona' : ' personas') + '</span></div>';
-        return gr + fila(GCOL, [esc(x.p.nombres + ' ' + x.p.apellidos), '<span class="tab">' + esc(x.p.doc) + '</span>', '<span class="nm-est">' + esc(x.f.mod + ' · ' + GL[x.f.g]) + (exc && exc.indexOf(x.f.dep) >= 0 ? bdg('informative', 'quiet', 'Cupo ampliado por excepción') : '') + '</span>', rolTxt(x.p),
+        return gr + fila(GCOL, [esc(x.p.nombres + ' ' + x.p.apellidos), '<span class="tab">' + esc(x.p.doc) + '</span>', '<span class="nm-est">' + esc(x.f.mod + ' · ' + GL[x.f.g]) + (exc && exc.indexOf(x.f.gx) >= 0 ? bdg('informative', 'quiet', 'Cupo ampliado por excepción') : '') + '</span>', rolTxt(x.p),
           d ? decBadge(x.v) : off(pRev), verPerfil(x.p)]);
       }), l.length ? 'Nadie coincide con la búsqueda.' : 'Su delegación no inscribió deportistas en la lista larga.') + (LIGERO = false, '') + '</section>';
   }
@@ -867,7 +869,7 @@ window.InscNumNom = (function () {
         r.dec[c.entra] = 'A'; r.dec[c.sale] = 'S';
         hechos.push(m.porId[c.sale].p.nombres + ' ' + m.porId[c.sale].p.apellidos + ' vuelve como suplente y ' + m.porId[c.entra].p.nombres + ' ' + m.porId[c.entra].p.apellidos + ' queda como atleta.');
       });
-      m.filas.forEach(function (f) { if (f.dep === s.dep && !excede(m, f, 'A')) f.A.forEach(function (p) { if (r.dec[p.id] == null) r.dec[p.id] = 'A'; }); });
+      m.filas.forEach(function (f) { if (f.gx === s.dep && !excede(m, f, 'A')) f.A.forEach(function (p) { if (r.dec[p.id] == null) r.dec[p.id] = 'A'; }); });
     }
     st.cambios = cs.filter(function (c) { return !(c.deleg === s.deleg && c.dep === s.dep); }); guardar(st);
     return hechos;
@@ -921,7 +923,7 @@ window.InscNumNom = (function () {
     var F = S.F, err = {};
     if (S.dlg === 'fin') {
       // La marca de excepción viaja con la versión finalizada: es la que ve el delegado.
-      mutar(function (r, m) { var d = {}, ex = []; Object.keys(m.porId).forEach(function (k) { d[k] = efectiva(m, r.dec, k); }); m.filas.forEach(function (f) { if (f.exc && ex.indexOf(f.dep) < 0) ex.push(f.dep); }); r.dec = d; r.est = 'fin'; r.fin = { dec: d, fecha: ahora(), exc: ex }; });
+      mutar(function (r, m) { var d = {}, ex = []; Object.keys(m.porId).forEach(function (k) { d[k] = efectiva(m, r.dec, k); }); m.filas.forEach(function (f) { if (f.exc && ex.indexOf(f.gx) < 0) ex.push(f.gx); }); r.dec = d; r.est = 'fin'; r.fin = { dec: d, fecha: ahora(), exc: ex }; });
       S.toast = nombre(S.deleg) + ' finalizada.'; S.deleg = null; arriba();
     } else if (S.dlg === 'cerrar') {
       var st = leer(); st.cerrada = { fecha: ahora() }; guardar(st); S.toast = 'Inscripción nominal cerrada.'; arriba();
@@ -940,7 +942,7 @@ window.InscNumNom = (function () {
       else {
         mutar(function (r) { if (px) r.dec[px.id] = null; r.dec[F.id] = F.sel; r.est = 'borr'; });
         // Un suplente inscrito que sale por un atleta: se anota para deshacerlo si se aprueba el cupo ampliado.
-        if (px && F.sel === 'S' && pe.p.rol !== 'S' && px.rol === 'S') { var sc = leer(); sc.cambios = (sc.cambios || []).concat([{ deleg: S.deleg, dep: pe.f.dep, entra: F.id, sale: px.id }]); guardar(sc); }
+        if (px && F.sel === 'S' && pe.p.rol !== 'S' && px.rol === 'S') { var sc = leer(); sc.cambios = (sc.cambios || []).concat([{ deleg: S.deleg, dep: pe.f.gx, entra: F.id, sale: px.id }]); guardar(sc); }
         var dx = px ? efectiva(mm, decActual(leer(), mm), px.id) : null;
         S.toast = 'Decisión aplicada: ' + pe.p.nombres + ' ' + pe.p.apellidos + ' queda como ' + DEC_OP[F.sel].toLowerCase() + '.' + (px ? ' ' + px.nombres + ' ' + px.apellidos + ' sale de ' + (F.sel === 'A' ? 'atletas' : 'suplentes') + ' y queda ' + (dx === 'N' ? 'no promovido' : 'por decidir') + '.' : '') + ' Guardada en borrador.';
       }

@@ -1497,8 +1497,8 @@ window.INSCNUM_DATA = {
   },
   {
    "id": "ciclismo--bmx-freestyle",
-   "deporte": "CICLISMO BMX FREESTYLE",
-   "modalidad": "ÚNICA",
+   "deporte": "CICLISMO",
+   "modalidad": "BMX FREESTYLE",
    "generos": {
     "H": true,
     "M": true,
@@ -4753,14 +4753,15 @@ window.INSCNUM_DATA = {
    "sinRegla": false
   },
   {
-   "deporte": "Ciclismo BMX Freestyle",
-   "modalidad": "Única",
+   "deporte": "Ciclismo",
+   "modalidad": "BMX Freestyle",
    "reglaId": "ciclismo--bmx-freestyle",
    "reglaIds": [
     "ciclismo--bmx-freestyle"
    ],
    "confianza": "alta",
-   "sinRegla": false
+   "sinRegla": false,
+   "cupoAparte": true
   },
   {
    "deporte": "Ecuestre",
@@ -5840,16 +5841,16 @@ window.INSCNUM_DATA = {
    "sinRegla": false
   },
   {
-   "deporte": "Ciclismo BMX Freestyle",
-   "modalidad": "Única",
+   "deporte": "Ciclismo",
+   "modalidad": "BMX Freestyle",
    "sexo": "Hombres",
    "fecha": "2026-08-24",
    "reglaId": "ciclismo--bmx-freestyle",
    "sinRegla": false
   },
   {
-   "deporte": "Ciclismo BMX Freestyle",
-   "modalidad": "Única",
+   "deporte": "Ciclismo",
+   "modalidad": "BMX Freestyle",
    "sexo": "Mujeres",
    "fecha": "2026-08-24",
    "reglaId": "ciclismo--bmx-freestyle",
@@ -7324,7 +7325,6 @@ window.INSCNUM_DATA = {
     "Canotaje",
     "Canotaje Velocidad",
     "Ciclismo",
-    "Ciclismo BMX Freestyle",
     "Ecuestre",
     "Esgrima",
     "Esquí Náutico",

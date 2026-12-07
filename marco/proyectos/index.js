@@ -840,6 +840,19 @@ window.PROYECTOS = [
             "bced9d8",
             "7d1aa26"
           ]
+        },
+        {
+          "id": "CH-054",
+          "tipo": "ajuste",
+          "texto": "BMX Freestyle pasa a ser una modalidad de Ciclismo con su propio cupo",
+          "ambito": "demo",
+          "detalle": "Se ve en su propia fila dentro de Ciclismo, con 4 + 1 por género, y no se suma con las otras modalidades. La intención y los cupos van aparte: nunca entra en un cupo «por deporte» de Ciclismo, y en la nominal su cupo ampliado se pide y se aprueba por separado del de Ciclismo. En el consolidado cuenta dentro de Ciclismo.",
+          "donde": "Delegado › Numérica · Comité › Consolidado · Admin › Cupos · Nominal › Cupo ampliado",
+          "hu": [
+            "HU-IN-01",
+            "HU-IN-04"
+          ],
+          "fecha": "2026-12-07"
         }
       ],
       "versiones": [

@@ -105,7 +105,7 @@
       "grupo": "Inscripción numérica",
       "id": "Prueba",
       "titulo": "Cupo por prueba: cada persona cuenta una vez",
-      "texto": "Al activar Prueba en un deporte, el cupo de cada modalidad se reparte parejo entre sus pruebas (el resto va a las primeras) y el Admin lo ajusta; cada género debe sumar el total de la modalidad, con atletas y suplentes por separado. Una prueba mixta toma parte en el reparto de los dos géneros, como en la lista larga. Una prueba sin cupo de atletas no se muestra al Delegado y el modal la lista. Sin pruebas en la matriz (Baloncesto, Balonmano, Béisbol, Billar, BMX Freestyle, Fútbol Salón, Golf, Rugby 7, Surf, Voleibol y Marcha) no se ofrece. El cupo se cubre por persona, no por participaciones: cada persona ocupa el cupo de la prueba en la que se inscribe, aunque compita en varias. El máximo de pruebas por deportista y el de la delegación por prueba son otro tipo de tope (D14).",
+      "texto": "Al activar Prueba en un deporte, el cupo de cada modalidad se reparte parejo entre sus pruebas (el resto va a las primeras) y el Admin lo ajusta; cada género debe sumar el total de la modalidad, con atletas y suplentes por separado. Una prueba mixta toma parte en el reparto de los dos géneros, como en la lista larga. Una prueba sin cupo de atletas no se muestra al Delegado y el modal la lista. Sin pruebas en la matriz (Baloncesto, Balonmano, Béisbol, Billar, Fútbol Salón, Golf, Rugby 7, Surf, Voleibol y Marcha) no se ofrece. El cupo se cubre por persona, no por participaciones: cada persona ocupa el cupo de la prueba en la que se inscribe, aunque compita en varias. El máximo de pruebas por deportista y el de la delegación por prueba son otro tipo de tope (D14).",
       "fuente": "Daniel López, 7-dic-2026 · HU-IN-P11"
     },
     {
@@ -118,9 +118,9 @@
     {
       "grupo": "Inscripción numérica",
       "id": "BMX Freestyle",
-      "titulo": "Ciclismo BMX Freestyle es un deporte aparte",
-      "texto": "Cada delegación con intención en Ciclismo BMX la tiene también en Ciclismo BMX Freestyle, con modalidad Única y 4 + 1 por género. La prueba Freestyle pasa al deporte nuevo y BMX queda con RIN 20 (lectura de Jorge: el correo no lo dice explícito).",
-      "fuente": "Daniel, correo «Ajuste declaraciones intención de participación» del 2-dic-2026 · Jorge, 3-dic-2026"
+      "titulo": "BMX Freestyle es una modalidad de Ciclismo con cupo propio",
+      "texto": "Cada delegación con intención en Ciclismo BMX la tiene también en BMX Freestyle, con 4 + 1 por género. La prueba Freestyle sale de BMX, que queda con RIN 20 (lectura de Jorge: el correo no lo dice explícito). Desde el 7-dic es una modalidad de Ciclismo y no un deporte aparte, como propuso Backend: se ve en su propia fila y no se suma con las otras modalidades. La intención, los cupos y los parámetros de las fases siguientes van aparte: no entra en un cupo «por deporte» de Ciclismo y en la nominal su cupo ampliado se pide y se aprueba por separado. En el consolidado y los reportes cuenta dentro de Ciclismo.",
+      "fuente": "Daniel, correo «Ajuste declaraciones intención de participación» del 2-dic-2026 · Jorge, 3-dic-2026 · Daniel, Slack del 7-dic-2026"
     },
     {
       "grupo": "Inscripción numérica",

@@ -21,7 +21,7 @@ MAP = {
  'Balonmano|Conjunto':[('BALONMANO','')],'Bowling|Única':[('BOWLING','')],'Boxeo|Única':[('BOXEO','')],
  'Bádminton|Única':[('BADMINTON','')],'Béisbol|Conjunto':[('BEISBOL','')],
  'Canotaje|Kayak Cross':[('CANOTAJE','KAYAK CROSS')],'Canotaje|Slalom':[('CANOTAJE','SLALOM')],'Canotaje Velocidad|Única':[('CANOTAJE','VELOCIDAD')],
- 'Ciclismo|BMX':[('CICLISMO','BMX')],'Ciclismo BMX Freestyle|Única':[('CICLISMO','BMX FREESTYLE')],'Ciclismo|MTB':[('CICLISMO','MTB')],'Ciclismo|Pista':[('CICLISMO','PISTA')],'Ciclismo|Ruta':[('CICLISMO','RUTA')],
+ 'Ciclismo|BMX':[('CICLISMO','BMX')],'Ciclismo|BMX Freestyle':[('CICLISMO','BMX FREESTYLE')],'Ciclismo|MTB':[('CICLISMO','MTB')],'Ciclismo|Pista':[('CICLISMO','PISTA')],'Ciclismo|Ruta':[('CICLISMO','RUTA')],
  'Ecuestre|Adiestramiento':[('ECUESTRE','ADIESTRAMIENTO')],'Ecuestre|Prueba Completa':[('ECUESTRE','PRUEBA COMPLETA')],'Ecuestre|Salto':[('ECUESTRE','SALTO')],
  'Esgrima|Espada':[('ESGRIMA','ESPADA')],'Esgrima|Florete':[('ESGRIMA','FLORETE')],'Esgrima|Sable':[('ESGRIMA','SABLE')],
  'Esquí Náutico|Clásicos':[('ESQUI NAUTICO','CLASICOS')],'Esquí Náutico|Wakeboard':[('ESQUI NAUTICO','WAKEBOARD')],

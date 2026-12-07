@@ -18,7 +18,6 @@
   "Canotaje": G,
   "Canotaje Velocidad": G,
   "Ciclismo": G,
-  "Ciclismo BMX Freestyle": G,
   "Ecuestre": G,
   "Esgrima": G,
   "Esquí Náutico": G,
