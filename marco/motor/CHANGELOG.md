@@ -2,6 +2,12 @@
 
 Versión en `motor/motor.json`. Patch: arreglo · minor: función nueva · major: cambia el contrato de `proyecto.json` (con migración en `registrar`).
 
+## 1.20.1 · sin publicar
+
+- Demo: con la ventana baja el teléfono se dibujaba más chico y la app móvil se maquetaba a ~300 px en vez de 390, así que splash, login y todo se veían ~20 % más grandes que la app sola. Ahora la app se maqueta siempre a 390 px y se escala al tamaño del teléfono (DC-205 de demo-coc). Regla 26 y `npm run check-telefono`, que mide `innerWidth` del iframe móvil en ventana baja y alta.
+- Cabecera: `demo.json → icono` pinta la marca como icono tipo app con bisel (DC-196), y dentro de un proyecto la cabecera deja solo el icono (DC-201). Vienen de demo-coc; sin `icono` todo queda como antes.
+- Qué tiene que hacer una copia: solo `update-motor`.
+
 ## 1.20.0 · sin publicar
 
 - Panel: la pestaña «Pantallas» se llama «Vistas» y sus elementos van numerados (DC-230, DC-231 de Juegos Nacionales).

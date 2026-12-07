@@ -96,7 +96,7 @@
   const IC_SALIR = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
   const atras = '<span class="nwt-icon-button atras" nwt-variant="mute"><a class="nwt-icon-button__content" href="../index.html?todos" aria-label="Volver a proyectos" title="Volver a proyectos">' + IC_ATRAS + "</a></span>";
   const crumb = () => '<span class="crumb">' + M.migas([[P.nombre]]) + '<span class="crumb-plat" id="platHdr"></span></span>';
-  root.innerHTML = M.header("../", crumb(), M.pestanas("Vistas", VISTAS, "", "v"), { antes: atras,
+  root.innerHTML = M.header("../", crumb(), M.pestanas("Vistas", VISTAS, "", "v"), { antes: atras, compacta: true,
     acciones: "" }) +
     '<div class="nwt-subheader tool" id="tool" role="toolbar" aria-label="Demo" hidden></div><main class="vista" id="vista"></main>' +
     '<aside class="pnl" id="pnl" aria-label="Configuraciones"></aside>';
@@ -191,6 +191,11 @@
     w.title = z === 1 ? "" : "Escalado al " + Math.round(z * 100) + " %";
   }
   addEventListener("resize", escalar);
+  /* DC-205: el teléfono se achica con la ventana, pero la app se maqueta a 390 px y se escala (zoom); nunca al revés. */
+  const TEL_W = 390;
+  const escalarTel = (vp) => { const fr = vp.querySelector("iframe"), z = vp.clientWidth / TEL_W; if (!fr || !z) return;
+    fr.style.width = TEL_W + "px"; fr.style.height = vp.clientHeight / z + "px"; fr.style.zoom = String(z); };
+  const telRO = window.ResizeObserver ? new ResizeObserver((es) => es.forEach((e) => escalarTel(e.target))) : null;
   let sig = "";
   function escena(forzar) {
     const st = $("#stage"), a = appActual(), v = ver(), cmp = v.web && S.w === "cmp";
@@ -207,6 +212,7 @@
       if (cmp) h += '<div class="surf" data-surf="web" data-sec style="width:375px">' + cap("375", "web") + ifr("web", "375") + "</div>";
       if (v.mobile) h += '<div class="phone"><div class="surf" data-surf="mobile">' + cap("Móvil", "mobile") + M.TEL.sup + '<div class="tel-vp">' + ifr("mobile") + "</div>" + M.TEL.inf + "</div></div>";
       st.innerHTML = h || M.vacio("Sin pantallas");
+      $$(".phone .tel-vp", st).forEach((vp) => { escalarTel(vp); if (telRO) telRO.observe(vp); });
       frames().forEach((fr) => fr.addEventListener("load", () => {
         try { fr.contentDocument.addEventListener("keydown", atajo); } catch (e) { /* otro origen */ }
         if (S.dev && R && target() && target().frame === fr) R.arm();

@@ -29,6 +29,11 @@ body.marco { display: flex; flex-direction: column; height: 100vh; overflow: hid
 .crumb { flex-direction: column; align-items: flex-start; gap: 2px; --naotech-breadcrumb-height: 24px; }
 .crumb .nwt-icon-button { --naotech-icon-button-dimension: 44px; }
 .brand .logo-demo { height: 40px; width: auto; flex: none; }
+/* Icono tipo app con bisel y relieve (DC-196): luz arriba, sombra abajo y una caída suave. */
+.brand-app { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-lg); background: linear-gradient(160deg, var(--naotech-app-background) 0%, var(--naotech-app-color-100) 100%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--blanco) 95%, transparent), inset 0 -2px 0 color-mix(in srgb, var(--ink) 8%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--ink) 6%, transparent), var(--naotech-shadow-medium); }
+.brand-app img { width: 30px; height: 30px; object-fit: contain; filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--ink) 18%, transparent)); }
+/* Dentro de un proyecto solo queda el icono (DC-201). */
+.top--compacta .brand-txt, .top--compacta .brand + .nwt-divider { display: none; }
 
 /* Barra de la demo: NwtSubheader de una sola línea (regla 18) */
 .tool { flex: none; padding: 2px 24px; min-height: 0; overflow-x: auto; scrollbar-width: thin; position: relative; }
