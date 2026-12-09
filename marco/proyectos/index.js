@@ -869,7 +869,10 @@ window.PROYECTOS = [
           ],
           "fecha": "2026-12-09",
           "app": "admin",
-          "ver": "../../../admin.html#numerica/a5"
+          "ver": "../../../admin.html#numerica/a5",
+          "commits": [
+            "12a6578"
+          ]
         }
       ],
       "versiones": [
