@@ -222,6 +222,7 @@ nwt-modal.mw2{--naotech-modal-max-width:35rem}
 <script src="../shared/pruebas-catalogo.js?v=0.3.0"></script>
 <script src="../shared/nivel-cupo.js?v=0.3.0"></script>
 <script src="../shared/sobreestimacion.js"></script>
+<script src="../shared/ciclo.js?v=0.3.0"></script>
 <main>
 <div class="board cur" id="a1" data-board><div class="app" id="a1-app"></div></div>
 <div class="board" id="a2" data-board><div class="app" id="a2-app"></div></div>
@@ -812,6 +813,9 @@ function nowLocal(){var d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+
 /* Mismos valores de ejemplo que el delegado (abre, cierra y hoy en formato AAAA-MM-DDTHH:MM). */
 var SOBR=window.InscNumSobre||{pct:function(){return 0},set:function(){},reset:function(){},max:function(c){return c}};
 var pend=false,VKEY='naowee-inscnum-ventana',simOn=false,VDEF={ao:'2027-03-01',ho:'08:00',ac:'2027-03-30',hc:'23:59',hoy:'2027-03-15T12:00'};
+/* Cada fase abre cuando cierra la anterior: el cierre de la numérica no puede llegar a la apertura de la lista larga. */
+function llAbre(){var C=window.InscNumCiclo;return C?C.cfg('lista-larga').abre:''}
+function cruzaLL(c){var a=llAbre();return !!a&&c>=a}
 /* DC-065: se simula por momento de la fase y la fecha sale de su propia ventana (antes, a mitad, después). */
 function dLoc(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+'T'+p2(d.getHours())+':'+p2(d.getMinutes())}
 function vOC(){return [$('#w-ao').value+'T'+$('#w-ho').value,$('#w-ac').value+'T'+$('#w-hc').value]}
@@ -822,7 +826,7 @@ function a5Wire(){
  function setV(v){$('#w-ao').value=v.ao;$('#w-ho').value=v.ho;$('#w-ac').value=v.ac;$('#w-hc').value=v.hc;
   simOn=true;$('#w-now').value=momDe(v.hoy||nowLocal())}
  function readV(){try{var v=JSON.parse(localStorage.getItem(VKEY)),T=/^\d{4}-\d\d-\d\dT\d\d:\d\d$/;
-  if(v&&T.test(v.abre)&&T.test(v.cierra)&&v.cierra>v.abre&&(v.hoy==null||/^\d{4}-\d\d-\d\d(T\d\d:\d\d)?$/.test(v.hoy))){if(v.hoy&&v.hoy.length===10)v.hoy+='T12:00';return v}}catch(_){}return null}
+  if(v&&T.test(v.abre)&&T.test(v.cierra)&&v.cierra>v.abre&&!cruzaLL(v.cierra)&&(v.hoy==null||/^\d{4}-\d\d-\d\d(T\d\d:\d\d)?$/.test(v.hoy))){if(v.hoy&&v.hoy.length===10)v.hoy+='T12:00';return v}}catch(_){}return null}
  var sv=readV();setV(sv?{ao:sv.abre.slice(0,10),ho:sv.abre.slice(11),ac:sv.cierra.slice(0,10),hc:sv.cierra.slice(11),hoy:sv.hoy}:VDEF);
  window.a5Reset=function(){pend=false;try{localStorage.removeItem(VKEY)}catch(_){}SOBR.reset();sobD=null;$('#w-sp').value=SOBR.pct();$('#w-se').hidden=true;setV(VDEF);upd();saveV()};
  /* El % solo se edita antes de la apertura: con la fase abierta o cerrada queda bloqueado. */
@@ -839,11 +843,12 @@ function a5Wire(){
  $('#w-sp').oninput=function(){var t=this.value.trim(),ok=/^\d{1,3}$/.test(t)&&+t<=100;$('#w-se').hidden=ok;if(ok)sobD=+t;sobUpd(stNow())};
  $('#w-ss').onclick=function(){if(this.disabled||sobD==null)return;SOBR.set(sobD);sobD=null;sobUpd(stNow());toast('Porcentaje de sobreestimación guardado: la delegación ya ve el '+SOBR.pct()+' %.')};
  function saveV(){var o=$('#w-ao').value+'T'+$('#w-ho').value,c=$('#w-ac').value+'T'+$('#w-hc').value;
-  if(!$('#w-ao').value||!$('#w-ac').value||!$('#w-ho').value||!$('#w-hc').value||c<=o)return false;
+  if(!$('#w-ao').value||!$('#w-ac').value||!$('#w-ho').value||!$('#w-hc').value||c<=o||cruzaLL(c))return false;
   try{localStorage.setItem(VKEY,JSON.stringify({abre:o,cierra:c,hoy:nowVal()}));return true}catch(_){return false}}
  function upd(){
   var o=$('#w-ao').value+'T'+$('#w-ho').value,c=$('#w-ac').value+'T'+$('#w-hc').value,n=nowVal();
-  var bad=c<=o||!$('#w-ao').value||!$('#w-ac').value;$('#w-err').hidden=!bad;
+  var inv=c<=o||!$('#w-ao').value||!$('#w-ac').value,cruce=!inv&&cruzaLL(c),bad=inv||cruce,la=llAbre();
+  $('#w-err').textContent=cruce?'El cierre debe ser anterior a la apertura de la lista larga ('+fd(la)+' a las '+la.slice(11)+'): cada fase abre cuando cierra la anterior.':'El cierre debe ser posterior a la apertura.';$('#w-err').hidden=!bad;
   var st,cls,tx;
   if(n<o){st='Aún no abre';cls='wa';tx='Las delegaciones todavía no pueden registrar cantidades. Abre el '+fd(o)+' a las '+$('#w-ho').value+'.'}
   else if(n<=c){st='Abierta';cls='ok';tx='Las delegaciones registran dentro del plazo hasta el '+fd(c)+' a las '+$('#w-hc').value+'.'}
@@ -861,10 +866,10 @@ function a5Wire(){
   sobUpd(st);fechasUpd(st,o,c);faseSync();
  }
  /* La apertura se fija al abrir; el cierre se puede prorrogar mientras está abierta y se fija al cerrar. */
- function fechasUpd(st,o,c){var ab=st==='Abierta'||st==='Cerrada',ci=st==='Cerrada';
+ function fechasUpd(st,o,c){var ab=st==='Abierta'||st==='Cerrada',ci=st==='Cerrada',la=llAbre(),lim=la?', siempre antes de que abra la lista larga ('+fd(la)+')':'';
   ['w-ao','w-ho'].forEach(function(i){$('#'+i).disabled=ab});['w-ac','w-hc'].forEach(function(i){$('#'+i).disabled=ci});
   $('#w-pn').textContent=ci?'La fase cerró el '+fd(c)+' a las '+c.slice(11)+': las fechas quedaron fijas.'
-   :ab?'La fase abrió el '+fd(o)+' a las '+o.slice(11)+': la apertura ya no se cambia. El cierre se puede prorrogar hasta que llegue.'
+   :ab?'La fase abrió el '+fd(o)+' a las '+o.slice(11)+': la apertura ya no se cambia. El cierre se puede prorrogar hasta que llegue'+lim+'.'
    :'La apertura del '+fd(o)+' es presunta, sin confirmación oficial; el cierre del '+fd(c)+' es el oficial.';
   $('#w-wb').hidden=ci}
  /* Fechas sin «Guardar»: cada cambio válido se guarda al instante; el % sí usa botón (DC-189). */

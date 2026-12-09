@@ -186,3 +186,10 @@
 - **Reabre D14.1 solo para el cupo:** el nivel «Prueba» (HU-IN-P11) se puede activar en cualquier deporte con pruebas en la matriz; el Admin decide por deporte y por defecto sigue por modalidad. Los topes por delegación por prueba siguen aplazados a la nominal (D14).
 - **La suma manda:** las pruebas de una modalidad suman su total por género, atletas y suplentes. La inscripción es la misma, solo más específica.
 - **Cada persona cuenta una vez (Daniel López, 7-dic; reemplaza lo anotado en la mañana):** el cupo se cubre por persona, no por participaciones. Con el cupo por prueba, cada persona ocupa el cupo de la prueba en la que se inscribe, aunque compita en varias; por eso las pruebas suman el total de la modalidad. El máximo de pruebas por deportista y el de la delegación por prueba son otro tipo de tope (D14). Antes decía: «el tope es por cupo, no por persona: quien corre dos pruebas ocupa un cupo en cada una».
+
+### Decisión del 9-dic-2026 (César Meneses, backend, con Jorge): las fases van una tras otra · HU-IN-03
+
+- **Sin cruce de fechas:** cada fase abre después de que cierra la anterior (intención → numérica → lista larga → nominal). La configuración que se cruza se rechaza, no se avisa. La lista larga se inscribe contra lo declarado en la numérica, así que esa fase debe haber cerrado antes.
+- **En la demo:** solo se edita la ventana de la numérica (A5). Un cierre igual o posterior a la apertura de la lista larga (01-04-2027 · 08:00) no se guarda y el formulario explica por qué.
+- **Prórroga:** el cierre se prorroga mientras la fase está abierta y siempre antes de la apertura de la lista larga. El ejemplo de cerrar el 10-abr con la lista larga abriendo el 01-abr se rechaza aunque la lista larga todavía no haya abierto.
+- **No se reabre una fase cerrada:** al cerrar se habilita el certificado de cierre de cada delegación y las fechas quedan fijas. Si un procedimiento legal lo exige, se hace por soporte. Backend había propuesto permitir reabrir mientras la lista larga no abriera; no se acepta.

@@ -847,6 +847,20 @@
           "bced9d8",
           "7d1aa26"
         ]
+      },
+      {
+        "id": "CH-056",
+        "tipo": "ajuste",
+        "texto": "Admin: el cierre de la numérica no puede llegar a la apertura de la lista larga",
+        "ambito": "demo",
+        "detalle": "Si el Admin pone el cierre en la apertura de la lista larga (01-04-2027 · 08:00) o después, la ventana lo rechaza y explica por qué: cada fase abre cuando cierra la anterior. Con la fase abierta, el texto de la prórroga dice hasta dónde se puede. Una vez cerrada, las fechas siguen fijas.",
+        "donde": "Admin › Numérica › Ventana de la fase",
+        "hu": [
+          "HU-IN-03"
+        ],
+        "fecha": "2026-12-09",
+        "app": "admin",
+        "ver": "../../../admin.html#numerica/a5"
       }
     ],
     "versiones": [

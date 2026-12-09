@@ -54,6 +54,13 @@
     },
     {
       "grupo": "Inscripción numérica",
+      "id": "Fases en orden",
+      "titulo": "Cada fase abre cuando cierra la anterior",
+      "texto": "Una configuración cuyas fechas se cruzan se rechaza: intención → numérica → lista larga → nominal, cada una después de que cierra la anterior. En la demo solo se edita la ventana de la numérica (A5): un cierre igual o posterior a la apertura de la lista larga (01-04-2027 · 08:00) no se guarda y el formulario dice por qué. El cierre se prorroga mientras la fase está abierta y siempre antes de esa apertura; una vez cerrada no se reabre, porque al cerrar se habilita el certificado de cierre de cada delegación. Si un procedimiento legal lo exige, se hace por soporte.",
+      "fuente": "Jorge con César Meneses (backend), 9-dic-2026 · HU-IN-03"
+    },
+    {
+      "grupo": "Inscripción numérica",
       "id": "P1",
       "titulo": "Apertura presunta",
       "texto": "La apertura del 01-03-2027 se muestra como presunta en A5 y en la barra de etapas hasta que haya fecha oficial.",
