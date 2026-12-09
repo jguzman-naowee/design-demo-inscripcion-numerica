@@ -5,6 +5,7 @@ Versión en `motor/motor.json`. Patch: arreglo · minor: función nueva · major
 ## 1.20.2 · sin publicar
 
 - Portada: con varios roles, «Entrar» vuelve a ser un solo botón que abre «Entrar como» con todos los roles; ya no entra por defecto con el primero (el botón dividido de 1.18.0 hacía que Admin fuera el rol por defecto). Con un solo rol sigue el botón normal. Una copia solo necesita `update-motor`.
+- Portada: con una sola plataforma entre todos los proyectos, el filtro «Filtrar por plataforma» se oculta porque no filtra nada (DC-197). Con dos o más sigue igual.
 
 ## 1.20.1 · sin publicar
 
