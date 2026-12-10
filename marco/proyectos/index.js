@@ -801,81 +801,106 @@ window.PROYECTOS = [
       "vistas": "docs/vistas.json"
     },
     "cambios": {
-      "pendiente": [
-        {
-          "id": "CH-051",
-          "tipo": "ajuste",
-          "texto": "Admin: el porcentaje de sobreestimación se aplica con «Guardar», ya no al escribirlo",
-          "detalle": "El botón queda arriba a la derecha de la card y solo se activa si el valor cambió y es válido; mientras tanto la delegación sigue viendo el porcentaje guardado. Con la fase abierta o cerrada no aparece. La etiqueta va dentro del recuadro del número y la ayuda junto al título.",
-          "fecha": "2026-12-07",
-          "app": "admin",
-          "ver": "../../../admin.html#numerica/a5",
-          "commits": [
-            "b76c646"
-          ]
-        },
-        {
-          "id": "CH-052",
-          "tipo": "ajuste",
-          "texto": "Admin: encabezado de la numérica más compacto, con el título centrado junto a la píldora de estado, que ya no lleva punto",
-          "fecha": "2026-12-07",
-          "app": "admin",
-          "ver": "../../../admin.html#numerica/a5",
-          "commits": [
-            "b76c646"
-          ]
-        },
-        {
-          "id": "CH-054",
-          "tipo": "ajuste",
-          "texto": "BMX Freestyle pasa a ser una modalidad de Ciclismo con su propio cupo",
-          "ambito": "demo",
-          "detalle": "Se ve en su propia fila dentro de Ciclismo, con 4 + 1 por género, y no se suma con las otras modalidades. La intención y los cupos van aparte: nunca entra en un cupo «por deporte» de Ciclismo, y en la nominal su cupo ampliado se pide y se aprueba por separado del de Ciclismo. En el consolidado cuenta dentro de Ciclismo.",
-          "donde": "Delegado › Numérica · Comité › Consolidado · Admin › Cupos · Nominal › Cupo ampliado",
-          "hu": [
-            "HU-IN-01",
-            "HU-IN-04"
-          ],
-          "fecha": "2026-12-07",
-          "commits": [
-            "243b58b"
-          ]
-        },
-        {
-          "id": "CH-055",
-          "tipo": "nuevo",
-          "texto": "Admin: el cupo se puede asignar por prueba en todos los deportes que tienen pruebas",
-          "ambito": "demo",
-          "detalle": "«Nivel del cupo» ofrece tres opciones por deporte: Deporte, Modalidad o Prueba. Por defecto es Modalidad. Por prueba, cada prueba tiene su propio cupo de atletas y suplentes, por género. Los cupos de las pruebas suman el total de la modalidad, por género, con atletas y suplentes por separado, y no se puede aplicar si la suma no coincide. Cada persona cuenta una sola vez: ocupa el cupo de la prueba en la que se inscribe, aunque compita en varias. Una prueba sin cupo de atletas no se muestra al Delegado y se avisa en el modal. Se ofrece en los deportes que tienen pruebas en la matriz; no en Baloncesto, Balonmano, Béisbol, Billar, Fútbol Salón, Golf, Rugby 7, Surf ni Voleibol. Solo se cambia mientras la fase está en Aún no abre.",
-          "donde": "Admin › Numérica › Cupos › Nivel del cupo",
-          "hu": [
-            "HU-IN-P11"
-          ],
-          "fecha": "2026-12-09",
-          "commits": [
-            "bced9d8",
-            "7d1aa26"
-          ]
-        },
-        {
-          "id": "CH-056",
-          "tipo": "ajuste",
-          "texto": "Admin: el cierre de la numérica no puede llegar a la apertura de la lista larga",
-          "ambito": "demo",
-          "detalle": "Si el Admin pone el cierre en la apertura de la lista larga (01-04-2027 · 08:00) o después, la ventana lo rechaza y explica por qué: cada fase abre cuando cierra la anterior. Con la fase abierta, el texto de la prórroga dice hasta dónde se puede. Una vez cerrada, las fechas siguen fijas.",
-          "donde": "Admin › Numérica › Ventana de la fase",
-          "hu": [
-            "HU-IN-03"
-          ],
-          "fecha": "2026-12-09",
-          "app": "admin",
-          "ver": "../../../admin.html#numerica/a5",
-          "commits": [
-            "12a6578"
-          ]
-        }
-      ],
+      "pendiente": [],
       "versiones": [
+        {
+          "version": "0.9.0",
+          "fecha": "2026-12-10",
+          "cambios": [
+            {
+              "id": "CH-051",
+              "tipo": "ajuste",
+              "texto": "Admin: el porcentaje de sobreestimación se aplica con «Guardar», ya no al escribirlo",
+              "detalle": "El botón queda arriba a la derecha de la card y solo se activa si el valor cambió y es válido; mientras tanto la delegación sigue viendo el porcentaje guardado. Con la fase abierta o cerrada no aparece. La etiqueta va dentro del recuadro del número y la ayuda junto al título.",
+              "fecha": "2026-12-07",
+              "app": "admin",
+              "ver": "../../../admin.html#numerica/a5",
+              "commits": [
+                "b76c646"
+              ]
+            },
+            {
+              "id": "CH-052",
+              "tipo": "ajuste",
+              "texto": "Admin: encabezado de la numérica más compacto, con el título centrado junto a la píldora de estado, que ya no lleva punto",
+              "fecha": "2026-12-07",
+              "app": "admin",
+              "ver": "../../../admin.html#numerica/a5",
+              "commits": [
+                "b76c646"
+              ]
+            },
+            {
+              "id": "CH-054",
+              "tipo": "ajuste",
+              "texto": "BMX Freestyle pasa a ser una modalidad de Ciclismo con su propio cupo",
+              "ambito": "demo",
+              "detalle": "Se ve en su propia fila dentro de Ciclismo, con 4 + 1 por género, y no se suma con las otras modalidades. La intención y los cupos van aparte: nunca entra en un cupo «por deporte» de Ciclismo, y en la nominal su cupo ampliado se pide y se aprueba por separado del de Ciclismo. En el consolidado cuenta dentro de Ciclismo.",
+              "donde": "Delegado › Numérica · Comité › Consolidado · Admin › Cupos · Nominal › Cupo ampliado",
+              "hu": [
+                "HU-IN-01",
+                "HU-IN-04"
+              ],
+              "fecha": "2026-12-07",
+              "commits": [
+                "243b58b"
+              ]
+            },
+            {
+              "id": "CH-055",
+              "tipo": "nuevo",
+              "texto": "Admin: el cupo se puede asignar por prueba en todos los deportes que tienen pruebas",
+              "ambito": "demo",
+              "detalle": "«Nivel del cupo» ofrece tres opciones por deporte: Deporte, Modalidad o Prueba. Por defecto es Modalidad. Por prueba, cada prueba tiene su propio cupo de atletas y suplentes, por género. Los cupos de las pruebas suman el total de la modalidad, por género, con atletas y suplentes por separado, y no se puede aplicar si la suma no coincide. Cada persona cuenta una sola vez: ocupa el cupo de la prueba en la que se inscribe, aunque compita en varias. Una prueba sin cupo de atletas no se muestra al Delegado y se avisa en el modal. Se ofrece en los deportes que tienen pruebas en la matriz; no en Baloncesto, Balonmano, Béisbol, Billar, Fútbol Salón, Golf, Rugby 7, Surf ni Voleibol. Solo se cambia mientras la fase está en Aún no abre.",
+              "donde": "Admin › Numérica › Cupos › Nivel del cupo",
+              "hu": [
+                "HU-IN-P11"
+              ],
+              "fecha": "2026-12-09",
+              "commits": [
+                "bced9d8",
+                "7d1aa26"
+              ]
+            },
+            {
+              "id": "CH-056",
+              "tipo": "ajuste",
+              "texto": "Admin: el cierre de la numérica no puede llegar a la apertura de la lista larga",
+              "ambito": "demo",
+              "detalle": "Si el Admin pone el cierre en la apertura de la lista larga (01-04-2027 · 08:00) o después, la ventana lo rechaza y explica por qué: cada fase abre cuando cierra la anterior. Con la fase abierta, el texto de la prórroga dice hasta dónde se puede. Una vez cerrada, las fechas siguen fijas.",
+              "donde": "Admin › Numérica › Ventana de la fase",
+              "hu": [
+                "HU-IN-03"
+              ],
+              "fecha": "2026-12-09",
+              "app": "admin",
+              "ver": "../../../admin.html#numerica/a5",
+              "commits": [
+                "12a6578"
+              ]
+            },
+            {
+              "id": "CH-057",
+              "tipo": "ajuste",
+              "texto": "Cupo por prueba: el mínimo y el límite conjunto Hombres + Mujeres siguen aplicando a toda la modalidad, sobre la suma de sus pruebas",
+              "detalle": "Se validan en la declaración del Delegado y en la nominal; antes se perdían al pasar la modalidad a «Por prueba».",
+              "fecha": "2026-12-10",
+              "commits": [
+                "901cea5"
+              ]
+            },
+            {
+              "id": "CH-058",
+              "tipo": "nuevo",
+              "texto": "Lista larga: con cupo por prueba, la prueba de la fila queda fija como la que ocupa el cupo y se marcan las demás pruebas en que compite, sin descontar cupo",
+              "fecha": "2026-12-10",
+              "app": "delegado",
+              "commits": [
+                "901cea5"
+              ]
+            }
+          ]
+        },
         {
           "version": "0.8.0",
           "fecha": "2026-12-03",
