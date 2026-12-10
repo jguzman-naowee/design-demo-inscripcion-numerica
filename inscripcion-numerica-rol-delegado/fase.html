@@ -584,7 +584,7 @@ body.en-shell .sim-d{display:none}
 <script src="../shared/datos-inscnum.js?v=0.3.0"></script>
 <script src="../shared/limites-conjuntos.js?v=0.2.0"></script>
 <script src="../shared/pruebas-catalogo.js?v=0.3.0"></script>
-<script src="../shared/nivel-cupo.js?v=0.3.0"></script>
+<script src="../shared/nivel-cupo.js?v=0.3.1"></script>
 <script src="../shared/sobreestimacion.js"></script>
 <script src="../shared/iconos-deportes.js?v=0.3.0"></script>
 <script>
@@ -749,6 +749,13 @@ function rowIss(x,row){
   var fa=row.sx==='H'?'ah':(row.sx==='M'?'am':'mx'),fs=row.sx==='H'?'sh':'sm',v=gv(x,row,fa),mc=modComp(mi);
   if(mc&&typeof mi.atletas==='number'&&(eq||!genNota(row))&&v>0&&v<mi.atletas)out.push({f:fa,k:'m',unit:true,o:mi,msg:'Faltan '+(mi.atletas-v)+' para el mínimo de '+mi.atletas+' · '+row.mod+' · '+row.sexo});
    }
+ /* Con cupo por prueba, el mínimo es de la modalidad: se mide en su primera prueba con la suma de todas. */
+ var gm=r&&r.grupoMod,gmi=gm&&gm.minimo;
+ if(gmi&&typeof gmi.atletas==='number'&&modComp(gmi)&&row.sx!=='X'&&(!gmi.generos||gmi.generos.indexOf(row.sx)>=0)){
+  var her=x.rows.filter(function(o){return !o.dis&&o.sx===row.sx&&o.rule&&o.rule.grupoMod&&o.rule.grupoMod.id===gm.id&&o.dep===row.dep});
+  if(her[0]===row){var ff=row.sx==='H'?'ah':'am',tv=0;her.forEach(function(o){tv+=gv(x,o,ff)});
+   if(tv>0&&tv<gmi.atletas)out.push({f:ff,k:'m',unit:true,o:gmi,msg:'Faltan '+(gmi.atletas-tv)+' para el mínimo de '+gmi.atletas+' · '+gm.modalidad+' (todas las pruebas) · '+row.sexo});}
+ }
  var mh=row.sx==='X'&&mixCap(r);
  if(mh&&mh.o.maxHombres&&gv(x,row,'mx')>0)out.push({f:'mx',k:'a',o:mh.o,msg:'Aviso informativo: máx. '+mh.o.maxHombres+' hombres por equipo mixto; la grilla solo cuenta el total y no distingue hombres, así que no lo valida · '+row.mod});
  if(row.sx==='X'&&r&&r.mixtaComposicion&&!mixCap(r)&&gv(x,row,'mx')>0)out.push({f:'mx',k:'a',o:{fuente:'HOJA',confirmado:true,citaHoja:r.mixtaComposicion},msg:'Composición mixta («'+r.mixtaComposicion+'»): la grilla solo cuenta el total, no la valida'});
@@ -789,6 +796,17 @@ function jointTopes(x){
   [['ah','am','atletas',SOB(g.a)],['sh','sm','suplentes',g.s]].forEach(function(p){
    if(p[3]==null)return;
    out.push({n:row.dep+' · '+row.mod,sub:'Hombres + Mujeres · '+p[2],max:p[3],val:gv(x,row,p[0])+gv(x,mr,p[1]),cells:[row.i+'.'+p[0],mr.i+'.'+p[1]],conf:true,dep:row.dep,hint:'',jt:true,o:g.o});
+  });
+ });
+ /* Con cupo por prueba, el límite conjunto sigue siendo de la modalidad: suma todas sus pruebas. */
+ var LC=window.INSCNUM_LC||{},GM={},go=[];
+ x.rows.forEach(function(row){var gm=row.rule&&row.rule.grupoMod,v=gm&&LC[gm.id];if(!v||row.dis||row.sx==='X')return;
+  var k=row.dep+'|'+gm.id;if(!GM[k]){GM[k]={dep:row.dep,mod:gm.modalidad,v:v,rows:[]};go.push(k)}GM[k].rows.push(row)});
+ go.forEach(function(k){var G=GM[k];
+  [['ah','am','atletas',G.v.a!=null?SOB(G.v.a):null],['sh','sm','suplentes',G.v.s]].forEach(function(p){
+   if(p[3]==null)return;var cells=[],val=0;
+   G.rows.forEach(function(row){var f=row.sx==='H'?p[0]:p[1];cells.push(row.i+'.'+f);val+=gv(x,row,f)});
+   out.push({n:G.dep+' · '+G.mod,sub:'Hombres + Mujeres · '+p[2]+' · todas las pruebas',max:p[3],val:val,cells:cells,conf:true,dep:G.dep,hint:'',jt:true,o:{confirmado:true,fuente:'HOJA',citaHoja:'Límite conjunto de la modalidad'}});
   });
  });
  return out;

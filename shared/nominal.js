@@ -138,12 +138,14 @@ window.InscNumNom = (function () {
       grupo('r:' + k + ':A', etq, fs[0].of.a, 'A', fs); grupo('r:' + k + ':S', etq, fs[0].of.s, 'S', fs);
     });
     var porMod = {};
-    orden.forEach(function (f) { if (f.g !== 'X') (porMod[f.dep + '|' + f.mod] = porMod[f.dep + '|' + f.mod] || []).push(f); });
+    // Con cupo por prueba, el conjunto H+M sigue siendo de la modalidad: junta todas sus pruebas.
+    function gmDe(f) { var r = reglasDe(f.dep, f.mod).rs[0]; return r && r.grupoMod; }
+    orden.forEach(function (f) { if (f.g === 'X') return; var gm = gmDe(f), k = gm ? f.dep + '|' + gm.modalidad : f.dep + '|' + f.mod; (porMod[k] = porMod[k] || []).push(f); });
     Object.keys(porMod).forEach(function (k) {
-      var fs = porMod[k], ids = reglasDe(fs[0].dep, fs[0].mod).ids.filter(function (i) { return LC[i]; });
+      var fs = porMod[k], gm = gmDe(fs[0]), ids = (gm ? [gm.id] : reglasDe(fs[0].dep, fs[0].mod).ids).filter(function (i) { return LC[i]; });
       if (!ids.length) return;
       var a = Math.max.apply(null, ids.map(function (i) { return LC[i].a || 0; })), s = ids.map(function (i) { return LC[i].s; }).filter(function (x) { return x != null; });
-      var etq = fs[0].dep + ' · ' + fs[0].mod + ' · Hombres + Mujeres';
+      var etq = fs[0].dep + ' · ' + (gm ? gm.modalidad + ' (todas las pruebas)' : fs[0].mod) + ' · Hombres + Mujeres';
       grupo('lc:' + k + ':A', etq, a ? (ap[fs[0].gx] ? sobre(a) : a) : null, 'A', fs); if (s.length) grupo('lc:' + k + ':S', etq, Math.max.apply(null, s), 'S', fs);
     });
     var m = { idx: idx, filas: orden, grupos: grupos, total: dt.inscritos.length, porId: {} };

@@ -26,12 +26,16 @@ window.InscNumLL = (function () {
   function pruebasDe(dep, mod, sx) {
     return (PR[dep + '|' + mod] || []).filter(function (p) { return !sx || p[1].indexOf(sx) >= 0 || p[1].indexOf('X') >= 0; }).map(function (p) { return p[0]; });
   }
+  /* Con cupo por prueba, la prueba de la fila es donde ocupa cupo: va siempre marcada; las demás no descuentan. */
+  function pruebaCupo(dep, mod) { return (window.INSCNUM_PRUEBA_CUPO || {})[dep + '|' + mod] || null; }
+  function conCupo(dep, mod, l) { var c = pruebaCupo(dep, mod); return c && l.indexOf(c) < 0 ? [c].concat(l) : l; }
   // Deportes por categoría de peso: en el ejemplo cada persona compite en una sola.
   var UNA = /^(Boxeo|Hapkido|Levantamiento de Pesas|Lucha)\||^Judo\|Shiai|^Taekwondo\|Kyorugi|^Karate\|Kumite/;
   function pruebasEjemplo(seed, dep, mod, sx) {
     var l = pruebasDe(dep, mod, sx), h = hash(seed + 'pr'), out = []; if (!l.length) return out;
     var n = UNA.test(dep + '|' + mod) ? 1 : 1 + h % Math.min(2, l.length);
     for (var i = 0; i < n; i++) { var x = l[(h >>> (3 + i * 7)) % l.length]; if (out.indexOf(x) < 0) out.push(x); }
+    var cp = pruebaCupo(dep, mod); if (cp) out = UNA.test(dep + '|' + mod) ? [cp] : conCupo(dep, mod, out);
     return out.sort(function (a, b) { return l.indexOf(a) - l.indexOf(b); });
   }
 
@@ -535,9 +539,10 @@ window.InscNumLL = (function () {
   function pruebasHtml(sel, err) {
     if (!sel || !(PR[sel.c.dep + '|' + sel.c.mod] || []).length) return '';
     if (!F.sexo) return '<p class="ll-hint">Elige el sexo para ver las pruebas de la modalidad.</p>';
-    var l = pruebasDe(sel.c.dep, sel.c.mod, F.sexo), on = F.pr || []; if (!l.length) return '';
-    return '<fieldset class="ll-f ll-pruebas' + (err ? ' has-err' : '') + '"' + (err ? ' aria-describedby="err-pr"' : '') + '><legend>Pruebas en las que participa</legend><p class="ll-hint">Elige al menos una.</p><div class="ll-pruebas__l">' +
-      l.map(function (n) { var c = on.indexOf(n) >= 0; return '<label class="ll-check"><input type="checkbox" name="pr" value="' + esc(n) + '"' + (c ? ' checked' : '') + '><span>' + esc(n) + '</span></label>'; }).join('') +
+    var l = pruebasDe(sel.c.dep, sel.c.mod, F.sexo), on = F.pr || [], cp = pruebaCupo(sel.c.dep, sel.c.mod); if (!l.length) return '';
+    var hint = cp ? 'Ocupa el cupo en ' + esc(cp) + '. Marca también las otras pruebas en las que compite: no descuentan cupo.' : 'Elige al menos una.';
+    return '<fieldset class="ll-f ll-pruebas' + (err ? ' has-err' : '') + '"' + (err ? ' aria-describedby="err-pr"' : '') + '><legend>Pruebas en las que participa</legend><p class="ll-hint">' + hint + '</p><div class="ll-pruebas__l">' +
+      l.map(function (n) { var fija = n === cp, c = fija || on.indexOf(n) >= 0; return '<label class="ll-check"><input type="checkbox" name="pr" value="' + esc(n) + '"' + (c ? ' checked' : '') + (fija ? ' disabled' : '') + '><span>' + esc(n) + (fija ? ' (ocupa el cupo)' : '') + '</span></label>'; }).join('') +
       '</div>' + (err ? '<small id="err-pr">' + esc(err) + '</small>' : '') + '</fieldset>';
   }
   /* Selector de modalidad en popover con buscador (DC-008): 160 opciones no caben en un select. */
@@ -600,6 +605,7 @@ window.InscNumLL = (function () {
     // Al cambiar el sexo se sueltan las pruebas que ya no le aplican.
     if (f.querySelector('input[name="pr"]')) F.pr = pr;
     var ok = pruebasDe(kp[0], kp[1], F.sexo); F.pr = (F.pr || []).filter(function (n) { return ok.indexOf(n) >= 0; });
+    if (F.sexo && ok.length) F.pr = conCupo(kp[0], kp[1], F.pr).filter(function (n) { return ok.indexOf(n) >= 0; });
   }
   function validarForm() {
     var x = ctx(), e = {}, u = x.us.filter(function (u) { return u.c.k === F.k; })[0];
@@ -726,6 +732,7 @@ window.InscNumLL = (function () {
       var c = mismas.filter(function (c) { return c.g === p.sexo; })[0] || mismas.filter(function (c) { return c.g === 'X'; })[0];
       if (!c) return (x0.err = 'El sexo no coincide con la modalidad (es de ' + GL[mismas[0].g].toLowerCase() + ').');
       var cat = pruebasDe(c.dep, c.mod, p.sexo);
+      if (cat.length) p.pr = conCupo(c.dep, c.mod, p.pr);
       if (cat.length && !p.pr.length) return (x0.err = 'Falta: pruebas. Esta modalidad pide al menos una.');
       var malas = p.pr.filter(function (n) { return !cat.some(function (m) { return norm(m) === norm(n); }); });
       if (malas.length) return (x0.err = (malas.length > 1 ? 'Estas pruebas no son' : 'Esta prueba no es') + ' de ' + c.dep + ' · ' + c.mod + ' para ' + SXN[p.sexo].toLowerCase() + ': ' + malas.join(', ') + '.');

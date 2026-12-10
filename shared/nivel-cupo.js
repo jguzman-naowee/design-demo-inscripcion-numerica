@@ -49,9 +49,11 @@
       r.generos = { H: f.part.masc, M: f.part.fem, X: false };
       ['masc', 'fem'].forEach(function (g) { var x = copia(t.r0[g] || {}); x.atletas = f.v[g][0]; x.suplentes = f.v[g][1]; x.nota = null; delete x.sinSuplentes; if (!x.suplentes) x.sinSuplentes = true; r[g] = x; });
       r.mixtaComposicion = null; r.notas = []; r.minimo = null; r.heredado = false; r.composicion = [];
+      // Mínimo y límite conjunto siguen siendo de la modalidad: se validan sobre la suma de sus pruebas (10-dic).
+      r.grupoMod = { id: t.r0.id, modalidad: m.modalidad, minimo: t.r0.minimo ? copia(t.r0.minimo) : null };
       var sin = !((f.part.masc && r.masc.atletas > 0) || (f.part.fem && r.fem.atletas > 0));
       r.porAsignar = sin; r.sinCupo = sin;
-      return { etq: etq, regla: r, pruebas: null, reemplaza: idsDe(m), sinCupo: sin, prueba: f.prueba };
+      return { etq: etq, regla: r, pruebas: copia(PR0[dep + '|' + m.modalidad]), reemplaza: idsDe(m), sinCupo: sin, prueba: f.prueba };
     });
   }
   function guardado() { try { return JSON.parse(lsGet(KEY) || '{}') || {}; } catch (_) { return {}; } }
@@ -102,7 +104,7 @@
 
   /* Reescribe en sitio los datos globales con las unidades del nivel elegido; los consumidores leen después. */
   function aplicar() {
-    var reglas = copia(SRC.reglas), mapa = [], porDep = {}, quita = {}, nuevas = [], pruebas = {};
+    var reglas = copia(SRC.reglas), mapa = [], porDep = {}, quita = {}, nuevas = [], pruebas = {}, cupoPr = {};
     deportes().forEach(function (dep) {
       var hecho = false;
       modsDe(dep).forEach(function (m) {
@@ -116,6 +118,7 @@
           if (!RS[u.regla.id] || u.reemplaza.length) nuevas.push(u.regla); else reglas = reglas.map(function (r) { return r.id === u.regla.id ? u.regla : r; });
           mapa.push({ deporte: dep, modalidad: u.etq, reglaId: u.regla.id, reglaIds: [u.regla.id], confianza: 'alta', sinRegla: false, nivel: u.regla.nivel });
           if (u.pruebas && u.pruebas.length) pruebas[dep + '|' + u.etq] = u.pruebas;
+          if (u.prueba) cupoPr[dep + '|' + u.etq] = u.prueba;
         });
       });
     });
@@ -148,6 +151,8 @@
     if (D.atlantico) { D.atlantico.length = 0; Array.prototype.push.apply(D.atlantico, atl); }
     (D.resumenDelegaciones || []).forEach(function (r) { if (/ATL[ÁA]NTICO/i.test(r.nombre)) r.filas = atl.length; });
     for (var k in pruebas) PR[k] = pruebas[k];
+    // La prueba donde ocupa cupo cada unidad por prueba: la lista larga la deja fija.
+    window.INSCNUM_PRUEBA_CUPO = cupoPr;
     if (C) {
       var fs = filas(SRC.filas, function (f) { return { dep: f[1], mod: f[2], sx: f[3], fecha: f[4], key: f[0] }; },
         { fecha: function (o) { return o[4]; }, setFecha: function (o, v) { o[4] = v; }, make: function (f, dep, mod) { return [f[0], dep, mod, f[3], f[4]]; } });
