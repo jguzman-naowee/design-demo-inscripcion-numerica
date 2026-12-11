@@ -2,11 +2,11 @@
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
 
-## Sin publicar
+## v0.10.1 · 2026-12-11 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/compare/8832129...36d0abe)
 
 ### Demo
 
-- `CH-064` **Arreglo**: Sin configurar: el % de sobreestimación no cuenta hasta que el Admin lo guarde, así que la delegación ve el cupo oficial; al salir de ese estado el campo del Admin ya no queda vacío — Si el Admin configura la fase desde cero sin definir el %, queda en 0. Volver a otro momento desde Simular recupera el % que estaba guardado. · 2026-12-11
+- `CH-064` **Arreglo**: Sin configurar: el % de sobreestimación no cuenta hasta que el Admin lo guarde, así que la delegación ve el cupo oficial; al salir de ese estado el campo del Admin ya no queda vacío — Si el Admin configura la fase desde cero sin definir el %, queda en 0. Volver a otro momento desde Simular recupera el % que estaba guardado. · 2026-12-11 · código en GitHub: [36d0abe](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/36d0abe)
 - `CH-063` **Arreglo**: Admin: «Sin configurar» elegido desde el panel Simular deja la ventana sin fechas y el % de sobreestimación editable; antes la fase quedaba como Abierta y el % bloqueado _(admin)_ · 2026-12-11 · código en GitHub: [38d94bf](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/38d94bf)
 - `CH-062` **Arreglo**: Admin: «Ciclo de vida de la fase» también se simula desde las pestañas Cupos y Límites conjuntos, que antes quedaban sin opciones en Simular _(admin)_ · 2026-12-11 · código en GitHub: [502c8db](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/502c8db)
 
