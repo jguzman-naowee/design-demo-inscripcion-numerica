@@ -642,7 +642,7 @@ window.InscNumLL = (function () {
   }
 
   /* ─── Carga masiva: plantilla → archivo → validación → inscribir ─── */
-  var COLS = ['tipo_documento', 'numero_documento', 'nombres', 'apellidos', 'sexo', 'fecha_nacimiento', 'deporte', 'modalidad', 'pruebas', 'rol'];
+  var COLS = ['tipo_documento', 'numero_documento', 'nombres', 'apellidos', 'sexo', 'fecha_nacimiento', 'deporte', 'modalidad', 'pruebas', 'prueba_cupo', 'rol'];
   var PASOS = ['Descargar plantilla', 'Subir archivo', 'Revisar validación', 'Inscribir'];
   function impHtml() {
     var m = S.imp, body = '<ol class="ll-steps" aria-label="Pasos">' + PASOS.map(function (p, i) {
@@ -651,7 +651,7 @@ window.InscNumLL = (function () {
     if (m.step === 1) {
       body += '<p class="ll-dlg__txt">Descarga la plantilla, llénala con una fila por deportista y guárdala como CSV. Las columnas son:</p>' +
         '<ul class="ll-cols">' + COLS.map(function (c) { return '<li><code>' + c + '</code></li>'; }).join('') + '</ul>' +
-        '<p class="ll-hint">El sexo va como Mujer u Hombre y la fecha como dd/mm/aaaa. Deporte y modalidad se escriben como aparecen en tus cupos; el género lo toma del sexo. Las pruebas van separadas por coma, escritas como en la matriz oficial, y al menos una si la modalidad las tiene. El rol va como Atleta o Suplente y cuenta contra su propio máximo.</p>';
+        '<p class="ll-hint">El sexo va como Mujer u Hombre y la fecha como dd/mm/aaaa. Deporte y modalidad se escriben como aparecen en tus cupos; el género lo toma del sexo. Las pruebas van separadas por coma, escritas como en la matriz oficial, y al menos una si la modalidad las tiene. Si el cupo va por prueba, <code>prueba_cupo</code> dice en cuál ocupa el cupo y tiene que ser una de las pruebas de la fila; si va por modalidad o por deporte, déjala vacía. El rol va como Atleta o Suplente y cuenta contra su propio máximo.</p>';
       foot = btn('Descargar plantilla', { icon: 'download', a: ' data-act="plantilla"' }) + '<span class="ll-spacer"></span>' + btn('Siguiente', { v: 'loud', a: ' data-act="imp-paso" data-n="2"' });
     } else if (m.step === 2) {
       body += '<label class="ll-drop">' + I.up + '<b>Elige el archivo CSV</b><span>Revisamos cada fila antes de inscribir a nadie.</span><input type="file" accept=".csv,text/csv" data-act="archivo"></label>' +
@@ -711,7 +711,7 @@ window.InscNumLL = (function () {
     var res = rows.slice(1).map(function (r, i) {
       var g = function (c) { return String(r[ix[c]] || '').trim(); };
       var p = { tipo: /^cc|cedula/.test(norm(g('tipo_documento'))) ? 'CC' : 'TI', doc: g('numero_documento').replace(/[.\s]/g, ''), nombres: g('nombres'), apellidos: g('apellidos'),
-        sexo: sexoDe(g('sexo')), sexoTxt: g('sexo'), nac: g('fecha_nacimiento'), dep: g('deporte'), mod: g('modalidad'), prTxt: g('pruebas'), pr: g('pruebas').split(/[,|]/).map(function (n) { return n.trim(); }).filter(Boolean), rol: rolDe(g('rol')), rolTxt: g('rol') };
+        sexo: sexoDe(g('sexo')), sexoTxt: g('sexo'), nac: g('fecha_nacimiento'), dep: g('deporte'), mod: g('modalidad'), prTxt: g('pruebas'), prc: g('prueba_cupo'), pr: g('pruebas').split(/[,|]/).map(function (n) { return n.trim(); }).filter(Boolean), rol: rolDe(g('rol')), rolTxt: g('rol') };
       (docs[p.doc] = docs[p.doc] || []).push(i + 2);
       return { fila: i + 2, p: p };
     });
@@ -727,15 +727,27 @@ window.InscNumLL = (function () {
       if (docs[p.doc].length > 1) return (x0.err = 'Este documento está ' + docs[p.doc].length + ' veces en el archivo (filas ' + docs[p.doc].join(' y ') + ').');
       var ya = x.ins.filter(function (q) { return q.doc === p.doc; })[0];
       if (ya) return (x0.err = 'Ya está inscrito en la lista (' + ya.dep + ' · ' + ya.mod + ').');
-      var mismas = x.cu.filter(function (c) { return norm(c.dep) === norm(p.dep) && norm(c.mod) === norm(p.mod); });
-      if (!mismas.length) return (x0.err = 'No declaraste esta modalidad en la inscripción numérica.');
+      // Con cupo por prueba la modalidad puede venir sola y la prueba_cupo elige la unidad (DEP-1215).
+      var mismas = x.cu.filter(function (c) {
+        if (norm(c.dep) !== norm(p.dep)) return false; if (norm(c.mod) === norm(p.mod)) return true;
+        var cp0 = pruebaCupo(c.dep, c.mod); return !!(p.prc && cp0 && norm(cp0) === norm(p.prc) && (norm(c.mod) === norm(p.mod + ' - ' + p.prc) || norm(c.mod) === norm(p.prc)));
+      });
+      if (!mismas.length) {
+        var porPr = x.cu.some(function (c) { return norm(c.dep) === norm(p.dep) && pruebaCupo(c.dep, c.mod) && norm(c.mod).indexOf(norm(p.mod + ' - ')) === 0; });
+        if (porPr && !p.prc) return (x0.err = 'Falta: prueba que ocupa el cupo. Esta modalidad va con cupo por prueba.');
+        return (x0.err = porPr ? 'No declaraste cupo en la prueba ' + p.prc + ' de esta modalidad.' : 'No declaraste esta modalidad en la inscripción numérica.');
+      }
       var c = mismas.filter(function (c) { return c.g === p.sexo; })[0] || mismas.filter(function (c) { return c.g === 'X'; })[0];
       if (!c) return (x0.err = 'El sexo no coincide con la modalidad (es de ' + GL[mismas[0].g].toLowerCase() + ').');
-      var cat = pruebasDe(c.dep, c.mod, p.sexo);
-      if (cat.length) p.pr = conCupo(c.dep, c.mod, p.pr);
+      var cat = pruebasDe(c.dep, c.mod, p.sexo), cp = pruebaCupo(c.dep, c.mod);
       if (cat.length && !p.pr.length) return (x0.err = 'Falta: pruebas. Esta modalidad pide al menos una.');
       var malas = p.pr.filter(function (n) { return !cat.some(function (m) { return norm(m) === norm(n); }); });
       if (malas.length) return (x0.err = (malas.length > 1 ? 'Estas pruebas no son' : 'Esta prueba no es') + ' de ' + c.dep + ' · ' + c.mod + ' para ' + SXN[p.sexo].toLowerCase() + ': ' + malas.join(', ') + '.');
+      // No se toma la primera prueba escrita: el orden de la celda no puede mover el cupo (DEP-1215).
+      if (cp && !p.prc) return (x0.err = 'Falta: prueba que ocupa el cupo. Esta modalidad va con cupo por prueba.');
+      if (!cp && p.prc) return (x0.err = 'Esta modalidad no va con cupo por prueba: deja vacía la prueba que ocupa el cupo.');
+      if (cp && norm(p.prc) !== norm(cp)) return (x0.err = 'En ' + c.mod + ' el cupo se ocupa en ' + cp + ', no en ' + p.prc + '.');
+      if (cp && !p.pr.some(function (n) { return norm(n) === norm(cp); })) return (x0.err = 'La prueba que ocupa el cupo (' + cp + ') tiene que estar entre las pruebas de la fila.');
       p.pr = cat.filter(function (m) { return p.pr.some(function (n) { return norm(m) === norm(n); }); });
       var rk = c.k + '|' + p.rol, max = p.rol === 'S' ? c.s : c.a;
       if (p.rol === 'S' && !c.s) return (x0.err = 'No declaraste suplentes en esta modalidad.');
@@ -752,7 +764,7 @@ window.InscNumLL = (function () {
   }
   function ejemplo() {
     var x = ctx(), out = [COLS.join(';')], n = 0, libres = x.us.filter(function (u) { return u.q > 0 && u.c.g !== 'X'; });
-    function fila(p, dep, mod, sx, rol, pr) { out.push([p.tipo, p.doc, p.nombres, p.apellidos, sx, p.nac, dep, mod, (pr || pruebasEjemplo(p.id, dep, mod, sexoDe(sx))).join(', '), rol || 'Atleta'].join(';')); }
+    function fila(p, dep, mod, sx, rol, pr, prc) { out.push([p.tipo, p.doc, p.nombres, p.apellidos, sx, p.nac, dep, mod, (pr || pruebasEjemplo(p.id, dep, mod, sexoDe(sx))).join(', '), prc != null ? prc : pruebaCupo(dep, mod) || '', rol || 'Atleta'].join(';')); }
     libres.slice(0, 14).forEach(function (u, i) { var p = persona('ej' + i + u.c.k, u.c.g, u.c); fila(p, u.c.dep, u.c.mod, SXN[p.sexo], u.qa > 0 ? 'Atleta' : 'Suplente'); n++; });
     /* Errores por rol: se pasa del máximo de atletas en una modalidad y se inscribe un suplente donde no se declararon. */
     var usada = {}; libres.slice(0, 14).forEach(function (u) { usada[u.c.k] = 1; });
@@ -773,7 +785,10 @@ window.InscNumLL = (function () {
       var cp = x.us.filter(function (u) { return u.c.g !== 'X' && u.qa > 0 && pruebasDe(u.c.dep, u.c.mod, u.c.g).length; });
       if (cp[0]) { var p6 = persona('pm', cp[0].c.g, cp[0].c); fila(p6, cp[0].c.dep, cp[0].c.mod, SXN[p6.sexo], 'Atleta', [cp[0].c.dep === 'Esgrima' ? 'Salto Triple' : 'Florete Individual']); }
       if (cp[1]) { var p7 = persona('pv', cp[1].c.g, cp[1].c); fila(p7, cp[1].c.dep, cp[1].c.mod, SXN[p7.sexo], 'Atleta', []); }
-      if (x.ins[0]) { var y = x.ins[0]; out.push([y.tipo, y.doc, y.nombres, y.apellidos, SXN[y.sexo], y.nac, y.dep, y.mod, (y.pr || []).join(', '), RLN[y.rol === 'S' ? 'S' : 'A']].join(';')); }
+      /* Error de cupo por prueba: la fila no dice en qué prueba ocupa el cupo. */
+      var up = x.us.filter(function (u) { return u.c.g !== 'X' && u.qa > 0 && pruebaCupo(u.c.dep, u.c.mod); })[0];
+      if (up) { var p8 = persona('pc', up.c.g, up.c); fila(p8, up.c.dep, up.c.mod, SXN[p8.sexo], 'Atleta', null, ''); }
+      if (x.ins[0]) { var y = x.ins[0]; out.push([y.tipo, y.doc, y.nombres, y.apellidos, SXN[y.sexo], y.nac, y.dep, y.mod, (y.pr || []).join(', '), pruebaCupo(y.dep, y.mod) || '', RLN[y.rol === 'S' ? 'S' : 'A']].join(';')); }
     }
     cargar(out.join('\n'), 'inscripciones-atlantico.csv');
   }
@@ -826,9 +841,14 @@ window.InscNumLL = (function () {
       case 'imp-paso': S.imp = { step: +t.getAttribute('data-n') }; render(); break;
       case 'ejemplo': ejemplo(); break;
       case 'imp-ok': importarValidas(); break;
-      case 'plantilla': bajar('plantilla-lista-larga.csv', [COLS, ['TI', '1042318760', 'Valentina', 'Ríos Mejía', 'Mujer', '14/03/2009', 'Atletismo', 'Pista', '100 m, 200 m', 'Atleta']]); break;
+      case 'plantilla':
+        var ej = [COLS, ['TI', '1042318760', 'Valentina', 'Ríos Mejía', 'Mujer', '14/03/2009', 'Atletismo', 'Pista', '100 m, 200 m', '', 'Atleta']];
+        var cpu = ctx().cu.filter(function (c) { return c.g !== 'X' && pruebaCupo(c.dep, c.mod); })[0];
+        if (cpu) { var cpp = pruebaCupo(cpu.dep, cpu.mod), otra = pruebasDe(cpu.dep, cpu.mod, cpu.g).filter(function (n) { return n !== cpp; })[0];
+          ej.push(['TI', '1043551208', 'Juan', 'Pérez Gómez', SXN[cpu.g], '02/08/2008', cpu.dep, cpu.mod, [cpp].concat(otra ? [otra] : []).join(', '), cpp, 'Atleta']); }
+        bajar('plantilla-lista-larga.csv', ej); break;
       case 'csv-err': bajar('filas-con-error.csv', [['fila'].concat(COLS, ['error'])].concat(S.imp.res.filter(function (x) { return x.err; }).map(function (x) {
-        var p = x.p; return [x.fila, p.tipo, p.doc, p.nombres, p.apellidos, p.sexoTxt, p.nac, p.dep, p.mod, p.prTxt, p.rolTxt, x.err]; }))); break;
+        var p = x.p; return [x.fila, p.tipo, p.doc, p.nombres, p.apellidos, p.sexoTxt, p.nac, p.dep, p.mod, p.prTxt, p.prc, p.rolTxt, x.err]; }))); break;
       case 'quitar-ok':
         var id = t.getAttribute('data-id'), l = leerMios(), p = l.filter(function (q) { return q.id === id; })[0];
         guardarMios(l.filter(function (q) { return q.id !== id; }));
