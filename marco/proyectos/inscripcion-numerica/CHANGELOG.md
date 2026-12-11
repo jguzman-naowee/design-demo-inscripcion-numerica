@@ -2,7 +2,7 @@
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
 
-## Sin publicar
+## v0.9.1 · 2026-12-11 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commits/ce3f676)
 
 ### Demo
 

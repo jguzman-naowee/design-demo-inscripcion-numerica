@@ -801,31 +801,37 @@ window.PROYECTOS = [
       "vistas": "docs/vistas.json"
     },
     "cambios": {
-      "pendiente": [
-        {
-          "id": "CH-059",
-          "tipo": "ajuste",
-          "texto": "Lista larga: la plantilla de carga masiva trae la columna «Prueba que ocupa el cupo», obligatoria con cupo por prueba y vacía en los demás casos (DEP-1215)",
-          "detalle": "Tiene que ser una de las pruebas de la fila; la demo ya no toma la primera prueba escrita, para que el orden no cambie dónde cae el cupo.",
-          "fecha": "2026-12-11",
-          "app": "delegado",
-          "commits": [
-            "973595c"
-          ]
-        },
-        {
-          "id": "CH-060",
-          "tipo": "arreglo",
-          "texto": "Ventana de la fase: con una fecha u hora vacía ya no aparece «undefined»; el error dice qué falta y que las delegaciones siguen con la ventana guardada, y la apertura y el % siguen bloqueados si la fase está abierta",
-          "detalle": "El estado de la fase usa los mismos colores que en el resto de la demo (Aún no abre en azul, Cerrada en gris).",
-          "fecha": "2026-12-11",
-          "app": "admin",
-          "commits": [
-            "a2f70f7"
-          ]
-        }
-      ],
+      "pendiente": [],
       "versiones": [
+        {
+          "version": "0.9.1",
+          "fecha": "2026-12-11",
+          "cambios": [
+            {
+              "id": "CH-059",
+              "tipo": "ajuste",
+              "texto": "Lista larga: la plantilla de carga masiva trae la columna «Prueba que ocupa el cupo», obligatoria con cupo por prueba y vacía en los demás casos (DEP-1215)",
+              "detalle": "Tiene que ser una de las pruebas de la fila; la demo ya no toma la primera prueba escrita, para que el orden no cambie dónde cae el cupo.",
+              "fecha": "2026-12-11",
+              "app": "delegado",
+              "commits": [
+                "973595c"
+              ]
+            },
+            {
+              "id": "CH-060",
+              "tipo": "arreglo",
+              "texto": "Ventana de la fase: con una fecha u hora vacía ya no aparece «undefined»; el error dice qué falta y que las delegaciones siguen con la ventana guardada, y la apertura y el % siguen bloqueados si la fase está abierta",
+              "detalle": "El estado de la fase usa los mismos colores que en el resto de la demo (Aún no abre en azul, Cerrada en gris).",
+              "fecha": "2026-12-11",
+              "app": "admin",
+              "commits": [
+                "a2f70f7"
+              ]
+            }
+          ],
+          "hasta": "ce3f676"
+        },
         {
           "version": "0.9.0",
           "fecha": "2026-12-10",
