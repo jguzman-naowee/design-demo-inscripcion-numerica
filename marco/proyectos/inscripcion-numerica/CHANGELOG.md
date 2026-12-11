@@ -6,7 +6,7 @@ Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a m
 
 ### Demo
 
-- `CH-062` **Arreglo**: Admin: «Ciclo de vida de la fase» también se simula desde las pestañas Cupos y Límites conjuntos, que antes quedaban sin opciones en Simular _(admin)_ · 2026-12-11
+- `CH-062` **Arreglo**: Admin: «Ciclo de vida de la fase» también se simula desde las pestañas Cupos y Límites conjuntos, que antes quedaban sin opciones en Simular _(admin)_ · 2026-12-11 · código en GitHub: [502c8db](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/502c8db)
 
 ## v0.10.0 · 2026-12-11 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/compare/ce3f676...8832129)
 
