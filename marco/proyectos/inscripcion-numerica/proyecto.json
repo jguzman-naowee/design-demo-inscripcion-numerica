@@ -812,6 +812,13 @@
         "commits": [
           "38d94bf"
         ]
+      },
+      {
+        "id": "CH-064",
+        "tipo": "arreglo",
+        "texto": "Sin configurar: el % de sobreestimación no cuenta hasta que el Admin lo guarde, así que la delegación ve el cupo oficial; al salir de ese estado el campo del Admin ya no queda vacío",
+        "detalle": "Si el Admin configura la fase desde cero sin definir el %, queda en 0. Volver a otro momento desde Simular recupera el % que estaba guardado.",
+        "fecha": "2026-12-11"
       }
     ],
     "versiones": [

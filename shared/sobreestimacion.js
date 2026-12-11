@@ -3,7 +3,10 @@
 window.InscNumSobre = (function () {
   var KEY = 'naowee-inscnum-sobreestimacion';
   var DEF = (window.INSCNUM_CONFIG && window.INSCNUM_CONFIG.sobreestimacion) != null ? window.INSCNUM_CONFIG.sobreestimacion : 40;
+  /* Sin configurar: el % no cuenta hasta que el Admin lo guarde en ese estado (pct:true en la ventana). */
+  function sinDefinir() { try { var w = JSON.parse(localStorage.getItem('naowee-inscnum-ventana') || 'null'); return !!w && w.sin === true && w.pct !== true; } catch (_) { return false; } }
   function pct() {
+    if (sinDefinir()) return 0;
     try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && typeof v.pct === 'number' && v.pct >= 0 && v.pct <= 100) return Math.round(v.pct); } catch (_) {}
     return DEF;
   }

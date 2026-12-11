@@ -221,8 +221,8 @@ nwt-modal.mw2{--naotech-modal-max-width:35rem}
 <script src="../shared/limites-conjuntos.js?v=0.2.0"></script>
 <script src="../shared/pruebas-catalogo.js?v=0.3.0"></script>
 <script src="../shared/nivel-cupo.js?v=0.3.1"></script>
-<script src="../shared/sobreestimacion.js"></script>
-<script src="../shared/ciclo.js?v=0.3.0"></script>
+<script src="../shared/sobreestimacion.js?v=0.1.1"></script>
+<script src="../shared/ciclo.js?v=0.4.0"></script>
 <main>
 <div class="board cur" id="a1" data-board><div class="app" id="a1-app"></div></div>
 <div class="board" id="a2" data-board><div class="app" id="a2-app"></div></div>
@@ -828,12 +828,12 @@ function nowVal(){var k=$('#w-now').value,w=vOC(),a=new Date(w[0]),c=new Date(w[
 function a5Wire(){
  /* Sin configurar: campos vacíos; lo guardado conserva las fechas previas para volver a ellas. */
  var SIN=false,SINP=false;
- function setV(v){SIN=!!v.sin;SINP=SIN;$('#w-ao').value=SIN?'':v.ao;$('#w-ho').value=SIN?'':v.ho;$('#w-ac').value=SIN?'':v.ac;$('#w-hc').value=SIN?'':v.hc;
+ function setV(v){SIN=!!v.sin;SINP=SIN&&!v.pct;$('#w-ao').value=SIN?'':v.ao;$('#w-ho').value=SIN?'':v.ho;$('#w-ac').value=SIN?'':v.ac;$('#w-hc').value=SIN?'':v.hc;
   simOn=true;$('#w-now').value=SIN?'sin':momDe(v.hoy||nowLocal())}
- function guardaSin(){var g=vGuard();try{localStorage.setItem(VKEY,JSON.stringify({abre:g[0],cierra:g[1],hoy:nowLocal(),sin:true}))}catch(_){}}
+ function guardaSin(pct){var g=vGuard(),o={abre:g[0],cierra:g[1],hoy:nowLocal(),sin:true};if(pct)o.pct=true;try{localStorage.setItem(VKEY,JSON.stringify(o))}catch(_){}}
  function readV(){try{var v=JSON.parse(localStorage.getItem(VKEY)),T=/^\d{4}-\d\d-\d\dT\d\d:\d\d$/;
   if(v&&T.test(v.abre)&&T.test(v.cierra)&&v.cierra>v.abre&&!cruzaLL(v.cierra)&&(v.hoy==null||/^\d{4}-\d\d-\d\d(T\d\d:\d\d)?$/.test(v.hoy))){if(v.hoy&&v.hoy.length===10)v.hoy+='T12:00';return v}}catch(_){}return null}
- var sv=readV();setV(sv?{ao:sv.abre.slice(0,10),ho:sv.abre.slice(11),ac:sv.cierra.slice(0,10),hc:sv.cierra.slice(11),hoy:sv.hoy,sin:sv.sin===true}:VDEF);
+ var sv=readV();setV(sv?{ao:sv.abre.slice(0,10),ho:sv.abre.slice(11),ac:sv.cierra.slice(0,10),hc:sv.cierra.slice(11),hoy:sv.hoy,sin:sv.sin===true,pct:sv.pct===true}:VDEF);
  window.a5Reset=function(){pend=false;try{localStorage.removeItem(VKEY)}catch(_){}SOBR.reset();sobD=null;$('#w-sp').value=SOBR.pct();$('#w-se').hidden=true;setV(VDEF);upd();saveV()};
  /* El % solo se edita antes de la apertura: con la fase abierta o cerrada queda bloqueado. */
  /* DC-189: el % se edita como borrador y solo llega a la delegación al pulsar «Guardar porcentaje». */
@@ -849,12 +849,14 @@ function a5Wire(){
   $('#w-sn').textContent=lock?(st==='Cerrada'?'La fase cerró':'La fase ya abrió')+': el '+p+' % quedó fijo.':dirty?'Sin guardar: la delegación sigue viendo el '+p+' %.':'Guardado: la delegación ve el '+p+' %.';
   $('#w-sf').hidden=lock;$('#w-ss').disabled=!dirty||bad}
  $('#w-sp').oninput=function(){var t=this.value.trim(),ok=/^\d{1,3}$/.test(t)&&+t<=100;$('#w-se').hidden=ok;if(ok)sobD=+t;sobUpd(stNow())};
- $('#w-ss').onclick=function(){if(this.disabled||sobD==null)return;SOBR.set(sobD);sobD=null;SINP=false;sobUpd(stNow());toast('Porcentaje de sobreestimación guardado: la delegación ya ve el '+SOBR.pct()+' %.')};
+ $('#w-ss').onclick=function(){if(this.disabled||sobD==null)return;SOBR.set(sobD);sobD=null;SINP=false;if(SIN)guardaSin(true);sobUpd(stNow());toast('Porcentaje de sobreestimación guardado: la delegación ya ve el '+SOBR.pct()+' %.')};
  function saveV(){var o=$('#w-ao').value+'T'+$('#w-ho').value,c=$('#w-ac').value+'T'+$('#w-hc').value;
   if(!$('#w-ao').value||!$('#w-ac').value||!$('#w-ho').value||!$('#w-hc').value||c<=o||cruzaLL(c))return false;
   try{localStorage.setItem(VKEY,JSON.stringify({abre:o,cierra:c,hoy:nowVal()}));return true}catch(_){return false}}
  function upd(){
-  if(SIN&&!vFalta()){var o0=$('#w-ao').value+'T'+$('#w-ho').value,c0=$('#w-ac').value+'T'+$('#w-hc').value;if(c0>o0&&!cruzaLL(c0)){SIN=false;$('#w-now').value='antes'}}
+  if(SIN&&!vFalta()){var o0=$('#w-ao').value+'T'+$('#w-ho').value,c0=$('#w-ac').value+'T'+$('#w-hc').value;if(c0>o0&&!cruzaLL(c0)){SIN=false;$('#w-now').value='antes';
+   /* Configurada desde cero: un % que nunca se definió queda en 0, no en el de ejemplo. */
+   if(SINP){SOBR.set(0);SINP=false;sobD=null;$('#w-sp').value=0}}}
   if(SIN)return updSin();
   var f=vFalta(),o=$('#w-ao').value+'T'+$('#w-ho').value,c=$('#w-ac').value+'T'+$('#w-hc').value,n=nowVal();
   var inv=!f&&c<=o,cruce=!f&&!inv&&cruzaLL(c),bad=!!f||inv||cruce,la=llAbre();
@@ -903,7 +905,9 @@ function a5Wire(){
   /* Por valor y no por evento: el panel Simular del marco cambia el select y llama onchange sin evento. */
   if(k==='sin'&&!SIN){SIN=SINP=true;sobD=null;guardaSin();['w-ao','w-ho','w-ac','w-hc'].forEach(function(i){$('#'+i).value=''})}
    else if(k!=='sin'&&SIN){var g=vGuard();SIN=SINP=false;$('#w-ao').value=g[0].slice(0,10);$('#w-ho').value=g[0].slice(11);$('#w-ac').value=g[1].slice(0,10);$('#w-hc').value=g[1].slice(11)}
-  upd();if(!SIN&&saveV())pend=false;$('#w-sim').hidden=!pend;faseSync()}
+  upd();if(!SIN&&saveV())pend=false;
+  if(!SIN&&sobD==null&&$('#w-sp').value===''){$('#w-sp').value=SOBR.pct();sobUpd(stR)}
+  $('#w-sim').hidden=!pend;faseSync()}
  window.a5Upd=upd;
  ['w-ao','w-ho','w-ac','w-hc'].forEach(function(i){$('#'+i).oninput=chg;$('#'+i).onchange=chg});$('#w-now').onchange=chg;upd();
  if(!sv)saveV();
