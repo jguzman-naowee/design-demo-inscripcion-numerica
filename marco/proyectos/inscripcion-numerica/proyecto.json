@@ -802,6 +802,13 @@
         "commits": [
           "502c8db"
         ]
+      },
+      {
+        "id": "CH-063",
+        "tipo": "arreglo",
+        "texto": "Admin: «Sin configurar» elegido desde el panel Simular deja la ventana sin fechas y el % de sobreestimación editable; antes la fase quedaba como Abierta y el % bloqueado",
+        "fecha": "2026-12-11",
+        "app": "admin"
       }
     ],
     "versiones": [

@@ -899,9 +899,10 @@ function a5Wire(){
    :'La apertura del '+fd(o)+' es presunta, sin confirmación oficial; el cierre del '+fd(c)+' es el oficial.';
   $('#w-wb').hidden=ci}
  /* Fechas sin «Guardar»: cada cambio válido se guarda al instante; el % sí usa botón (DC-189). */
- function chg(e){AHOV=null;var k=$('#w-now').value;
-  if(e&&e.target===$('#w-now')){if(k==='sin'&&!SIN){SIN=SINP=true;sobD=null;guardaSin();['w-ao','w-ho','w-ac','w-hc'].forEach(function(i){$('#'+i).value=''})}
-   else if(k!=='sin'&&SIN){var g=vGuard();SIN=SINP=false;$('#w-ao').value=g[0].slice(0,10);$('#w-ho').value=g[0].slice(11);$('#w-ac').value=g[1].slice(0,10);$('#w-hc').value=g[1].slice(11)}}
+ function chg(){AHOV=null;var k=$('#w-now').value;
+  /* Por valor y no por evento: el panel Simular del marco cambia el select y llama onchange sin evento. */
+  if(k==='sin'&&!SIN){SIN=SINP=true;sobD=null;guardaSin();['w-ao','w-ho','w-ac','w-hc'].forEach(function(i){$('#'+i).value=''})}
+   else if(k!=='sin'&&SIN){var g=vGuard();SIN=SINP=false;$('#w-ao').value=g[0].slice(0,10);$('#w-ho').value=g[0].slice(11);$('#w-ac').value=g[1].slice(0,10);$('#w-hc').value=g[1].slice(11)}
   upd();if(!SIN&&saveV())pend=false;$('#w-sim').hidden=!pend;faseSync()}
  window.a5Upd=upd;
  ['w-ao','w-ho','w-ac','w-hc'].forEach(function(i){$('#'+i).oninput=chg;$('#'+i).onchange=chg});$('#w-now').onchange=chg;upd();
