@@ -818,7 +818,10 @@ function llAbre(){var C=window.InscNumCiclo;return C?C.cfg('lista-larga').abre:'
 function cruzaLL(c){var a=llAbre();return !!a&&c>=a}
 /* DC-065: se simula por momento de la fase y la fecha sale de su propia ventana (antes, a mitad, después). */
 function dLoc(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+'T'+p2(d.getHours())+':'+p2(d.getMinutes())}
-function vOC(){return [$('#w-ao').value+'T'+$('#w-ho').value,$('#w-ac').value+'T'+$('#w-hc').value]}
+/* Con el formulario en error no se guarda nada: rige la última ventana guardada. */
+function vGuard(){var o=VDEF.ao+'T'+VDEF.ho,c=VDEF.ac+'T'+VDEF.hc;try{var v=JSON.parse(localStorage.getItem(VKEY));if(v&&v.abre&&v.cierra&&v.cierra>v.abre){o=v.abre;c=v.cierra}}catch(_){}return [o,c]}
+function vFalta(){return !$('#w-ao').value||!$('#w-ho').value?'apertura':!$('#w-ac').value||!$('#w-hc').value?'cierre':''}
+function vOC(){var w=[$('#w-ao').value+'T'+$('#w-ho').value,$('#w-ac').value+'T'+$('#w-hc').value];return !vFalta()&&w[1]>w[0]&&!cruzaLL(w[1])?w:vGuard()}
 function momDe(h){var w=vOC();return h<w[0]?'antes':h<=w[1]?'abierta':'fin'}
 function nowVal(){var k=$('#w-now').value,w=vOC(),a=new Date(w[0]),c=new Date(w[1]);
  if(k==='antes')return dLoc(new Date(a.getTime()-864e5));if(k==='fin')return dLoc(new Date(c.getTime()+864e5));return dLoc(new Date((a.getTime()+c.getTime())/2))}
@@ -831,8 +834,8 @@ function a5Wire(){
  window.a5Reset=function(){pend=false;try{localStorage.removeItem(VKEY)}catch(_){}SOBR.reset();sobD=null;$('#w-sp').value=SOBR.pct();$('#w-se').hidden=true;setV(VDEF);upd();saveV()};
  /* El % solo se edita antes de la apertura: con la fase abierta o cerrada queda bloqueado. */
  /* DC-189: el % se edita como borrador y solo llega a la delegación al pulsar «Guardar porcentaje». */
- var sobD=null;
- function stNow(){return ($('#w-st .bt')||$('#w-st')).textContent}
+ var sobD=null,stR='Aún no abre';
+ function stNow(){return stR}
  function sobUpd(st){var lock=st!=='Aún no abre'&&st!=='Revisar fechas',i=$('#w-sp'),p=SOBR.pct();
   if(lock&&sobD!=null){sobD=null;i.value=p;$('#w-se').hidden=true}
   var d=sobD!=null?sobD:p,dirty=sobD!=null&&sobD!==p,bad=!$('#w-se').hidden;i.disabled=lock;
@@ -846,24 +849,27 @@ function a5Wire(){
   if(!$('#w-ao').value||!$('#w-ac').value||!$('#w-ho').value||!$('#w-hc').value||c<=o||cruzaLL(c))return false;
   try{localStorage.setItem(VKEY,JSON.stringify({abre:o,cierra:c,hoy:nowVal()}));return true}catch(_){return false}}
  function upd(){
-  var o=$('#w-ao').value+'T'+$('#w-ho').value,c=$('#w-ac').value+'T'+$('#w-hc').value,n=nowVal();
-  var inv=c<=o||!$('#w-ao').value||!$('#w-ac').value,cruce=!inv&&cruzaLL(c),bad=inv||cruce,la=llAbre();
-  $('#w-err').textContent=cruce?'El cierre debe ser anterior a la apertura de la lista larga ('+fd(la)+' a las '+la.slice(11)+'): cada fase abre cuando cierra la anterior.':'El cierre debe ser posterior a la apertura.';$('#w-err').hidden=!bad;
+  var f=vFalta(),o=$('#w-ao').value+'T'+$('#w-ho').value,c=$('#w-ac').value+'T'+$('#w-hc').value,n=nowVal();
+  var inv=!f&&c<=o,cruce=!f&&!inv&&cruzaLL(c),bad=!!f||inv||cruce,la=llAbre();
+  var msg=f?'Ingresa la fecha y la hora de '+f+'.':cruce?'El cierre debe ser anterior a la apertura de la lista larga ('+fd(la)+' a las '+la.slice(11)+'): cada fase abre cuando cierra la anterior.':'El cierre debe ser posterior a la apertura.';
+  $('#w-err').textContent=msg;$('#w-err').hidden=!bad;
+  if(bad){var g=vGuard();o=g[0];c=g[1]}
   var st,cls,tx;
-  if(n<o){st='Aún no abre';cls='wa';tx='Las delegaciones todavía no pueden registrar cantidades. Abre el '+fd(o)+' a las '+$('#w-ho').value+'.'}
-  else if(n<=c){st='Abierta';cls='ok';tx='Las delegaciones registran dentro del plazo hasta el '+fd(c)+' a las '+$('#w-hc').value+'.'}
-  else{st='Cerrada';cls='er';tx='Lo registrado quedó congelado y el certificado de cierre está habilitado.'}
-  if(bad){st='Revisar fechas';cls='er';tx='Corrige el cierre para ver el estado resultante.'}
-  var e=$('#w-st');bt(e,st);e.setAttribute('nwt-theme',BG[cls]);$('#w-tx').textContent=tx;
+  if(n<o){st='Aún no abre';cls='inf';tx='Las delegaciones todavía no pueden registrar cantidades. Abre el '+fd(o)+' a las '+o.slice(11)+'.'}
+  else if(n<=c){st='Abierta';cls='ok';tx='Las delegaciones registran dentro del plazo hasta el '+fd(c)+' a las '+c.slice(11)+'.'}
+  else{st='Cerrada';cls='';tx='Lo registrado quedó congelado y el certificado de cierre está habilitado.'}
+  stR=st;
   $$('.ph-st[data-hst]').forEach(function(h){h.textContent=st;h.className='ph-st '+PILL[st]});
+  if(bad){tx='El cambio no se guardó. Las delegaciones siguen con la ventana guardada, del '+fd(o)+' a las '+o.slice(11)+' al '+fd(c)+' a las '+c.slice(11)+' ('+st.toLowerCase()+').';st='Revisar fechas';cls='wa'}
+  var e=$('#w-st');bt(e,st);e.setAttribute('nwt-theme',BG[cls]);$('#w-tx').textContent=tx;
   $('#w-l1').textContent='Apertura '+fd(o);$('#w-l2').textContent='Cierre '+fd(c);
-  var a=Date.parse(o),b=Date.parse(c),t=Date.parse(n),p=bad?0:Math.max(0,Math.min(1,(t-a)/(b-a)));
+  var a=Date.parse(o),b=Date.parse(c),t=Date.parse(n),p=Math.max(0,Math.min(1,(t-a)/(b-a)))||0;
   $('#w-fill').style.left='0';$('#w-fill').style.width=(p*100)+'%';$('#w-mk').style.left=(p*100)+'%';
-  $('#w-cl').hidden=st!=='Cerrada';$('#w-cd').textContent=fd(c)+' a las '+$('#w-hc').value;
+  $('#w-cl').hidden=stR!=='Cerrada';$('#w-cd').textContent=fd(c)+' a las '+c.slice(11);
   var pt='La intención de participación en deportes y modalidades cerró el '+fd('2026-08-30')+' · 23:59';
   $('#w-pp').textContent=pt;
   $('#w-sim').hidden=!pend;
-  sobUpd(st);fechasUpd(st,o,c);faseSync();
+  sobUpd(stR);fechasUpd(stR,o,c);faseSync();
  }
  /* La apertura se fija al abrir; el cierre se puede prorrogar mientras está abierta y se fija al cerrar. */
  function fechasUpd(st,o,c){var ab=st==='Abierta'||st==='Cerrada',ci=st==='Cerrada',la=llAbre(),lim=la?', siempre antes de que abra la lista larga ('+fd(la)+')':'';

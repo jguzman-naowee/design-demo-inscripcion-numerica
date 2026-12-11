@@ -6,6 +6,7 @@ Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a m
 
 ### Demo
 
+- `CH-060` **Arreglo**: Ventana de la fase: con una fecha u hora vacía ya no aparece «undefined»; el error dice qué falta y que las delegaciones siguen con la ventana guardada, y la apertura y el % siguen bloqueados si la fase está abierta — El estado de la fase usa los mismos colores que en el resto de la demo (Aún no abre en azul, Cerrada en gris). _(admin)_ · 2026-12-11
 - `CH-059` **Ajuste**: Lista larga: la plantilla de carga masiva trae la columna «Prueba que ocupa el cupo», obligatoria con cupo por prueba y vacía en los demás casos (DEP-1215) — Tiene que ser una de las pruebas de la fila; la demo ya no toma la primera prueba escrita, para que el orden no cambie dónde cae el cupo. _(delegado)_ · 2026-12-11 · código en GitHub: [973595c](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/973595c)
 
 ## v0.9.0 · 2026-12-10

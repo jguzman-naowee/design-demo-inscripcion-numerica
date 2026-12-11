@@ -803,6 +803,14 @@
         "commits": [
           "973595c"
         ]
+      },
+      {
+        "id": "CH-060",
+        "tipo": "arreglo",
+        "texto": "Ventana de la fase: con una fecha u hora vacía ya no aparece «undefined»; el error dice qué falta y que las delegaciones siguen con la ventana guardada, y la apertura y el % siguen bloqueados si la fase está abierta",
+        "detalle": "El estado de la fase usa los mismos colores que en el resto de la demo (Aún no abre en azul, Cerrada en gris).",
+        "fecha": "2026-12-11",
+        "app": "admin"
       }
     ],
     "versiones": [
