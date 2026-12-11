@@ -817,7 +817,10 @@ window.PROYECTOS = [
           "tipo": "arreglo",
           "texto": "Admin: «Sin configurar» elegido desde el panel Simular deja la ventana sin fechas y el % de sobreestimación editable; antes la fase quedaba como Abierta y el % bloqueado",
           "fecha": "2026-12-11",
-          "app": "admin"
+          "app": "admin",
+          "commits": [
+            "38d94bf"
+          ]
         }
       ],
       "versiones": [
