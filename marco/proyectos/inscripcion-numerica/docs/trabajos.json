@@ -54,6 +54,10 @@
         "cuando": "01-03-2027 al 30-03-2027",
         "ciclo": [
           {
+            "id": "sin",
+            "etiqueta": "Sin configurar"
+          },
+          {
             "id": "antes",
             "etiqueta": "Aún no abre"
           },
@@ -73,16 +77,19 @@
         },
         "detalle": {
           "admin": {
+            "sin": "Cupos cargados; la ventana no tiene fechas ni % de sobreestimación. Al guardar apertura y cierre pasa a «Aún no abre».",
             "antes": "Carga y edita cupos; fija fechas y el % de sobreestimación.",
             "abierta": "El % queda fijo; el cierre se puede prorrogar. Bajar un cupo ya declarado pasa por A6.",
             "cerrada": "Cupos y límites congelados: importar, editar y A6 bloqueados."
           },
           "delegado": {
+            "sin": "Ve deportes, modalidades y cupos oficiales; la grilla va en cero y deshabilitada, sin fechas.",
             "antes": "Ve sus cupos y la fecha de apertura; todavía no declara.",
             "abierta": "Declara atletas y suplentes hasta su máximo y confirma.",
             "cerrada": "Solo lectura; descarga el certificado de cierre."
           },
           "comite": {
+            "sin": "Estado vacío: «La fase aún no está configurada».",
             "antes": "Estado vacío con la fecha de apertura.",
             "abierta": "Consolidado en vivo, quién falta y «Recordar».",
             "cerrada": "Cifras finales y «Quién no completó», sin «Recordar»."
@@ -95,6 +102,10 @@
         "grupo": "Lista larga",
         "cuando": "01-04-2027 al 30-05-2027",
         "ciclo": [
+          {
+            "id": "sin",
+            "etiqueta": "Sin configurar"
+          },
           {
             "id": "antes",
             "etiqueta": "Aún no abre"
@@ -115,16 +126,19 @@
         },
         "detalle": {
           "admin": {
+            "sin": "Solo lectura: cupos declarados a la vista, 0 inscritos y sin fechas.",
             "antes": "Solo lectura: todavía no hay inscritos.",
             "abierta": "Solo lectura del avance por delegación.",
             "cerrada": "Solo lectura: la lista pasa a la nominal."
           },
           "delegado": {
+            "sin": "Ve los cupos que declaró; todavía no inscribe ni importa, y no hay fechas.",
             "antes": "Ve sus cupos; inscribir e importar abren con la etapa.",
             "abierta": "Inscribe, importa y quita deportistas.",
             "cerrada": "Solo lectura: la lista pasa a la nominal."
           },
           "comite": {
+            "sin": "Solo lectura: cupos declarados a la vista, 0 inscritos y sin fechas.",
             "antes": "Solo lectura: todavía no hay inscritos.",
             "abierta": "Solo lectura del avance por delegación.",
             "cerrada": "Solo lectura: la lista pasa a la nominal."
@@ -137,6 +151,10 @@
         "grupo": "Inscripción nominal",
         "cuando": "01-09-2027 al 30-09-2027",
         "ciclo": [
+          {
+            "id": "sin",
+            "etiqueta": "Sin configurar"
+          },
           {
             "id": "antes",
             "etiqueta": "Aún no abre"
@@ -163,18 +181,21 @@
         },
         "detalle": {
           "admin": {
+            "sin": "Ve las 34 delegaciones pendientes, sin fechas.",
             "antes": "Ve las 34 delegaciones pendientes.",
             "abierta": "Sigue el avance y aprueba o rechaza solicitudes.",
             "lista": "Ve que solo falta el cierre del comité.",
             "cerrada": "Solo lectura: la lista quedó en firme."
           },
           "delegado": {
+            "sin": "Ve su lista larga «Por revisar», sin fecha de apertura.",
             "antes": "Ve la fecha de apertura y su lista larga «Por revisar».",
             "abierta": "«En revisión del comité» o su resultado finalizado.",
             "lista": "Ve su resultado; todavía se puede reabrir.",
             "cerrada": "Resultado definitivo con la fecha del cierre."
           },
           "comite": {
+            "sin": "Nada editable; ve «Sin configurar» en lugar de la fecha.",
             "antes": "Nada editable; ve «Abre el 01-09-2027».",
             "abierta": "Promueve y finaliza delegación por delegación.",
             "lista": "Ya puede cerrar, o reabrir una delegación.",

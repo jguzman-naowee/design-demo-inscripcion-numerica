@@ -222,9 +222,9 @@
         },
         {
           "nombre": "Estado",
-          "tipo": "Aún no abre · Abierta · Cerrada",
+          "tipo": "Sin configurar · Aún no abre · Abierta · Cerrada",
           "obligatorio": "auto",
-          "reglas": "Sale de la fecha de hoy frente a apertura y cierre. La nominal suma «Lista para cerrar»: abierta con las 34 delegaciones finalizadas."
+          "reglas": "Sin configurar mientras la fase no tenga apertura y cierre; después sale de la fecha de hoy frente a apertura y cierre. La nominal suma «Lista para cerrar»: abierta con las 34 delegaciones finalizadas."
         }
       ],
       "relaciones": [

@@ -28,6 +28,8 @@
 - **Pruebas solo aquí** (1-dic-2026): atletas y suplentes eligen sus pruebas; al menos una cuando la
   modalidad trae pruebas en la matriz oficial. Sin pruebas en la matriz (Billar, Lucha) no hay selector.
   El catálogo sale de la matriz con `scripts/gen-pruebas.py`; no se inventan pruebas.
+- **Sin configurar** (11-dic-2026): primer momento de la fase. Se ven los cupos declarados en la numérica,
+  con 0 inscritos, sin fechas y sin inscribir, importar ni quitar.
 - **Solo el delegado edita** (gestor o auxiliar). El admin y el comité consultan.
 - **Lo que sigue:** en la nominal vuelve el cupo oficial y el comité escoge a quién promueve
   (`inscripcion-nominal-historias-de-usuario.md`). Los topes por prueba (D14) se validan allá.
@@ -80,7 +82,9 @@ inscribirlos uno por uno.
 **Criterios de aceptación:**
 
 - Se descarga una plantilla CSV con las columnas `tipo_documento`, `numero_documento`, `nombres`, `apellidos`,
-  `sexo`, `fecha_nacimiento`, `deporte`, `modalidad`, `pruebas` y `rol`, y una fila de ejemplo.
+  `sexo`, `fecha_nacimiento`, `deporte`, `modalidad`, `pruebas`, `prueba_cupo` y `rol`, y una fila de ejemplo.
+- Con cupo por prueba (11-dic-2026, DEP-1215), `prueba_cupo` es obligatoria y tiene que ser una de las
+  pruebas de la fila; no se toma la primera escrita. Con cupo por modalidad o por deporte va vacía.
 - Cada fila se valida con las mismas reglas del formulario, más: documento repetido dentro del archivo,
   fecha en dd/mm/aaaa, sexo «Mujer» u «Hombre», rol «Atleta» o «Suplente», modalidad no declarada y prueba
   que no es de la modalidad.

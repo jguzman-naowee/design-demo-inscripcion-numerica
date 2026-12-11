@@ -46,6 +46,7 @@
         "Descargar avance"
       ],
       "estados": [
+        "Sin configurar",
         "Aún no abre",
         "Abierta",
         "Cerrada (solo lectura)"
@@ -149,6 +150,7 @@
       "pantalla": "estados",
       "para": "Referencia de cómo se ve la cabecera en cada momento de la ventana.",
       "estados": [
+        "Sin configurar",
         "Aún no abre",
         "Abierta",
         "Cerrada"
@@ -171,6 +173,7 @@
         "Estado de la fase"
       ],
       "estados": [
+        "Sin configurar",
         "Aún no abre",
         "Abierta",
         "Cerrada"
@@ -197,6 +200,7 @@
         "Importar desde Excel"
       ],
       "estados": [
+        "Sin configurar: cupos editables, sin declaraciones",
         "Aún no abre: el nivel del cupo se puede cambiar",
         "Abierta: nivel fijo",
         "Cerrada: cupos congelados"
@@ -351,6 +355,7 @@
       "pantalla": "nominal",
       "para": "El comité promueve contra el cupo oficial: Promovido, Promovido como suplente o No promovido.",
       "estados": [
+        "Sin configurar",
         "Aún no abre",
         "Pendiente",
         "Promoción en curso",
@@ -382,6 +387,7 @@
         "HU-NO-P10"
       ],
       "estados": [
+        "Sin configurar",
         "Aún no abre",
         "En revisión del comité",
         "Finalizada",
@@ -403,6 +409,7 @@
         "HU-NO-P10"
       ],
       "estados": [
+        "Sin configurar",
         "Aún no abre",
         "Abierta",
         "Lista para cerrar",

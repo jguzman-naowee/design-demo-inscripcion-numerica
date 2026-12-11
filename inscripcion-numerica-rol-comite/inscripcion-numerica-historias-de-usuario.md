@@ -33,9 +33,11 @@
 
 **Ventana**
 
+- Sin configurar (11-dic-2026): la fase no tiene fechas; se ven deportes, modalidades y cupos oficiales, lo
+  declarado va en cero y el % de sobreestimación no cuenta hasta que el admin lo guarde.
 - Aún no abre: la grilla se ve, deshabilitada. Abierta: se declara y se modifica; vale la última versión
   guardada (D17). Cerrada: solo lectura, reportes y certificado.
-- El admin y el delegado la simulan con el mismo control: **Ventana · Aún no abre · Abierta · Cerrada**.
+- El admin y el delegado la simulan con el mismo control: **Ciclo de vida de la fase · Sin configurar · Aún no abre · Abierta · Cerrada**.
 
 **Fases siguientes**
 

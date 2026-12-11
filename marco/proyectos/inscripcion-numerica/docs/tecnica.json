@@ -49,8 +49,15 @@
       "grupo": "Inscripción numérica",
       "id": "Ventana",
       "titulo": "Cada fase tiene su ventana",
-      "texto": "Aún no abre · Abierta · Cerrada salen de las fechas de la fase y de un «hoy» simulado (shared/ciclo.js). El admin la simula en A5 con el mismo control que el delegado.",
+      "texto": "Sin configurar · Aún no abre · Abierta · Cerrada salen de las fechas de la fase y de un «hoy» simulado (shared/ciclo.js). El admin la simula en A5 con el mismo control que el delegado.",
       "fuente": "Decisión del 1-dic-2026"
+    },
+    {
+      "grupo": "Inscripción numérica",
+      "id": "Sin configurar",
+      "titulo": "Cada fase arranca sin configurar",
+      "texto": "Primer momento del ciclo en las tres fases: lo que la fase hereda de la anterior ya se ve y lo propio arranca en cero, sin fechas. La numérica sale de ese estado cuando el admin guarda apertura y cierre; el % de sobreestimación no cuenta hasta que lo guarde. En la demo es `sin: true` en la ventana de la fase (shared/ciclo.js) y no borra lo guardado.",
+      "fuente": "Decisión del 11-dic-2026"
     },
     {
       "grupo": "Inscripción numérica",
@@ -140,7 +147,7 @@
       "grupo": "Inscripción nominal",
       "id": "Ciclo de la nominal",
       "titulo": "La nominal tiene cuatro momentos y cierra a mano o por fecha",
-      "texto": "Aún no abre · Abierta · Lista para cerrar · Cerrada. Fechas y «hoy» en shared/ciclo.js (naowee-inscnum-nom-ventana); «Lista para cerrar» es abierta con las 34 finalizadas y «Cerrada» es el cierre guardado (naowee-inscnum-nominal → cerrada), del comité o, con `auto: true`, por la fecha: al vencer el cierre se completan las delegaciones sin finalizar con la misma regla y la fase queda en firme. Se simula en «Ciclo de vida de la fase» de los tres roles; ?v=ciclo:<estado> lo simula solo en memoria para el mapa de flujos.",
+      "texto": "Sin configurar · Aún no abre · Abierta · Lista para cerrar · Cerrada. Fechas y «hoy» en shared/ciclo.js (naowee-inscnum-nom-ventana); «Lista para cerrar» es abierta con las 34 finalizadas y «Cerrada» es el cierre guardado (naowee-inscnum-nominal → cerrada), del comité o, con `auto: true`, por la fecha: al vencer el cierre se completan las delegaciones sin finalizar con la misma regla y la fase queda en firme. Se simula en «Ciclo de vida de la fase» de los tres roles; ?v=ciclo:<estado> lo simula solo en memoria para el mapa de flujos.",
       "fuente": "Decisión del 1-dic-2026"
     },
     {

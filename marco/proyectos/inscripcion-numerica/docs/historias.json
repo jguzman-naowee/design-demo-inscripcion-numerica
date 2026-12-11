@@ -100,6 +100,7 @@
       "titulo": "Ventana de la fase de inscripción numérica",
       "texto": "Como administrador de la plataforma, quiero definir la fecha y hora de apertura y de cierre de la fase de inscripción numérica, para que las delegaciones solo registren dentro del plazo oficial y el cierre dispare la emisión de certificados.",
       "criterios": [
+        "Sin configurar: mientras no tenga apertura y cierre, la fase no muestra fechas y las delegaciones no registran; al guardarlas pasa a «Aún no abre». El % de sobreestimación no cuenta hasta que se guarde.",
         "El sistema acepta registros únicamente dentro de la ventana definida.",
         "Al cerrar la ventana se congela lo registrado y se habilita el certificado de cierre",
         "Precedente de la fase anterior: la intención de participación cerró el 30-08-2026, y esa fecha se imprime en el certificado."
@@ -353,6 +354,7 @@
       "titulo": "Estados de la ventana vistos por el delegado",
       "texto": "Como Gestor de una Delegación, quiero saber de un vistazo si la ventana está cerrada, abierta o aún no abre, para no intentar registrar fuera de plazo.",
       "criterios": [
+        "Sin configurar: la pantalla dice que la fase aún no está configurada, no muestra fechas ni habilita la captura; lo declarado va en cero.",
         "Antes de la apertura: la pantalla muestra la fecha y hora de apertura y no habilita la captura.",
         "Abierta: muestra la fecha y hora de cierre y habilita la captura.",
         "Abierta: la delegación puede modificar la declaración cuantas veces quiera; vale la última versión guardada (D17).",
@@ -619,7 +621,8 @@
       "criterios": [
         "Se descarga una plantilla CSV con las columnas `tipo_documento`, `numero_documento`, `nombres`, `apellidos`, `sexo`, `fecha_nacimiento`, `deporte`, `modalidad`, `pruebas` y `rol`, y una fila de ejemplo.",
         "Cada fila se valida con las mismas reglas del formulario, más: documento repetido dentro del archivo, fecha en dd/mm/aaaa, sexo «Mujer» u «Hombre», rol «Atleta» o «Suplente», modalidad no declarada y prueba que no es de la modalidad.",
-        "Se inscriben las filas correctas y las que tienen error se descargan en un CSV con la causa."
+        "Se inscriben las filas correctas y las que tienen error se descargan en un CSV con la causa.",
+        "Con cupo por prueba, la plantilla trae la columna `prueba_cupo`: es obligatoria, tiene que ser una de las pruebas de la fila y no se toma la primera escrita. Con cupo por modalidad o por deporte va vacía."
       ],
       "pantallas": [
         "delegado:lista-larga"
@@ -637,7 +640,8 @@
       "texto": "Como Gestor de una Delegación, quiero ver cuánto me queda por inscribir en cada modalidad, para saber qué me falta antes del cierre.",
       "criterios": [
         "La cabecera sigue el mismo formato que la de la numérica: estado e indicadores de avance.",
-        "El resumen muestra unas pocas modalidades y lleva a una vista con todas, con búsqueda y estado."
+        "El resumen muestra unas pocas modalidades y lleva a una vista con todas, con búsqueda y estado.",
+        "Sin configurar: ve los cupos que declaró, con 0 inscritos, sin fechas y sin poder inscribir."
       ],
       "pantallas": [
         "delegado:lista-larga"
@@ -749,6 +753,7 @@
         "«Cerrar inscripción nominal» solo se habilita con las 34 delegaciones finalizadas; si no, dice cuántas faltan y cuáles.",
         "Con las 34 finalizadas la fase queda lista para cerrar: un aviso lo dice al comité («Ya puede cerrar») y al admin («Falta que el comité cierre»).",
         "Antes de que la fase abra no hay botón de cerrar: en su lugar se ve «Abre el <fecha>».",
+        "Sin configurar: no hay botón de cerrar ni fecha; en su lugar se ve «Sin configurar».",
         "Una delegación sin inscritos en la lista larga (ej. Vichada) cuenta como finalizada («Sin inscritos»).",
         "Pide confirmación con un aviso explícito: el cierre es definitivo y nadie podrá cambiar nada.",
         "Al cerrar, ninguna delegación se puede reabrir y todos los roles quedan en solo lectura.",
@@ -767,6 +772,7 @@
       "titulo": "Consultar el resultado de su delegación (delegado)",
       "texto": "Como delegado, quiero ver qué deportistas de mi delegación promovió el comité y cuáles no, para saber quiénes viajan a los Juegos.",
       "criterios": [
+        "Sin configurar: ve su lista larga «Por revisar» y que la fase aún no está configurada, sin fecha de apertura.",
         "Aún no abre: ve la fecha de apertura, los días que faltan y su lista larga marcada «Por revisar»; un aviso le dice que no tiene que hacer nada.",
         "Pendiente o con promoción en curso: ve su lista larga tal cual, con el aviso «En revisión del comité». No ve decisiones a medias.",
         "Finalizada: ve a todos con su estado (promovido, promovido como suplente, no promovido), con nombre, por deporte, modalidad y género.",
@@ -789,7 +795,7 @@
       "criterios": [
         "Ve las 34 delegaciones con su estado (pendiente, promoción en curso, finalizada) y el conteo de cada uno.",
         "Ve el detalle de cada delegación igual que el comité, sin poder editar.",
-        "Ve en qué momento está la fase: Aún no abre, Abierta, Lista para cerrar o Cerrada."
+        "Ve en qué momento está la fase: Sin configurar, Aún no abre, Abierta, Lista para cerrar o Cerrada."
       ],
       "recorrido": false,
       "vistas": [
