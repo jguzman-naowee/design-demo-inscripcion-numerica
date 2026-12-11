@@ -808,7 +808,10 @@ window.PROYECTOS = [
           "texto": "Lista larga: la plantilla de carga masiva trae la columna «Prueba que ocupa el cupo», obligatoria con cupo por prueba y vacía en los demás casos (DEP-1215)",
           "detalle": "Tiene que ser una de las pruebas de la fila; la demo ya no toma la primera prueba escrita, para que el orden no cambie dónde cae el cupo.",
           "fecha": "2026-12-11",
-          "app": "delegado"
+          "app": "delegado",
+          "commits": [
+            "973595c"
+          ]
         }
       ],
       "versiones": [
