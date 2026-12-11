@@ -801,7 +801,15 @@ window.PROYECTOS = [
       "vistas": "docs/vistas.json"
     },
     "cambios": {
-      "pendiente": [],
+      "pendiente": [
+        {
+          "id": "CH-062",
+          "tipo": "arreglo",
+          "texto": "Admin: «Ciclo de vida de la fase» también se simula desde las pestañas Cupos y Límites conjuntos, que antes quedaban sin opciones en Simular",
+          "fecha": "2026-12-11",
+          "app": "admin"
+        }
+      ],
       "versiones": [
         {
           "version": "0.10.0",

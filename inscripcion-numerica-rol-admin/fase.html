@@ -988,7 +988,7 @@ function show(id,o){
   if(id==='a3'){a3Draw(EDIT.key?'row':'bal');EDIT.key=null}
   if(id==='a4'){a4Mount();a4Select(o&&o.ctx&&o.ctx.rid)}
   if(id==='a6')a6Load(o&&o.ctx&&o.ctx.key?o.ctx:null);
-  $$('#pbar .sim-slot').forEach(function(s){s.hidden=s.getAttribute('data-for')!==id&&s.getAttribute('data-for')!=='*'});
+  $$('#pbar .sim-slot').forEach(function(s){var f=s.getAttribute('data-for').split(' ');s.hidden=f.indexOf(id)<0&&f[0]!=='*'});
   tabsUp();simOpen(false);faseSync();
   window.scrollTo(0,0);
   try{if(location.hash!=='#'+id)location.hash=id}catch(_){}
@@ -1021,7 +1021,8 @@ function buildBar(){
  var panel=$('.sim-panel',bar),rst=document.createElement('button');
  rst.type='button';rst.className='sim-btn';rst.id='sim-reset';rst.textContent='Reiniciar cambios de la sesión';
  rst.onclick=function(){resetState();if(window.a5Reset)window.a5Reset();A1.p=1;a1Draw();a2Set(A2.st);a3Draw('bal');a4Mount();a6Load(null);toast('Sesión reiniciada: vuelven los cupos iniciales.')};
- [['a2','Estado del archivo',$('#a2-st')],['a3','Ejemplo',$('#a3-ex')],['a5','Ciclo de vida de la fase',$('#w-now').closest('label')],['a6','Ejemplo',$('#g-r')],['*','Datos de la sesión',rst]].forEach(function(x){
+ /* El ciclo también rige Cupos y Límites (congela al cerrar): se simula desde las tres pestañas. */
+ [['a2','Estado del archivo',$('#a2-st')],['a3','Ejemplo',$('#a3-ex')],['a1 a4 a5','Ciclo de vida de la fase',$('#w-now').closest('label')],['a6','Ejemplo',$('#g-r')],['*','Datos de la sesión',rst]].forEach(function(x){
   var s=document.createElement('div');s.className='sim-slot';s.setAttribute('data-for',x[0]);s.hidden=true;
   s.innerHTML='<div class="sim-cap">'+x[1]+'</div>';s.appendChild(x[2]);panel.appendChild(s)});
  $('.sim-x',bar).onclick=function(){simOpen(false)};
