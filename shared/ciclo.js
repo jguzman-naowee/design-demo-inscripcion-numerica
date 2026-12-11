@@ -1,4 +1,5 @@
-/* Ciclo de vida de cada fase (Aún no abre · Abierta · Cerrada): fechas propias y un «hoy» simulado.
+/* Ciclo de vida de cada fase (Sin configurar · Aún no abre · Abierta · Cerrada): fechas propias y un «hoy» simulado.
+   Sin configurar: lo heredado de la fase anterior ya está; lo propio de la fase arranca en cero.
    La numérica usa la misma clave que escribe A5 del admin; las demás fases, la suya. */
 window.InscNumCiclo = (function () {
   'use strict';
@@ -7,20 +8,23 @@ window.InscNumCiclo = (function () {
     'lista-larga': { k: 'naowee-inscnum-ll-ventana', abre: '2027-04-01T08:00', cierra: '2027-05-30T23:59', hoy: '2027-04-24T12:00' },
     'nominal': { k: 'naowee-inscnum-nom-ventana', abre: '2027-09-01T08:00', cierra: '2027-09-30T23:59', hoy: '2027-09-15T12:00' }
   };
-  var ST = { antes: 'Aún no abre', abierta: 'Abierta', cerrada: 'Cerrada' };
+  var ST = { sin: 'Sin configurar', antes: 'Aún no abre', abierta: 'Abierta', cerrada: 'Cerrada' };
   /* ?v=ciclo:<momento> (mapa de flujos) fuerza en memoria el momento de la fase que se ve (#lista-larga, #nominal);
      así la pantalla y el stepper dicen lo mismo. Simular desde el panel lo suelta. En la nominal, Cerrada es manual. */
   var FZ = {};
   (function () {
     var v = window.InscNumV ? window.InscNumV() : {}, f = location.hash.slice(1), m = v.ciclo || '';
-    if (!DEF[f] || !/^(antes|abierta|lista|cerrada)$/.test(m)) return;
-    FZ[f] = f === 'nominal' ? (m === 'antes' ? 'antes' : 'abierta') : (m === 'lista' ? 'abierta' : m);
+    if (!DEF[f] || !/^(sin|antes|abierta|lista|cerrada)$/.test(m)) return;
+    FZ[f] = m === 'sin' ? 'sin' : f === 'nominal' ? (m === 'antes' ? 'antes' : 'abierta') : (m === 'lista' ? 'abierta' : m);
   })();
   function p2(n) { return (n < 10 ? '0' : '') + n; }
   function loc(d) { return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + 'T' + p2(d.getHours()) + ':' + p2(d.getMinutes()); }
   function cfg(f) {
-    var d = DEF[f], c = { fase: f, abre: d.abre, cierra: d.cierra, hoy: d.hoy };
-    try { var j = JSON.parse(localStorage.getItem(d.k) || 'null'); if (j && j.abre && j.cierra) { c.abre = j.abre; c.cierra = j.cierra; if ('hoy' in j) c.hoy = j.hoy; } } catch (_) { }
+    var d = DEF[f], c = { fase: f, abre: d.abre, cierra: d.cierra, hoy: d.hoy }, sin = false;
+    try { var j = JSON.parse(localStorage.getItem(d.k) || 'null'); if (j) { sin = j.sin === true; if (j.abre && j.cierra) { c.abre = j.abre; c.cierra = j.cierra; if ('hoy' in j) c.hoy = j.hoy; } } } catch (_) { }
+    // abre/cierra conservan las últimas fechas para volver a ellas; con sin, la vista no las muestra.
+    if (FZ[f]) sin = FZ[f] === 'sin';
+    if (sin) { c.st = 'sin'; c.sin = true; c.label = ST.sin; return c; }
     if (FZ[f]) c.hoy = FZ[f] === 'abierta' && d.hoy > c.abre && d.hoy < c.cierra ? d.hoy : momento(c, FZ[f]);
     if (c.hoy && c.hoy.length === 10) c.hoy += 'T12:00';
     var n = c.hoy || loc(new Date());
@@ -35,15 +39,16 @@ window.InscNumCiclo = (function () {
   }
   function simular(f, st) {
     delete FZ[f];
-    var c = cfg(f);
-    try { localStorage.setItem(DEF[f].k, JSON.stringify({ abre: c.abre, cierra: c.cierra, hoy: momento(c, st) })); } catch (_) { }
+    var c = cfg(f), o = { abre: c.abre, cierra: c.cierra, hoy: st === 'sin' ? c.hoy : momento(c, st) };
+    if (st === 'sin') o.sin = true;
+    try { localStorage.setItem(DEF[f].k, JSON.stringify(o)); } catch (_) { }
   }
   function dmy(s) { return s.slice(8, 10) + '-' + s.slice(5, 7) + '-' + s.slice(0, 4); }
   function dias(desde, hasta) { return Math.round((new Date(hasta.slice(0, 10)) - new Date(desde.slice(0, 10))) / 864e5); }
   /* Grupo de «Simular» con el mismo nombre y opciones en todos los roles. */
   function grupo(f, det) {
     return { attr: 'ciclo', label: 'Ciclo de vida de la fase', cur: cfg(f).st,
-      opts: [['antes', ST.antes, det.antes], ['abierta', ST.abierta, det.abierta], ['cerrada', ST.cerrada, det.cerrada]] };
+      opts: [['sin', ST.sin, det.sin || 'Lo heredado de la fase anterior ya está; lo propio de la fase arranca en cero.'], ['antes', ST.antes, det.antes], ['abierta', ST.abierta, det.abierta], ['cerrada', ST.cerrada, det.cerrada]] };
   }
   return { cfg: cfg, simular: simular, forzado: function (f) { return FZ[f] || null; }, dmy: dmy, dias: dias, grupo: grupo, key: function (f) { return DEF[f].k; } };
 })();

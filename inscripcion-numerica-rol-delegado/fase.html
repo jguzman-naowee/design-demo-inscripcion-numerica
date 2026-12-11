@@ -631,16 +631,18 @@ var WK='naowee-inscnum-ventana',WDEF={abre:'2027-03-01T08:00',cierra:'2027-03-30
 function hoyD(h){return new Date(String(h).length===10?h+'T12:00':h)}
 function winCfg(){
  var c={abre:WDEF.abre,cierra:WDEF.cierra,hoy:WDEF.hoy};
- try{var j=JSON.parse(localStorage.getItem(WK)||'null');if(j&&typeof j==='object'){if(j.abre&&!isNaN(new Date(j.abre)))c.abre=j.abre;if(j.cierra&&!isNaN(new Date(j.cierra)))c.cierra=j.cierra;if('hoy' in j)c.hoy=(j.hoy&&!isNaN(hoyD(j.hoy)))?j.hoy:null}}catch(_){}
+ try{var j=JSON.parse(localStorage.getItem(WK)||'null');if(j&&typeof j==='object'){if(j.abre&&!isNaN(new Date(j.abre)))c.abre=j.abre;if(j.cierra&&!isNaN(new Date(j.cierra)))c.cierra=j.cierra;if('hoy' in j)c.hoy=(j.hoy&&!isNaN(hoyD(j.hoy)))?j.hoy:null;c.sin=j.sin===true}}catch(_){}
  return c;
 }
 function winNow(c){return c.hoy?hoyD(c.hoy):new Date()}
 function fijarMomento(m){
- var c=winCfg(),a=new Date(c.abre),z=new Date(c.cierra),h=m==='abre'?new Date(a.getTime()-864e5):m==='cerrada'?new Date(z.getTime()+864e5):(winNow(c)>=a&&winNow(c)<=z?winNow(c):new Date((a.getTime()+z.getTime())/2));
+ var c=winCfg();
+ if(m==='sin'){try{localStorage.setItem(WK,JSON.stringify({abre:c.abre,cierra:c.cierra,hoy:c.hoy,sin:true}))}catch(_){}return}
+ var a=new Date(c.abre),z=new Date(c.cierra),h=m==='abre'?new Date(a.getTime()-864e5):m==='cerrada'?new Date(z.getTime()+864e5):(winNow(c)>=a&&winNow(c)<=z?winNow(c):new Date((a.getTime()+z.getTime())/2));
  var iso=h.getFullYear()+'-'+p2(h.getMonth()+1)+'-'+p2(h.getDate())+'T'+p2(h.getHours())+':'+p2(h.getMinutes());
  try{localStorage.setItem(WK,JSON.stringify({abre:c.abre,cierra:c.cierra,hoy:iso}))}catch(_){}
 }
-function winState(){var c=winCfg(),n=winNow(c);return n<new Date(c.abre)?'abre':(n>new Date(c.cierra)?'cerrada':'activa')}
+function winState(){var c=winCfg(),n=winNow(c);if(c.sin)return 'sin';return n<new Date(c.abre)?'abre':(n>new Date(c.cierra)?'cerrada':'activa')}
 function wDmy(s){var d=new Date(s);return p2(d.getDate())+'-'+p2(d.getMonth()+1)+'-'+d.getFullYear()}
 function wHm(s){var d=new Date(s);return p2(d.getHours())+':'+p2(d.getMinutes())}
 function cierreDmy(){return wDmy(winCfg().cierra)}
@@ -691,7 +693,8 @@ var FLM={};FL.forEach(function(f){FLM[f[0]]=f});
 var SXS={H:'Hombre',M:'Mujer',X:'Mixto'};
 function RI(dep,mod,sexo){for(var i=0;i<ROWS.length;i++){var r=ROWS[i];if(r.dep===dep&&r.mod===mod&&r.sexo===sexo)return r.i}return -1}
 function pv(l){var v={};l.forEach(function(e){v[RI(e[0],e[1],e[2])+'.'+e[3]]=e[4]});return v}
-function gv(x,row,f){return x.v[row.i+'.'+f]||0}
+/* Sin configurar: lo declarado se ve en cero sin borrarlo; vuelve al elegir otro momento. */
+function gv(x,row,f){return x.sin?0:(x.v[row.i+'.'+f]||0)}
 /* Confirmada y sin cambios: queda a la vista; «Modificar declaración» la reabre hasta el cierre. */
 function isLocked(x){return !!(x.confirmed&&!x.dirty&&!x.editing&&!x.ro&&!x.dis)}
 
@@ -917,7 +920,7 @@ function capsPanel(x,an){
  if(!op)return '';
  var chips=(nb?'<nwt-badge nwt-variant="loud" nwt-size="small" nwt-theme="negative">'+nb+' para confirmar</nwt-badge>':'')+(nx?bdg(plural(nx,'al tope','al tope'),'informative'):'');
  return '<aside class="sidep" id="caps-'+x.id+'" aria-label="Topes y validaciones"><div class="sp-h"><h4>Topes y validaciones'+(an.topes.length?'<span class="cn"> · '+plural(an.topes.length,'regla','reglas')+'</span>':'')+'</h4><nwt-icon-button class="sp-x" data-act="caps" icon="close" label="Cerrar el panel" nwt-variant="mute" nwt-size="small" nwt-theme="neutral"></nwt-icon-button></div>'+
-  (chips?'<div class="sp-chips">'+chips+'</div>':'')+'<div class="sp-b">'+(x.id==='n2'?'<div class="sp-act">'+(x.dis?'<span title="La inscripción aún no abre">'+btnN('Descargar avance',{v:'quiet',icon:'download',dis:1})+'</span>':btnN('Descargar avance',{v:'quiet',icon:'download',a:' data-act="avance" title="Descarga un borrador con lo declarado hasta ahora"'}))+'</div>':'')+errs+(rows?'<h5>Topes de la delegación</h5><div class="cps">'+rows+'</div>':'')+(jrows?'<h5>Límite conjunto · Hombres + Mujeres</h5><div class="cps">'+jrows+'</div>':'')+'</div></aside>';
+  (chips?'<div class="sp-chips">'+chips+'</div>':'')+'<div class="sp-b">'+(x.id==='n2'?'<div class="sp-act">'+(x.dis?'<span title="'+(x.sin?'La fase aún no está configurada':'La inscripción aún no abre')+'">'+btnN('Descargar avance',{v:'quiet',icon:'download',dis:1})+'</span>':btnN('Descargar avance',{v:'quiet',icon:'download',a:' data-act="avance" title="Descarga un borrador con lo declarado hasta ahora"'}))+'</div>':'')+errs+(rows?'<h5>Topes de la delegación</h5><div class="cps">'+rows+'</div>':'')+(jrows?'<h5>Límite conjunto · Hombres + Mujeres</h5><div class="cps">'+jrows+'</div>':'')+'</div></aside>';
 }
 /* Acciones de la declaración: van en la barra inferior si hay cambios; si no, en la cabecera (DC-012). */
 function accs(x,an){
@@ -956,9 +959,9 @@ function confNote(x){
 }
 /* Etapas de inscripción: una barra por etapa; la de numérica se llena con el avance. */
 function railCard(pct){
- var c=winCfg(),cie=wDmy(c.cierra)+' · '+wHm(c.cierra),cl=WIN==='cerrada',pre=WIN==='abre';
+ var c=winCfg(),cie=wDmy(c.cierra)+' · '+wHm(c.cierra),cl=WIN==='cerrada',pre=WIN==='abre',sc=WIN==='sin';
  var ph=[['done','Intención de participación','Cerró el 30-08-2025'],['done','Deportes y modalidades','Cerró el 30-08-2026'],
-  cl?['done','Inscripción numérica','Cerró el '+cie]:(pre?['soon','Inscripción numérica','Abre el '+wDmy(c.abre)]:['cur','Inscripción numérica','En curso']),
+  cl?['done','Inscripción numérica','Cerró el '+cie]:sc?['soon','Inscripción numérica','Sin configurar']:(pre?['soon','Inscripción numérica','Abre el '+wDmy(c.abre)]:['cur','Inscripción numérica','En curso']),
   ['next','Lista larga','Hasta el 30-05-2027'],['next','Nominal','Hasta el 30-09-2027']];
  var li=ph.map(function(p,i){
   var bar=p[0]==='cur'?' style="background:linear-gradient(90deg,var(--naotech-primary-color-700) '+pct+'%,var(--naotech-primary-color-200) '+pct+'%)"':'';
@@ -979,9 +982,9 @@ function hdCard(x,an){
  x.sports.forEach(function(n){var k=an.sp[n].k;if(k==='full')comp++;else if(k==='part')par++});
  var sin=tot-comp-par,h=t.ah+t.sh,m=t.am+t.sm,at=t.ah+t.am+t.mx,su=t.sh+t.sm,ps=at+su;
  var pct=tot?Math.round((comp+par/2)/tot*100):0,w=function(n,d){return d?(n/d*100).toFixed(2):0};
- var st=x.ro?['gr','Cerrada · solo lectura']:(x.dis?['inf','Aún no abre']:(isLocked(x)?['ok','Confirmada']:(x.confirmed&&x.editing&&!x.dirty?['wa','Modificando']:['wa',x.dirty?'Borrador con cambios sin guardar':'Borrador sin confirmar'])));
+ var st=x.ro?['gr','Cerrada · solo lectura']:x.sin?['gr','Sin configurar']:(x.dis?['inf','Aún no abre']:(isLocked(x)?['ok','Confirmada']:(x.confirmed&&x.editing&&!x.dirty?['wa','Modificando']:['wa',x.dirty?'Borrador con cambios sin guardar':'Borrador sin confirmar'])));
  var act=x.ro?btnN('Descargar certificado',{v:'quiet',s:'medium',icon:'download',a:' data-go="n7" data-cert'}):(x.dis?'':btnN('Descargar avance',{v:'quiet',s:'medium',icon:'download',a:' data-act="avance"'}));
- var d=daysLeft(),cz=WIN==='cerrada'?['Cerrada','','Cerró el '+wDmy(c.cierra)+' · '+wHm(c.cierra),'Solo puede consultar lo declarado y descargar los reportes y el certificado.']
+ var d=daysLeft(),cz=WIN==='sin'?['—','','Fechas por definir','El administrador todavía no define la ventana de registro.']:WIN==='cerrada'?['Cerrada','','Cerró el '+wDmy(c.cierra)+' · '+wHm(c.cierra),'Solo puede consultar lo declarado y descargar los reportes y el certificado.']
   :(WIN==='abre'?(dayDiff(c.abre)>0?[dayDiff(c.abre),dayDiff(c.abre)===1?'día para abrir':'días para abrir']:['Por abrir','']).concat(['Abre el '+wDmy(c.abre)+' · '+wHm(c.abre)+' (presunta)','La declaración se habilita cuando abra la ventana de inscripción.'])
   :[Math.max(d,0),d===1?'día restante':'días restantes',wDmy(c.cierra)+' · '+wHm(c.cierra),'Puede modificarla hasta el cierre; vale la última versión guardada.']);
  var lg=function(col,txt){return '<span><i style="background:'+col+'"></i>'+txt+'</span>'};
@@ -1006,7 +1009,7 @@ function gridApp(x){
  var list=vis.map(function(n){return sportRowN(x,an,n)}).join('')||'<div class="empty"><nwt-empty-state heading="Sin resultados" description="Ningún deporte coincide con el filtro." show-action="false"></nwt-empty-state></div>';
  var yaCerro=WIN==='cerrada';
  var closed=x.ro?alerta('caution',(yaCerro?'<b>Inscripción numérica cerrada el '+cierreDmy().replace(/-/g,'/')+'</b><span>Puede consultar lo que declaró su delegación y descargar los reportes y el certificado, que es siempre el mismo. La declaración ya no es editable, salvo un cambio extraordinario autorizado por el comité.</span>':'<b>Así quedará al cerrar el '+cierreDmy().replace(/-/g,'/')+'</b><span>La inscripción sigue abierta. Al cierre solo se podrá consultar lo declarado y descargar los reportes y el certificado (siempre el mismo, las veces que quiera); la edición solo se reabre por un cambio extraordinario del comité.</span>'),' class="closed-n pre-top" role="status"'):'';
- var pre=!x.ro&&x.dis?alerta('informative','<b>La inscripción numérica aún no abre</b><span>Abre el '+abreTxt()+' (presunta, sin confirmación oficial). Hasta entonces no puede declarar ni guardar.</span>',' class="pre-n pre-top" role="status"'):'';
+ var pre=!x.ro&&x.sin?alerta('informative','<b>La fase aún no está configurada</b><span>El administrador todavía no define la ventana de registro. Hasta entonces no puede declarar ni guardar.</span>',' class="pre-n pre-top" role="status"'):!x.ro&&x.dis?alerta('informative','<b>La inscripción numérica aún no abre</b><span>Abre el '+abreTxt()+' (presunta, sin confirmación oficial). Hasta entonces no puede declarar ni guardar.</span>',' class="pre-n pre-top" role="status"'):'';
   return '<div class="app ini-app">'+pre+(x.ro?closed:'')+'<div class="ini-wrap"><div class="ini"><div class="ini-m">'+
   hdCard(x,an)+
   '<section class="ini-card ini-flt" aria-label="Filtros de la declaración">'+(function(){var bt='<span class="sp"></span>'+btnN('Expandir todo',{v:'mute',icon:'chevron-down',a:' data-act="expand"'})+btnN('Contraer todo',{v:'mute',icon:'chevron-up',a:' data-act="collapse"'});return x.filters&&!x.ro?filterBar(x,an,bt):'<div class="fbar">'+bt+'</div>'})()+'</section>'+
@@ -1256,12 +1259,13 @@ function n7Ahora(b){
 
 var EST=[['Aún no abre','⏳','La inscripción numérica aún no abre',null,bdg('Aún no abre','neutral')],
  ['Abierta','✎','Inscripción numérica abierta',null,btnN('{CTA}',{a:' data-go="n2"'})],
- ['Cerrada','✓','Inscripción numérica cerrada',null,btnN('Descargar certificado',{v:'quiet',a:' data-go="n7" data-cert'})]];
+ ['Cerrada','✓','Inscripción numérica cerrada',null,btnN('Descargar certificado',{v:'quiet',a:' data-go="n7" data-cert'})],
+ ['Sin configurar','','La fase aún no está configurada',null,bdg('Sin configurar','neutral')]];
 /* Pantalla de entrada con el hero oficial de fase (DC-023): estado, acción y cierre como indicador. */
-function estAhora(b){var x=EST[{abre:0,abierta:1,cerrada:2}[b.state]],c=winCfg(),d=x[0]==='Abierta'?daysLeft():(x[0]==='Aún no abre'?dayDiff(c.abre):0);
- var st={'Aún no abre':'inf','Abierta':'wa','Cerrada':'gr'}[x[0]],p={'Aún no abre':'Cuando abra podrá declarar los cupos de la delegación.','Abierta':'Declare cuántos atletas y suplentes llevará la delegación.','Cerrada':'Consulte lo declarado y descargue el certificado.'}[x[0]];
+function estAhora(b){var x=EST[{abre:0,abierta:1,cerrada:2,sin:3}[b.state]],c=winCfg(),d=x[0]==='Abierta'?daysLeft():(x[0]==='Aún no abre'?dayDiff(c.abre):0);
+ var st={'Aún no abre':'inf','Abierta':'wa','Cerrada':'gr','Sin configurar':'gr'}[x[0]],p={'Sin configurar':'La fase aún no está configurada: el administrador todavía no define la ventana de registro.','Aún no abre':'Cuando abra podrá declarar los cupos de la delegación.','Abierta':'Declare cuántos atletas y suplentes llevará la delegación.','Cerrada':'Consulte lo declarado y descargue el certificado.'}[x[0]];
  var act=x[0]==='Abierta'?btnN(ctaLbl(),{s:'medium',a:' data-go="n2"'}):(x[0]==='Cerrada'?btnN('Descargar certificado',{v:'quiet',s:'medium',icon:'download',a:' data-go="n7" data-cert'}):'');
- var v=x[0]==='Cerrada'?['Cerrada','','Cerró el '+wDmy(c.cierra)+' · '+wHm(c.cierra)]:(x[0]==='Abierta'?[Math.max(d,0),d===1?'día restante':'días restantes',wDmy(c.cierra)+' · '+wHm(c.cierra)]:[Math.max(d,0),d===1?'día para abrir':'días para abrir','Abre el '+wDmy(c.abre)+' · '+wHm(c.abre)]);
+ var v=x[0]==='Sin configurar'?['—','','Fechas por definir']:x[0]==='Cerrada'?['Cerrada','','Cerró el '+wDmy(c.cierra)+' · '+wHm(c.cierra)]:(x[0]==='Abierta'?[Math.max(d,0),d===1?'día restante':'días restantes',wDmy(c.cierra)+' · '+wHm(c.cierra)]:[Math.max(d,0),d===1?'día para abrir':'días para abrir','Abre el '+wDmy(c.abre)+' · '+wHm(c.abre)]);
  return '<div class="app">'+nav(['Inicio',DELE,'Inscripción numérica'])+'<div class="page">'+(window.parent!==window?'<inscnum-rail></inscnum-rail>':'')+
   '<section class="ini-card np-dc" aria-labelledby="est-h1"><div class="np-h"><div class="np-tt"><h1 id="est-h1">Inscripción numérica</h1>'+bdg(x[0],NPT[st],' class="np-st"','medium')+''+(act?'<span class="np-acts">'+act+'</span>':'')+'</div><p>'+p+'</p></div>'+
   '<dl class="np-k"><div class="cz"><dt>'+(x[0]==='Cerrada'?'Etapa cerrada':'Cierre de la etapa')+'</dt><dd><span class="np-v"><b>'+v[0]+'</b>'+v[1]+'</span><span class="np-d">'+IC.cal+v[2]+'</span></dd></div></dl></section></div></div>'}
@@ -1274,7 +1278,7 @@ var BOARDS=[
  {id:'n6',ahora:n6Ahora,state:'sin',ctl:{label:'Estado',opts:[['sin','Sin guardar'],['ok','Guardado'],['err','Error']]}},
  /* Cerrada también publica «Ventana»: si no, el panel pierde cómo volver a Abierta (DC-087). */
  {id:'n7',win:true,mk:function(){return mkInst({sports:SPN,open:['Actividades Subacuáticas'],ro:true,v:BN.n2.x.v,meta:BN.n2.x.meta})},ahora:n7Ahora},
- {id:'estados',ahora:estAhora,state:'abierta',ctl:{label:'Ciclo de vida de la fase',opts:[['abre','Aún no abre','La grilla se ve, pero deshabilitada hasta la apertura.'],['abierta','Abierta','La delegación declara atletas y suplentes contra el cupo.'],['cerrada','Cerrada','Solo lectura; lleva al certificado de cierre.']]}}
+ {id:'estados',ahora:estAhora,state:'abierta',ctl:{label:'Ciclo de vida de la fase',opts:[['sin','Sin configurar','Se ven deportes, modalidades y cupos; lo declarado arranca en cero.'],['abre','Aún no abre','La grilla se ve, pero deshabilitada hasta la apertura.'],['abierta','Abierta','La delegación declara atletas y suplentes contra el cupo.'],['cerrada','Cerrada','Solo lectura; lleva al certificado de cierre.']]}}
 ];
 
 function setCtl(b,v){
@@ -1285,7 +1289,7 @@ function setCtl(b,v){
 function simGroups(b){
  var gs=[];
  if(b.ctl)gs.push(['data-ctl',b.ctl]);
- if(b.win)gs.push(['data-win',{label:'Ciclo de vida de la fase',opts:[['abre','Aún no abre','La grilla se ve, pero deshabilitada hasta la apertura.'],['activa','Abierta','La delegación declara atletas y suplentes contra el cupo.'],['cerrada','Cerrada','Solo lectura; lleva al certificado de cierre.']]}]);
+ if(b.win)gs.push(['data-win',{label:'Ciclo de vida de la fase',opts:[['sin','Sin configurar','Se ven deportes, modalidades y cupos; lo declarado arranca en cero.'],['abre','Aún no abre','La grilla se ve, pero deshabilitada hasta la apertura.'],['activa','Abierta','La delegación declara atletas y suplentes contra el cupo.'],['cerrada','Cerrada','Solo lectura; lleva al certificado de cierre.']]}]);
  return gs;
 }
 /* Dentro del shell «Simular» vive en su panel: se le mandan los grupos y él devuelve la opción elegida. */
@@ -1341,7 +1345,7 @@ function show(id){
 }
 /* La grilla (N2) sigue a la ventana: solo lectura al cerrar, deshabilitada antes de abrir. */
 /* N3–N5 también: con la fase cerrada ningún caso de edición se puede dar (N7 ya es solo lectura). */
-function syncWin(){['n2','n3','n4','n5'].forEach(function(k){var x=BN[k]&&BN[k].x;if(x){x.ro=WIN==='cerrada';x.dis=WIN==='abre'}})}
+function syncWin(){['n2','n3','n4','n5'].forEach(function(k){var x=BN[k]&&BN[k].x;if(x){x.ro=WIN==='cerrada';x.dis=WIN==='abre'||WIN==='sin';x.sin=WIN==='sin'}})}
 function go(id,cert){show(id);if(id==='n7'&&cert){BN.n7.x.cert=true;draw(BN.n7)}}
 function flash1(msg){flash(BN.n2,msg)}
 function flash(b,msg){b.x.toast=msg;draw(b);clearTimeout(b.tt);b.tt=setTimeout(function(){b.x.toast='';draw(b)},2800)}

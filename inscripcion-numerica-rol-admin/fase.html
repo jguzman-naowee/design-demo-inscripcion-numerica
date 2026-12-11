@@ -268,12 +268,12 @@ var TABS=[['a5','Ventana de la fase'],['a1','Cupos'],['a4','Límites conjuntos']
 var evtD=function(t,v,n){return '<div><dt>'+t+'</dt><dd><span class="ph-v"><b'+(/^\d+$/.test(v)?'':' class="t"')+'>'+v+'</b></span>'+(n?'<span class="ph-n">'+n+'</span>':'')+'</dd></div>'};
 var EVT='<dl class="ph-k" aria-label="Datos del evento (solo lectura)">'+evtD('Evento','XXIII Juegos Deportivos Nacionales')+evtD('Fechas del evento','<span class="nw">01-11-2027</span> al <span class="nw">20-11-2027</span>','Fechas de ejemplo')+evtD('Categoría','Única')+evtD('Fases del evento','1')+'</dl>';
 var HTIT='Parametrización de la inscripción numérica',HSUB='Cupos, límites conjuntos y ventana de registro de la fase.';
-var PILL={'Aún no abre':'inf','Abierta':'ok','Cerrada':'gr','Revisar fechas':'wa'};
+var PILL={'Sin configurar':'gr','Aún no abre':'inf','Abierta':'ok','Cerrada':'gr','Revisar fechas':'wa'};
 /* Estado de la ventana para la píldora de las pestañas; a5 lo refresca en vivo desde upd(). */
 /* ?v=hoy:<fecha> (mapa de flujos) se simula en memoria: no se guarda hasta que alguien toque la ventana. */
 var AHOV=null;
 function winSt(){var o=VDEF.ao+'T'+VDEF.ho,c=VDEF.ac+'T'+VDEF.hc,n=nowLocal();
- try{var v=JSON.parse(localStorage.getItem(VKEY));if(v&&v.abre&&v.cierra&&v.cierra>v.abre){o=v.abre;c=v.cierra;if(v.hoy)n=v.hoy.length===10?v.hoy+'T12:00':v.hoy}}catch(_){}
+ try{var v=JSON.parse(localStorage.getItem(VKEY));if(v&&v.sin===true&&!AHOV)return 'Sin configurar';if(v&&v.abre&&v.cierra&&v.cierra>v.abre){o=v.abre;c=v.cierra;if(v.hoy)n=v.hoy.length===10?v.hoy+'T12:00':v.hoy}}catch(_){}
  if(AHOV)n=AHOV;
  return n<o?'Aún no abre':n<=c?'Abierta':'Cerrada'}
 function header(o){
@@ -798,7 +798,7 @@ function wiz(){
  h+=
  '</section>';
  h+='<div class="ini-col" style="flex:1 1 300px">'+
-'<div class="card prev"><div class="card-h"><h2 class="ini-k">Estado de la fase</h2></div><div class="bar"><label class="mini">Ciclo de vida de la fase <select class="sel" id="w-now" style="height:34px"><option value="antes" data-detalle="Las fechas y el % de sobreestimación se pueden editar.">Aún no abre</option><option value="abierta" data-detalle="El % queda bloqueado y las delegaciones declaran.">Abierta</option><option value="fin" data-detalle="Se congela lo registrado y se habilita el certificado de cierre.">Cerrada</option></select></label></div><small class="mini" id="w-sim" role="status" hidden style="margin-top:6px">Se aplica al delegado al instante.</small><div style="margin-top:10px">'+badge('','',{id:'w-st'})+'</div><div class="tl"><i id="w-fill"></i><u id="w-mk"></u></div><div class="lg"><span id="w-l1"></span><span id="w-l2"></span></div><p style="margin:10px 0 0;font-size:14px" id="w-tx"></p>'+
+'<div class="card prev"><div class="card-h"><h2 class="ini-k">Estado de la fase</h2></div><div class="bar"><label class="mini">Ciclo de vida de la fase <select class="sel" id="w-now" style="height:34px"><option value="sin" data-detalle="Sin fechas ni porcentaje: la fase arranca en blanco, lista para configurar.">Sin configurar</option><option value="antes" data-detalle="Las fechas y el % de sobreestimación se pueden editar.">Aún no abre</option><option value="abierta" data-detalle="El % queda bloqueado y las delegaciones declaran.">Abierta</option><option value="fin" data-detalle="Se congela lo registrado y se habilita el certificado de cierre.">Cerrada</option></select></label></div><small class="mini" id="w-sim" role="status" hidden style="margin-top:6px">Se aplica al delegado al instante.</small><div style="margin-top:10px">'+badge('','',{id:'w-st'})+'</div><div class="tl"><i id="w-fill"></i><u id="w-mk"></u></div><div class="lg"><span id="w-l1"></span><span id="w-l2"></span></div><p style="margin:10px 0 0;font-size:14px" id="w-tx"></p>'+
   '<div id="w-cl" hidden style="margin-top:12px">'+alertB('warning','<b>Registros congelados.</b> Ninguna delegación puede modificar lo declarado.',{role:'status'})+'<div style="margin-top:12px">'+btn('sec','Ver certificado de cierre',{id:'w-vc'},true)+'</div></div></div>'+
 alertB('warning','Al cerrar la ventana se congela lo registrado y se habilita el certificado de cierre.',{id:'w-wb','class':'warnb'})+
 '</div></div>'+
@@ -826,29 +826,36 @@ function momDe(h){var w=vOC();return h<w[0]?'antes':h<=w[1]?'abierta':'fin'}
 function nowVal(){var k=$('#w-now').value,w=vOC(),a=new Date(w[0]),c=new Date(w[1]);
  if(k==='antes')return dLoc(new Date(a.getTime()-864e5));if(k==='fin')return dLoc(new Date(c.getTime()+864e5));return dLoc(new Date((a.getTime()+c.getTime())/2))}
 function a5Wire(){
- function setV(v){$('#w-ao').value=v.ao;$('#w-ho').value=v.ho;$('#w-ac').value=v.ac;$('#w-hc').value=v.hc;
-  simOn=true;$('#w-now').value=momDe(v.hoy||nowLocal())}
+ /* Sin configurar: campos vacíos; lo guardado conserva las fechas previas para volver a ellas. */
+ var SIN=false,SINP=false;
+ function setV(v){SIN=!!v.sin;SINP=SIN;$('#w-ao').value=SIN?'':v.ao;$('#w-ho').value=SIN?'':v.ho;$('#w-ac').value=SIN?'':v.ac;$('#w-hc').value=SIN?'':v.hc;
+  simOn=true;$('#w-now').value=SIN?'sin':momDe(v.hoy||nowLocal())}
+ function guardaSin(){var g=vGuard();try{localStorage.setItem(VKEY,JSON.stringify({abre:g[0],cierra:g[1],hoy:nowLocal(),sin:true}))}catch(_){}}
  function readV(){try{var v=JSON.parse(localStorage.getItem(VKEY)),T=/^\d{4}-\d\d-\d\dT\d\d:\d\d$/;
   if(v&&T.test(v.abre)&&T.test(v.cierra)&&v.cierra>v.abre&&!cruzaLL(v.cierra)&&(v.hoy==null||/^\d{4}-\d\d-\d\d(T\d\d:\d\d)?$/.test(v.hoy))){if(v.hoy&&v.hoy.length===10)v.hoy+='T12:00';return v}}catch(_){}return null}
- var sv=readV();setV(sv?{ao:sv.abre.slice(0,10),ho:sv.abre.slice(11),ac:sv.cierra.slice(0,10),hc:sv.cierra.slice(11),hoy:sv.hoy}:VDEF);
+ var sv=readV();setV(sv?{ao:sv.abre.slice(0,10),ho:sv.abre.slice(11),ac:sv.cierra.slice(0,10),hc:sv.cierra.slice(11),hoy:sv.hoy,sin:sv.sin===true}:VDEF);
  window.a5Reset=function(){pend=false;try{localStorage.removeItem(VKEY)}catch(_){}SOBR.reset();sobD=null;$('#w-sp').value=SOBR.pct();$('#w-se').hidden=true;setV(VDEF);upd();saveV()};
  /* El % solo se edita antes de la apertura: con la fase abierta o cerrada queda bloqueado. */
  /* DC-189: el % se edita como borrador y solo llega a la delegación al pulsar «Guardar porcentaje». */
  var sobD=null,stR='Aún no abre';
  function stNow(){return stR}
- function sobUpd(st){var lock=st!=='Aún no abre'&&st!=='Revisar fechas',i=$('#w-sp'),p=SOBR.pct();
+ function sobUpd(st){var lock=st!=='Aún no abre'&&st!=='Sin configurar',i=$('#w-sp'),p=SOBR.pct();
   if(lock&&sobD!=null){sobD=null;i.value=p;$('#w-se').hidden=true}
-  var d=sobD!=null?sobD:p,dirty=sobD!=null&&sobD!==p,bad=!$('#w-se').hidden;i.disabled=lock;
+  var vac=!lock&&SINP&&sobD==null,d=sobD!=null?sobD:p,dirty=sobD!=null&&(sobD!==p||SINP),bad=!$('#w-se').hidden;i.disabled=lock;
+  if(vac&&document.activeElement!==i)i.value='';
   var b=$('#w-sob-st');bt(b,lock?'Bloqueada':'Editable hasta la apertura');b.setAttribute('nwt-theme',lock?'neutral':'informative');
-  $('#w-sx').innerHTML='Atletas: cupo 10 → <b>'+Math.ceil(10*(100+d)/100)+'</b> · suplentes: sin cambio';
+  $('#w-sx').innerHTML=vac?'Atletas: cupo 10 → <b>10 + el % que definas</b> · suplentes: sin cambio':'Atletas: cupo 10 → <b>'+Math.ceil(10*(100+d)/100)+'</b> · suplentes: sin cambio';
+  if(vac){$('#w-sn').textContent='Sin definir: guárdalo antes de la apertura.';$('#w-sf').hidden=false;$('#w-ss').disabled=true;return}
   $('#w-sn').textContent=lock?(st==='Cerrada'?'La fase cerró':'La fase ya abrió')+': el '+p+' % quedó fijo.':dirty?'Sin guardar: la delegación sigue viendo el '+p+' %.':'Guardado: la delegación ve el '+p+' %.';
   $('#w-sf').hidden=lock;$('#w-ss').disabled=!dirty||bad}
  $('#w-sp').oninput=function(){var t=this.value.trim(),ok=/^\d{1,3}$/.test(t)&&+t<=100;$('#w-se').hidden=ok;if(ok)sobD=+t;sobUpd(stNow())};
- $('#w-ss').onclick=function(){if(this.disabled||sobD==null)return;SOBR.set(sobD);sobD=null;sobUpd(stNow());toast('Porcentaje de sobreestimación guardado: la delegación ya ve el '+SOBR.pct()+' %.')};
+ $('#w-ss').onclick=function(){if(this.disabled||sobD==null)return;SOBR.set(sobD);sobD=null;SINP=false;sobUpd(stNow());toast('Porcentaje de sobreestimación guardado: la delegación ya ve el '+SOBR.pct()+' %.')};
  function saveV(){var o=$('#w-ao').value+'T'+$('#w-ho').value,c=$('#w-ac').value+'T'+$('#w-hc').value;
   if(!$('#w-ao').value||!$('#w-ac').value||!$('#w-ho').value||!$('#w-hc').value||c<=o||cruzaLL(c))return false;
   try{localStorage.setItem(VKEY,JSON.stringify({abre:o,cierra:c,hoy:nowVal()}));return true}catch(_){return false}}
  function upd(){
+  if(SIN&&!vFalta()){var o0=$('#w-ao').value+'T'+$('#w-ho').value,c0=$('#w-ac').value+'T'+$('#w-hc').value;if(c0>o0&&!cruzaLL(c0)){SIN=false;$('#w-now').value='antes'}}
+  if(SIN)return updSin();
   var f=vFalta(),o=$('#w-ao').value+'T'+$('#w-ho').value,c=$('#w-ac').value+'T'+$('#w-hc').value,n=nowVal();
   var inv=!f&&c<=o,cruce=!f&&!inv&&cruzaLL(c),bad=!!f||inv||cruce,la=llAbre();
   var msg=f?'Ingresa la fecha y la hora de '+f+'.':cruce?'El cierre debe ser anterior a la apertura de la lista larga ('+fd(la)+' a las '+la.slice(11)+'): cada fase abre cuando cierra la anterior.':'El cierre debe ser posterior a la apertura.';
@@ -871,6 +878,19 @@ function a5Wire(){
   $('#w-sim').hidden=!pend;
   sobUpd(stR);fechasUpd(stR,o,c);faseSync();
  }
+ /* Sin configurar: sin fechas no hay estado que calcular; con apertura y cierre válidos pasa a «Aún no abre». */
+ function updSin(){
+  var f=vFalta(),o=$('#w-ao').value+'T'+$('#w-ho').value,c=$('#w-ac').value+'T'+$('#w-hc').value,la=llAbre();
+  var inv=!f&&c<=o,cruce=!f&&!inv&&cruzaLL(c);
+  $('#w-err').textContent=cruce?'El cierre debe ser anterior a la apertura de la lista larga ('+fd(la)+' a las '+la.slice(11)+'): cada fase abre cuando cierra la anterior.':'El cierre debe ser posterior a la apertura.';$('#w-err').hidden=!(inv||cruce);
+  stR='Sin configurar';
+  $$('.ph-st[data-hst]').forEach(function(h){h.textContent=stR;h.className='ph-st '+PILL[stR]});
+  var e=$('#w-st');bt(e,stR);e.setAttribute('nwt-theme',BG['']);
+  $('#w-tx').textContent='Define la apertura y el cierre para abrir la fase a las delegaciones. Mientras tanto no pueden registrar cantidades.';
+  $('#w-l1').textContent='Apertura sin definir';$('#w-l2').textContent='Cierre sin definir';
+  $('#w-fill').style.width='0';$('#w-mk').style.left='0';$('#w-cl').hidden=true;$('#w-sim').hidden=!pend;
+  sobUpd(stR);fechasUpd(stR,o,c);$('#w-pn').textContent='La fase aún no tiene fechas: define la apertura y el cierre'+(la?', antes de que abra la lista larga ('+fd(la)+')':'')+'.';faseSync();
+ }
  /* La apertura se fija al abrir; el cierre se puede prorrogar mientras está abierta y se fija al cerrar. */
  function fechasUpd(st,o,c){var ab=st==='Abierta'||st==='Cerrada',ci=st==='Cerrada',la=llAbre(),lim=la?', siempre antes de que abra la lista larga ('+fd(la)+')':'';
   ['w-ao','w-ho'].forEach(function(i){$('#'+i).disabled=ab});['w-ac','w-hc'].forEach(function(i){$('#'+i).disabled=ci});
@@ -879,7 +899,10 @@ function a5Wire(){
    :'La apertura del '+fd(o)+' es presunta, sin confirmación oficial; el cierre del '+fd(c)+' es el oficial.';
   $('#w-wb').hidden=ci}
  /* Fechas sin «Guardar»: cada cambio válido se guarda al instante; el % sí usa botón (DC-189). */
- function chg(){AHOV=null;upd();if(saveV())pend=false;$('#w-sim').hidden=!pend;faseSync()}
+ function chg(e){AHOV=null;var k=$('#w-now').value;
+  if(e&&e.target===$('#w-now')){if(k==='sin'&&!SIN){SIN=SINP=true;sobD=null;guardaSin();['w-ao','w-ho','w-ac','w-hc'].forEach(function(i){$('#'+i).value=''})}
+   else if(k!=='sin'&&SIN){var g=vGuard();SIN=SINP=false;$('#w-ao').value=g[0].slice(0,10);$('#w-ho').value=g[0].slice(11);$('#w-ac').value=g[1].slice(0,10);$('#w-hc').value=g[1].slice(11)}}
+  upd();if(!SIN&&saveV())pend=false;$('#w-sim').hidden=!pend;faseSync()}
  window.a5Upd=upd;
  ['w-ao','w-ho','w-ac','w-hc'].forEach(function(i){$('#'+i).oninput=chg;$('#'+i).onchange=chg});$('#w-now').onchange=chg;upd();
  if(!sv)saveV();

@@ -2,6 +2,12 @@
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
 
+## Sin publicar
+
+### Demo
+
+- `CH-061` **Nuevo**: Ciclo de vida de la fase: nuevo primer momento «Sin configurar» en numérica, lista larga y nominal, con lo heredado de la fase anterior a la vista y lo propio de la fase en cero — Se elige en Simular › Ciclo de vida de la fase en los tres roles; los indicadores y el riel de etapas arrancan en cero y sin fechas, y lo guardado vuelve al elegir otro momento. En el Admin la ventana arranca sin fechas ni porcentaje y pasa a «Aún no abre» al definir apertura y cierre. · 2026-12-11
+
 ## v0.9.1 · 2026-12-11 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commits/ce3f676)
 
 ### Demo

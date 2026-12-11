@@ -158,13 +158,16 @@
   /* Misma ventana que lee fase.html (la escribe A5 del admin). */
   function numWin() {
     var c = { abre: '2027-03-01T08:00', cierra: '2027-03-30T23:59', hoy: '2027-03-15T12:00' };
-    try { var j = JSON.parse(lsGet('naowee-inscnum-ventana') || 'null'); if (j) { if (j.abre) c.abre = j.abre; if (j.cierra) c.cierra = j.cierra; if ('hoy' in j) c.hoy = j.hoy; } } catch (_) { }
+    try { var j = JSON.parse(lsGet('naowee-inscnum-ventana') || 'null'); if (j) { if (j.abre) c.abre = j.abre; if (j.cierra) c.cierra = j.cierra; if ('hoy' in j) c.hoy = j.hoy; c.sin = j.sin === true; } } catch (_) { }
     // El momento que pide ?v= (mapa de flujos) manda sobre lo guardado, igual que en la pantalla.
-    var V = window.InscNumV ? window.InscNumV() : {}, m = V.fase || { abre: 'antes', cerrada: 'cerrada' }[V.ventana], a = new Date(c.abre).getTime(), z = new Date(c.cierra).getTime();
+    var V = window.InscNumV ? window.InscNumV() : {}, m = V.fase || { abre: 'antes', cerrada: 'cerrada', sin: 'sin' }[V.ventana], a = new Date(c.abre).getTime(), z = new Date(c.cierra).getTime();
     if (V.hoy) c.hoy = V.hoy;
     else if (/^(antes|abierta|cerrada)$/.test(m || '')) c.hoy = new Date(m === 'antes' ? a - 864e5 : m === 'cerrada' ? z + 864e5 : (a + z) / 2).toISOString();
     var n = c.hoy ? new Date(String(c.hoy).length === 10 ? c.hoy + 'T12:00' : c.hoy) : new Date();
     c.st = n < new Date(c.abre) ? 'abre' : (n > new Date(c.cierra) ? 'cerrada' : 'activa');
+    // Sin configurar manda salvo que ?v= fuerce un momento.
+    if (c.sin && !V.hoy && !/^(antes|abierta|cerrada)$/.test(m || '')) c.st = 'sin';
+    if (m === 'sin') c.st = 'sin';
     return c;
   }
   /* Avance que fase.html guarda al pintar la declaración; sin avance real, el simulado de config-demo.js. */
@@ -182,22 +185,23 @@
         k = i === iv ? 'cur' : 'done';
         sub = i === iv ? 'En curso' : (f.id === 'numerica' ? 'Cerró el ' + dmy(w.cierra) : sub.replace(/^Hasta el/, 'Cerró el'));
       } else if (f.id === 'numerica') {
-        k = w.st === 'cerrada' ? 'done' : (w.st === 'abre' ? 'soon' : 'cur');
-        sub = w.st === 'cerrada' ? 'Cerró el ' + dmy(w.cierra) : (w.st === 'abre' ? 'Abre el ' + dmy(w.abre) : 'En curso');
+        k = w.st === 'cerrada' ? 'done' : (w.st === 'abre' || w.st === 'sin' ? 'soon' : 'cur');
+        sub = w.st === 'sin' ? 'Sin configurar' : w.st === 'cerrada' ? 'Cerró el ' + dmy(w.cierra) : (w.st === 'abre' ? 'Abre el ' + dmy(w.abre) : 'En curso');
       }
       // En su propia vista, la lista larga sigue su ciclo de vida (shared/ciclo.js).
       if (f.id === 'lista-larga' && view === 'lista-larga' && window.InscNumCiclo) {
         var ll = window.InscNumCiclo.cfg('lista-larga');
-        k = ll.st === 'cerrada' ? 'done' : (ll.st === 'antes' ? 'soon' : 'cur');
-        sub = ll.st === 'cerrada' ? 'Cerró el ' + dmy(ll.cierra) : (ll.st === 'antes' ? 'Abre el ' + dmy(ll.abre) : 'En curso');
+        k = ll.st === 'cerrada' ? 'done' : (ll.st === 'antes' || ll.st === 'sin' ? 'soon' : 'cur');
+        sub = ll.st === 'sin' ? 'Sin configurar' : ll.st === 'cerrada' ? 'Cerró el ' + dmy(ll.cierra) : (ll.st === 'antes' ? 'Abre el ' + dmy(ll.abre) : 'En curso');
       }
       // La nominal cierra a mano (comité) o sola al pasar la fecha: «Cerrada» es el cierre guardado o la fecha vencida.
       if (f.id === 'nominal' && view === 'nominal' && window.InscNumCiclo) {
         var nm = window.InscNumCiclo.cfg('nominal'), nc = null; try { nc = (JSON.parse(localStorage.getItem('naowee-inscnum-nominal') || 'null') || {}).cerrada; } catch (_) { }
         var vc = (window.InscNumV ? window.InscNumV() : {}).ciclo; if (vc) nc = vc === 'cerrada' ? { fecha: nm.hoy.slice(8, 10) + '/' + nm.hoy.slice(5, 7) + '/' + nm.hoy.slice(0, 4) } : null;
         if (!vc && !nc && nm.st === 'cerrada') nc = { fecha: nm.cierra.slice(8, 10) + '/' + nm.cierra.slice(5, 7) + '/' + nm.cierra.slice(0, 4) };
-        k = nc ? 'done' : (nm.st === 'antes' ? 'soon' : 'cur');
-        sub = nc ? 'Cerró el ' + nc.fecha.slice(0, 10).replace(/\//g, '-') : (nm.st === 'antes' ? 'Abre el ' + dmy(nm.abre) : 'En curso');
+        if (nm.st === 'sin') nc = null;
+        k = nc ? 'done' : (nm.st === 'antes' || nm.st === 'sin' ? 'soon' : 'cur');
+        sub = nc ? 'Cerró el ' + nc.fecha.slice(0, 10).replace(/\//g, '-') : nm.st === 'sin' ? 'Sin configurar' : (nm.st === 'antes' ? 'Abre el ' + dmy(nm.abre) : 'En curso');
       }
       if (f.id === view) { vi = i; back = k === 'done'; }
       return { f: f, i: i, k: k, sub: sub, pct: f.id === 'numerica' && k === 'cur' ? avance() : null };

@@ -11,8 +11,8 @@ window.InscNumLL = (function () {
   function dmyF(s) { return s.slice(8, 10) + '-' + s.slice(5, 7) + '-' + s.slice(0, 4); }
   function hoyTxt() { var h = fase().hoy || ''; return h.slice(8, 10) + '/' + h.slice(5, 7) + '/' + h.slice(0, 4); }
   function edita() { return !S.ro && fase().st === 'abierta'; }
-  function motivo() { var f = fase(); return f.st === 'antes' ? 'La lista larga abre el ' + dmyF(f.abre) + ' a las ' + f.abre.slice(11) + '.' : 'La lista larga cerró el ' + dmyF(f.cierra) + ': quedó en firme.'; }
-  function simGrupo() { return CI.grupo('lista-larga', { antes: 'Se ven los cupos; inscribir e importar abren con la etapa.', abierta: 'El delegado inscribe, importa y quita.', cerrada: 'Solo lectura: la lista pasa a la nominal.' }); }
+  function motivo() { var f = fase(); return f.st === 'sin' ? 'La lista larga aún no está configurada.' : f.st === 'antes' ? 'La lista larga abre el ' + dmyF(f.abre) + ' a las ' + f.abre.slice(11) + '.' : 'La lista larga cerró el ' + dmyF(f.cierra) + ': quedó en firme.'; }
+  function simGrupo() { return CI.grupo('lista-larga', { sin: 'Se ven los cupos declarados; aún no hay fechas ni inscritos.', antes: 'Se ven los cupos; inscribir e importar abren con la etapa.', abierta: 'El delegado inscribe, importa y quita.', cerrada: 'Solo lectura: la lista pasa a la nominal.' }); }
   function simLocal() {
     if (!CI) return;
     window.__inscnumLocalSim = { grupos: function () { return [simGrupo()]; }, set: function (a, v) { if (a === 'ciclo') { CI.simular('lista-larga', v); S.dlg = null; render(); try { window.dispatchEvent(new CustomEvent('inscnum-ciclo')); } catch (_) { } } } };
@@ -205,6 +205,8 @@ window.InscNumLL = (function () {
     return '<span title="' + esc(l.join(', ')) + '">' + l.slice(0, 2).map(esc).join(', ') + (l.length > 2 ? ' <span class="muted">+' + (l.length - 2) + '</span>' : '') + '</span>';
   }
   function inscritosDe(idx) { return idx === ATL ? leerMios() : sembrar(idx, cuposDe(idx), progreso(idx)); }
+  /* Sin configurar: la vista arranca en cero sin borrar lo guardado; la nominal (datos) sigue leyendo los inscritos. */
+  function insVista(idx) { return fase().st === 'sin' ? [] : inscritosDe(idx); }
   function uso(cupos, ins) {
     var u = {}; ins.forEach(function (p) { var k = p.dep + '|' + p.mod + '|' + p.g + '|' + (p.rol === 'S' ? 'S' : 'A'); u[k] = (u[k] || 0) + 1; });
     return cupos.map(function (c) {
@@ -219,7 +221,7 @@ window.InscNumLL = (function () {
   }
   function quedanTxt(u, rol) { var n = rol === 'S' ? u.qs : u.qa; return n + ' ' + (rol === 'S' ? (n === 1 ? 'suplente' : 'suplentes') : (n === 1 ? 'atleta' : 'atletas')); }
   function totales(idx) {
-    var cu = cuposDe(idx), ins = inscritosDe(idx), us = uso(cu, ins);
+    var cu = cuposDe(idx), ins = insVista(idx), us = uso(cu, ins);
     return { dec: cu.reduce(function (s, c) { return s + c.n; }, 0), ins: ins.length, decA: cu.reduce(function (s, c) { return s + c.a; }, 0), insA: ins.filter(function (p) { return p.rol !== 'S'; }).length, comp: us.filter(function (x) { return x.u >= x.c.n; }).length, mods: cu.length,
       ult: ins.length ? ins.reduce(function (m, p) { return fechaN(p.fecha) > fechaN(m) ? p.fecha : m; }, ins[0].fecha) : null };
   }
@@ -318,6 +320,7 @@ window.InscNumLL = (function () {
   function indCierre() {
     var f = fase(), h = f.hoy || f.abre;
     if (f.st === 'cerrada') return ind('Etapa cerrada', 'Cerrada', '', '<span class="ll-d">' + I.cal + 'Cerró el ' + dmyF(f.cierra) + ' · ' + f.cierra.slice(11) + '</span>', 'cz');
+    if (f.st === 'sin') return ind('Apertura de la etapa', 'Sin fechas', '', '<span class="ll-d">' + I.cal + 'Por definir</span>', 'cz');
     var a = CI ? CI.dias(h, f.abre) : 0, d = CI ? CI.dias(h, f.cierra) : 0;
     if (f.st === 'antes') return ind('Apertura de la etapa', Math.max(a, 0), a === 1 ? 'día para abrir' : 'días para abrir', '<span class="ll-d">' + I.cal + 'Abre el ' + dmyF(f.abre) + ' · ' + f.abre.slice(11) + '</span>', 'cz');
     return ind('Cierre de la etapa', Math.max(d, 0), d === 1 ? 'día restante' : 'días restantes', '<span class="ll-d">' + I.cal + dmyF(f.cierra) + ' · ' + f.cierra.slice(11) + '</span>', 'cz');
@@ -328,7 +331,7 @@ window.InscNumLL = (function () {
 
   /* ─── Una delegación: la del delegado (edita) o el detalle de Admin/Comité (solo lectura) ─── */
   function ctx() {
-    var cu = cuposDe(S.deleg), ins = inscritosDe(S.deleg);
+    var cu = cuposDe(S.deleg), ins = insVista(S.deleg);
     return { cu: cu, ins: ins, us: uso(cu, ins) };
   }
   function vistaDelegacion() {
@@ -342,7 +345,7 @@ window.InscNumLL = (function () {
       ? cabecera({ back: '<span class="ll-back">' + btn('Delegaciones', { v: 'mute', s: 'small', icon: 'chevron-left', a: ' data-act="volver"' }) + '</span>', title: esc(nom),
           acts: badge('Solo lectura: inscribe el delegado', 'neutral', 'quiet', ' icon="padlock-close" nwt-size="medium"'),
           p: fmt(x.ins.length) + ' de ' + fmt(dec) + ' cupos usados' + (x.ins.length ? ' · última inscripción el ' + totales(S.deleg).ult : ''), dl: dl + indCierre() })
-      : cabecera({ title: 'Lista larga', pill: estadoBadge(), p: fase().st === 'cerrada' ? 'La etapa cerró: su lista quedó en firme y pasa a la nominal.' : fase().st === 'antes' ? 'Revise sus cupos: podrá inscribir desde el ' + dmyF(fase().abre) + '.' : 'Inscriba a sus deportistas dentro de los cupos que declaró.', dl: dl + indCierre() });
+      : cabecera({ title: 'Lista larga', pill: estadoBadge(), p: fase().st === 'cerrada' ? 'La etapa cerró: su lista quedó en firme y pasa a la nominal.' : fase().st === 'sin' ? 'La lista larga aún no está configurada: ya ve los cupos que declaró, pero todavía no puede inscribir.' : fase().st === 'antes' ? 'Revise sus cupos: podrá inscribir desde el ' + dmyF(fase().abre) + '.' : 'Inscriba a sus deportistas dentro de los cupos que declaró.', dl: dl + indCierre() });
     var cupos = S.ro ? '' : resumenCupos(x);
     var tabla = '<section class="ll-card ll-card--tabla" aria-labelledby="ll-tins">' + tablaHtml(x) + '</section>';
     if (!S.ro) return head + cupos + tabla;
@@ -452,8 +455,8 @@ window.InscNumLL = (function () {
           '<span>' + esc(p.dep) + ' / ' + esc(p.mod) + ' · ' + GL[p.g] + ' · <span class="muted">' + RLN[p.rol === 'S' ? 'S' : 'A'] + '</span></span>', prCelda(p.pr), badge('Inscrito', 'positive', 'loud'),
           iconBtn('delete', 'Quitar a ' + p.nombres + ' ' + p.apellidos + ' de la lista', ' data-quitar="' + esc(p.id) + '" title="Quitar de la lista"')].slice(0, cols.length));
       }), ' class="ll-dt"') :
-        vacio(x.ins.length ? 'Nadie coincide con la búsqueda' : 'Todavía no hay deportistas inscritos',
-          x.ins.length ? 'Prueba con otro nombre o documento, o quita el filtro.' : (S.ro ? 'La delegación aún no ha inscrito a nadie en la lista larga.' : edita() ? 'Inscribe uno a uno o importa varios con la plantilla.' : motivo())));
+        vacio(x.ins.length ? 'Nadie coincide con la búsqueda' : fase().st === 'sin' ? 'La lista larga aún no está configurada' : 'Todavía no hay deportistas inscritos',
+          x.ins.length ? 'Prueba con otro nombre o documento, o quita el filtro.' : (fase().st === 'sin' ? 'Cuando se definan sus fechas y abra, aquí aparecerán los deportistas inscritos.' : S.ro ? 'La delegación aún no ha inscrito a nadie en la lista larga.' : edita() ? 'Inscribe uno a uno o importa varios con la plantilla.' : motivo())));
   }
   /* DC-075: la columna de documento va angosta; el dato es corto. */
   var COLS_INS = [{ t: 'Nombre completo', size: '2fr' }, { t: 'Documento', size: '112px' }, { t: 'Sexo', size: '80px' }, { t: 'Fecha de inscripción', size: '1fr' },

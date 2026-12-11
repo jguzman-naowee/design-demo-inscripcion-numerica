@@ -557,23 +557,25 @@ var WK='naowee-inscnum-ventana',WDEF={abre:'2027-03-01T08:00',cierra:'2027-03-30
 function p2(n){return (n<10?'0':'')+n}
 function dLoc(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+'T'+p2(d.getHours())+':'+p2(d.getMinutes())}
 /* ?v=fase:<momento> (mapa de flujos) lo simula solo en memoria; el Simular del panel lo suelta y vuelve a guardar. */
-var WOV=(function(v){return /^(antes|abierta|cerrada)$/.test(v.fase||'')?v.fase:null})(window.InscNumV?InscNumV():{});
+var WOV=(function(v){return /^(sin|antes|abierta|cerrada)$/.test(v.fase||'')?v.fase:null})(window.InscNumV?InscNumV():{});
 function wHoy(k,c){var a=new Date(c.abre).getTime(),z=new Date(c.cierra).getTime();return dLoc(new Date(k==='antes'?a-864e5:k==='cerrada'?z+864e5:(a+z)/2))}
-function wCfg(){var c={abre:WDEF.abre,cierra:WDEF.cierra,hoy:WDEF.hoy};try{var j=JSON.parse(localStorage.getItem(WK)||'null');if(j&&j.abre&&j.cierra){c.abre=j.abre;c.cierra=j.cierra;if('hoy' in j)c.hoy=j.hoy}}catch(_){}
+function wCfg(){var c={abre:WDEF.abre,cierra:WDEF.cierra,hoy:WDEF.hoy},sin=false;try{var j=JSON.parse(localStorage.getItem(WK)||'null');if(j){sin=j.sin===true;if(j.abre&&j.cierra){c.abre=j.abre;c.cierra=j.cierra;if('hoy' in j)c.hoy=j.hoy}}}catch(_){}
+ /* Sin configurar: el Admin aún no definió la ventana; las fechas guardadas se conservan para volver a ellas. */
+ if(WOV)sin=WOV==='sin';if(sin){c.st='sin';return c}
  if(WOV)c.hoy=wHoy(WOV,c);
  if(c.hoy&&c.hoy.length===10)c.hoy+='T12:00';var n=c.hoy||dLoc(new Date());c.st=n<c.abre?'antes':n>c.cierra?'cerrada':'abierta';return c}
 function wDmy(s){return s.slice(8,10)+'-'+s.slice(5,7)+'-'+s.slice(0,4)}
-function wSet(k){WOV=null;var c=wCfg();
- try{localStorage.setItem(WK,JSON.stringify({abre:c.abre,cierra:c.cierra,hoy:wHoy(k,c)}))}catch(_){}}
-function PILL(){var st=wCfg().st;return '<nwt-badge class="np-st" nwt-size="medium" nwt-variant="quiet" vignette nwt-theme="'+{antes:'informative',abierta:'positive',cerrada:'neutral'}[st]+'">'+{antes:'Aún no abre',abierta:'Abierta',cerrada:'Cerrada'}[st]+'</nwt-badge>'}
+function wSet(k){WOV=null;var c=wCfg(),o={abre:c.abre,cierra:c.cierra,hoy:k==='sin'?c.hoy:wHoy(k,c)};if(k==='sin')o.sin=true;
+ try{localStorage.setItem(WK,JSON.stringify(o))}catch(_){}}
+function PILL(){var st=wCfg().st;return '<nwt-badge class="np-st" nwt-size="medium" nwt-variant="quiet" vignette nwt-theme="'+{sin:'neutral',antes:'informative',abierta:'positive',cerrada:'neutral'}[st]+'">'+{sin:'Sin configurar',antes:'Aún no abre',abierta:'Abierta',cerrada:'Cerrada'}[st]+'</nwt-badge>'}
 /* Antes de abrir no hay declaraciones: un estado vacío en vez de un consolidado en ceros. */
-function ANTES(t){var c=wCfg();return '<div class="page">'+HEAD({t:t,s:'La inscripción numérica todavía no abre.'})+
- '<section class="ini-card"><nwt-empty-state class="fz-empty" show-action="false"'+at({heading:'Abre el '+wDmy(c.abre)+' a las '+c.abre.slice(11),description:'Cuando abra, aquí verá lo que declaren las delegaciones y podrá seguir su avance.'})+'></nwt-empty-state></section></div>'}
+function ANTES(t){var c=wCfg(),sin=c.st==='sin';return '<div class="page">'+HEAD({t:t,s:sin?'La inscripción numérica aún no tiene ventana de registro.':'La inscripción numérica todavía no abre.'})+
+ '<section class="ini-card"><nwt-empty-state class="fz-empty" show-action="false"'+at(sin?{heading:'La fase aún no está configurada',description:'Cuando el administrador defina la ventana de registro, aquí verá lo que declaren las delegaciones.'}:{heading:'Abre el '+wDmy(c.abre)+' a las '+c.abre.slice(11),description:'Cuando abra, aquí verá lo que declaren las delegaciones y podrá seguir su avance.'})+'></nwt-empty-state></section></div>'}
 /* Hero oficial (DC-023): back, título con acciones, descripción de una línea e indicadores; pestañas debajo. */
 function HEAD(o){
  return (window.parent!==window?'<inscnum-rail></inscnum-rail>':'')+'<section class="ini-card np-dc" aria-label="'+esc(o.t)+'">'+
  '<div class="np-h">'+(o.back?BTN('mute','Volver al consolidado',{'data-go':'c1',icon:'chevron-left',class:'back'},'small'):'')+
- '<div class="np-tt"><h1>'+o.t+'</h1>'+PILL()+(o.a&&wCfg().st!=='antes'?'<div class="np-acts hdr-a">'+o.a+'</div>':'')+'</div>'+(o.s?'<p>'+o.s+'</p>':'')+'</div>'+
+ '<div class="np-tt"><h1>'+o.t+'</h1>'+PILL()+(o.a&&!/^(sin|antes)$/.test(wCfg().st)?'<div class="np-acts hdr-a">'+o.a+'</div>':'')+'</div>'+(o.s?'<p>'+o.s+'</p>':'')+'</div>'+
  (o.k?'<dl class="np-k'+(o.w?' np-k--w':'')+'" aria-label="'+esc(o.kt||'Indicadores')+'">'+o.k+'</dl>':'')+'</section>'+
  (o.tab?TABS(o.tab):'')}
 // Un indicador del hero: etiqueta, valor con unidad y, opcional, nota o barra debajo.
@@ -976,7 +978,7 @@ function draw(k){
  var cs=null,ls=el.querySelector('.po-lst'),lt=ls?ls.scrollTop:0,vivo=ae&&ae.closest?ae.closest('nwt-searchbox'):null;
  if(vivo&&!el.contains(vivo))vivo=null;
  try{if(ae&&ae.type==='text')cs=[ae.selectionStart,ae.selectionEnd]}catch(_){}
- el.innerHTML='<div class="app">'+(wCfg().st==='antes'?ANTES({c1:'Inscripción numérica',c3:'Inscripción numérica',c4:'Exportar consolidado',c5:'Reporte consolidado',c6:'Tablero'}[k]):B[k]())+'</div>';
+ el.innerHTML='<div class="app">'+(/^(sin|antes)$/.test(wCfg().st)?ANTES({c1:'Inscripción numérica',c3:'Inscripción numérica',c4:'Exportar consolidado',c5:'Reporte consolidado',c6:'Tablero'}[k]):B[k]())+'</div>';
  // El buscador con foco se reinserta vivo: uno nuevo perdería teclas mientras hidrata.
  if(vivo){var nv=el.querySelector('nwt-searchbox[data-a="'+vivo.getAttribute('data-a')+'"]');if(nv){nv.replaceWith(vivo);focus=null;var qi=vivo.querySelector('input');if(qi){qi.focus({preventScroll:true});if(cs)try{qi.setSelectionRange(cs[0],cs[1])}catch(_){}}}}
  hidr(el);
@@ -1083,7 +1085,7 @@ function simEstado(){
  try{if(window.parent!==window)parent.postMessage({type:'inscnum-simular-estado',disponible:true,abierto:!b.hidden},'*')}catch(_){}
 }
 /* Las acciones de «Simular» viajan al panel del shell/marco como botones. */
-var FASE_OPS=[['antes','Aún no abre','Sin declaraciones: el comité ve cuándo abre.'],['abierta','Abierta','El comité sigue el avance y puede recordar.'],['cerrada','Cerrada','Cifras finales y sin recordatorios.']];
+var FASE_OPS=[['sin','Sin configurar','El admin aún no define la ventana: sin declaraciones ni fechas.'],['antes','Aún no abre','Sin declaraciones: el comité ve cuándo abre.'],['abierta','Abierta','El comité sigue el avance y puede recordar.'],['cerrada','Cerrada','Cifras finales y sin recordatorios.']];
 function simPost(){var gs=Array.prototype.filter.call(document.querySelectorAll('#pbar .sim-slot'),function(s){return !s.hidden}).map(function(s){var b=s.querySelector('button');return {attr:b.getAttribute('data-sim'),label:s.getAttribute('data-for')==='*'?'Datos de la sesión':'Recordatorios',opts:[['go',b.textContent]],cur:'',accion:true}});
  gs.unshift({attr:'fase',label:'Ciclo de vida de la fase',opts:FASE_OPS,cur:wCfg().st});
  try{if(window.parent!==window)parent.postMessage({type:'inscnum-sim',grupos:gs},'*')}catch(_){}}
