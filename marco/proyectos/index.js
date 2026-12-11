@@ -801,16 +801,25 @@ window.PROYECTOS = [
       "vistas": "docs/vistas.json"
     },
     "cambios": {
-      "pendiente": [
-        {
-          "id": "CH-061",
-          "tipo": "nuevo",
-          "texto": "Ciclo de vida de la fase: nuevo primer momento «Sin configurar» en numérica, lista larga y nominal, con lo heredado de la fase anterior a la vista y lo propio de la fase en cero",
-          "detalle": "Se elige en Simular › Ciclo de vida de la fase en los tres roles; los indicadores y el riel de etapas arrancan en cero y sin fechas, y lo guardado vuelve al elegir otro momento. En el Admin la ventana arranca sin fechas ni porcentaje y pasa a «Aún no abre» al definir apertura y cierre.",
-          "fecha": "2026-12-11"
-        }
-      ],
+      "pendiente": [],
       "versiones": [
+        {
+          "version": "0.10.0",
+          "fecha": "2026-12-11",
+          "cambios": [
+            {
+              "id": "CH-061",
+              "tipo": "nuevo",
+              "texto": "Ciclo de vida de la fase: nuevo primer momento «Sin configurar» en numérica, lista larga y nominal, con lo heredado de la fase anterior a la vista y lo propio de la fase en cero",
+              "detalle": "Se elige en Simular › Ciclo de vida de la fase en los tres roles; los indicadores y el riel de etapas arrancan en cero y sin fechas, y lo guardado vuelve al elegir otro momento. En el Admin la ventana arranca sin fechas ni porcentaje y pasa a «Aún no abre» al definir apertura y cierre.",
+              "fecha": "2026-12-11",
+              "commits": [
+                "8832129"
+              ]
+            }
+          ],
+          "hasta": "8832129"
+        },
         {
           "version": "0.9.1",
           "fecha": "2026-12-11",
