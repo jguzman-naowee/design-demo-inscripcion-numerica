@@ -856,7 +856,10 @@ window.PROYECTOS = [
           "donde": "Admin › Numérica › Ventana de la fase",
           "fecha": "2026-12-14",
           "app": "admin",
-          "ver": "../../../admin.html#numerica/a5"
+          "ver": "../../../admin.html#numerica/a5",
+          "commits": [
+            "4f1a951"
+          ]
         }
       ],
       "versiones": [
