@@ -824,14 +824,20 @@
           "HU-NO-P08"
         ],
         "fecha": "2026-12-14",
-        "app": "admin"
+        "app": "admin",
+        "commits": [
+          "38c7371"
+        ]
       },
       {
         "id": "CH-078",
         "tipo": "ajuste",
         "texto": "Nominal: antes de abrir, la columna «Por decidir» de la tabla de delegaciones muestra «—» en vez de contar a todos los inscritos",
         "donde": "Comité › Nominal · Admin › Nominal",
-        "fecha": "2026-12-14"
+        "fecha": "2026-12-14",
+        "commits": [
+          "38c7371"
+        ]
       }
     ],
     "versiones": [
