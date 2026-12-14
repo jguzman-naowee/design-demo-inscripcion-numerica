@@ -6,6 +6,8 @@ Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a m
 
 ### Demo
 
+- `CH-078` **Ajuste**: Nominal: antes de abrir, la columna «Por decidir» de la tabla de delegaciones muestra «—» en vez de contar a todos los inscritos · **Dónde:** Comité › Nominal · Admin › Nominal · 2026-12-14
+- `CH-077` **Nuevo**: Nominal: una solicitud de sobreestimación sin responder al cierre por fecha queda «Vencida» y la delegación se finaliza con el cupo oficial — La tabla de solicitudes del Admin suma el filtro «Vencidas» y el detalle de la delegación muestra la solicitud vencida. Para verla: Simular › Ciclo de vida de la fase › Cerrada por fecha; Atlántico llega al cierre con una solicitud sin responder. _(admin)_ · **Dónde:** Admin › Nominal › Solicitudes de sobreestimación · **Documentado en:** HU-NO-P08 · 2026-12-14
 - `CH-076` **Ajuste**: Admin: el encabezado de la parametrización ya no muestra «Fases del evento» _(admin)_ · 2026-12-14 · código en GitHub: [fcb2621](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/fcb2621)
 - `CH-075` **Ajuste**: Admin: en «Sin configurar», el porcentaje de sobreestimación muestra 0 mientras no se defina y se puede guardar así; antes el campo salía vacío _(admin)_ · 2026-12-14 · [abrir en la demo](../../../admin.html#numerica/a5) · código en GitHub: [fcb2621](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/fcb2621)
 

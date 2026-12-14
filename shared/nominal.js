@@ -256,15 +256,23 @@ window.InscNumNom = (function () {
   /* Al pasar la fecha de cierre la fase cierra sola; a las delegaciones sin finalizar se les completa con la regla de siempre. */
   function cierrePorFecha(st) {
     var z = ciclo().cierra, f = z.slice(8, 10) + '/' + z.slice(5, 7) + '/' + z.slice(0, 4) + ' ' + z.slice(11);
-    finalizarTodas(st, f); st.cerrada = { fecha: f, auto: true }; guardar(st);
+    finalizarTodas(st, f); st.cerrada = { fecha: f, auto: true };
+    // La fecha tope de una solicitud es el cierre de la nominal: la pendiente vence y rige el cupo oficial.
+    st.sol.forEach(function (s) { if (s.est === 'pend') { s.est = 'venc'; s.fechaRes = f; } });
+    guardar(st);
   }
   function autoCierre() { if (OVER) return; var st = leer(); if (!st.cerrada && ciclo().st === 'cerrada') cierrePorFecha(st); }
+  // Para ver «Vencida»: Atlántico llega al cierre por fecha con una solicitud sin responder.
+  function solSinRespuesta(st) {
+    var ll = LL(), m = ll && modelo(ll.ATL), dep = m ? elegibles(st, m)[0] : null, z = ciclo().abre; if (!dep) return;
+    st.sol.push({ id: 's-venc', deleg: ll.ATL, dep: dep, just: 'Pedimos llevar a los atletas inscritos por encima del cupo.', fecha: z.slice(8, 10) + '/' + z.slice(5, 7) + '/' + z.slice(0, 4) + ' ' + z.slice(11), est: 'pend' });
+  }
   function simular(v) {
     // Cada momento parte de cero (CI.simular borra lo guardado) y siembra solo lo suyo.
     OVER = null;
     if (CI) CI.simular('nominal', v === 'sin' ? 'sin' : v === 'antes' ? 'antes' : v === 'fecha' ? 'cerrada' : 'abierta');
     var st = { cerrada: null, d: {}, sol: [] };
-    if (v === 'fecha') cierrePorFecha(st);
+    if (v === 'fecha') { solSinRespuesta(st); cierrePorFecha(st); }
     if (v === 'lista' || v === 'cerrada') finalizarTodas(st);
     if (v === 'cerrada') st.cerrada = { fecha: ahora() };
     if (v === 'lista' || v === 'cerrada') guardar(st);
@@ -391,19 +399,19 @@ window.InscNumNom = (function () {
     return o;
   }
   function solBadge(s) {
-    return s.est === 'ok' ? bdg('positive', 'loud', 'Aprobada') : s.est === 'rech' ? bdg('negative', 'loud', 'Rechazada') : bdg('caution', 'quiet', 'Pendiente');
+    return s.est === 'ok' ? bdg('positive', 'loud', 'Aprobada') : s.est === 'rech' ? bdg('negative', 'loud', 'Rechazada') : s.est === 'venc' ? off('Vencida') : bdg('caution', 'quiet', 'Pendiente');
   }
   function solTabla(l, acc, conDel) {
     var cols = (conDel ? [['Delegación', '1fr']] : []).concat([['Deporte', '1fr'], ['Justificación', 'minmax(220px, 2fr)', 'nm-just'], ['Solicitada el', '150px', 'muted'], ['Estado', '1fr']]).concat(acc ? [['Acción', '200px', 'nm-end', 1]] : []);
     return dtab('nm-sol', cols, l.map(function (s) {
-      var det = s.est === 'rech' ? 'Motivo: ' + esc(s.motivo) : s.est === 'ok' ? 'El ' + esc(s.fechaRes) : '';
+      var det = s.est === 'rech' ? 'Motivo: ' + esc(s.motivo) : s.est === 'ok' ? 'El ' + esc(s.fechaRes) : s.est === 'venc' ? 'Sin respuesta al cierre del ' + esc(s.fechaRes) + '; rige el cupo oficial' : '';
       return fila(cols, (conDel ? ['<span class="ll-del">' + esc(nombre(s.deleg)) + '</span>'] : []).concat([esc(s.dep), esc(s.just), esc(s.fecha),
         '<span class="nm-est">' + solBadge(s) + (det ? '<span class="nm-mot">' + det + '</span>' : '') + '</span>'])
         .concat(acc ? [s.est === 'pend' ? '<span class="nm-acc">' + btn('mute', 'Rechazar', { 'data-rech': s.id }, 'small') + btn('loud', 'Aprobar', { 'data-apr': s.id }, 'small') + '</span>' : ''] : []));
     }), 'No hay solicitudes de sobreestimación.');
   }
   function bandeja(st) {
-    var EST = [['', 'Todas'], ['pend', 'Pendientes'], ['ok', 'Aprobadas'], ['rech', 'Rechazadas']];
+    var EST = [['', 'Todas'], ['pend', 'Pendientes'], ['ok', 'Aprobadas'], ['rech', 'Rechazadas'], ['venc', 'Vencidas']];
     var l = st.sol.map(function (s, i) { return { s: s, i: i }; }).filter(function (x) { return !S.sest || x.s.est === S.sest; })
       .sort(function (a, b) { return (a.s.est === 'pend' ? 0 : 1) - (b.s.est === 'pend' ? 0 : 1) || b.i - a.i; }).map(function (x) { return x.s; });
     return '<section class="ll-card" aria-labelledby="nm-tsol"><div class="ll-bar"><h2 id="nm-tsol">Solicitudes de sobreestimación <span class="ll-count">' + l.length + '</span></h2><div class="ll-acts">' +
@@ -442,7 +450,7 @@ window.InscNumNom = (function () {
       search('q', 'Buscar delegación', S.q) + '</div></div>' +
       dtab('ll-table--del', DCOL, vis.map(function (x) {
         return fila(DCOL, ['<span class="ll-del">' + esc(x.nom) + '</span>', '<span class="nm-est">' + estBadge(x.r) + (pendiente(st, x.i) ? bdg('caution', 'mute', 'Sobreestimación pendiente', ' bordered') : '') + '</span>', fmt(x.m.total), fmt(x.rs.A + x.rs.S),
-          x.rs.dec ? '<span class="nm-dec">' + x.rs.dec + '</span>' : '<span class="muted">—</span>', '<span class="muted">' + (x.r.est === 'fin' && x.r.fin ? esc(x.r.fin.fecha) : '—') + '</span>',
+          !antes() && x.rs.dec ? '<span class="nm-dec">' + x.rs.dec + '</span>' : '<span class="muted">—</span>', '<span class="muted">' + (x.r.est === 'fin' && x.r.fin ? esc(x.r.fin.fecha) : '—') + '</span>',
           x.m.total ? btn('mute', S.code === 'comite' && !ro() && x.r.est !== 'fin' ? 'Revisar' : 'Ver detalle', { 'data-deleg': x.i, 'icon-end': 'chevron-right' }, 'small') : '']);
       }), 'Ninguna delegación coincide con la búsqueda.') + '</section>';
   }

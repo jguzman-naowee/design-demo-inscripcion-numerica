@@ -813,6 +813,25 @@
         "commits": [
           "fcb2621"
         ]
+      },
+      {
+        "id": "CH-077",
+        "tipo": "nuevo",
+        "texto": "Nominal: una solicitud de sobreestimación sin responder al cierre por fecha queda «Vencida» y la delegación se finaliza con el cupo oficial",
+        "detalle": "La tabla de solicitudes del Admin suma el filtro «Vencidas» y el detalle de la delegación muestra la solicitud vencida. Para verla: Simular › Ciclo de vida de la fase › Cerrada por fecha; Atlántico llega al cierre con una solicitud sin responder.",
+        "donde": "Admin › Nominal › Solicitudes de sobreestimación",
+        "hu": [
+          "HU-NO-P08"
+        ],
+        "fecha": "2026-12-14",
+        "app": "admin"
+      },
+      {
+        "id": "CH-078",
+        "tipo": "ajuste",
+        "texto": "Nominal: antes de abrir, la columna «Por decidir» de la tabla de delegaciones muestra «—» en vez de contar a todos los inscritos",
+        "donde": "Comité › Nominal · Admin › Nominal",
+        "fecha": "2026-12-14"
       }
     ],
     "versiones": [
