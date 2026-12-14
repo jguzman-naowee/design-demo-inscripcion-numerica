@@ -841,15 +841,22 @@ function a5Wire(){
  function stNow(){return stR}
  function sobUpd(st){var lock=st!=='Aún no abre'&&st!=='Sin configurar',i=$('#w-sp'),p=SOBR.pct();
   if(lock){sobD=null;i.value=p;$('#w-se').hidden=true}
-  var vac=!lock&&SINP&&sobD==null,d=sobD!=null?sobD:p,dirty=sobD!=null&&(sobD!==p||SINP),bad=!$('#w-se').hidden;i.disabled=lock;
+  var vac=!lock&&SINP&&sobD==null,d=sobD!=null?sobD:p,dirty=sobD!=null&&(sobD!==p||SINP),bad=!lock&&!pctOk(i.value)&&!(vac&&document.activeElement!==i);i.disabled=lock;
   if(vac&&document.activeElement!==i)i.value='0';
   var b=$('#w-sob-st');bt(b,lock?'Bloqueada':'Editable hasta la apertura');b.setAttribute('nwt-theme',lock?'neutral':'informative');
-  $('#w-sx').innerHTML=vac?'Atletas: cupo 10 → <b>10 + el % que definas</b> · suplentes: sin cambio':'Atletas: cupo 10 → <b>'+Math.ceil(10*(100+d)/100)+'</b> · suplentes: sin cambio';
+  $('#w-sx').innerHTML=bad?'Atletas: cupo 10 → <b>—</b> · suplentes: sin cambio':vac?'Atletas: cupo 10 → <b>10 + el % que definas</b> · suplentes: sin cambio':'Atletas: cupo 10 → <b>'+Math.ceil(10*(100+d)/100)+'</b> · suplentes: sin cambio';
   if(vac){$('#w-sn').textContent='Sin definir: guárdalo antes de la apertura.';$('#w-sf').hidden=false;$('#w-ss').disabled=bad;return}
   $('#w-sn').textContent=lock?(st==='Cerrada'?'La fase cerró':'La fase ya abrió')+': el '+p+' % quedó fijo.':dirty?'Sin guardar: la delegación sigue viendo el '+p+' %.':'Guardado: la delegación ve el '+p+' %.';
   $('#w-sf').hidden=lock;$('#w-ss').disabled=!dirty||bad}
- $('#w-sp').oninput=function(){var t=this.value.trim(),ok=/^\d{1,3}$/.test(t)&&+t<=100;$('#w-se').hidden=ok;if(ok)sobD=+t;sobUpd(stNow())};
- $('#w-ss').onclick=function(){if(sobD==null&&SINP&&$('#w-se').hidden)sobD=0;if(this.disabled||sobD==null)return;SOBR.set(sobD);sobD=null;SINP=false;if(SIN)guardaSin(true);sobUpd(stNow());toast('Porcentaje de sobreestimación guardado: la delegación ya ve el '+SOBR.pct()+' %.')};
+ /* Solo enteros de 0 a 100: el punto, la coma y cualquier otro carácter se bloquean al escribir o pegar. */
+ function pctOk(t){t=String(t).trim();return /^\d{1,3}$/.test(t)&&+t<=100}
+ function pctMsg(t){$('#w-se').textContent=t;$('#w-se').hidden=false}
+ $('#w-sp').addEventListener('beforeinput',function(e){var d=e.data!=null?e.data:e.dataTransfer?e.dataTransfer.getData('text'):'';
+  if(d&&/\D/.test(d)){e.preventDefault();pctMsg(/[.,]/.test(d)?'Solo números enteros: sin decimales.':'Solo números enteros entre 0 y 100.')}});
+ $('#w-sp').oninput=function(){if(/\D/.test(this.value))this.value=this.value.replace(/\D/g,'');var t=this.value,ok=pctOk(t);
+  if(ok){$('#w-se').hidden=true;sobD=+t}else pctMsg(t===''?'Ingresa un número entero entre 0 y 100.':'El máximo es 100 %.');sobUpd(stNow())};
+ $('#w-sp').addEventListener('change',function(){if(pctOk(this.value)&&String(+this.value)!==this.value)this.value=String(+this.value)});
+ $('#w-ss').onclick=function(){if(sobD==null&&SINP&&pctOk($('#w-sp').value))sobD=0;if(this.disabled||sobD==null)return;SOBR.set(sobD);sobD=null;SINP=false;if(SIN)guardaSin(true);sobUpd(stNow());toast('Porcentaje de sobreestimación guardado: la delegación ya ve el '+SOBR.pct()+' %.')};
  function saveV(){var o=$('#w-ao').value+'T'+$('#w-ho').value,c=$('#w-ac').value+'T'+$('#w-hc').value;
   if(!$('#w-ao').value||!$('#w-ac').value||!$('#w-ho').value||!$('#w-hc').value||c<=o||cruzaLL(c))return false;
   try{localStorage.setItem(VKEY,JSON.stringify({abre:o,cierra:c,hoy:nowVal()}));return true}catch(_){return false}}

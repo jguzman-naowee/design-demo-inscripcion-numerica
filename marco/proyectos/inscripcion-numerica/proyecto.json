@@ -838,6 +838,16 @@
         "commits": [
           "38c7371"
         ]
+      },
+      {
+        "id": "CH-079",
+        "tipo": "ajuste",
+        "texto": "Admin: el porcentaje de sobreestimación solo acepta números enteros de 0 a 100; el punto, la coma y otros caracteres no se pueden escribir ni pegar",
+        "detalle": "Al intentarlo, el campo avisa «Solo números enteros: sin decimales.» Con un valor inválido, «Así queda» muestra «—» en vez de un resultado viejo, y los ceros a la izquierda se quitan al salir del campo.",
+        "donde": "Admin › Numérica › Ventana de la fase",
+        "fecha": "2026-12-14",
+        "app": "admin",
+        "ver": "../../../admin.html#numerica/a5"
       }
     ],
     "versiones": [
