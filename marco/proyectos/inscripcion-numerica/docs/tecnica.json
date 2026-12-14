@@ -56,8 +56,8 @@
       "grupo": "Inscripción numérica",
       "id": "Sin configurar",
       "titulo": "Cada fase arranca sin configurar",
-      "texto": "Primer momento del ciclo en las tres fases: lo que la fase hereda de la anterior ya se ve y lo propio arranca en cero, sin fechas. La numérica sale de ese estado cuando el admin guarda apertura y cierre; el % de sobreestimación no cuenta hasta que lo guarde. En la demo es `sin: true` en la ventana de la fase (shared/ciclo.js) y no borra lo guardado.",
-      "fuente": "Decisión del 11-dic-2026"
+      "texto": "Primer momento del ciclo en las tres fases: lo que la fase hereda de la anterior ya se ve y lo propio arranca en cero, sin fechas. La numérica sale de ese estado cuando el admin guarda apertura y cierre; el % de sobreestimación no cuenta hasta que lo guarde. En la demo es `sin: true` en la ventana de la fase (shared/ciclo.js). Elegir cualquier momento en Simular reinicia la fase y las siguientes: se borra lo guardado y las fechas vuelven a las de ejemplo.",
+      "fuente": "Decisiones del 11 y 14-dic-2026"
     },
     {
       "grupo": "Inscripción numérica",
