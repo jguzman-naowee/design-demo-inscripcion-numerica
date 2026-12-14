@@ -6,8 +6,8 @@ Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a m
 
 ### Demo
 
-- `CH-076` **Ajuste**: Admin: el encabezado de la parametrización ya no muestra «Fases del evento» _(admin)_ · 2026-12-14
-- `CH-075` **Ajuste**: Admin: en «Sin configurar», el porcentaje de sobreestimación muestra 0 mientras no se defina y se puede guardar así; antes el campo salía vacío _(admin)_ · 2026-12-14 · [abrir en la demo](../../../admin.html#numerica/a5)
+- `CH-076` **Ajuste**: Admin: el encabezado de la parametrización ya no muestra «Fases del evento» _(admin)_ · 2026-12-14 · código en GitHub: [fcb2621](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/fcb2621)
+- `CH-075` **Ajuste**: Admin: en «Sin configurar», el porcentaje de sobreestimación muestra 0 mientras no se defina y se puede guardar así; antes el campo salía vacío _(admin)_ · 2026-12-14 · [abrir en la demo](../../../admin.html#numerica/a5) · código en GitHub: [fcb2621](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/fcb2621)
 
 ## v0.10.2 · 2026-12-14 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/compare/36d0abe...cbb300e)
 
