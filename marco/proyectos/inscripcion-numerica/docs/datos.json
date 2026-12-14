@@ -691,9 +691,9 @@
         },
         {
           "nombre": "Estado",
-          "tipo": "Pendiente · Aprobada · Rechazada",
+          "tipo": "Pendiente · Aprobada · Rechazada · Vencida",
           "obligatorio": "auto",
-          "reglas": "Pendiente bloquea finalizar esa delegación."
+          "reglas": "Pendiente bloquea finalizar esa delegación. Al cierre por fecha, la pendiente pasa a Vencida y rige el cupo oficial."
         },
         {
           "nombre": "Respuesta",

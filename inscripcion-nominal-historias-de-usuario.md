@@ -104,11 +104,11 @@ delegación cuando esté lista, para avanzar por partes sin hacer esperar a las 
 **Criterios de aceptación:**
 
 - Estados por delegación: **Pendiente** (sin tocar) → **Promoción en curso** (hay cambios guardados) →
-  **Finalizada**.
+  **Finalizada**, y **Reabierta** si se reabre una finalizada.
 - Con la promoción en curso todo es editable y se guarda sin validar que todas las filas estén decididas.
 - «Finalizar» solo se habilita si ninguna fila queda «Por decidir» y nada supera un cupo o tope.
 - Al finalizar, la delegación queda bloqueada y el delegado ve el resultado (HU-NO-P05).
-- Mientras la fase siga abierta, una delegación finalizada se puede **reabrir**; vuelve a promoción en curso
+- Mientras la fase siga abierta, una delegación finalizada se puede **reabrir**; queda **Reabierta** (en el filtro cuenta con promoción en curso)
   y queda registro de quién la reabrió y cuándo.
 
 ## HU-NO-P04 — Cerrar la inscripción nominal
@@ -186,7 +186,9 @@ para autorizar excepciones puntuales sin cambiar la regla global.
 **Criterios de aceptación:**
 
 - Bandeja «Solicitudes de sobreestimación»: delegación, deporte, justificación, fecha y estado
-  (Pendiente, Aprobada, Rechazada).
+  (Pendiente, Aprobada, Rechazada, Vencida).
+- **Vencida (14-dic-2026):** si la nominal cierra por fecha con una solicitud sin responder, la solicitud
+  vence y la delegación se finaliza con el cupo oficial.
 - Aprobar sube el cupo de **atletas** de cada fila de ese deporte a `ceil(oficial × (1 + %))`; los límites
   que cruzan modalidades (Esgrima, H+M) suben igual. Suplentes no cambian.
 - Rechazar pide un motivo, que el comité ve.

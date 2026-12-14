@@ -732,11 +732,11 @@
       "titulo": "Promoción en curso y finalización por delegación",
       "texto": "Como comité organizador, quiero guardar mis decisiones sin cerrarlas y finalizar cada delegación cuando esté lista, para avanzar por partes sin hacer esperar a las delegaciones ya revisadas.",
       "criterios": [
-        "Estados por delegación: Pendiente (sin tocar) → Promoción en curso (hay cambios guardados) → Finalizada.",
+        "Estados por delegación: Pendiente (sin tocar) → Promoción en curso (hay cambios guardados) → Finalizada, y Reabierta si se reabre una finalizada.",
         "Con la promoción en curso todo es editable y se guarda sin validar que todas las filas estén decididas.",
         "«Finalizar» solo se habilita si ninguna fila queda «Por decidir» y nada supera un cupo o tope.",
         "Al finalizar, la delegación queda bloqueada y el delegado ve el resultado (HU-NO-P05).",
-        "Mientras la fase siga abierta, una delegación finalizada se puede reabrir; vuelve a promoción en curso y queda registro de quién la reabrió y cuándo."
+        "Mientras la fase siga abierta, una delegación finalizada se puede reabrir; queda Reabierta (en el filtro cuenta con promoción en curso) y queda registro de quién la reabrió y cuándo."
       ],
       "recorrido": false,
       "vistas": [
@@ -827,7 +827,8 @@
       "titulo": "Aprobar o rechazar la solicitud de sobreestimación (admin)",
       "texto": "Como administrador de plataforma, quiero revisar las solicitudes de sobreestimación del comité, para autorizar excepciones puntuales sin cambiar la regla global.",
       "criterios": [
-        "Bandeja «Solicitudes de sobreestimación»: delegación, deporte, justificación, fecha y estado (Pendiente, Aprobada, Rechazada).",
+        "Bandeja «Solicitudes de sobreestimación»: delegación, deporte, justificación, fecha y estado (Pendiente, Aprobada, Rechazada, Vencida).",
+        "Si la nominal cierra por fecha con una solicitud sin responder, la solicitud queda Vencida y la delegación se finaliza con el cupo oficial.",
         "Aprobar sube el cupo de atletas de cada fila de ese deporte a `ceil(oficial × (1 + %))`; los límites que cruzan modalidades (Esgrima, H+M) suben igual. Suplentes no cambian.",
         "Rechazar pide un motivo, que el comité ve.",
         "Las filas con la excepción aprobada muestran «Cupo ampliado por excepción» a los tres roles.",
