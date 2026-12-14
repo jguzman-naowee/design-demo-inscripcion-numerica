@@ -757,7 +757,7 @@
         "Una delegación sin inscritos en la lista larga (ej. Vichada) cuenta como finalizada («Sin inscritos»).",
         "Pide confirmación con un aviso explícito: el cierre es definitivo y nadie podrá cambiar nada.",
         "Al cerrar, ninguna delegación se puede reabrir y todos los roles quedan en solo lectura.",
-        "Cierre por fecha: si llega la fecha de cierre (30-09-2027) con delegaciones sin finalizar, la fase cierra sola y a esas delegaciones se les completan los pendientes con la regla de siempre (atleta si cabe, si no suplente, si no no promovido).",
+        "Cierre por fecha: si llega la fecha de cierre (30-09-2027) con delegaciones sin finalizar, la fase cierra sola y a esas delegaciones se les completan los pendientes con la regla de siempre (atleta si cabe, si no suplente, si no no promovido). Una solicitud de sobreestimación sin responder queda Vencida y rige el cupo oficial.",
         "El cierre manual y el de fecha dejan la fase igual: en firme y en solo lectura."
       ],
       "recorrido": false,
@@ -793,7 +793,7 @@
       "titulo": "Seguir el avance de la fase (admin)",
       "texto": "Como administrador, quiero ver en qué estado está cada delegación en la nominal, para saber cuánto falta para cerrar la fase.",
       "criterios": [
-        "Ve las 34 delegaciones con su estado (pendiente, promoción en curso, finalizada) y el conteo de cada uno.",
+        "Ve las 34 delegaciones con su estado (pendiente, promoción en curso, finalizada, reabierta) y el conteo de cada uno.",
         "Ve el detalle de cada delegación igual que el comité, sin poder editar.",
         "Ve en qué momento está la fase: Sin configurar, Aún no abre, Abierta, Lista para cerrar o Cerrada."
       ],

@@ -46,8 +46,9 @@
 - **Ciclo de vida de la fase** (1-dic-2026): Sin configurar · Aún no abre · Abierta · Lista para cerrar · Cerrada.
   En el demo abre el 01-09-2027 a las 08:00 y cierra el 30-09-2027 a las 23:59.
   - **Sin configurar** (11-dic-2026): se ven las personas de la lista larga; nadie promovido, sin fechas y
-    sin edición. Lo guardado no se borra.
-  - **Aún no abre:** nadie edita; las 34 delegaciones aparecen pendientes y todos ven la fecha de apertura.
+    sin edición. «Por decidir» muestra «—».
+  - **Aún no abre:** nadie edita; las 34 delegaciones aparecen pendientes, «Por decidir» muestra «—» y todos
+    ven la fecha de apertura.
   - **Abierta:** el comité promueve y finaliza delegación por delegación.
   - **Lista para cerrar:** sigue abierta, con las 34 finalizadas; el comité ya puede cerrar y todavía
     puede reabrir una delegación.
@@ -129,6 +130,7 @@ delegaciones estén finalizadas, para dejar en firme la lista oficial de quienes
 - **Cierre por fecha:** si llega la fecha de cierre (30-09-2027) con delegaciones sin finalizar, la fase cierra
   sola. A esas delegaciones se les completan los pendientes con la regla de siempre (atleta si cabe, si no
   suplente, si no no promovido). El aviso del comité lo anticipa y, ya cerrada, dice «Cerró sola el <fecha>».
+  Una solicitud de sobreestimación sin responder queda **Vencida** y rige el cupo oficial (HU-NO-P08).
 - Los dos cierres, el manual y el de fecha, dejan la fase igual: en firme y en solo lectura.
 - (Por definir) Si el cierre genera un listado oficial o certificado descargable, como en la numérica.
 
@@ -159,7 +161,7 @@ saber cuánto falta para cerrar la fase.
 
 **Criterios de aceptación:**
 
-- Ve las 34 delegaciones con su estado (pendiente, promoción en curso, finalizada) y el conteo de cada uno.
+- Ve las 34 delegaciones con su estado (pendiente, promoción en curso, finalizada, reabierta) y el conteo de cada uno.
 - Ve el detalle de cada delegación igual que el comité, sin poder editar.
 - Ve en qué momento está la fase: Sin configurar, Aún no abre, Abierta, Lista para cerrar o Cerrada.
 
