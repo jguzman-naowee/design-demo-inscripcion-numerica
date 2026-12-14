@@ -801,7 +801,23 @@ window.PROYECTOS = [
       "vistas": "docs/vistas.json"
     },
     "cambios": {
-      "pendiente": [],
+      "pendiente": [
+        {
+          "id": "CH-075",
+          "tipo": "ajuste",
+          "texto": "Admin: en «Sin configurar», el porcentaje de sobreestimación muestra 0 mientras no se defina y se puede guardar así; antes el campo salía vacío",
+          "fecha": "2026-12-14",
+          "app": "admin",
+          "ver": "../../../admin.html#numerica/a5"
+        },
+        {
+          "id": "CH-076",
+          "tipo": "ajuste",
+          "texto": "Admin: el encabezado de la parametrización ya no muestra «Fases del evento»",
+          "fecha": "2026-12-14",
+          "app": "admin"
+        }
+      ],
       "versiones": [
         {
           "version": "0.10.2",

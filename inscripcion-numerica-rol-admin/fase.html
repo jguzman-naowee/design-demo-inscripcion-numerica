@@ -266,7 +266,7 @@ function tabsUp(){$$('nwt-tabs.ph-tabs').forEach(function(t){if(t._w)return;t._w
 var TABS=[['a5','Ventana de la fase'],['a1','Cupos'],['a4','Límites conjuntos']];
 /* Con pestañas, título, bajada y estado son los de la fase; el texto y la acción de cada vista van bajo las pestañas. */
 var evtD=function(t,v,n){return '<div><dt>'+t+'</dt><dd><span class="ph-v"><b'+(/^\d+$/.test(v)?'':' class="t"')+'>'+v+'</b></span>'+(n?'<span class="ph-n">'+n+'</span>':'')+'</dd></div>'};
-var EVT='<dl class="ph-k" aria-label="Datos del evento (solo lectura)">'+evtD('Evento','XXIII Juegos Deportivos Nacionales')+evtD('Fechas del evento','<span class="nw">01-11-2027</span> al <span class="nw">20-11-2027</span>','Fechas de ejemplo')+evtD('Categoría','Única')+evtD('Fases del evento','1')+'</dl>';
+var EVT='<dl class="ph-k" aria-label="Datos del evento (solo lectura)">'+evtD('Evento','XXIII Juegos Deportivos Nacionales')+evtD('Fechas del evento','<span class="nw">01-11-2027</span> al <span class="nw">20-11-2027</span>','Fechas de ejemplo')+evtD('Categoría','Única')+'</dl>';
 var HTIT='Parametrización de la inscripción numérica',HSUB='Cupos, límites conjuntos y ventana de registro de la fase.';
 var PILL={'Sin configurar':'gr','Aún no abre':'inf','Abierta':'ok','Cerrada':'gr','Revisar fechas':'wa'};
 /* Estado de la ventana para la píldora de las pestañas; a5 lo refresca en vivo desde upd(). */
@@ -842,14 +842,14 @@ function a5Wire(){
  function sobUpd(st){var lock=st!=='Aún no abre'&&st!=='Sin configurar',i=$('#w-sp'),p=SOBR.pct();
   if(lock){sobD=null;i.value=p;$('#w-se').hidden=true}
   var vac=!lock&&SINP&&sobD==null,d=sobD!=null?sobD:p,dirty=sobD!=null&&(sobD!==p||SINP),bad=!$('#w-se').hidden;i.disabled=lock;
-  if(vac&&document.activeElement!==i)i.value='';
+  if(vac&&document.activeElement!==i)i.value='0';
   var b=$('#w-sob-st');bt(b,lock?'Bloqueada':'Editable hasta la apertura');b.setAttribute('nwt-theme',lock?'neutral':'informative');
   $('#w-sx').innerHTML=vac?'Atletas: cupo 10 → <b>10 + el % que definas</b> · suplentes: sin cambio':'Atletas: cupo 10 → <b>'+Math.ceil(10*(100+d)/100)+'</b> · suplentes: sin cambio';
-  if(vac){$('#w-sn').textContent='Sin definir: guárdalo antes de la apertura.';$('#w-sf').hidden=false;$('#w-ss').disabled=true;return}
+  if(vac){$('#w-sn').textContent='Sin definir: guárdalo antes de la apertura.';$('#w-sf').hidden=false;$('#w-ss').disabled=bad;return}
   $('#w-sn').textContent=lock?(st==='Cerrada'?'La fase cerró':'La fase ya abrió')+': el '+p+' % quedó fijo.':dirty?'Sin guardar: la delegación sigue viendo el '+p+' %.':'Guardado: la delegación ve el '+p+' %.';
   $('#w-sf').hidden=lock;$('#w-ss').disabled=!dirty||bad}
  $('#w-sp').oninput=function(){var t=this.value.trim(),ok=/^\d{1,3}$/.test(t)&&+t<=100;$('#w-se').hidden=ok;if(ok)sobD=+t;sobUpd(stNow())};
- $('#w-ss').onclick=function(){if(this.disabled||sobD==null)return;SOBR.set(sobD);sobD=null;SINP=false;if(SIN)guardaSin(true);sobUpd(stNow());toast('Porcentaje de sobreestimación guardado: la delegación ya ve el '+SOBR.pct()+' %.')};
+ $('#w-ss').onclick=function(){if(sobD==null&&SINP&&$('#w-se').hidden)sobD=0;if(this.disabled||sobD==null)return;SOBR.set(sobD);sobD=null;SINP=false;if(SIN)guardaSin(true);sobUpd(stNow());toast('Porcentaje de sobreestimación guardado: la delegación ya ve el '+SOBR.pct()+' %.')};
  function saveV(){var o=$('#w-ao').value+'T'+$('#w-ho').value,c=$('#w-ac').value+'T'+$('#w-hc').value;
   if(!$('#w-ao').value||!$('#w-ac').value||!$('#w-ho').value||!$('#w-hc').value||c<=o||cruzaLL(c))return false;
   try{localStorage.setItem(VKEY,JSON.stringify({abre:o,cierra:c,hoy:nowVal()}));return true}catch(_){return false}}
@@ -904,13 +904,13 @@ function a5Wire(){
  function chg(){AHOV=null;var k=$('#w-now').value;
   /* Por valor y no por evento: el panel Simular del marco cambia el select y llama onchange sin evento. */
   /* Cambiar el momento reinicia la fase: fechas y % vuelven al ejemplo y se borra lo declarado. */
-  if(k!==MOM){InscNumCiclo.simular('numerica',k==='fin'?'cerrada':k);pend=false;sobD=null;$('#w-se').hidden=true;cargaV();$('#w-sp').value=SIN?'':SOBR.pct();
+  if(k!==MOM){InscNumCiclo.simular('numerica',k==='fin'?'cerrada':k);pend=false;sobD=null;$('#w-se').hidden=true;cargaV();$('#w-sp').value=SOBR.pct();
    $('#w-cert').visible=false;upd();MOM=$('#w-now').value;$('#w-sim').hidden=true;faseSync();try{if(window.parent!==window)parent.postMessage({type:'inscnum-ciclo-sim'},'*')}catch(_){}return}
   upd();if(!SIN&&saveV())pend=false;MOM=$('#w-now').value;
   if(!SIN&&sobD==null&&$('#w-sp').value===''){$('#w-sp').value=SOBR.pct();sobUpd(stR)}
   $('#w-sim').hidden=!pend;faseSync()}
  /* Otro rol cambió el ciclo o el % en otra pestaña o marco: se vuelve a leer lo guardado. */
- window.addEventListener('storage',function(e){if(e.key!==VKEY&&e.key!==SOBR.KEY)return;AHOV=null;sobD=null;$('#w-se').hidden=true;cargaV();$('#w-sp').value=SIN?'':SOBR.pct();upd()});
+ window.addEventListener('storage',function(e){if(e.key!==VKEY&&e.key!==SOBR.KEY)return;AHOV=null;sobD=null;$('#w-se').hidden=true;cargaV();$('#w-sp').value=SOBR.pct();upd()});
  /* ?v=hoy fuerza un momento en memoria: con «Sin configurar» guardado se muestran las fechas guardadas. */
  window.a5Upd=function(){if(AHOV&&SIN){var g=vGuard();SIN=SINP=false;$('#w-ao').value=g[0].slice(0,10);$('#w-ho').value=g[0].slice(11);$('#w-ac').value=g[1].slice(0,10);$('#w-hc').value=g[1].slice(11);$('#w-now').value=momDe(AHOV)}upd();MOM=$('#w-now').value};
  ['w-ao','w-ho','w-ac','w-hc'].forEach(function(i){$('#'+i).oninput=chg;$('#'+i).onchange=chg});$('#w-now').onchange=chg;upd();
