@@ -801,78 +801,114 @@ window.PROYECTOS = [
       "vistas": "docs/vistas.json"
     },
     "cambios": {
-      "pendiente": [
-        {
-          "id": "CH-065",
-          "tipo": "arreglo",
-          "texto": "Nominal: la fecha de finalización de algunas delegaciones salía como «010/09/2027»; ahora sale «10/09/2027»",
-          "fecha": "2026-12-14"
-        },
-        {
-          "id": "CH-066",
-          "tipo": "arreglo",
-          "texto": "Admin: las solicitudes de sobreestimación de la nominal solo se aprueban o rechazan con la fase abierta, no antes de abrir ni después de cerrar",
-          "fecha": "2026-12-14",
-          "app": "admin"
-        },
-        {
-          "id": "CH-067",
-          "tipo": "ajuste",
-          "texto": "Admin: «Reiniciar cambios de la sesión» también devuelve el Nivel del cupo a su valor inicial y borra lo declarado, la lista larga y la nominal guardados",
-          "fecha": "2026-12-14",
-          "app": "admin"
-        },
-        {
-          "id": "CH-068",
-          "tipo": "arreglo",
-          "texto": "Admin: el Nivel del cupo se puede cambiar también en «Sin configurar»; quedaba bloqueado con el aviso de que la numérica ya abrió",
-          "fecha": "2026-12-14",
-          "app": "admin"
-        },
-        {
-          "id": "CH-069",
-          "tipo": "ajuste",
-          "texto": "Aún no abre: la lista larga y la nominal arrancan sin inscritos ni decisiones",
-          "detalle": "Antes la lista larga mostraba inscritos de ejemplo y la nominal dejaba como finalizadas a las delegaciones sin inscritos.",
-          "fecha": "2026-12-14"
-        },
-        {
-          "id": "CH-070",
-          "tipo": "ajuste",
-          "texto": "Ciclo de vida de la fase: elegir un momento en Simular reinicia esa fase y las siguientes, igual en los tres roles",
-          "detalle": "Se borra lo guardado (declaración, % de sobreestimación, lista larga y nominal) y las fechas vuelven a las de ejemplo, también de Abierta a Cerrada; antes, lo guardado volvía al regresar a un momento. Los cupos y el Nivel del cupo del Admin no cambian, y editar las fechas a mano no reinicia.",
-          "fecha": "2026-12-14"
-        },
-        {
-          "id": "CH-071",
-          "tipo": "arreglo",
-          "texto": "Delegado: «Guardar y confirmar» solo guarda con la fase abierta; entrando directo a la confirmación antes de abrir o después de cerrar, la declaración quedaba confirmada",
-          "fecha": "2026-12-14",
-          "app": "delegado"
-        },
-        {
-          "id": "CH-072",
-          "tipo": "arreglo",
-          "texto": "Admin: un porcentaje de sobreestimación inválido ya no queda escrito y con su error al pasar a Abierta o Cerrada; vuelve al valor guardado",
-          "fecha": "2026-12-14",
-          "app": "admin"
-        },
-        {
-          "id": "CH-073",
-          "tipo": "arreglo",
-          "texto": "Ciclo de vida de la fase: los tres roles y la barra de etapas muestran el mismo momento",
-          "detalle": "Sin nada guardado, el Admin tomaba la fecha real y decía «Aún no abre» mientras los demás decían «Abierta»; al simular un momento o cerrar la nominal a mano, la barra de etapas se quedaba en el anterior.",
-          "fecha": "2026-12-14"
-        },
-        {
-          "id": "CH-074",
-          "tipo": "arreglo",
-          "texto": "Delegado: la pantalla «Estados» marca «Abierta» en el panel Simular, que es el momento que muestra; marcaba «Sin configurar»",
-          "fecha": "2026-12-14",
-          "app": "delegado"
-        }
-      ],
+      "pendiente": [],
       "versiones": [
+        {
+          "version": "0.10.2",
+          "fecha": "2026-12-14",
+          "cambios": [
+            {
+              "id": "CH-065",
+              "tipo": "arreglo",
+              "texto": "Nominal: la fecha de finalización de algunas delegaciones salía como «010/09/2027»; ahora sale «10/09/2027»",
+              "fecha": "2026-12-14",
+              "commits": [
+                "cbb300e"
+              ]
+            },
+            {
+              "id": "CH-066",
+              "tipo": "arreglo",
+              "texto": "Admin: las solicitudes de sobreestimación de la nominal solo se aprueban o rechazan con la fase abierta, no antes de abrir ni después de cerrar",
+              "fecha": "2026-12-14",
+              "app": "admin",
+              "commits": [
+                "cbb300e"
+              ]
+            },
+            {
+              "id": "CH-067",
+              "tipo": "ajuste",
+              "texto": "Admin: «Reiniciar cambios de la sesión» también devuelve el Nivel del cupo a su valor inicial y borra lo declarado, la lista larga y la nominal guardados",
+              "fecha": "2026-12-14",
+              "app": "admin",
+              "commits": [
+                "cbb300e"
+              ]
+            },
+            {
+              "id": "CH-068",
+              "tipo": "arreglo",
+              "texto": "Admin: el Nivel del cupo se puede cambiar también en «Sin configurar»; quedaba bloqueado con el aviso de que la numérica ya abrió",
+              "fecha": "2026-12-14",
+              "app": "admin",
+              "commits": [
+                "cbb300e"
+              ]
+            },
+            {
+              "id": "CH-069",
+              "tipo": "ajuste",
+              "texto": "Aún no abre: la lista larga y la nominal arrancan sin inscritos ni decisiones",
+              "detalle": "Antes la lista larga mostraba inscritos de ejemplo y la nominal dejaba como finalizadas a las delegaciones sin inscritos.",
+              "fecha": "2026-12-14",
+              "commits": [
+                "cbb300e"
+              ]
+            },
+            {
+              "id": "CH-070",
+              "tipo": "ajuste",
+              "texto": "Ciclo de vida de la fase: elegir un momento en Simular reinicia esa fase y las siguientes, igual en los tres roles",
+              "detalle": "Se borra lo guardado (declaración, % de sobreestimación, lista larga y nominal) y las fechas vuelven a las de ejemplo, también de Abierta a Cerrada; antes, lo guardado volvía al regresar a un momento. Los cupos y el Nivel del cupo del Admin no cambian, y editar las fechas a mano no reinicia.",
+              "fecha": "2026-12-14",
+              "commits": [
+                "cbb300e"
+              ]
+            },
+            {
+              "id": "CH-071",
+              "tipo": "arreglo",
+              "texto": "Delegado: «Guardar y confirmar» solo guarda con la fase abierta; entrando directo a la confirmación antes de abrir o después de cerrar, la declaración quedaba confirmada",
+              "fecha": "2026-12-14",
+              "app": "delegado",
+              "commits": [
+                "cbb300e"
+              ]
+            },
+            {
+              "id": "CH-072",
+              "tipo": "arreglo",
+              "texto": "Admin: un porcentaje de sobreestimación inválido ya no queda escrito y con su error al pasar a Abierta o Cerrada; vuelve al valor guardado",
+              "fecha": "2026-12-14",
+              "app": "admin",
+              "commits": [
+                "cbb300e"
+              ]
+            },
+            {
+              "id": "CH-073",
+              "tipo": "arreglo",
+              "texto": "Ciclo de vida de la fase: los tres roles y la barra de etapas muestran el mismo momento",
+              "detalle": "Sin nada guardado, el Admin tomaba la fecha real y decía «Aún no abre» mientras los demás decían «Abierta»; al simular un momento o cerrar la nominal a mano, la barra de etapas se quedaba en el anterior.",
+              "fecha": "2026-12-14",
+              "commits": [
+                "cbb300e"
+              ]
+            },
+            {
+              "id": "CH-074",
+              "tipo": "arreglo",
+              "texto": "Delegado: la pantalla «Estados» marca «Abierta» en el panel Simular, que es el momento que muestra; marcaba «Sin configurar»",
+              "fecha": "2026-12-14",
+              "app": "delegado",
+              "commits": [
+                "cbb300e"
+              ]
+            }
+          ],
+          "hasta": "cbb300e"
+        },
         {
           "version": "0.10.1",
           "fecha": "2026-12-11",

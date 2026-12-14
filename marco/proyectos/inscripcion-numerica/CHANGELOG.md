@@ -2,20 +2,20 @@
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
 
-## Sin publicar
+## v0.10.2 · 2026-12-14 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/compare/36d0abe...cbb300e)
 
 ### Demo
 
-- `CH-074` **Arreglo**: Delegado: la pantalla «Estados» marca «Abierta» en el panel Simular, que es el momento que muestra; marcaba «Sin configurar» _(delegado)_ · 2026-12-14
-- `CH-073` **Arreglo**: Ciclo de vida de la fase: los tres roles y la barra de etapas muestran el mismo momento — Sin nada guardado, el Admin tomaba la fecha real y decía «Aún no abre» mientras los demás decían «Abierta»; al simular un momento o cerrar la nominal a mano, la barra de etapas se quedaba en el anterior. · 2026-12-14
-- `CH-072` **Arreglo**: Admin: un porcentaje de sobreestimación inválido ya no queda escrito y con su error al pasar a Abierta o Cerrada; vuelve al valor guardado _(admin)_ · 2026-12-14
-- `CH-071` **Arreglo**: Delegado: «Guardar y confirmar» solo guarda con la fase abierta; entrando directo a la confirmación antes de abrir o después de cerrar, la declaración quedaba confirmada _(delegado)_ · 2026-12-14
-- `CH-070` **Ajuste**: Ciclo de vida de la fase: elegir un momento en Simular reinicia esa fase y las siguientes, igual en los tres roles — Se borra lo guardado (declaración, % de sobreestimación, lista larga y nominal) y las fechas vuelven a las de ejemplo, también de Abierta a Cerrada; antes, lo guardado volvía al regresar a un momento. Los cupos y el Nivel del cupo del Admin no cambian, y editar las fechas a mano no reinicia. · 2026-12-14
-- `CH-069` **Ajuste**: Aún no abre: la lista larga y la nominal arrancan sin inscritos ni decisiones — Antes la lista larga mostraba inscritos de ejemplo y la nominal dejaba como finalizadas a las delegaciones sin inscritos. · 2026-12-14
-- `CH-068` **Arreglo**: Admin: el Nivel del cupo se puede cambiar también en «Sin configurar»; quedaba bloqueado con el aviso de que la numérica ya abrió _(admin)_ · 2026-12-14
-- `CH-067` **Ajuste**: Admin: «Reiniciar cambios de la sesión» también devuelve el Nivel del cupo a su valor inicial y borra lo declarado, la lista larga y la nominal guardados _(admin)_ · 2026-12-14
-- `CH-066` **Arreglo**: Admin: las solicitudes de sobreestimación de la nominal solo se aprueban o rechazan con la fase abierta, no antes de abrir ni después de cerrar _(admin)_ · 2026-12-14
-- `CH-065` **Arreglo**: Nominal: la fecha de finalización de algunas delegaciones salía como «010/09/2027»; ahora sale «10/09/2027» · 2026-12-14
+- `CH-074` **Arreglo**: Delegado: la pantalla «Estados» marca «Abierta» en el panel Simular, que es el momento que muestra; marcaba «Sin configurar» _(delegado)_ · 2026-12-14 · código en GitHub: [cbb300e](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/cbb300e)
+- `CH-073` **Arreglo**: Ciclo de vida de la fase: los tres roles y la barra de etapas muestran el mismo momento — Sin nada guardado, el Admin tomaba la fecha real y decía «Aún no abre» mientras los demás decían «Abierta»; al simular un momento o cerrar la nominal a mano, la barra de etapas se quedaba en el anterior. · 2026-12-14 · código en GitHub: [cbb300e](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/cbb300e)
+- `CH-072` **Arreglo**: Admin: un porcentaje de sobreestimación inválido ya no queda escrito y con su error al pasar a Abierta o Cerrada; vuelve al valor guardado _(admin)_ · 2026-12-14 · código en GitHub: [cbb300e](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/cbb300e)
+- `CH-071` **Arreglo**: Delegado: «Guardar y confirmar» solo guarda con la fase abierta; entrando directo a la confirmación antes de abrir o después de cerrar, la declaración quedaba confirmada _(delegado)_ · 2026-12-14 · código en GitHub: [cbb300e](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/cbb300e)
+- `CH-070` **Ajuste**: Ciclo de vida de la fase: elegir un momento en Simular reinicia esa fase y las siguientes, igual en los tres roles — Se borra lo guardado (declaración, % de sobreestimación, lista larga y nominal) y las fechas vuelven a las de ejemplo, también de Abierta a Cerrada; antes, lo guardado volvía al regresar a un momento. Los cupos y el Nivel del cupo del Admin no cambian, y editar las fechas a mano no reinicia. · 2026-12-14 · código en GitHub: [cbb300e](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/cbb300e)
+- `CH-069` **Ajuste**: Aún no abre: la lista larga y la nominal arrancan sin inscritos ni decisiones — Antes la lista larga mostraba inscritos de ejemplo y la nominal dejaba como finalizadas a las delegaciones sin inscritos. · 2026-12-14 · código en GitHub: [cbb300e](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/cbb300e)
+- `CH-068` **Arreglo**: Admin: el Nivel del cupo se puede cambiar también en «Sin configurar»; quedaba bloqueado con el aviso de que la numérica ya abrió _(admin)_ · 2026-12-14 · código en GitHub: [cbb300e](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/cbb300e)
+- `CH-067` **Ajuste**: Admin: «Reiniciar cambios de la sesión» también devuelve el Nivel del cupo a su valor inicial y borra lo declarado, la lista larga y la nominal guardados _(admin)_ · 2026-12-14 · código en GitHub: [cbb300e](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/cbb300e)
+- `CH-066` **Arreglo**: Admin: las solicitudes de sobreestimación de la nominal solo se aprueban o rechazan con la fase abierta, no antes de abrir ni después de cerrar _(admin)_ · 2026-12-14 · código en GitHub: [cbb300e](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/cbb300e)
+- `CH-065` **Arreglo**: Nominal: la fecha de finalización de algunas delegaciones salía como «010/09/2027»; ahora sale «10/09/2027» · 2026-12-14 · código en GitHub: [cbb300e](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/cbb300e)
 
 ## v0.10.1 · 2026-12-11 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/compare/8832129...36d0abe)
 
