@@ -220,9 +220,9 @@ nwt-modal.mw2{--naotech-modal-max-width:35rem}
 <script src="../shared/datos-consolidado.js?v=0.3.0"></script>
 <script src="../shared/limites-conjuntos.js?v=0.2.0"></script>
 <script src="../shared/pruebas-catalogo.js?v=0.3.0"></script>
-<script src="../shared/nivel-cupo.js?v=0.3.1"></script>
+<script src="../shared/nivel-cupo.js?v=0.4.0"></script>
 <script src="../shared/sobreestimacion.js?v=0.1.1"></script>
-<script src="../shared/ciclo.js?v=0.4.0"></script>
+<script src="../shared/ciclo.js?v=0.5.0"></script>
 <main>
 <div class="board cur" id="a1" data-board><div class="app" id="a1-app"></div></div>
 <div class="board" id="a2" data-board><div class="app" id="a2-app"></div></div>
@@ -272,10 +272,9 @@ var PILL={'Sin configurar':'gr','Aún no abre':'inf','Abierta':'ok','Cerrada':'g
 /* Estado de la ventana para la píldora de las pestañas; a5 lo refresca en vivo desde upd(). */
 /* ?v=hoy:<fecha> (mapa de flujos) se simula en memoria: no se guarda hasta que alguien toque la ventana. */
 var AHOV=null;
-function winSt(){var o=VDEF.ao+'T'+VDEF.ho,c=VDEF.ac+'T'+VDEF.hc,n=nowLocal();
- try{var v=JSON.parse(localStorage.getItem(VKEY));if(v&&v.sin===true&&!AHOV)return 'Sin configurar';if(v&&v.abre&&v.cierra&&v.cierra>v.abre){o=v.abre;c=v.cierra;if(v.hoy)n=v.hoy.length===10?v.hoy+'T12:00':v.hoy}}catch(_){}
- if(AHOV)n=AHOV;
- return n<o?'Aún no abre':n<=c?'Abierta':'Cerrada'}
+/* Mismo lector que los demás roles (shared/ciclo.js): sin clave guardada rige el ejemplo, no el reloj. */
+function winSt(){var c=InscNumCiclo.cfg('numerica');if(c.st==='sin'&&!AHOV)return 'Sin configurar';
+ var n=AHOV||c.hoy||nowLocal();return n<c.abre?'Aún no abre':n<=c.cierra?'Abierta':'Cerrada'}
 function header(o){
  var fijo=!!o.tab,st=fijo?winSt():'';
  var tabs=o.tab?'<nwt-tabs class="ph-tabs" data-tab="'+o.tab+'" aria-label="Secciones de la fase"></nwt-tabs>':'';
@@ -496,13 +495,13 @@ function nvEst(t){var G=[['masc','Hombres'],['fem','Mujeres']],bad=false,ps=[];
 function nvUpd(){var tb=NV.t||[],bad=false;
  tb.forEach(function(t,i){var e=nvEst(t),s=$('#nv-s-'+i),z=$('#nv-z-'+i);if(e.bad)bad=true;if(s){s.textContent=(e.bad?'Debe sumar el total de la modalidad. ':'Suma el total de la modalidad. ')+e.txt;s.className='mini'+(e.bad?' e':'')}
   if(z){z.hidden=!e.z.length;z.textContent=e.z.length?'Sin cupo de atletas (no se mostrará al Delegado): '+e.z.join(', ')+'.':''}});
- var ok=$('#a1-nv-ok'),lk=winSt()!=='Aún no abre';if(lk||bad||(NV.n===IN.nivel(NV.d)&&!NV.dirty))ok.setAttribute('aria-disabled','true');else ok.removeAttribute('aria-disabled')}
+ var ok=$('#a1-nv-ok'),lk=/^(Abierta|Cerrada)$/.test(winSt());if(lk||bad||(NV.n===IN.nivel(NV.d)&&!NV.dirty))ok.setAttribute('aria-disabled','true');else ok.removeAttribute('aria-disabled')}
 function nvTablas(){var G=[['masc','hombres','H'],['fem','mujeres','M']];
  var cols=[['Prueba','minmax(150px, 1fr)'],['Atletas H','84px',{num:1}],['Suplentes H','84px',{num:1}],['Atletas M','84px',{num:1}],['Suplentes M','84px',{num:1}]];
  return NV.t.map(function(t,i){
   var rows=t.filas.map(function(x,j){var c=[esc(x.prueba)];G.forEach(function(g){[0,1].forEach(function(k){c.push(x.part[g[0]]?'<nwt-text-field'+at({'nwt-size':'small',value:String(x.v[g[0]][k]),'input-label':(k?'Suplentes ':'Atletas ')+g[1]+', '+x.prueba,inputmode:'numeric','data-t':i,'data-j':j,'data-f':g[0],'data-k':k})+'></nwt-text-field>':'<span class="mini">—</span>')})});return TR(cols,c)});
   return '<div class="nvt"><h4>'+esc(t.mod)+'</h4>'+DT(cols,rows)+'<p class="mini" id="nv-s-'+i+'"></p><p class="mini w" id="nv-z-'+i+'" hidden></p></div>'}).join('')}
-function a1NvDraw(){var lk=winSt()!=='Aún no abre',os=IN.opciones(NV.d),rg=$('#a1-nv-n'),us=IN.unidadesDe(NV.d,NV.n),pa=us.filter(function(u){return u.regla&&u.regla.porAsignar}).length;
+function a1NvDraw(){var lk=/^(Abierta|Cerrada)$/.test(winSt()),os=IN.opciones(NV.d),rg=$('#a1-nv-n'),us=IN.unidadesDe(NV.d,NV.n),pa=us.filter(function(u){return u.regla&&u.regla.porAsignar}).length;
  rg.options=os.map(function(o){return {label:'Por '+NVL[o.v].toLowerCase(),value:o.v,disabled:!o.ok}});rg.value=NV.n;rg.disabled=lk;
  $('#a1-nv-no').innerHTML=os.filter(function(o){return !o.ok}).map(function(o){return '<li>Por '+NVL[o.v].toLowerCase()+' no está disponible: '+esc(o.why.charAt(0).toLowerCase()+o.why.slice(1))+'</li>'}).join('');
  var l=$('#a1-nv-lk');l.hidden=!lk;if(lk)l.innerHTML='<span class="bt"><b>La numérica ya '+(winSt()==='Cerrada'?'cerró':'abrió')+'.</b> El nivel del cupo se fija antes de abrir, porque cambia las filas que declaran las delegaciones. Para probarlo, en Ventana elige «Aún no abre» desde Simular.</span>';
@@ -826,21 +825,22 @@ function momDe(h){var w=vOC();return h<w[0]?'antes':h<=w[1]?'abierta':'fin'}
 function nowVal(){var k=$('#w-now').value,w=vOC(),a=new Date(w[0]),c=new Date(w[1]);
  if(k==='antes')return dLoc(new Date(a.getTime()-864e5));if(k==='fin')return dLoc(new Date(c.getTime()+864e5));return dLoc(new Date((a.getTime()+c.getTime())/2))}
 function a5Wire(){
- /* Sin configurar: campos vacíos; lo guardado conserva las fechas previas para volver a ellas. */
- var SIN=false,SINP=false;
+ /* Sin configurar: campos vacíos. MOM es el momento vigente: si el select cambia, la fase se reinicia. */
+ var SIN=false,SINP=false,MOM=null;
  function setV(v){SIN=!!v.sin;SINP=SIN&&!v.pct;$('#w-ao').value=SIN?'':v.ao;$('#w-ho').value=SIN?'':v.ho;$('#w-ac').value=SIN?'':v.ac;$('#w-hc').value=SIN?'':v.hc;
-  simOn=true;$('#w-now').value=SIN?'sin':momDe(v.hoy||nowLocal())}
+  simOn=true;$('#w-now').value=MOM=SIN?'sin':momDe(v.hoy||nowLocal())}
  function guardaSin(pct){var g=vGuard(),o={abre:g[0],cierra:g[1],hoy:nowLocal(),sin:true};if(pct)o.pct=true;try{localStorage.setItem(VKEY,JSON.stringify(o))}catch(_){}}
  function readV(){try{var v=JSON.parse(localStorage.getItem(VKEY)),T=/^\d{4}-\d\d-\d\dT\d\d:\d\d$/;
   if(v&&T.test(v.abre)&&T.test(v.cierra)&&v.cierra>v.abre&&!cruzaLL(v.cierra)&&(v.hoy==null||/^\d{4}-\d\d-\d\d(T\d\d:\d\d)?$/.test(v.hoy))){if(v.hoy&&v.hoy.length===10)v.hoy+='T12:00';return v}}catch(_){}return null}
- var sv=readV();setV(sv?{ao:sv.abre.slice(0,10),ho:sv.abre.slice(11),ac:sv.cierra.slice(0,10),hc:sv.cierra.slice(11),hoy:sv.hoy,sin:sv.sin===true,pct:sv.pct===true}:VDEF);
+ function cargaV(){var sv=readV();setV(sv?{ao:sv.abre.slice(0,10),ho:sv.abre.slice(11),ac:sv.cierra.slice(0,10),hc:sv.cierra.slice(11),hoy:sv.hoy,sin:sv.sin===true,pct:sv.pct===true}:VDEF);return sv}
+ var sv=cargaV();
  window.a5Reset=function(){pend=false;try{localStorage.removeItem(VKEY)}catch(_){}SOBR.reset();sobD=null;$('#w-sp').value=SOBR.pct();$('#w-se').hidden=true;setV(VDEF);upd();saveV()};
  /* El % solo se edita antes de la apertura: con la fase abierta o cerrada queda bloqueado. */
  /* DC-189: el % se edita como borrador y solo llega a la delegación al pulsar «Guardar porcentaje». */
  var sobD=null,stR='Aún no abre';
  function stNow(){return stR}
  function sobUpd(st){var lock=st!=='Aún no abre'&&st!=='Sin configurar',i=$('#w-sp'),p=SOBR.pct();
-  if(lock&&sobD!=null){sobD=null;i.value=p;$('#w-se').hidden=true}
+  if(lock){sobD=null;i.value=p;$('#w-se').hidden=true}
   var vac=!lock&&SINP&&sobD==null,d=sobD!=null?sobD:p,dirty=sobD!=null&&(sobD!==p||SINP),bad=!$('#w-se').hidden;i.disabled=lock;
   if(vac&&document.activeElement!==i)i.value='';
   var b=$('#w-sob-st');bt(b,lock?'Bloqueada':'Editable hasta la apertura');b.setAttribute('nwt-theme',lock?'neutral':'informative');
@@ -903,12 +903,16 @@ function a5Wire(){
  /* Fechas sin «Guardar»: cada cambio válido se guarda al instante; el % sí usa botón (DC-189). */
  function chg(){AHOV=null;var k=$('#w-now').value;
   /* Por valor y no por evento: el panel Simular del marco cambia el select y llama onchange sin evento. */
-  if(k==='sin'&&!SIN){SIN=SINP=true;sobD=null;guardaSin();['w-ao','w-ho','w-ac','w-hc'].forEach(function(i){$('#'+i).value=''})}
-   else if(k!=='sin'&&SIN){var g=vGuard();SIN=SINP=false;$('#w-ao').value=g[0].slice(0,10);$('#w-ho').value=g[0].slice(11);$('#w-ac').value=g[1].slice(0,10);$('#w-hc').value=g[1].slice(11)}
-  upd();if(!SIN&&saveV())pend=false;
+  /* Cambiar el momento reinicia la fase: fechas y % vuelven al ejemplo y se borra lo declarado. */
+  if(k!==MOM){InscNumCiclo.simular('numerica',k==='fin'?'cerrada':k);pend=false;sobD=null;$('#w-se').hidden=true;cargaV();$('#w-sp').value=SIN?'':SOBR.pct();
+   $('#w-cert').visible=false;upd();MOM=$('#w-now').value;$('#w-sim').hidden=true;faseSync();try{if(window.parent!==window)parent.postMessage({type:'inscnum-ciclo-sim'},'*')}catch(_){}return}
+  upd();if(!SIN&&saveV())pend=false;MOM=$('#w-now').value;
   if(!SIN&&sobD==null&&$('#w-sp').value===''){$('#w-sp').value=SOBR.pct();sobUpd(stR)}
   $('#w-sim').hidden=!pend;faseSync()}
- window.a5Upd=upd;
+ /* Otro rol cambió el ciclo o el % en otra pestaña o marco: se vuelve a leer lo guardado. */
+ window.addEventListener('storage',function(e){if(e.key!==VKEY&&e.key!==SOBR.KEY)return;AHOV=null;sobD=null;$('#w-se').hidden=true;cargaV();$('#w-sp').value=SIN?'':SOBR.pct();upd()});
+ /* ?v=hoy fuerza un momento en memoria: con «Sin configurar» guardado se muestran las fechas guardadas. */
+ window.a5Upd=function(){if(AHOV&&SIN){var g=vGuard();SIN=SINP=false;$('#w-ao').value=g[0].slice(0,10);$('#w-ho').value=g[0].slice(11);$('#w-ac').value=g[1].slice(0,10);$('#w-hc').value=g[1].slice(11);$('#w-now').value=momDe(AHOV)}upd();MOM=$('#w-now').value};
  ['w-ao','w-ho','w-ac','w-hc'].forEach(function(i){$('#'+i).oninput=chg;$('#'+i).onchange=chg});$('#w-now').onchange=chg;upd();
  if(!sv)saveV();
  $('#w-vc').onclick=function(){var d=new Date();$('#w-ge').textContent='Informe generado el '+p2(d.getDate())+'-'+p2(d.getMonth()+1)+'-'+d.getFullYear()+' a las '+p2(d.getHours())+':'+p2(d.getMinutes());$('#w-cert').visible=true};$('#w-cc').onclick=function(){$('#w-cert').visible=false};$('#w-cert').addEventListener('nwtClose',function(){this.visible=false});
@@ -1025,7 +1029,7 @@ function buildBar(){
  document.body.appendChild(bar);
  var panel=$('.sim-panel',bar),rst=document.createElement('button');
  rst.type='button';rst.className='sim-btn';rst.id='sim-reset';rst.textContent='Reiniciar cambios de la sesión';
- rst.onclick=function(){resetState();if(window.a5Reset)window.a5Reset();A1.p=1;a1Draw();a2Set(A2.st);a3Draw('bal');a4Mount();a6Load(null);toast('Sesión reiniciada: vuelven los cupos iniciales.')};
+ rst.onclick=function(){resetState();AHOV=null;if(IN&&IN.reiniciar)IN.reiniciar();if(window.InscNumCiclo)InscNumCiclo.reiniciar('numerica');if(window.a5Reset)window.a5Reset();A1.p=1;a1Draw();a2Set(A2.st);a3Draw('bal');a4Mount();a6Load(null);toast('Sesión reiniciada: vuelven los cupos iniciales.')};
  /* El ciclo también rige Cupos y Límites (congela al cerrar): se simula desde las tres pestañas. */
  [['a2','Estado del archivo',$('#a2-st')],['a3','Ejemplo',$('#a3-ex')],['a1 a4 a5','Ciclo de vida de la fase',$('#w-now').closest('label')],['a6','Ejemplo',$('#g-r')],['*','Datos de la sesión',rst]].forEach(function(x){
   var s=document.createElement('div');s.className='sim-slot';s.setAttribute('data-for',x[0]);s.hidden=true;

@@ -176,10 +176,10 @@ window.InscNumNom = (function () {
     // El comité escoge en el orden de la lista larga; el resto pasa a suplente si cabe.
     completar(m, d, Object.keys(d));
     if (h < 4) { var parcial = {}; Object.keys(d).forEach(function (id, i) { parcial[id] = i % 3 ? d[id] : null; }); return { est: 'borr', dec: parcial, fin: null }; }
-    return { est: 'fin', dec: d, fin: { dec: d, fecha: '0' + (1 + h) + '/09/2027 1' + h + ':30' } };
+    return { est: 'fin', dec: d, fin: { dec: d, fecha: ('0' + (1 + h)).slice(-2) + '/09/2027 1' + h + ':30' } };
   }
   // Antes de abrir nadie ha revisado: la semilla de finalizadas solo aplica con la etapa abierta.
-  function reg(st, m) { if (m.total && !st.cerrada && (ciclo().st === 'antes' || sinCfg())) return { est: 'pend', dec: null, fin: null }; return sana(m, st.d[m.idx]) || semilla(m); }
+  function reg(st, m) { if (!st.cerrada && (ciclo().st === 'antes' || sinCfg())) { var d0 = {}; Object.keys(m.porId).forEach(function (k) { d0[k] = null; }); return { est: 'pend', dec: d0, fin: null }; } return sana(m, st.d[m.idx]) || semilla(m); }
   /* Una finalizada guardada antes de que cambiara la lista larga puede no traer a todos: se completa al leer. */
   function sana(m, r) {
     if (!r || r.est !== 'fin' || !r.dec || !r.fin) return r;
@@ -260,17 +260,15 @@ window.InscNumNom = (function () {
   }
   function autoCierre() { if (OVER) return; var st = leer(); if (!st.cerrada && ciclo().st === 'cerrada') cierrePorFecha(st); }
   function simular(v) {
+    // Cada momento parte de cero (CI.simular borra lo guardado) y siembra solo lo suyo.
+    OVER = null;
     if (CI) CI.simular('nominal', v === 'sin' ? 'sin' : v === 'antes' ? 'antes' : v === 'fecha' ? 'cerrada' : 'abierta');
-    var st = leer(); st.cerrada = null;
-    if (v === 'fecha') { Object.keys(st.d).forEach(function (k) { if (st.d[k].sim) delete st.d[k]; }); cierrePorFecha(st); }
-    if (v === 'abierta') {
-      Object.keys(st.d).forEach(function (k) { if (st.d[k].sim) delete st.d[k]; });
-      guardar(st);
-      if (estado() === 'lista' && LL()) { delete st.d[LL().ATL]; }
-    }
+    var st = { cerrada: null, d: {}, sol: [] };
+    if (v === 'fecha') cierrePorFecha(st);
     if (v === 'lista' || v === 'cerrada') finalizarTodas(st);
     if (v === 'cerrada') st.cerrada = { fecha: ahora() };
-    guardar(st); S.dlg = null; S.F = {}; S.pick = [];
+    if (v === 'lista' || v === 'cerrada') guardar(st);
+    S.dlg = null; S.F = {}; S.pick = []; S.perfil = null;
     if (S.code !== 'delegado') S.deleg = null;
     render();
     try { window.dispatchEvent(new CustomEvent('inscnum-ciclo')); } catch (_) { }
@@ -410,7 +408,7 @@ window.InscNumNom = (function () {
       .sort(function (a, b) { return (a.s.est === 'pend' ? 0 : 1) - (b.s.est === 'pend' ? 0 : 1) || b.i - a.i; }).map(function (x) { return x.s; });
     return '<section class="ll-card" aria-labelledby="nm-tsol"><div class="ll-bar"><h2 id="nm-tsol">Solicitudes de sobreestimación <span class="ll-count">' + l.length + '</span></h2><div class="ll-acts">' +
       '<div class="ll-seg" role="group" aria-label="Estado de la solicitud">' + EST.map(function (o) { return '<button type="button" data-sest="' + o[0] + '" aria-pressed="' + (S.sest === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div></div></div>' +
-      solTabla(l, true, true) + '</section>';
+      solTabla(l, !st.cerrada && !antes(), true) + '</section>';
   }
 
   /* ── Admin y Comité: las 34 delegaciones ── */
@@ -934,7 +932,7 @@ window.InscNumNom = (function () {
       mutar(function (r, m) { var d = {}, ex = []; Object.keys(m.porId).forEach(function (k) { d[k] = efectiva(m, r.dec, k); }); m.filas.forEach(function (f) { if (f.exc && ex.indexOf(f.gx) < 0) ex.push(f.gx); }); r.dec = d; r.est = 'fin'; r.fin = { dec: d, fecha: ahora(), exc: ex }; });
       S.toast = nombre(S.deleg) + ' finalizada.'; S.deleg = null; arriba();
     } else if (S.dlg === 'cerrar') {
-      var st = leer(); st.cerrada = { fecha: ahora() }; guardar(st); S.toast = 'Inscripción nominal cerrada.'; arriba();
+      if (!ro()) { var st = leer(); st.cerrada = { fecha: ahora() }; guardar(st); S.toast = 'Inscripción nominal cerrada.'; arriba(); try { window.dispatchEvent(new CustomEvent('inscnum-ciclo')); window.dispatchEvent(new CustomEvent('inscnum-local-sim')); } catch (_) { } }
     } else if (S.dlg === 'sol') {
       if (!F.dep) err.dep = 'Seleccione el deporte.';
       if (!String(F.just || '').trim()) err.just = 'Escriba la justificación.';

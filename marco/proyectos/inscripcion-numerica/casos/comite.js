@@ -7,7 +7,7 @@ window.CASOS = [
     "steps": [
       {
         "t": "goto",
-        "url": "../../../comite.html?p=c1",
+        "url": "../../../comite.html?p=c1&v=fase:abierta",
         "body": "Como comité organizador, quiero ver el cupo máximo de atletas y suplentes de cada deporte y modalidad en el consolidado de intenciones, para comparar de un vistazo lo declarado con el tope del reglamento."
       },
       {
@@ -67,7 +67,7 @@ window.CASOS = [
     "steps": [
       {
         "t": "goto",
-        "url": "../../../comite.html?p=c5",
+        "url": "../../../comite.html?p=c5&v=fase:abierta",
         "body": "Como comité organizador, quiero descargar un reporte consolidado de lo declarado por todas las delegaciones, para hacer seguimiento y apoyar la planeación del evento."
       },
       {
@@ -100,7 +100,7 @@ window.CASOS = [
     "steps": [
       {
         "t": "goto",
-        "url": "../../../comite.html?p=c4",
+        "url": "../../../comite.html?p=c4&v=fase:abierta",
         "body": "Como comité organizador, quiero exportar lo que estoy viendo en el consolidado con los filtros aplicados, para trabajar sobre el corte que me interesa."
       },
       {
@@ -130,7 +130,7 @@ window.CASOS = [
     "steps": [
       {
         "t": "goto",
-        "url": "../../../comite.html?p=c5",
+        "url": "../../../comite.html?p=c5&v=fase:abierta",
         "body": "Como comité organizador, quiero que todas las descargas de la plataforma salgan con el membrete oficial del evento, para que sirvan como documento formal ante las delegaciones y el Ministerio."
       },
       {

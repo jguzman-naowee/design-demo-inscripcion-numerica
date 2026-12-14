@@ -212,6 +212,6 @@
     return { tablas: tablas, sin: sin };
   }
   function fijar(dep, n) { var o = guardado(); if (n === (DEF[dep] || 'modalidad')) delete o[dep]; else o[dep] = n; lsSet(KEY, JSON.stringify(o)); aplicar(); }
-  window.InscNumNivel = { nivel: nivel, defecto: function (dep) { return DEF[dep] || 'modalidad'; }, deportes: deportes, opciones: opciones, fijar: fijar, fijarCupos: fijarCupos, tablaPrueba: tablaPrueba, unidadesDe: unidadesDe };
+  window.InscNumNivel = { nivel: nivel, defecto: function (dep) { return DEF[dep] || 'modalidad'; }, deportes: deportes, opciones: opciones, fijar: fijar, fijarCupos: fijarCupos, tablaPrueba: tablaPrueba, unidadesDe: unidadesDe, reiniciar: function () { lsDel(KEY); lsDel(KP); aplicar(); } };
   aplicar();
 })();

@@ -4,9 +4,9 @@
 window.InscNumCiclo = (function () {
   'use strict';
   var DEF = {
-    'numerica': { k: 'naowee-inscnum-ventana', abre: '2027-03-01T08:00', cierra: '2027-03-30T23:59', hoy: '2027-03-15T12:00' },
-    'lista-larga': { k: 'naowee-inscnum-ll-ventana', abre: '2027-04-01T08:00', cierra: '2027-05-30T23:59', hoy: '2027-04-24T12:00' },
-    'nominal': { k: 'naowee-inscnum-nom-ventana', abre: '2027-09-01T08:00', cierra: '2027-09-30T23:59', hoy: '2027-09-15T12:00' }
+    'numerica': { datos: ['naowee-inscnum-declaracion', 'naowee-inscnum-decl-resumen', 'naowee-inscnum-avance', 'naowee-inscnum-sobreestimacion'], k: 'naowee-inscnum-ventana', abre: '2027-03-01T08:00', cierra: '2027-03-30T23:59', hoy: '2027-03-15T12:00' },
+    'lista-larga': { datos: ['naowee-inscnum-lista-larga', 'naowee-inscnum-lista-larga-src'], k: 'naowee-inscnum-ll-ventana', abre: '2027-04-01T08:00', cierra: '2027-05-30T23:59', hoy: '2027-04-24T12:00' },
+    'nominal': { datos: ['naowee-inscnum-nominal'], k: 'naowee-inscnum-nom-ventana', abre: '2027-09-01T08:00', cierra: '2027-09-30T23:59', hoy: '2027-09-15T12:00' }
   };
   var ST = { sin: 'Sin configurar', antes: 'Aún no abre', abierta: 'Abierta', cerrada: 'Cerrada' };
   /* ?v=ciclo:<momento> (mapa de flujos) fuerza en memoria el momento de la fase que se ve (#lista-larga, #nominal);
@@ -37,9 +37,15 @@ window.InscNumCiclo = (function () {
     var a = new Date(c.abre).getTime(), z = new Date(c.cierra).getTime();
     return loc(new Date(st === 'antes' ? a - 864e5 : st === 'cerrada' ? z + 864e5 : (a + z) / 2));
   }
+  /* Cada cambio de ciclo reinicia: se borra lo guardado de la fase y de las siguientes, y las
+     fechas vuelven a las de ejemplo. Único escritor del momento para los tres roles. */
+  var ORDEN = ['numerica', 'lista-larga', 'nominal'];
+  function reiniciar(f) {
+    ORDEN.slice(ORDEN.indexOf(f)).forEach(function (x) { DEF[x].datos.forEach(function (k) { try { localStorage.removeItem(k); } catch (_) { } }); });
+  }
   function simular(f, st) {
-    delete FZ[f];
-    var c = cfg(f), o = { abre: c.abre, cierra: c.cierra, hoy: st === 'sin' ? c.hoy : momento(c, st) };
+    delete FZ[f]; reiniciar(f);
+    var d = DEF[f], o = { abre: d.abre, cierra: d.cierra, hoy: st === 'antes' || st === 'cerrada' ? momento(d, st) : d.hoy };
     if (st === 'sin') o.sin = true;
     try { localStorage.setItem(DEF[f].k, JSON.stringify(o)); } catch (_) { }
   }
@@ -50,5 +56,5 @@ window.InscNumCiclo = (function () {
     return { attr: 'ciclo', label: 'Ciclo de vida de la fase', cur: cfg(f).st,
       opts: [['sin', ST.sin, det.sin || 'Lo heredado de la fase anterior ya está; lo propio de la fase arranca en cero.'], ['antes', ST.antes, det.antes], ['abierta', ST.abierta, det.abierta], ['cerrada', ST.cerrada, det.cerrada]] };
   }
-  return { cfg: cfg, simular: simular, forzado: function (f) { return FZ[f] || null; }, dmy: dmy, dias: dias, grupo: grupo, key: function (f) { return DEF[f].k; } };
+  return { cfg: cfg, simular: simular, reiniciar: reiniciar, forzado: function (f) { return FZ[f] || null; }, dmy: dmy, dias: dias, grupo: grupo, key: function (f) { return DEF[f].k; } };
 })();

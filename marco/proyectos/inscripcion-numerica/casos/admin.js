@@ -194,7 +194,7 @@ window.CASOS = [
       },
       {
         "t": "goto",
-        "url": "../../../admin.html?p=a1&v=nivel:Canotaje",
+        "url": "../../../admin.html?p=a1&v=hoy:2027-03-15T12:00,nivel:Canotaje",
         "body": "Con la numérica abierta, el nivel queda fijo."
       },
       {

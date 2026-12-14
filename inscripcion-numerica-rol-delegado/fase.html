@@ -584,8 +584,9 @@ body.en-shell .sim-d{display:none}
 <script src="../shared/datos-inscnum.js?v=0.3.0"></script>
 <script src="../shared/limites-conjuntos.js?v=0.2.0"></script>
 <script src="../shared/pruebas-catalogo.js?v=0.3.0"></script>
-<script src="../shared/nivel-cupo.js?v=0.3.1"></script>
+<script src="../shared/nivel-cupo.js?v=0.4.0"></script>
 <script src="../shared/sobreestimacion.js?v=0.1.1"></script>
+<script src="../shared/ciclo.js?v=0.5.0"></script>
 <script src="../shared/iconos-deportes.js?v=0.3.0"></script>
 <script>
 (function(){
@@ -635,13 +636,6 @@ function winCfg(){
  return c;
 }
 function winNow(c){return c.hoy?hoyD(c.hoy):new Date()}
-function fijarMomento(m){
- var c=winCfg();
- if(m==='sin'){try{localStorage.setItem(WK,JSON.stringify({abre:c.abre,cierra:c.cierra,hoy:c.hoy,sin:true}))}catch(_){}return}
- var a=new Date(c.abre),z=new Date(c.cierra),h=m==='abre'?new Date(a.getTime()-864e5):m==='cerrada'?new Date(z.getTime()+864e5):(winNow(c)>=a&&winNow(c)<=z?winNow(c):new Date((a.getTime()+z.getTime())/2));
- var iso=h.getFullYear()+'-'+p2(h.getMonth()+1)+'-'+p2(h.getDate())+'T'+p2(h.getHours())+':'+p2(h.getMinutes());
- try{localStorage.setItem(WK,JSON.stringify({abre:c.abre,cierra:c.cierra,hoy:iso}))}catch(_){}
-}
 function winState(){var c=winCfg(),n=winNow(c);if(c.sin)return 'sin';return n<new Date(c.abre)?'abre':(n>new Date(c.cierra)?'cerrada':'activa')}
 function wDmy(s){var d=new Date(s);return p2(d.getDate())+'-'+p2(d.getMonth()+1)+'-'+d.getFullYear()}
 function wHm(s){var d=new Date(s);return p2(d.getHours())+':'+p2(d.getMinutes())}
@@ -1346,6 +1340,8 @@ function show(id){
 /* La grilla (N2) sigue a la ventana: solo lectura al cerrar, deshabilitada antes de abrir. */
 /* N3–N5 también: con la fase cerrada ningún caso de edición se puede dar (N7 ya es solo lectura). */
 function syncWin(){['n2','n3','n4','n5'].forEach(function(k){var x=BN[k]&&BN[k].x;if(x){x.ro=WIN==='cerrada';x.dis=WIN==='abre'||WIN==='sin';x.sin=WIN==='sin'}})}
+/* Cambio de ciclo: lo guardado ya se borró (shared/ciclo.js); las pantallas vuelven a su ejemplo. */
+function cicloReinicia(){BOARDS.forEach(function(b){if(b.mk){b.x=b.mk();b.x.id=b.id}});SIMWIN=null;WIN=winState();syncWin()}
 function go(id,cert){show(id);if(id==='n7'&&cert){BN.n7.x.cert=true;draw(BN.n7)}}
 function flash1(msg){flash(BN.n2,msg)}
 function flash(b,msg){b.x.toast=msg;draw(b);clearTimeout(b.tt);b.tt=setTimeout(function(){b.x.toast='';draw(b)},2800)}
@@ -1375,7 +1371,7 @@ function draw(b){
 }
 BOARDS.forEach(function(b){
  if(b.mk){b.x=b.mk();b.x.id=b.id;if(!b.ahora)b.ahora=function(){return gridApp(b.x)}}
- if(b.ctl)b.cur=b.ctl.opts[0][0];
+ if(b.ctl)b.cur=b.state&&b.ctl.opts.some(function(o){return o[0]===b.state})?b.state:b.ctl.opts[0][0];
  b.el=document.getElementById(b.id);
  BN[b.id]=b;b.el.innerHTML=shellE(b);
  b.stage=b.el.querySelector('.stage');
@@ -1384,8 +1380,8 @@ BOARDS.forEach(function(b){
   if(e.target.closest('[data-av]')){BN.n2.x.av=true;go('n2');return}
   /* El momento se guarda en la ventana compartida (la leen los tres roles) y no cambia de pantalla (DC-097).
      Solo N7, que es el cierre, vuelve a la grilla si se elige un momento abierto. */
-  if((t=e.target.closest('[data-win]'))){fijarMomento(t.getAttribute('data-win'));SIMWIN=null;WIN=winState();syncWin();if(WIN!=='cerrada'&&b.id==='n7')go('n2');else draw(b);return}
-  if(e.target.closest('[data-n6]')){if(b.state!=='err'){BN.n2.x.dirty=false;BN.n2.x.confirmed=true;BN.n2.x.editing=false;BN.n2.x.meta.conf=new Date();saveDecl(BN.n2.x);go('n2');flash1('Declaración confirmada')}return}
+  if((t=e.target.closest('[data-win]'))){var wm=t.getAttribute('data-win');InscNumCiclo.simular('numerica',{abre:'antes',activa:'abierta'}[wm]||wm);cicloReinicia();try{if(window.parent!==window)parent.postMessage({type:'inscnum-ciclo-sim'},'*')}catch(_){}if(WIN!=='cerrada'&&b.id==='n7')go('n2');else draw(b);return}
+  if(e.target.closest('[data-n6]')){if(WIN!=='activa'){go('n2');return}if(b.state!=='err'){BN.n2.x.dirty=false;BN.n2.x.confirmed=true;BN.n2.x.editing=false;BN.n2.x.meta.conf=new Date();saveDecl(BN.n2.x);go('n2');flash1('Declaración confirmada')}return}
   if(b.x&&e.target.closest('.nwt-toast__close')){b.x.toast='';draw(b);return}
   if((t=e.target.closest('[data-go]'))){go(t.getAttribute('data-go'),t.hasAttribute('data-cert'));return}
   var c=e.target.closest('[data-ctl]');
@@ -1414,8 +1410,9 @@ window.addEventListener('message',function(e){var d=e.data;if(d&&d.type==='inscn
 window.addEventListener('storage',function(e){
  if(e.key==='naowee-inscnum-rol-ver'){applyRol();return}
  if(window.InscNumSobre&&e.key===InscNumSobre.KEY){['n3','n4','n5'].forEach(function(k){var b=BN[k];if(b&&b.mk){b.x=b.mk();b.x.id=k}});draw(BN[curScr||'n2']);return}
+ if(e.key===DK&&e.newValue===null){cicloReinicia();draw(BN[curScr||'n2']);return}
  if(e.key!==null&&e.key!==WK)return;
- SIMWIN=null;WIN=winState();syncWin();
+ var w0=WIN;SIMWIN=null;WIN=winState();if(WIN!==w0)cicloReinicia();else syncWin();
  if(curScr==='n7'&&WIN!=='cerrada'){BN.n7.x.cert=false;go('n2');return}
  draw(BN[curScr||'n2']);
 });

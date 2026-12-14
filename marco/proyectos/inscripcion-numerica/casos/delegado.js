@@ -7,7 +7,7 @@ window.CASOS = [
     "steps": [
       {
         "t": "goto",
-        "url": "../../../delegado.html?p=n2",
+        "url": "../../../delegado.html?p=n2&v=ventana:activa",
         "body": "Como Gestor de una Delegación, quiero ver los deportes y modalidades en los que mi delegación declaró intención de participación y registrar allí las cantidades, para declarar el tamaño de mi delegación sin salirme de lo que ya manifesté."
       },
       {
@@ -35,7 +35,7 @@ window.CASOS = [
     "steps": [
       {
         "t": "goto",
-        "url": "../../../delegado.html?p=n2",
+        "url": "../../../delegado.html?p=n2&v=ventana:activa",
         "body": "Como Gestor de una Delegación, quiero ingresar la cantidad de atletas y de suplentes por deporte, modalidad y género, para declarar formalmente cuántas personas llevará mi delegación."
       },
       {
@@ -55,7 +55,7 @@ window.CASOS = [
       },
       {
         "t": "goto",
-        "url": "../../../delegado.html?p=n6",
+        "url": "../../../delegado.html?p=n6&v=ventana:activa",
         "body": "Siguiente pantalla: la confirmación de la declaración."
       },
       {
@@ -73,7 +73,7 @@ window.CASOS = [
     "steps": [
       {
         "t": "goto",
-        "url": "../../../delegado.html?p=n3",
+        "url": "../../../delegado.html?p=n3&v=ventana:activa",
         "body": "Como sistema, quiero validar que la cantidad de atletas no exceda el máximo declarable (cupo oficial más la sobreestimación) y la de suplentes no exceda el cupo oficial para esa combinación de deporte, modalidad y género, para que ninguna delegación declare por encima de ese tope."
       },
       {
@@ -107,7 +107,7 @@ window.CASOS = [
     "steps": [
       {
         "t": "goto",
-        "url": "../../../delegado.html?p=n4",
+        "url": "../../../delegado.html?p=n4&v=ventana:activa",
         "body": "Como sistema, quiero aplicar las reglas de composición propias de cada modalidad, para que lo declarado sea inscribible según el reglamento y no solo un número dentro del tope."
       },
       {
@@ -142,7 +142,7 @@ window.CASOS = [
     "steps": [
       {
         "t": "goto",
-        "url": "../../../delegado.html?p=n5",
+        "url": "../../../delegado.html?p=n5&v=ventana:activa",
         "body": "Como sistema, quiero validar los topes que aplican al conjunto de la delegación y no a una fila individual, para que el total declarado respete los límites del evento."
       },
       {
@@ -207,7 +207,7 @@ window.CASOS = [
     "steps": [
       {
         "t": "goto",
-        "url": "../../../delegado.html?p=n2",
+        "url": "../../../delegado.html?p=n2&v=ventana:activa",
         "body": "Como Gestor de una Delegación, quiero descargar un reporte ligero de mi avance mientras inscribo, para revisar cómo voy antes de confirmar."
       },
       {
@@ -251,7 +251,7 @@ window.CASOS = [
     "steps": [
       {
         "t": "goto",
-        "url": "../../../delegado.html#lista-larga",
+        "url": "../../../delegado.html?v=ciclo:abierta#lista-larga",
         "body": "La lista larga del delegado: cada modalidad muestra atletas y suplentes declarados en la numérica."
       },
       {
@@ -285,7 +285,7 @@ window.CASOS = [
     "steps": [
       {
         "t": "goto",
-        "url": "../../../delegado.html#lista-larga",
+        "url": "../../../delegado.html?v=ciclo:abierta#lista-larga",
         "body": "Para inscribir a muchos de una vez."
       },
       {

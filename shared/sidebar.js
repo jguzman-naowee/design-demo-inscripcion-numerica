@@ -156,11 +156,13 @@
   var P2 = function (n) { return (n < 10 ? '0' : '') + n; };
   function dmy(s) { var d = new Date(s); return P2(d.getDate()) + '-' + P2(d.getMonth() + 1) + '-' + d.getFullYear(); }
   /* Misma ventana que lee fase.html (la escribe A5 del admin). */
+  // Simular desde el panel suelta el momento que forzaba ?v=, igual que en la pantalla.
+  var SUELTO = false;
   function numWin() {
     var c = { abre: '2027-03-01T08:00', cierra: '2027-03-30T23:59', hoy: '2027-03-15T12:00' };
     try { var j = JSON.parse(lsGet('naowee-inscnum-ventana') || 'null'); if (j) { if (j.abre) c.abre = j.abre; if (j.cierra) c.cierra = j.cierra; if ('hoy' in j) c.hoy = j.hoy; c.sin = j.sin === true; } } catch (_) { }
     // El momento que pide ?v= (mapa de flujos) manda sobre lo guardado, igual que en la pantalla.
-    var V = window.InscNumV ? window.InscNumV() : {}, m = V.fase || { abre: 'antes', cerrada: 'cerrada', sin: 'sin' }[V.ventana], a = new Date(c.abre).getTime(), z = new Date(c.cierra).getTime();
+    var V = !SUELTO && window.InscNumV ? window.InscNumV() : {}, m = V.fase || { abre: 'antes', activa: 'abierta', cerrada: 'cerrada', sin: 'sin' }[V.ventana], a = new Date(c.abre).getTime(), z = new Date(c.cierra).getTime();
     if (V.hoy) c.hoy = V.hoy;
     else if (/^(antes|abierta|cerrada)$/.test(m || '')) c.hoy = new Date(m === 'antes' ? a - 864e5 : m === 'cerrada' ? z + 864e5 : (a + z) / 2).toISOString();
     var n = c.hoy ? new Date(String(c.hoy).length === 10 ? c.hoy + 'T12:00' : c.hoy) : new Date();
@@ -197,7 +199,7 @@
       // La nominal cierra a mano (comité) o sola al pasar la fecha: «Cerrada» es el cierre guardado o la fecha vencida.
       if (f.id === 'nominal' && view === 'nominal' && window.InscNumCiclo) {
         var nm = window.InscNumCiclo.cfg('nominal'), nc = null; try { nc = (JSON.parse(localStorage.getItem('naowee-inscnum-nominal') || 'null') || {}).cerrada; } catch (_) { }
-        var vc = (window.InscNumV ? window.InscNumV() : {}).ciclo; if (vc) nc = vc === 'cerrada' ? { fecha: nm.hoy.slice(8, 10) + '/' + nm.hoy.slice(5, 7) + '/' + nm.hoy.slice(0, 4) } : null;
+        var vc = (!SUELTO && window.InscNumV ? window.InscNumV() : {}).ciclo; if (vc) nc = vc === 'cerrada' ? { fecha: nm.hoy.slice(8, 10) + '/' + nm.hoy.slice(5, 7) + '/' + nm.hoy.slice(0, 4) } : null;
         if (!vc && !nc && nm.st === 'cerrada') nc = { fecha: nm.cierra.slice(8, 10) + '/' + nm.cierra.slice(5, 7) + '/' + nm.cierra.slice(0, 4) };
         if (nm.st === 'sin') nc = null;
         k = nc ? 'done' : (nm.st === 'antes' || nm.st === 'sin' ? 'soon' : 'cur');
@@ -342,7 +344,9 @@
 
   /* Si la numérica (en otra pestaña) cambia el avance, la barra en curso se repinta al momento. */
   /* Al simular el ciclo en la misma pestaña solo se repinta la barra de etapas, sin remontar la vista. */
+  window.addEventListener('message', function (e) { if (e.data && e.data.type === 'inscnum-ciclo-sim') { SUELTO = true; try { window.dispatchEvent(new CustomEvent('inscnum-ciclo')); } catch (_) { } } });
   window.addEventListener('inscnum-ciclo', function () {
+    SUELTO = true;
     var r = document.querySelector('#stage .ph-m--top:not(.ll-demo-top)'); if (r && current.view) r.innerHTML = railHtml(current.view);
   });
   window.addEventListener('storage', function (e) { if ((e.key === 'naowee-inscnum-avance' || e.key === 'naowee-inscnum-ventana' || e.key === 'naowee-inscnum-ll-ventana' || e.key === 'naowee-inscnum-nom-ventana' || e.key === 'naowee-inscnum-nominal') && current.code) render(current.view); });

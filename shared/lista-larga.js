@@ -15,7 +15,7 @@ window.InscNumLL = (function () {
   function simGrupo() { return CI.grupo('lista-larga', { sin: 'Se ven los cupos declarados; aún no hay fechas ni inscritos.', antes: 'Se ven los cupos; inscribir e importar abren con la etapa.', abierta: 'El delegado inscribe, importa y quita.', cerrada: 'Solo lectura: la lista pasa a la nominal.' }); }
   function simLocal() {
     if (!CI) return;
-    window.__inscnumLocalSim = { grupos: function () { return [simGrupo()]; }, set: function (a, v) { if (a === 'ciclo') { CI.simular('lista-larga', v); S.dlg = null; render(); try { window.dispatchEvent(new CustomEvent('inscnum-ciclo')); } catch (_) { } } } };
+    window.__inscnumLocalSim = { grupos: function () { return [simGrupo()]; }, set: function (a, v) { if (a === 'ciclo') { CI.simular('lista-larga', v); S.dlg = null; S.imp = null; F = null; S.sub = null; S.q = ''; S.filtro = null; S.page = 1; render(); try { window.dispatchEvent(new CustomEvent('inscnum-ciclo')); } catch (_) { } } } };
     try { window.dispatchEvent(new CustomEvent('inscnum-local-sim')); } catch (_) { }
   }
   var CON = window.INSCNUM_CONSOLIDADO || { delegaciones: [], filas: [] };
@@ -206,7 +206,7 @@ window.InscNumLL = (function () {
   }
   function inscritosDe(idx) { return idx === ATL ? leerMios() : sembrar(idx, cuposDe(idx), progreso(idx)); }
   /* Sin configurar: la vista arranca en cero sin borrar lo guardado; la nominal (datos) sigue leyendo los inscritos. */
-  function insVista(idx) { return fase().st === 'sin' ? [] : inscritosDe(idx); }
+  function insVista(idx) { var s = fase().st; return s === 'sin' || s === 'antes' ? [] : inscritosDe(idx); }
   function uso(cupos, ins) {
     var u = {}; ins.forEach(function (p) { var k = p.dep + '|' + p.mod + '|' + p.g + '|' + (p.rol === 'S' ? 'S' : 'A'); u[k] = (u[k] || 0) + 1; });
     return cupos.map(function (c) {
@@ -230,7 +230,7 @@ window.InscNumLL = (function () {
   var S = { el: null, code: null, ro: false, deleg: null, sub: null, est: '', q: '', qd: '', qc: '', filtro: null, page: 1, dlg: null, imp: null, toast: '' };
 
   function mount(el, code) {
-    S.el = el; S.code = code; S.ro = code !== 'delegado'; S.deleg = S.ro ? null : ATL; S.sub = null; S.q = ''; S.filtro = null; S.page = 1;
+    S.el = el; S.code = code; S.ro = code !== 'delegado'; S.deleg = S.ro ? null : ATL; S.sub = null; S.q = ''; S.filtro = null; S.page = 1; S.dlg = null; S.imp = null; F = null;
     el.addEventListener('click', onClick);
     el.addEventListener('input', onInput);
     el.addEventListener('change', onChange);
@@ -243,8 +243,8 @@ window.InscNumLL = (function () {
     /* Variante pedida por ?v= (mapa de flujos): abre la acción sin que nadie haga clic. */
     var V = window.InscNumV ? window.InscNumV() : {};
     if (S.ro && V.ll === 'detalle') S.deleg = ATL;
-    if (!S.ro && V.ll === 'inscribir') { F = { tipo: 'TI', k: '' }; S.dlg = 'form'; }
-    else if (!S.ro && V.ll === 'importar') { S.imp = { step: 1 }; S.dlg = 'imp'; }
+    if (edita() && V.ll === 'inscribir') { F = { tipo: 'TI', k: '' }; S.dlg = 'form'; }
+    else if (edita() && V.ll === 'importar') { S.imp = { step: 1 }; S.dlg = 'imp'; }
     else if (V.ll === 'ver-cupos') S.sub = 'cupos';
     else if (edita() && V.ll === 'quitar' && leerMios()[0]) S.dlg = { quitar: leerMios()[0].id };
     render(); simLocal();
