@@ -16,7 +16,7 @@
       "id": "R-01",
       "grupo": "Inscripción numérica",
       "tipo": "ajuste",
-      "titulo": "Barra de cinco etapas en pantallas angostas",
+      "titulo": "Barra de cuatro etapas en pantallas angostas",
       "que": "Hasta 1000 px se oculta la fecha de las otras etapas; hasta 840 px quedan cinco barras y el detalle de la etapa actual debajo.",
       "estado": "resuelto",
       "vistas": [

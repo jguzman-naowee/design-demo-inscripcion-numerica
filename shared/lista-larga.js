@@ -7,7 +7,7 @@ window.InscNumLL = (function () {
   var PG = 10;
   /* Ciclo de vida propio (shared/ciclo.js): solo con la etapa abierta el delegado inscribe, importa o quita. */
   var CI = window.InscNumCiclo;
-  function fase() { return CI ? CI.cfg('lista-larga') : { st: 'abierta', label: 'Abierta', abre: '2027-04-01T08:00', cierra: '2027-05-30T23:59', hoy: '2027-04-24T12:00' }; }
+  function fase() { return CI ? CI.cfg('lista-larga') : { st: 'abierta', label: 'Abierta', abre: '2027-05-01T08:00', cierra: '2027-05-30T23:59', hoy: '2027-05-15T12:00' }; }
   function dmyF(s) { return s.slice(8, 10) + '-' + s.slice(5, 7) + '-' + s.slice(0, 4); }
   function hoyTxt() { var h = fase().hoy || ''; return h.slice(8, 10) + '/' + h.slice(5, 7) + '/' + h.slice(0, 4); }
   function edita() { return !S.ro && fase().st === 'abierta'; }

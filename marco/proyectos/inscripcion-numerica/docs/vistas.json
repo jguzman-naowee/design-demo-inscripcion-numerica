@@ -35,7 +35,7 @@
       "pantalla": "n2",
       "para": "Grilla por deporte y modalidad donde la delegación declara atletas y suplentes contra su máximo declarable.",
       "contiene": [
-        "Hero con las cinco etapas y el estado de la delegación",
+        "Hero con las cuatro etapas y el estado de la delegación",
         "Indicadores: avance por deporte, personas declaradas y cierre de la etapa",
         "Grilla por deporte con atletas y suplentes por género"
       ],

@@ -58,7 +58,7 @@
           "id": "ll-antes",
           "carril": "admin",
           "de": "ll",
-          "et": "Antes del 01-04",
+          "et": "Antes del 01-05",
           "t": "Aún no abre",
           "vista": "ll-admin",
           "query": {
@@ -105,13 +105,13 @@
           "id": "ll-antes",
           "carril": "delegado",
           "de": "ll",
-          "et": "Antes del 01-04",
+          "et": "Antes del 01-05",
           "t": "Aún no abre",
           "vista": "ll-delegado",
           "query": {
             "v": "ciclo:antes"
           },
-          "d": "Revisa sus cupos; inscribir, importar y quitar abren con la etapa el 01-04-2027.",
+          "d": "Revisa sus cupos; inscribir, importar y quitar abren con la etapa el 01-05-2027.",
           "tec": "edita()=false · motivo()",
           "hu": [
             "HU-LL-P01",
@@ -246,7 +246,7 @@
           "id": "ll-antes",
           "carril": "comite",
           "de": "ll",
-          "et": "Antes del 01-04",
+          "et": "Antes del 01-05",
           "t": "Aún no abre",
           "vista": "ll-comite",
           "query": {

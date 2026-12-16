@@ -60,7 +60,7 @@ a:hover { text-decoration: none; }
 }
 @container (max-width: 840px) {
   .ph-card.ph-et { padding: 16px 20px; height: auto; }
-  .ph-et .ph-rail { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px 6px; }
+  .ph-et .ph-rail { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 6px; }
   .ph-et .ph-rail li { display: contents; }
   .ph-et .ph-bar { grid-row: 1; height: 6px; }
   .ph-et .ph-rail li.is-view .ph-bar { height: 8px; margin: -1px 0; }
@@ -75,7 +75,7 @@ a:hover { text-decoration: none; }
   .ph-et .ph-t > span::before { content: '\00b7'; content: '\00b7' / ''; margin-right: 8px; }
   .ph-et .ph-t .ph-sr { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; font-weight: 600; }
 }
-.ph-rail { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.ph-rail { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .ph-rail li { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .ph-bar { display: block; height: 4px; border-radius: var(--naotech-radius-pill); background: var(--naotech-app-color-200); }
 .ph-rail .done .ph-bar { background: var(--naotech-positive-color-700); }

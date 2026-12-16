@@ -5,7 +5,7 @@ window.InscNumCiclo = (function () {
   'use strict';
   var DEF = {
     'numerica': { datos: ['naowee-inscnum-declaracion', 'naowee-inscnum-decl-resumen', 'naowee-inscnum-avance', 'naowee-inscnum-sobreestimacion'], k: 'naowee-inscnum-ventana', abre: '2027-03-01T08:00', cierra: '2027-03-30T23:59', hoy: '2027-03-15T12:00' },
-    'lista-larga': { datos: ['naowee-inscnum-lista-larga', 'naowee-inscnum-lista-larga-src'], k: 'naowee-inscnum-ll-ventana', abre: '2027-04-01T08:00', cierra: '2027-05-30T23:59', hoy: '2027-04-24T12:00' },
+    'lista-larga': { datos: ['naowee-inscnum-lista-larga', 'naowee-inscnum-lista-larga-src'], k: 'naowee-inscnum-ll-ventana', abre: '2027-05-01T08:00', cierra: '2027-05-30T23:59', hoy: '2027-05-15T12:00' },
     'nominal': { datos: ['naowee-inscnum-nominal'], k: 'naowee-inscnum-nom-ventana', abre: '2027-09-01T08:00', cierra: '2027-09-30T23:59', hoy: '2027-09-15T12:00' }
   };
   var ST = { sin: 'Sin configurar', antes: 'Aún no abre', abierta: 'Abierta', cerrada: 'Cerrada' };

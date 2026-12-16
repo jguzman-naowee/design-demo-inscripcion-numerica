@@ -368,7 +368,7 @@ body.en-shell .sim-d{display:none}
 .np-et{padding:20px 32px;height:90px;box-sizing:border-box}
 /* Si no caben las cinco con su texto, solo la que se ve lo conserva; las demás quedan como barra. */
 @container (max-width:900px){.np-et .np-rail{display:flex}.np-et .np-rail li{flex:1 1 0}.np-et .np-rail li.is-view{flex:4 1 0}.np-et .np-rail li:not(.is-view) .np-x{display:none}}
-.np-rail{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.np-rail{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .np-rail li{display:flex;flex-direction:column;gap:10px;min-width:0}
 .np-bar{display:block;height:4px;border-radius:var(--naotech-radius-pill);background:var(--naotech-app-color-200)}
 .np-rail .done .np-bar{background:var(--naotech-positive-color-700)}
@@ -430,7 +430,7 @@ body.en-shell .sim-d{display:none}
 /* En angosto solo la etapa actual conserva su texto; las demás quedan como barra. */
 @container (max-width:760px){
  .np-et,.np-dc{padding:20px}
- .np-rail{grid-template-columns:1fr 1fr 4fr 1fr 1fr}
+ .np-rail{grid-template-columns:1fr 4fr 1fr 1fr}
  .np-rail li:not(.is-view) .np-x{display:none}
  .np-tt h1{font-size:22px}
 }
@@ -584,7 +584,7 @@ body.en-shell .sim-d{display:none}
 <script src="../shared/datos-inscnum.js?v=0.3.0"></script>
 <script src="../shared/limites-conjuntos.js?v=0.2.0"></script>
 <script src="../shared/pruebas-catalogo.js?v=0.3.0"></script>
-<script src="../shared/nivel-cupo.js?v=0.4.0"></script>
+<script src="../shared/nivel-cupo.js?v=0.4.1"></script>
 <script src="../shared/sobreestimacion.js?v=0.1.1"></script>
 <script src="../shared/ciclo.js?v=0.5.0"></script>
 <script src="../shared/iconos-deportes.js?v=0.3.0"></script>
@@ -954,12 +954,12 @@ function confNote(x){
 /* Etapas de inscripción: una barra por etapa; la de numérica se llena con el avance. */
 function railCard(pct){
  var c=winCfg(),cie=wDmy(c.cierra)+' · '+wHm(c.cierra),cl=WIN==='cerrada',pre=WIN==='abre',sc=WIN==='sin';
- var ph=[['done','Intención de participación','Cerró el 30-08-2025'],['done','Deportes y modalidades','Cerró el 30-08-2026'],
+ var ph=[['done','Deportes y modalidades','Del 01-08-2026 al 30-08-2026'],
   cl?['done','Inscripción numérica','Cerró el '+cie]:sc?['soon','Inscripción numérica','Sin configurar']:(pre?['soon','Inscripción numérica','Abre el '+wDmy(c.abre)]:['cur','Inscripción numérica','En curso']),
-  ['next','Lista larga','Hasta el 30-05-2027'],['next','Nominal','Hasta el 30-09-2027']];
+  ['next','Lista larga','Hasta el 30-05-2027','Paranacionales: del 01-06-2027 al 30-06-2027'],['next','Nominal','Hasta el 30-09-2027','Paranacionales: del 01-10-2027 al 30-10-2027']];
  var li=ph.map(function(p,i){
   var bar=p[0]==='cur'?' style="background:linear-gradient(90deg,var(--naotech-primary-color-700) '+pct+'%,var(--naotech-primary-color-200) '+pct+'%)"':'';
-  return '<li class="'+p[0]+(i===2?' is-view':'')+(cl&&i>2?' after':'')+'"'+(p[0]==='cur'?' aria-current="step"':'')+'><span class="np-bar"'+bar+' aria-hidden="true"></span><span class="np-x"><span class="np-nd" aria-hidden="true">'+(p[0]==='done'?IC.ok:i+1)+'</span><span class="np-t"><b title="'+esc(p[1])+'"><span class="ini-sr">Etapa '+(i+1)+' de 5: </span>'+p[1]+'</b><span>'+p[2]+'</span></span></span></li>'}).join('');
+  return '<li class="'+p[0]+(i===1?' is-view':'')+(cl&&i>1?' after':'')+'"'+(p[0]==='cur'?' aria-current="step"':'')+'><span class="np-bar"'+bar+' aria-hidden="true"></span><span class="np-x"><span class="np-nd" aria-hidden="true">'+(p[0]==='done'?IC.ok:i+1)+'</span><span class="np-t"><b title="'+esc(p[1])+'"><span class="ini-sr">Etapa '+(i+1)+' de '+ph.length+': </span>'+p[1]+'</b><span'+(p[3]?' title="'+esc(p[3])+'"':'')+'>'+p[2]+'</span></span></span></li>'}).join('');
  return '<nav class="ini-card np-et" aria-label="Etapas de inscripción"><ol class="np-rail'+(cl?' is-back':'')+'">'+li+'</ol></nav>';
 }
 /* Avance de la declaración real (N2) para la barra en curso; se guarda para que el shell lo pinte igual. */

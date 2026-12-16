@@ -110,11 +110,10 @@
 
   /* Fases del proceso; fechas oficiales (PREGUNTAS-PARA-DANIEL.md). done = ya pasó. */
   var FASES = [
-    { id: 'intencion', label: 'Intención de participación', done: true, nota: 'Cerró el 30-08-2025' },
-    { id: 'intencion-dm', label: 'Intención en deportes y modalidades', done: true, nota: 'Cerró el 30-08-2026' },
+    { id: 'intencion-dm', label: 'Intención en deportes y modalidades', done: true, nota: 'Del 01-08-2026 al 30-08-2026' },
     { id: 'numerica', label: 'Numérica', done: false, nota: 'Del 01-03-2027 al 30-03-2027' },
-    { id: 'lista-larga', label: 'Lista larga', done: false, nota: 'Hasta el 30-05-2027' },
-    { id: 'nominal', label: 'Nominal', done: false, nota: 'Hasta el 30-09-2027' }
+    { id: 'lista-larga', label: 'Lista larga', done: false, nota: 'Hasta el 30-05-2027', para: 'Paranacionales: del 01-06-2027 al 30-06-2027' },
+    { id: 'nominal', label: 'Nominal', done: false, nota: 'Hasta el 30-09-2027', para: 'Paranacionales: del 01-10-2027 al 30-10-2027' }
   ];
 
   /* Menú global por rol; 'insc' marca dónde cuelga Inscripciones. */
@@ -147,7 +146,6 @@
 
   /* Mismo hero que la numérica (fase.html): etapas arriba y la card de la fase debajo. */
   var FASE_TXT = {
-    'intencion': 'La delegación declaró su intención de participar en los Juegos.',
     'intencion-dm': 'La delegación declaró en qué deportes y modalidades participará.',
     'lista-larga': 'Inscriba atletas y suplentes hasta el máximo declarado.',
     'nominal': 'El comité organizador define, dentro del cupo oficial, quiénes viajan a los Juegos.'
@@ -179,7 +177,7 @@
   }
   function railHtml(view) {
     var w = numWin(), vi = -1, back = false;
-    var iv = FASES.map(function (f) { return f.id; }).indexOf(view), inum = 2;
+    var iv = FASES.map(function (f) { return f.id; }).indexOf(view), inum = 1;
     var items = FASES.map(function (f, i) {
       var k = f.done ? 'done' : 'next', sub = f.nota;
       if (iv > inum && i <= iv) {
@@ -212,7 +210,7 @@
       var f = it.f, i = it.i, k = it.k, sub = it.sub;
       return '<li class="' + k + (f.id === view ? ' is-view' : '') + (back && i > vi ? ' after' : '') + '"' + (k === 'cur' ? ' aria-current="step"' : '') + '>' +
         '<span class="ph-bar" aria-hidden="true"' + (it.pct !== null ? ' style="--ph-pct:' + it.pct + '%"' : '') + '></span><span class="ph-x"><span class="ph-nd" aria-hidden="true">' + (k === 'done' ? CHECK : i + 1) + '</span>' +
-        '<span class="ph-t"><b title="' + esc(RAIL_LBL[f.id] || f.label) + '"><span class="ph-sr">Etapa ' + (i + 1) + ' de 5: </span>' + esc(RAIL_LBL[f.id] || f.label) + '</b><span>' + esc(sub) + '</span></span></span></li>';
+        '<span class="ph-t"><b title="' + esc(RAIL_LBL[f.id] || f.label) + '"><span class="ph-sr">Etapa ' + (i + 1) + ' de ' + FASES.length + ': </span>' + esc(RAIL_LBL[f.id] || f.label) + '</b><span' + (f.para ? ' title="' + esc(f.para) + '"' : '') + '>' + esc(sub) + '</span></span></span></li>';
     }).join('') + '</ol></nav>';
   }
   function faseHero(f) {
@@ -221,7 +219,7 @@
     return '<div class="ph">' + railHtml(f.id) +
       '<section class="ph-card ph-dc" aria-labelledby="ph-h1"><div class="ph-tt"><h1 id="ph-h1">' + esc(f.label) + '</h1><span class="ph-st ' + est[0] + '">' + est[1] + '</span></div>' +
       '<p>' + esc(FASE_TXT[f.id] || '') + '</p>' +
-      '<div class="ph-k"><div class="cz"><span class="ph-kl">' + (f.done ? 'Etapa cerrada' : 'Cierre de la etapa') + '</span><span class="ph-d">' + CAL + esc(f.nota) + '</span></div>' +
+      '<div class="ph-k"><div class="cz"><span class="ph-kl">' + (f.done ? 'Etapa cerrada' : 'Cierre de la etapa') + '</span><span class="ph-d">' + CAL + esc(f.nota) + (f.para ? ' · ' + esc(f.para) : '') + '</span></div>' +
       '</div></section></div>';
   }
 

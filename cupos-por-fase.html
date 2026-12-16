@@ -883,7 +883,7 @@ footer a{color:var(--mut)}
     var W = 980, H = 420, L = 46, R = 132, T = 54, B = 64, PW = W - L - R, PH = H - T - B, VMAX = 16;
     var SEG = [
       { k: 'prep', w: .11, t: 'Preparación', d: 'febrero' }, { k: 'num', w: .23, t: '1 · Numérica', d: '01-03 → 30-03' },
-      { k: 'll', w: .25, t: '2 · Lista larga', d: '01-04 → 30-05' }, { k: 'gap', w: .06, t: '', d: '' },
+      { k: 'll', w: .25, t: '2 · Lista larga', d: '01-05 → 30-05' }, { k: 'gap', w: .06, t: '', d: '' },
       { k: 'nom', w: .35, t: '3 · Nominal', d: '01-09 → 30-09' }];
     var x0 = L; SEG.forEach(function (s) { s.x = x0; s.px = s.w * PW; x0 += s.px; });
     var SG = {}; SEG.forEach(function (s) { SG[s.k] = s; });
