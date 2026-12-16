@@ -29,9 +29,15 @@
   const lista = (v) => [].concat(v == null ? [] : v);
 
   /* ── Estado ── */
-  const S = { v: "demo", app: "", plat: "", w: "fit", rol: "", esc: "", pant: "", f: Q.get("f") || "", d: Q.get("d") || "", caso: "", dev: Q.get("dev") === "1", modo: Q.get("modo") === "presentar" ? "presentar" : "", lentes: {} };
+  const S = { v: "demo", app: "", plat: "", w: "fit", rol: "", esc: "", pant: "", f: Q.get("f") || "", d: Q.get("d") || "", caso: "", dev: Q.get("dev") === "1", real: Q.get("real") === "1", modo: Q.get("modo") === "presentar" ? "presentar" : "", lentes: {} };
   if (["casos", "roles", "cambios"].includes(Q.get("v"))) { S.d = Q.get("v"); Q.set("v", "docs"); }
   const hashes = { web: "", mobile: "" };
+  const rutaDe = (v) => (v ? String(v).replace(/^#?/, "#").slice(0, 500) : "");
+  /* Dónde quedó cada app (ruta relativa al proyecto, con ? y #): F5 y recargar vuelven ahí. */
+  const rutas = { web: "", mobile: "" };
+  const olvidar = () => { hashes.web = hashes.mobile = rutas.web = rutas.mobile = ""; };
+  const leerRuta = (k) => { const v = String(Q.get("ruta-" + k) || "").slice(0, 1000);
+    if (v.charAt(0) === "#") hashes[k] = rutaDe(v); else rutas[k] = v; };
   const appActual = () => apps.find((a) => a.id === S.app) || null;
   const pantallasDe = (a) => (a && a.pantallas || []).filter((x) => !x.roles || x.roles.includes(S.rol));
   const pantallaActual = () => pantallasDe(appActual()).find((x) => x.id === S.pant) || null;
@@ -55,11 +61,12 @@
     const c = url ? (Q.has("rol") ? Q.get("rol") : ini) : (S.rol && ok(S.rol) ? S.rol : ini);
     S.rol = ok(c) ? c : ini;
     const es = a.escenarios || [], e = url ? Q.get("esc") : "";
-    S.esc = es.some((x) => x.valor === e) ? e : (es[0] ? es[0].valor : "");
+    const ini0 = es.some((x) => x.valor === a.escenarioInicial) ? a.escenarioInicial : (es[0] ? es[0].valor : "");
+    S.esc = es.some((x) => x.valor === e) ? e : ini0; // ?esc= manda; luego escenarioInicial; luego el primero
     S.caso = url ? Q.get("caso") || "" : "";
     S.pant = url ? Q.get("pant") || "" : "";
     if (!pantallaActual()) S.pant = "";
-    hashes.web = hashes.mobile = "";
+    olvidar(); if (url) { leerRuta("web"); leerRuta("mobile"); }
     sim.grupos = []; sim.visto = false;
   }
 
@@ -70,10 +77,13 @@
       q.set("app", a.id);
       if (platsApp(a).length > 1) q.set("plat", S.plat);
       if (ver().web && S.w !== "fit") q.set("w", S.w);
+      if (ver().mobile && S.real) q.set("real", "1");
       if (S.rol || rolInicial(a)) q.set("rol", S.rol);
       if (S.esc) q.set("esc", S.esc);
       if (S.pant) q.set("pant", S.pant);
       if (S.caso) q.set("caso", S.caso);
+      /* La ruta de cada app va en la URL: recargar el navegador vuelve a la misma pantalla. */
+      if (S.v === "demo" && !S.caso) ["web", "mobile"].forEach((k) => { const v = rutas[k] || (hashes[k].length > 1 ? hashes[k] : ""); if (ver()[k] && v) q.set("ruta-" + k, v); });
     }
     if (S.f) q.set("f", S.f);
     if (S.d) q.set("d", S.d);
@@ -154,24 +164,40 @@
     o = o || {};
     const a = appActual(), c = a[k];
     let u;
-    try { u = new URL(o.rel != null ? o.rel : c.inicio, base); } catch (e) { return "about:blank"; }
+    const r = o.rel == null && rutas[k] ? rutas[k] : "";
+    try { u = new URL(o.rel != null ? o.rel : r || c.inicio, base); } catch (e) { return "about:blank"; }
+    if (r && u.origin !== base.origin) { rutas[k] = ""; return urlSup(k, o); }
     if (!/^https?:$/.test(u.protocol)) return "about:blank";
     const rp = c.rolParam || "rol", ep = c.escenarioParam || a.escenarioParam || "hoy";
     if (S.rol && rolesDe(a, k).some((r) => r.id === S.rol)) u.searchParams.set(rp, S.rol); else u.searchParams.delete(rp);
     if (S.esc) u.searchParams.set(ep, S.esc);
-    const pa = o.rel == null ? pantallaActual() : null;
+    const pa = o.rel == null && !r ? pantallaActual() : null;
     if (pa) Object.keys(pa.query || {}).forEach((x) => u.searchParams.set(x, pa.query[x]));
     if (o.rel == null && S.qx) Object.keys(S.qx).forEach((x) => u.searchParams.set(x, S.qx[x]));
     /* Con el marco, la app oculta su panel propio; «Abrir en pestaña nueva» la deja como viene. */
     if (!o.solo) u.searchParams.set(c.marcoParam || "marco", "1");
-    if (!o.sinHash && (hashes[k] || (pa && pa.hash))) u.hash = hashes[k] || pa.hash;
+    if (!o.sinHash && !r && (hashes[k] || (pa && pa.hash))) u.hash = hashes[k] || pa.hash;
     return u.href;
   }
   const frames = () => $$(".stage iframe, iframe.docframe", vista);
   const claveDe = (fr) => fr.closest("[data-surf]").dataset.surf;
   const primera = () => (ver().web ? "web" : ver().mobile ? "mobile" : "");
-  const actualizarSolo = () => { const l = $("#solo"), k = primera(); if (l && k) l.href = urlSup(k, { solo: true }); };
+  /* «Abrir en pestaña nueva» abre este mismo marco en Full page view (DC-331), con la ruta, el rol y el escenario de ahora. */
+  const actualizarSolo = () => { const l = $("#solo"); if (!l || !primera()) return; const u = new URL(location.href); u.searchParams.set("modo", "presentar"); l.href = u.href; };
 
+  /* Recarga cada app donde está; con «nueva», va a su URL del marco y fuerza la recarga aunque solo cambie el #. */
+  function recargarAqui(nueva) {
+    frames().forEach((fr) => {
+      const u = nueva ? urlSup(claveDe(fr)) : "";
+      try {
+        const w = fr.contentWindow;
+        if (!nueva) return w.location.reload();
+        if (w.location.href.split("#")[0] === u.split("#")[0] && u.indexOf("#") > -1) { w.location.replace(u); return w.location.reload(); }
+      } catch (e) { /* otro origen */ }
+      fr.src = u || urlSup(claveDe(fr));
+    });
+    actualizarSolo();
+  }
   function recargar() {
     frames().forEach((fr) => {
       const u = urlSup(claveDe(fr));
@@ -191,8 +217,8 @@
     w.title = z === 1 ? "" : "Escalado al " + Math.round(z * 100) + " %";
   }
   addEventListener("resize", escalar);
-  /* DC-205: el teléfono se achica con la ventana, pero la app se maqueta a 390 px y se escala (zoom); nunca al revés. */
-  const TEL_W = 390;
+  /* DC-205: el teléfono se achica con la ventana, pero la app se maqueta a 375 × 812 y se escala (zoom); nunca al revés. */
+  const TEL_W = 375;
   const escalarTel = (vp) => { const fr = vp.querySelector("iframe"), z = vp.clientWidth / TEL_W; if (!fr || !z) return;
     fr.style.width = TEL_W + "px"; fr.style.height = vp.clientHeight / z + "px"; fr.style.zoom = String(z); };
   const telRO = window.ResizeObserver ? new ResizeObserver((es) => es.forEach((e) => escalarTel(e.target))) : null;
@@ -218,6 +244,7 @@
         if (S.dev && R && target() && target().frame === fr) R.arm();
       }));
     }
+    st.classList.toggle("stage--real", S.real && v.mobile);
     const w = $('[data-surf="web"]:not([data-sec])', st);
     if (w) { const fit = S.w === "fit" || S.w === "cmp"; w.classList.toggle("fill", fit); w.style.width = fit ? "" : S.w + "px"; escalar(); }
     actualizarSolo();
@@ -235,7 +262,13 @@
     const IC_CMP = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="13" height="12" rx="1.5"/><rect x="17" y="8" width="5" height="11" rx="1"/><path d="M6 21h5"/></svg>';
     const cmpOn = S.w === "cmp", cmpOk = ver().web && S.plat !== "ambos";
     /* Enlaces de texto con ícono, no botones, para tenerlos juntos (DC-094); «Full page view» (DC-095). */
-    const acc = (cmpOk ? '<button type="button" class="acc-l" id="comparar" aria-pressed="' + cmpOn + '" title="Ver escritorio y 375 px lado a lado">' + IC_CMP + "Comparar</button>" : "") +
+    const IC_REAL = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>';
+    const IC_AJUSTAR = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+    // En tamaño real el mismo botón ofrece volver a ajustar el teléfono a la ventana.
+    const real = !ver().mobile ? "" : S.real
+      ? '<button type="button" class="acc-l" id="real" title="Ajustar el teléfono al alto de la ventana">' + IC_AJUSTAR + "Ajustar</button>"
+      : '<button type="button" class="acc-l" id="real" title="Ver el teléfono a 1:1, 375 × 812 px, para juzgar tamaños de letra">' + IC_REAL + "Tamaño real</button>";
+    const acc = real + (cmpOk ? '<button type="button" class="acc-l" id="comparar" aria-pressed="' + cmpOn + '" title="Ver escritorio y 375 px lado a lado">' + IC_CMP + "Comparar</button>" : "") +
       '<button type="button" class="acc-l" id="presentar" title="Llenar la ventana con la app (Esc tres veces para volver)">' + IC_PRESENTAR + "Full page view</button>";
     /* Plegador a la izquierda; plegada, solo asoma una franja con un botón de 16 px para volver a abrirla (DC-059). */
     const ICP = (d) => '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
@@ -280,6 +313,8 @@
     if (e.target.closest("#plegar")) { tool.classList.add("plegada"); $("#desplegar").focus(); return; }
     if (e.target.closest("#desplegar")) { tool.classList.remove("plegada"); $("#plegar").focus(); return; }
     if (e.target.closest("#presentar")) return presentar(true);
+    if (e.target.closest("#solo")) { actualizarSolo(); return; }
+    if (e.target.closest("#real")) { S.real = !S.real; pintarBarra(); escena(); sync(); return; }
     if (e.target.closest("#comparar")) { S.w = S.w === "cmp" ? "fit" : "cmp"; pintarBarra(); escena(); sync(); return; }
     const b = e.target.closest("button[data-k]");
     if (b) {
@@ -325,7 +360,7 @@
     const caja = (ss) => ss.map((s) => '<div data-secc="' + s + '"></div>').join("");
     pnl.innerHTML = '<div class="ctx"><div class="h"><span class="ttl">Configuraciones<span class="ttl-2">Demo</span></span><div class="acts">' +
       M.botonIcono(IC_INICIO, "Ir al inicio de la app", { attrs: { id: "inicio", title: "Ir al inicio de la app" } }) +
-      M.botonIcono(IC_RESET, "Reiniciar la demo: borra los datos guardados", { attrs: { id: "reset", title: "Reiniciar la demo: borra los datos guardados" } }) + modoBtn() +
+      M.botonIcono(IC_RESET, "Recargar la app donde está", { attrs: { id: "reset", title: "Recargar la app donde está (Mayús + clic: borra también los datos guardados)" } }) + modoBtn() +
       M.botonIcono(M.ICON.x, "Cerrar", { attrs: { id: "cerrar", title: "Cerrar" } }) + '</div></div><span class="ok-reset mu" id="okReset" role="status" aria-live="polite"></span>' +
       caja(["perfil", "vercomo"]) + "</div>" + caja(["tabs"]) +
       ["sim", "hist", "pant"].map((t) => '<div class="tabp" role="tabpanel" id="tp-' + t + '" aria-labelledby="tb-' + t + '"' + (S.tab === t ? "" : " hidden") + ">" +
@@ -363,6 +398,8 @@
     const ops = opcionesRol(), cur = ops.find((o) => o.v === S.app + "|" + S.rol) || ops[0];
     if (!ops.length) return "";
     const curTx = cur;
+    // Con un solo rol no hay nada que elegir: etiqueta fija, sin chevron ni menú (DC-259).
+    if (ops.length === 1) return sinTitulo("perfil", '<div class="rol-fijo" id="rolFijo" role="group" aria-label="Rol">' + filaRol(curTx) + "</div>");
     return sinTitulo("perfil", '<div class="nwt-dropdown rol-dd" nwt-size="large"><div class="nwt-input-box"><div class="nwt-input-box__content"><div class="nwt-input-box__control">' +
       '<button type="button" class="nwt-dropdown__content rol-btn" id="rolBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="rolLista" aria-label="Rol: ' + esc(curTx.t) + '" data-foco="rol">' + filaRol(curTx) +
       '<span class="rol-chev" aria-hidden="true">' + M.ICON.chev + "</span></button></div></div></div>" +
@@ -463,10 +500,8 @@
     const g = sim.grupos.find((x) => x.id === "perfil"); if (g) g.valor = v;
     aFrames({ type: "demo-sim-set", id: "perfil", valor: v }); repintar("vercomo"); $("#vcBtn") && $("#vcBtn").focus();
   }
-  function seccMapa() {
-    const f = ((P.docs && P.docs.fases) || []).find((x) => (x.pestanas || []).some((t) => t.id === "flujos"));
-    return S.v === "demo" && f ? sinTitulo("mapa", '<button type="button" class="ir-mapa" id="verMapa" data-fase="' + esc(f.id) + '">' + IC_MAPA + "<span>Mapa de flujos del rol</span>" + M.ICON.chev + "</button>") : "";
-  }
+  /* El botón «Mapa de flujos del rol» ya no sale en el panel (DC-333 de Juegos Nacionales); el mapa sigue en Documentación › Flujos. */
+  function seccMapa() { return ""; }
   /* Opciones con detalle van como tarjetas; sin detalle, segmento; más de tres, lista. */
   const bloque = (id, titulo, cuerpo) => '<section class="b" id="p-' + id + '" aria-label="' + esc(titulo) + '"><h3>' + esc(titulo) + "</h3>" + cuerpo + "</section>";
   function opcionesSim(g) {
@@ -486,6 +521,11 @@
   function seccEsc() {
     const es = appActual().escenarios || [];
     if (!es.length) return "";
+    if (es.length > 3) {
+      // Radiogroup con tabindex rotativo (solo el elegido entra con Tab; las flechas mueven, ver abajo).
+      const on = (x) => String(S.esc) === String(x.valor), cur = Math.max(0, es.findIndex(on));
+      return bloque("esc", "Escenario", '<div class="opts" role="radiogroup" aria-label="Escenario">' + es.map((x, i) => '<button type="button" class="opt opt--fila" role="radio" aria-checked="' + on(x) + '" tabindex="' + (i === cur ? 0 : -1) + '" data-esc="' + esc(x.valor) + '" data-foco="esc:' + esc(x.valor) + '"><span class="dot" aria-hidden="true"></span>' + (M.ICON[x.icono] ? '<span class="ico">' + M.ICON[x.icono] + "</span>" : "") + '<span class="ot"><b>' + esc(x.etiqueta) + "</b></span></button>").join("") + "</div>");
+    }
     return bloque("esc", "Escenario", M.segmento("Escenario", es.map((x) => [x.valor, esc(x.etiqueta)]), S.esc, (o) => ({ "data-esc": o[0], "data-foco": "esc:" + o[0] })));
   }
 
@@ -500,7 +540,7 @@
     S.qx = null;
     if (ap !== S.app) { S.app = ap; ajustarApp(false); S.pant = id; pintarDemo(); abrir(true); sync(); return; }
     S.pant = S.pant === id ? "" : id;
-    hashes.web = hashes.mobile = "";
+    olvidar();
     reiniciarCaso(); repintar("pant"); recargar(); sync();
   }
 
@@ -521,6 +561,13 @@
     else if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); ops[(i + (e.key === "ArrowDown" ? 1 : -1) + ops.length) % ops.length].focus(); }
     else if ((e.key === "Enter" || e.key === "Spacebar" || e.code === "Space") && i > -1) { e.preventDefault(); cerrar(false); esRol ? elegirRol(ops[i].dataset.rolv) : elegirVc(ops[i].dataset.vcv); }
   }, true);
+  /* Flechas en el radiogroup de escenarios: mueven el foco y eligen, como un radio nativo. */
+  pnl.addEventListener("keydown", (e) => {
+    const r = e.target.closest('[role="radio"][data-esc]'), d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (!r || !d) return;
+    const rs = $$('[role="radio"][data-esc]', pnl), n = rs[(rs.indexOf(r) + d + rs.length) % rs.length];
+    e.preventDefault(); n.focus(); n.click();
+  });
   /* Flechas entre pestañas, como pide el patrón ARIA de tablist. */
   pnl.addEventListener("keydown", (e) => {
     const t = e.target.closest('[role="tab"]');
@@ -555,13 +602,15 @@
       if (on) b.removeAttribute("nwt-variant"); else b.setAttribute("nwt-variant", "quiet"); R.picker(on); if (on) R.arm(); }
     else if (b.id === "recarga") recargar();
     else if (b.id === "verMapa") { S.f = b.dataset.fase; S.d = "flujos"; S.fxC = S.rol; S.docHash = S.rol; mostrar("docs"); }
-    else if (b.id === "inicio") { S.qx = null; S.pant = ""; hashes.web = hashes.mobile = ""; reiniciarCaso(); repintar("pant"); recargar(); sync(); }
+    else if (b.id === "inicio") { S.qx = null; S.pant = ""; olvidar(); reiniciarCaso(); repintar("pant"); recargarAqui(true); sync(); }
     else if (b.dataset.esc) { S.esc = b.dataset.esc; reiniciarCaso(); repintar("esc"); recargar(); sync(); }
+    else if (b.id === "reset" && !e.shiftKey) { $("#okReset").textContent = ""; recargarAqui(false); }
     else if (b.id === "reset") {
       frames().forEach((fr) => { try { restablecer(fr); } catch (x) { /* otro origen */ } });
-      hashes.web = hashes.mobile = "";
+      olvidar();
       reiniciarCaso();
       recargar();
+      sync();
       $("#okReset").textContent = "Datos de la demo reiniciados";
     }
   });
@@ -660,11 +709,33 @@
     }
   }
   document.addEventListener("keydown", atajo);
+  /* Las apps del mismo origen no avisan su ruta: se lee de su hash al cargar y al cambiar. */
+  vista.addEventListener("load", (e) => {
+    const fr = e.target, s = fr.tagName === "IFRAME" && fr.closest("[data-surf]");
+    if (!s || s.hasAttribute("data-sec") || !s.dataset.surf) return;
+    try {
+      const w = fr.contentWindow, k = s.dataset.surf;
+      if (w.location.href === "about:blank") return;
+      const a = appActual(), c = a && a[k];
+      const quitar = c ? [c.rolParam || "rol", c.escenarioParam || a.escenarioParam || "hoy", c.marcoParam || "marco"] : [];
+      const leer = () => {
+        const u = new URL(w.location.href);
+        if (u.origin !== base.origin) return;
+        quitar.forEach((x) => u.searchParams.delete(x));
+        // Las apps suelen vivir fuera de proyectos/<id>/: ahí va la ruta absoluta, que urlSup resuelve igual.
+        rutas[k] = u.href.indexOf(base.href) === 0 ? u.href.slice(base.href.length) : u.pathname + u.search + u.hash;
+        hashes[k] = ""; actualizarSolo(); sync();
+      };
+      ["pushState", "replaceState"].forEach((m) => { const f = w.history[m];
+        w.history[m] = function () { const v = f.apply(this, arguments); leer(); return v; }; });
+      leer(); w.addEventListener("hashchange", leer); w.addEventListener("popstate", leer);
+    } catch (x) { /* otro origen: avisa con demo-ruta */ }
+  }, true);
   window.addEventListener("message", (e) => {
     const fr = frames().find((f) => f.contentWindow === e.source);
     if (!fr || !e.data) return;
     const s = fr.closest("[data-surf]") || fr;
-    if (e.data.type === "demo-ruta" && s.dataset.surf && !s.hasAttribute("data-sec")) { hashes[s.dataset.surf] = String(e.data.hash || "").slice(0, 500); actualizarSolo(); }
+    if (e.data.type === "demo-ruta" && s.dataset.surf && !s.hasAttribute("data-sec")) { hashes[s.dataset.surf] = String(e.data.hash || "").slice(0, 500); actualizarSolo(); sync(); }
     if (e.data.type === "demo-sim" && !s.hasAttribute("data-sec")) {
       sim.visto = true;
       sim.grupos = (Array.isArray(e.data.grupos) ? e.data.grupos : []).filter((g) => g && g.id && Array.isArray(g.opciones)).slice(0, 12);
@@ -687,7 +758,7 @@
   }
   function goto(st) {
     const T = target(), k = T.wrap.dataset.surf;
-    hashes[k] = "";
+    hashes[k] = rutas[k] = "";
     return new Promise((ok) => { T.frame.addEventListener("load", () => ok(), { once: true }); T.frame.src = urlSup(k, { rel: st.url, sinHash: true }); });
   }
   /* Desde about:blank el goto siempre es una navegación completa, nunca solo de #ancla. */
@@ -734,7 +805,7 @@
     document.body.classList.add("con-caso");
     S.pant = ""; S.huAb = S.huAb || id; R.state.caso = c; repintar("pant", "hist");
     const T = superficieDe(c);
-    hashes[T.dataset.surf] = "";
+    hashes[T.dataset.surf] = rutas[T.dataset.surf] = "";
     await blanquear($("iframe", T));
     if (S.caso !== id || !R) return;
     R.pick(c);
@@ -774,8 +845,27 @@
   }
 
   /* ── Vista Casos ── */
+  /* Agrupa por rol (o por app), filtra, enlaza a su HU y su flujo, y al correr pone el rol del caso. */
   let sel = 0;
-  /* t.grupos (sección de una fase): solo los casos con ese «grupo»; los que no lo traen salen en todas. */
+  const TIPO_PASO = { goto: "Abre", click: "Pulsa", note: "Mira" };
+  /* Pone el rol del caso en «Ver como» si la app lo tiene; si no, queda el actual. */
+  function correrCaso(c) {
+    if (c.app !== S.app) { S.app = c.app; ajustarApp(false); }
+    if (c.rol && rolesApp(appActual()).some((r) => r.id === c.rol)) S.rol = c.rol;
+    S.caso = c.id;
+    mostrar("demo");
+  }
+  /* Abre la pestaña de Documentación que pinta esa sección; con flujo, la que lo contiene. */
+  async function irDocDe(seccion, o) {
+    const f = ((P.docs && P.docs.fases) || []).find((x) => x.id === S.f) || ((P.docs && P.docs.fases) || []).find((x) => x.actual) || ((P.docs && P.docs.fases) || [])[0];
+    const ts = ((f && f.pestanas) || []).filter((t) => t.seccion === seccion);
+    let t = ts[0];
+    if (seccion === "flujos" && o.flujo) for (const x of ts) { const d = await cargarJSON(fuenteDe(x)).catch(() => null); if (d && (d.flujos || []).some((y) => y.id === o.flujo)) { t = x; break; } }
+    if (!t) return;
+    if (o.flujo) { S.fxF = o.flujo; S.fxC = ""; }
+    if (o.hu) S.irHU = o.hu;
+    S.d = t.id; conFoco(pintarDocs); sync();
+  }
   function pintarCasos(destino, t) {
     const dst = destino || vista;
     dst.innerHTML = '<div class="wrap"><p class="mu">Cargando…</p></div>';
@@ -784,35 +874,63 @@
       const gs = t && t.grupos && t.grupos.length ? t.grupos : null;
       const todos = [].concat.apply([], arr).filter((c) => !gs || !c.grupo || gs.includes(c.grupo));
       if (!todos.length) { dst.innerHTML = M.vacio("Sin casos"); return; }
-      const i0 = todos.findIndex((c) => c.app === S.app && c.id === S.caso);
-      if (i0 > -1) sel = i0;
-      if (sel >= todos.length) sel = 0;
       const nomApp = (id) => { const a = apps.find((x) => x.id === id); return a ? a.nombre || a.id : id; };
-      const plats = (c) => { const a = apps.find((x) => x.id === c.app), ps = platsApp(a), ks = lista(c.plataforma).filter((k) => ps.includes(k)); return M.badges(ks.length ? ks : ps) || '<span class="mu">—</span>'; };
-      const filas = todos.map((c, i) => '<tr class="clic' + (i === sel ? " sel" : "") + '" data-i="' + i + '"><th scope="row"><button type="button" class="lnk" aria-pressed="' + (i === sel) + '">' + esc(c.id) + " · " + esc(c.titulo) + "</button></th><td>" + esc(nomApp(c.app)) + "</td><td>" + plats(c) + '</td><td>' + (c.falta ? '<span class="cut" title="' + esc(c.falta) + '">' + esc(c.falta) + "</span>" : '<span class="mu">—</span>') + "</td></tr>").join("");
-      dst.innerHTML = '<div class="wrap"><div class="split"><div class="main">' +
-        M.tarjeta('<div class="tw"><table><thead><tr><th scope="col">Caso</th><th scope="col">App</th><th scope="col">Plataforma</th><th scope="col">Pendiente</th></tr></thead><tbody id="filas">' + filas + "</tbody></table></div>") +
-        "</div>" + M.tarjeta("", { tag: "aside", attrs: { id: "detalle" }, attrsContenido: { id: "detalleIn", "aria-live": "polite" } }) + "</div></div>";
+      /* Rol del caso: el suyo; si su app tiene un solo rol, ese. */
+      const rolDe = (c) => c.rol || ((r) => (r.length === 1 ? r[0].id : ""))(rolesApp(apps.find((a) => a.id === c.app)));
+      const pasos = (c) => (c.steps || []).filter((s) => s.body);
+      const plats = (c) => { const a = apps.find((x) => x.id === c.app), ps = platsApp(a), ks = lista(c.plataforma).filter((k) => ps.includes(k)); return M.badges(ks.length ? ks : ps); };
+      const rsC = roles.filter((r) => todos.some((c) => rolDe(c) === r.id));
+      const appsC = [...new Set(todos.map((c) => c.app))];
+      if (S.cRol && !rsC.some((r) => r.id === S.cRol)) S.cRol = "";
+      if (S.cApp && !appsC.includes(S.cApp)) S.cApp = "";
+      const vis = todos.filter((c) => (!S.cRol || rolDe(c) === S.cRol) && (!S.cApp || c.app === S.cApp));
+      const i0 = vis.findIndex((c) => c.app === S.app && c.id === S.caso);
+      if (i0 > -1) sel = i0;
+      if (sel >= vis.length) sel = 0;
+      /* Bloques: por rol cuando los casos lo traen; si no, por app. */
+      const porRol = rsC.length > 0;
+      const claves = porRol ? rsC.map((r) => [r.id, r.etiqueta]).concat(vis.some((c) => !rolDe(c)) ? [["", "Sin rol"]] : []) : appsC.map((a) => [a, nomApp(a)]);
+      const item = (c) => { const i = vis.indexOf(c), n = pasos(c).length;
+        return '<li><button type="button" class="caso-it' + (i === sel ? " sel" : "") + '" data-i="' + i + '" aria-pressed="' + (i === sel) + '">' +
+          '<span class="caso-it__cab">' + M.insignia(esc(c.id), "neutral", { variante: "quiet", clase: "num" }) + "<b>" + esc(c.titulo) + "</b></span>" +
+          (c.resumen ? '<span class="caso-it__res">' + esc(c.resumen) + "</span>" : "") +
+          '<span class="caso-it__meta">' + esc(nomApp(c.app)) + " · " + n + (n === 1 ? " paso" : " pasos") + (plats(c) || "") + (c.falta ? M.insignia("Con pendiente", "warning", { variante: "quiet" }) : "") + "</span></button></li>"; };
+      const bloques = claves.map(([k, et]) => { const xs = vis.filter((c) => (porRol ? rolDe(c) : c.app) === k); if (!xs.length) return "";
+        return M.tarjeta('<ul class="caso-lista">' + xs.map(item).join("") + "</ul>", { tag: "section", cabeza: "<h2>" + esc(et) + ' <span class="mu">· ' + xs.length + "</span></h2>" }); }).join("") || M.vacio("Sin casos con estos filtros");
+      const filtros = (rsC.length > 1 ? M.segmento("Rol", [["", "Todos"]].concat(rsC.map((r) => [r.id, esc(r.etiqueta)])), S.cRol || "", (x) => ({ "data-crol": x[0] })) : "") +
+        (appsC.length > 1 ? M.segmento("App", [["", "Todas"]].concat(appsC.map((a) => [a, esc(nomApp(a))])), S.cApp || "", (x) => ({ "data-capp": x[0] })) : "");
+      dst.innerHTML = '<div class="wrap sec-doc"><div class="sec-cab"><h1 class="titulo">Casos</h1><p class="mu">' + todos.length + (todos.length === 1 ? " recorrido guiado" : " recorridos guiados") +
+        ": cada uno corre paso a paso en la demo con su rol.</p>" + (filtros ? '<div class="caso-filtros">' + filtros + "</div>" : "") + "</div>" +
+        '<div class="split"><div class="main">' + bloques + "</div>" + (vis.length ? M.tarjeta("", { tag: "aside", attrs: { id: "detalle", class: "caso-det" }, attrsContenido: { id: "detalleIn", "aria-live": "polite" } }) : "") + "</div></div>";
+      M.indicadores(dst);
       const detalle = () => {
-        const c = todos[sel];
-        $("#detalleIn").innerHTML = "<h3>" + esc(c.titulo) + '</h3><span class="mu">' + esc(nomApp(c.app)) + '</span><ol class="pasos">' + (c.steps || []).filter((s) => s.body).map((s) => "<li>" + esc(s.body) + "</li>").join("") + "</ol>" +
-          (c.falta ? M.pendiente(c.falta) : "") + '<div class="acts">' + M.boton("Correr en la demo", { attrs: { id: "correr" } }) + "</div>";
+        const c = vis[sel]; if (!c) return;
+        const r = rolDe(c), ps = pasos(c);
+        const hus = lista(c.hu).map((h) => M.boton(esc(h), { variante: "quiet", attrs: { "data-hu": h, "nwt-size": "small" } })).join("");
+        $("#detalleIn").innerHTML = '<div class="caso-det__cab">' + M.insignia(esc(c.id), "neutral", { variante: "quiet", clase: "num" }) + "<h3>" + esc(c.titulo) + "</h3></div>" +
+          (c.resumen ? "<p>" + esc(c.resumen) + "</p>" : "") +
+          '<p class="caso-det__meta">' + (r ? "<span><b>Rol</b> " + esc(nomRol(r)) + "</span>" : "") + "<span><b>App</b> " + esc(nomApp(c.app)) + "</span>" + (plats(c) || "") + "</p>" +
+          "<h4>Qué recorre · " + ps.length + (ps.length === 1 ? " paso" : " pasos") + '</h4><ol class="pasos caso-pasos">' + ps.map((s) => '<li><span class="caso-paso__t">' + esc(TIPO_PASO[s.t] || "Paso") + "</span> " + esc(s.body) + "</li>").join("") + "</ol>" +
+          (c.falta ? M.pendiente(c.falta) : "") +
+          (hus || c.flujo ? '<div class="caso-det__rel">' + (hus ? "<span><b>Historias</b>" + hus + "</span>" : "") + (c.flujo ? "<span><b>Flujo</b>" + M.boton("Ver el flujo", { variante: "quiet", attrs: { "data-flujo": c.flujo, "nwt-size": "small" } }) + "</span>" : "") + "</div>" : "") +
+          '<div class="acts">' + M.boton("▶ Correr en la demo" + (r ? " como " + esc(nomRol(r)) : ""), { attrs: { id: "correr" } }) + "</div>";
       };
       detalle();
-      $("#filas").addEventListener("click", (e) => {
-        const tr = e.target.closest("tr[data-i]");
-        if (!tr) return;
-        sel = +tr.dataset.i;
-        $$("#filas tr").forEach((r) => { const on = r === tr; r.classList.toggle("sel", on); $("button", r).setAttribute("aria-pressed", String(on)); });
-        detalle();
-      });
-      $("#detalle").addEventListener("click", (e) => {
-        if (!e.target.closest("#correr")) return;
-        const c = todos[sel];
-        if (c.app !== S.app) { S.app = c.app; ajustarApp(false); }
-        S.caso = c.id;
-        mostrar("demo");
-      });
+      dst.onclick = (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        if (b.dataset.crol != null) { S.cRol = b.dataset.crol; sel = 0; pintarCasos(destino, t); }
+        else if (b.dataset.capp != null) { S.cApp = b.dataset.capp; sel = 0; pintarCasos(destino, t); }
+        else if (b.dataset.i != null) {
+          sel = +b.dataset.i;
+          $$(".caso-it", dst).forEach((x) => { const on = x === b; x.classList.toggle("sel", on); x.setAttribute("aria-pressed", String(on)); });
+          detalle();
+          if (window.matchMedia("(max-width: 900px)").matches) $("#detalle").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+        }
+        else if (b.id === "correr") correrCaso(vis[sel]);
+        else if (b.dataset.hu) irDocDe("historias", { hu: b.dataset.hu });
+        else if (b.dataset.flujo) irDocDe("flujos", { flujo: b.dataset.flujo });
+      };
     });
   }
 
@@ -827,7 +945,7 @@
       /* Las filas siguen el orden de capacidades[] para que cada grupo quede junto. */
       if (caps.some((c) => c.grupo)) ids.sort((a, b) => caps.indexOf(cap(a)) - caps.indexOf(cap(b)));
       const et = (id) => cap(id).etiqueta || id;
-      h += M.tarjeta('<div class="tw"><table><thead><tr><th scope="col">Capacidad</th>' + roles.map((r) => '<th scope="col">' + esc(r.etiqueta) + "</th>").join("") + "</tr></thead><tbody>" +
+      h += M.tarjeta('<div class="tw"><table><thead><tr><th scope="col">Capacidad</th>' + roles.map((r) => '<th scope="col"><span class="cap-rol"><span class="nwt-avatar rol-av" nwt-size="small"><span class="nwt-avatar__content">' + IC_PERSONA + "</span></span>" + esc(r.etiqueta) + "</span></th>").join("") + "</tr></thead><tbody>" +
         (ids.length ? ids.map((id, i) => (cap(id).grupo && cap(id).grupo !== (cap(ids[i - 1]) || {}).grupo ? '<tr class="sub"><th scope="rowgroup" colspan="' + (roles.length + 1) + '">' + esc(cap(id).grupo) + "</th></tr>" : "") + '<tr><th scope="row">' + esc(et(id)) + "</th>" + roles.map((r) => ((r.puede || []).includes(id) ? "<td><b>Sí</b></td>" : '<td class="mu">No</td>')).join("") + "</tr>").join("") : '<tr><td colspan="' + (roles.length + 1) + '" class="mu">Sin capacidades</td></tr>') +
         "</tbody></table></div>", { tag: "section", cabeza: "<h2>Capacidades</h2>" });
     }
@@ -873,10 +991,16 @@
     const app = (id) => { const a = apps.find((x) => x.id === id); return a ? a.nombre || a.id : id; };
     const enl = (href, txt) => '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + txt + "</a>";
     const sitio = (r) => (/^https?:/.test(r) ? r : new URL(r, base).href);
+    // «ver» apunta al inicio de una app: se abre en el marco (teléfono, rol, escenario), no suelta en otra pestaña.
+    const dests = [], sinHash = (u) => { const v = new URL(u, base); return v.origin + v.pathname; };
+    const aDemo = (ver, appId) => { const u = new URL(ver, base), q = Object.fromEntries(u.searchParams), cands = apps.filter((a) => !appId || a.id === appId).concat(appId ? apps : []);
+      for (const a of cands) for (const k of platsApp(a)) if (a[k].inicio && sinHash(a[k].inicio) === sinHash(ver)) return { app: a.id, plataforma: k, ruta: u.hash, query: q };
+      return null; };
     const codigo = (x) => { const cs = c.repo ? x.commits || [] : [], u = (h) => c.repo + "/commit/" + h;
       return !cs.length ? "" : cs.length === 1 ? enl(u(cs[0]), "Ver el código en GitHub ↗") : "Código en GitHub: " + cs.map((h, i) => enl(u(h), "parte " + (i + 1) + " ↗")).join(" · "); };
     const fila = (x) => { const t = TIPO[x.tipo] || [x.tipo, "neutral"];
-      const links = [x.ver && enl(sitio(x.ver), "Abrir en la demo ↗"), x.doc && enl(sitio(x.doc), "Abrir .md de contexto ↗").replace("<a ", '<a data-md="' + esc((x.id ? x.id + " · " : "") + x.texto) + '" '), codigo(x)].filter(Boolean);
+      const d = x.ver && aDemo(x.ver, x.app), ir = d ? '<a href="' + esc(sitio(x.ver)) + '" data-cambio="' + (dests.push(d) - 1) + '">Abrir en la demo →</a>' : "";
+      const links = [x.ver && (ir || enl(sitio(x.ver), "Abrir en la demo ↗")), x.doc && enl(sitio(x.doc), "Abrir .md de contexto ↗").replace("<a ", '<a data-md="' + esc((x.id ? x.id + " · " : "") + x.texto) + '" '), codigo(x)].filter(Boolean);
       return "<li>" + M.insignia(esc(t[0]), t[1]) + '<span class="cuerpo"><span class="tt">' + (x.id ? "<code>" + esc(x.id) + "</code> " : "") + esc(x.texto) + (x.app ? ' <span class="mu">· ' + esc(app(x.app)) + "</span>" : "") + "</span>" +
         (x.detalle ? '<span class="detalle mu">' + esc(x.detalle) + "</span>" : "") +
         (x.donde ? '<span class="donde"><b>Dónde:</b> ' + esc(x.donde) + "</span>" : "") +
@@ -895,6 +1019,9 @@
       h += M.tarjeta(grupos(v.cambios || []), { tag: "section", cabeza: '<h2 class="titulo">v' + esc(v.version) + '<span class="mu fecha">' + esc(v.fecha) + " · " + n + (n === 1 ? " cambio" : " cambios") + (rg ? " · " + enl(rg, "Ver en GitHub ↗") : "") + "</span></h2>" }); });
     vista.innerHTML = h + "</div>";
     M.indicadores(vista);
+    if (!vista.dataset.cambios) vista.dataset.cambios = "1", vista.addEventListener("click", (e) => { const a = e.target.closest("a[data-cambio]");
+      if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) { e.preventDefault(); abrirEnDemo(vista.dests[+a.dataset.cambio]); } });
+    vista.dests = dests;
   }
 
   /* ── Secciones de Documentación pintadas desde JSON (PLAN-DOCUMENTACION, fase 2) ── */
@@ -918,7 +1045,7 @@
     if (o.plataforma && platsApp(appActual()).includes(o.plataforma)) S.plat = o.plataforma;
     if (o.rol && rolesApp(appActual()).some((r) => r.id === o.rol)) S.rol = o.rol;
     S.pant = o.pantalla && pantallasDe(appActual()).some((x) => x.id === o.pantalla) ? o.pantalla : "";
-    hashes.web = hashes.mobile = o.ruta ? String(o.ruta).replace(/^#?/, "#") : "";
+    olvidar(); hashes.web = hashes.mobile = o.ruta ? String(o.ruta).replace(/^#?/, "#") : "";
     /* La variante (query propia del nodo o la vista) acompaña a la pantalla hasta que se cambie de pantalla. */
     S.qx = o.query && Object.keys(o.query).length ? o.query : null;
     mostrar("demo"); sync();
@@ -1012,6 +1139,7 @@
     if (!hs.length) { dst.innerHTML = M.vacio("Sin historias"); return; }
     const rs = roles.filter((r) => hs.some((h) => h.rol === r.id));
     if (S.hRol && !rs.some((r) => r.id === S.hRol)) S.hRol = "";
+    if (S.irHU) S.hRol = ""; /* llegar a una HU desde Casos: sin filtro que la esconda */
     const vis = hs.filter((h) => !S.hRol || !h.rol || h.rol === S.hRol);
     const gT = t && t.grupos && t.grupos.length ? t.grupos : null;
     const casos = cs ? cs.filter((c) => !gT || !c.grupo || gT.includes(c.grupo)) : [];
@@ -1043,11 +1171,12 @@
       (rs.length > 1 ? '<div class="ancho">' + M.segmento("Rol", [["", "Todos"]].concat(rs.map((r) => [r.id, esc(r.etiqueta)])), S.hRol || "", (x) => ({ "data-hrol": x[0] })) + "</div>" : "") +
       "</div>" + bloques + "</div>";
     M.indicadores(dst);
+    if (S.irHU) { const el = document.getElementById("hu-" + S.irHU); S.irHU = ""; if (el) { el.setAttribute("tabindex", "-1"); el.scrollIntoView({ block: "start" }); el.focus({ preventScroll: true }); } }
     dst.onclick = (e) => {
       const b = e.target.closest("button");
       if (!b) return;
       if (b.dataset.hrol != null) { S.hRol = b.dataset.hrol; secHistorias(d, dst, cat, t, cs); }
-      else if (b.dataset.correr) { const [ap, id] = b.dataset.correr.split("|"); if (ap !== S.app) { S.app = ap; ajustarApp(false); } S.caso = id; mostrar("demo"); }
+      else if (b.dataset.correr) { const [ap, id] = b.dataset.correr.split("|"); const c = casos.find((x) => x.app === ap && x.id === id) || { app: ap, id }; correrCaso(c); }
       else if (b.dataset.vista) abrirEnDemo(vs[b.dataset.vista]);
       else if (b.dataset.ir) { const [ap, ps, r] = b.dataset.ir.split(":"); abrirEnDemo({ app: ap, pantalla: ps, rol: r }); }
     };
@@ -1126,6 +1255,10 @@
 
   /* Superficie: el catálogo de vistas, agrupado, con miniatura de cada una. */
   const MINI = { ancho: 1280, alto: 800 };
+  /* Una vista móvil se previsualiza a tamaño de teléfono, el ancho del marco (TEL_W). */
+  const TEL_PREV = { ancho: TEL_W, alto: 812 };
+  const esMovil = (v) => !!v && v.plataforma === "mobile";
+  const tamMini = (v) => (esMovil(v) ? TEL_PREV : MINI);
   /* Un color de insignia por rol para que se distinga de quién es cada vista (DC-155). */
   const TEMAS_ROL = ["informative", "positive", "secondary", "caution", "primary", "warning"];
   function secSuperficie(d, dst) {
@@ -1135,7 +1268,8 @@
     const card = (id) => { const v = vs[id], a = apps.find((x) => x.id === v.app), p = v.pantalla && a && (a.pantallas || []).find((x) => x.id === v.pantalla);
       const ri = roles.findIndex((r) => r.id === v.rol), rb = v.rol ? '<span class="sup-rol">' + M.insignia(esc(nomRol(v.rol)), TEMAS_ROL[ri % TEMAS_ROL.length] || "neutral", { variante: "loud" }) + "</span>" : "";
       const meta = [nomApp(v.app) !== (v.rol && nomRol(v.rol)) ? nomApp(v.app) : "", v.plataforma].filter(Boolean);
-      return '<article class="sup-v" id="v-' + esc(id) + '"><div class="sup-mini" data-src="' + esc(srcVista(v, d.previewQuery)) + '" data-w="' + MINI.ancho + '" data-h="' + MINI.alto + '">' + rb + '</div><div class="sup-tx"><header>' +
+      const tm = tamMini(v);
+      return '<article class="sup-v' + (esMovil(v) ? " sup-v--movil" : "") + '" id="v-' + esc(id) + '"><div class="sup-mini" data-src="' + esc(srcVista(v, d.previewQuery)) + '" data-w="' + tm.ancho + '" data-h="' + tm.alto + '">' + rb + '</div><div class="sup-tx"><header>' +
         (p && p.codigo ? M.insignia(esc(p.codigo), "neutral", { variante: "loud", clase: "num" }) : "") + "<h3>" + esc(v.titulo || id) + "</h3></header>" +
         (meta.length ? '<p class="mu">' + meta.map(esc).join(" · ") + "</p>" : "") +
         (v.para ? "<p>" + esc(v.para) + "</p>" : "") + lista("Contiene", v.contiene) + lista("Acciones", v.acciones) + lista("Estados", v.estados) +
@@ -1144,27 +1278,33 @@
     const orden = gs.map((g) => g.id).concat([...new Set(ids.map((i) => vs[i].grupo || ""))].filter((g) => !gs.some((x) => x.id === g)));
     dst.innerHTML = '<div class="wrap sec-doc"><div class="sec-cab"><h1 class="titulo">Superficie</h1><p class="mu">' + ids.length + " vistas. Cada miniatura muestra la app tal como se ve en la demo.</p></div>" +
       orden.map((g) => { const xs = ids.filter((i) => (vs[i].grupo || "") === g); if (!xs.length) return "";
-        return '<section class="sup-g"><h2>' + esc((gs.find((x) => x.id === g) || {}).titulo || g || "Sin grupo") + ' <span class="mu">· ' + xs.length + '</span></h2><div class="sup-grid">' + xs.map(card).join("") + "</div></section>"; }).join("") + "</div>";
+        return '<section class="sup-g"><h2>' + esc((gs.find((x) => x.id === g) || {}).titulo || g || "Sin grupo") + ' <span class="mu">· ' + xs.length + '</span></h2><div class="sup-grid' + (xs.every((i) => esMovil(vs[i])) ? " sup-grid--movil" : "") + '">' + xs.map(card).join("") + "</div></section>"; }).join("") + "</div>";
     M.indicadores(dst);
     dst.onclick = (e) => { const b = e.target.closest("button[data-vista]"); if (b) abrirEnDemo(vs[b.dataset.vista]); };
     miniaturas(dst);
   }
   function miniaturas(dst) {
     const cajas = $$(".sup-mini", dst);
-    const escala = (m) => m.style.setProperty("--k", String(m.clientWidth / MINI.ancho));
-    previasLista(dst, cajas, (m) => { escala(m); const fr = document.createElement("iframe"); fr.title = "Miniatura"; fr.width = MINI.ancho; fr.height = MINI.alto; return fr; });
+    const escala = (m) => m.style.setProperty("--k", String(m.clientWidth / +m.dataset.w));
+    previasLista(dst, cajas, (m) => { escala(m); const fr = document.createElement("iframe"); fr.title = "Miniatura"; fr.width = m.dataset.w; fr.height = m.dataset.h; return fr; });
     const rs = new ResizeObserver(() => cajas.forEach(escala));
     cajas.forEach((m) => rs.observe(m));
   }
 
   /* Flujos: lienzo con las vistas (miniaturas), ramas y cruces entre carriles (PLAN-DOCUMENTACION, fase 1). */
-  const FX = { W: 340, SHOT: 212.5, ANCHO: 1440, ALTO: 900 };
-  FX.H = 38 + 22 + FX.SHOT + 96; FX.SX = FX.W + 130; FX.SY = FX.H + 80; FX.MIDY = 38 + 22 + FX.SHOT / 2;
+/* Un flujo de solo vistas móviles usa nodos verticales a tamaño de teléfono. */
+  function geoFx(movil) {
+    const g = movil ? { W: 220, SHOT: 476, ANCHO: TEL_PREV.ancho, ALTO: TEL_PREV.alto } : { W: 340, SHOT: 212.5, ANCHO: 1440, ALTO: 900 };
+    g.H = 38 + 22 + g.SHOT + 96; g.SX = g.W + 130; g.SY = g.H + 80; g.MIDY = 38 + 22 + g.SHOT / 2;
+    return g;
+  }
+  /* Un nodo sin plataforma (solo ruta) sigue al resto del flujo. */
+  const flujoMovil = (f, vs) => { const ps = (f.nodos || []).map((n) => vistaNodo(vs, n).plataforma); return ps.includes("mobile") && !ps.includes("web"); };
   function secFlujos(d, dst, cat) {
     const fl = d.flujos || [], vs = (cat && cat.vistas) || {};
     if (!fl.length) { dst.innerHTML = M.vacio("Sin flujos"); return; }
     if (!fl.some((f) => f.id === S.fxF)) S.fxF = fl[0].id;
-    const f = fl.find((x) => x.id === S.fxF), cs = f.carriles || [];
+    const f = fl.find((x) => x.id === S.fxF), cs = f.carriles || [], movil = flujoMovil(f, (cat && cat.vistas) || {}), FX = geoFx(movil);
     if (S.fxC !== "todos" && !cs.some((c) => c.id === S.fxC)) S.fxC = cs.length > 1 ? "todos" : (cs[0] || {}).id;
     if (S.fxL !== "tecnica") S.fxL = "producto";
     const barra = '<div class="fx-barra">' + (fl.length > 1 ? M.menu("fxFlujo", "Flujo", fl.map((x) => [x.id, x.titulo || x.id]), f.id, "fxf") : "") +
@@ -1172,7 +1312,7 @@
       /* Lente y zoom juntos a la derecha: son controles del lienzo (DC-186). */
       '<div class="fx-der">' + M.segmento("Lente", [["producto", "Producto"], ["tecnica", "Técnica"]], S.fxL, (x) => ({ "data-fxl": x[0] })) +
       '<div class="fx-zoom" role="group" aria-label="Zoom"><button type="button" data-z="-1" aria-label="Alejar">−</button><output>100%</output><button type="button" data-z="1" aria-label="Acercar">+</button><button type="button" class="fx-fit" data-z="0">Ajustar</button></div></div></div>';
-    dst.innerHTML = '<div class="fx-sec">' + barra + '<div class="fx-vp" tabindex="-1" aria-label="Lienzo del flujo"><div class="fx-world"></div></div>' +
+    dst.innerHTML = '<div class="fx-sec' + (movil ? " fx-sec--movil" : "") + '">' + barra + '<div class="fx-vp" tabindex="-1" aria-label="Lienzo del flujo"><div class="fx-world"></div></div>' +
       '<p class="fx-st mu" role="status"></p><p class="fx-ayuda mu">Arrastra para moverte · ⌘/Ctrl + rueda para zoom · clic en una vista para abrirla en la demo</p></div>';
     M.indicadores(dst);
     const vp = $(".fx-vp", dst), world = $(".fx-world", dst), st = $(".fx-st", dst), zv = $(".fx-zoom output", dst);
@@ -1589,9 +1729,9 @@
       for (const t of ts) {
         const ruta = ["flujos", "responsive", "superficie"].includes(t.seccion) && fuenteDe(t), d = ruta && (await cargarJSON(ruta).catch(() => null));
         if (!d) continue;
-        if (t.seccion === "flujos") (d.flujos || []).forEach((f) => (f.nodos || []).forEach((n) => add(srcVista(vistaNodo(vs, n), d.previewQuery), FX.ANCHO, FX.ALTO)));
+        if (t.seccion === "flujos") (d.flujos || []).forEach((f) => { const g = geoFx(flujoMovil(f, vs)); (f.nodos || []).forEach((n) => add(srcVista(vistaNodo(vs, n), d.previewQuery), g.ANCHO, g.ALTO)); });
         else if (t.seccion === "responsive") { if (d.previas !== false) Object.keys(d.vistas || {}).forEach((id) => (d.anchos || RSP.anchos).forEach((w) => add(srcVista(vs[id], d.previewQuery), w, RSP.h))); }
-        else Object.values(d.vistas || {}).forEach((v) => add(srcVista(v, d.previewQuery), MINI.ancho, MINI.alto));
+        else Object.values(d.vistas || {}).forEach((v) => { const tm = tamMini(v); add(srcVista(v, d.previewQuery), tm.ancho, tm.alto); });
       }
       return [...out.values()];
     }

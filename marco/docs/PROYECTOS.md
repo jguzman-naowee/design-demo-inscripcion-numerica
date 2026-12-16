@@ -31,6 +31,7 @@ Raíz de la copia. Lo escribe `new-demo`; sin archivo, la cabecera dice «Demo»
 | `cliente` | Etiqueta junto a la marca. |
 | `iniciales?` | Logo de 2 letras; por defecto, las iniciales del nombre. |
 | `icono?` | Ruta (desde la raíz del marco) a la imagen de la demo. Se pinta como icono tipo app con bisel (`.brand-app`) y manda sobre `logo` e `iniciales`. Dentro de un proyecto la cabecera deja solo el icono. |
+| `portada?` | `"siempre"` muestra la portada de proyectos al entrar aunque haya uno solo; sin el campo se entra directo (regla 8). |
 | `sdk` | SDK con el que sigue la demo (regla 24); `new-app` lo hereda. Lo escribe `new-demo --sdk`. |
 
 ## `proyecto.json`
@@ -72,9 +73,11 @@ Es la única fuente del proyecto. El marco no lee nada más.
 | `capacidades[]` | no | Catálogo de lo que un rol puede: `id`, `etiqueta`. |
 | `apps[].id` | sí | Kebab-case, único en el proyecto. |
 | `apps[].nombre` | no | Texto en el selector de app. |
+| `apps[].estado` | no | Estado en la portada (catálogo `Marco.ESTADOS`). `revision`: «En revisión de producto + QA», previa en grises y píldora que late. |
 | `apps[].sdk` | **sí** (regla 24) | `original` (como viene) · `react` · `stencil`. Lo nuevo, `stencil`. `registrar` avisa si falta. |
 | `apps[].rolInicial` | no | Rol con el que abre la app. Sin él, **Público**. |
 | `apps[].escenarioParam` | no | Parámetro de query del escenario. Por defecto `hoy`. |
+| `apps[].escenarioInicial` | no | `valor` del escenario con el que abre la app (`?esc=` manda). Sin él, o si no está en la lista, abre el primero. |
 | `apps[].escenarios[]` | no | Opciones del drawer: `valor`, `etiqueta`. |
 | `apps[].casos` | no | `"casos/<app>.js"` o el arreglo de casos inline. |
 | `apps[].pantallas[]` | no | Lo que el panel lista para saltar: `id`, `titulo`, `codigo?`, `roles?` (solo con esos roles), `hash?`, `query?` (se suman al `inicio`). |
@@ -189,6 +192,10 @@ window.CASOS = [
 - `abrir` (en `note` o `click`): selector que se pulsa **solo si `sel` todavía no está**, con alternativas `a || b` (un panel lateral, un menú, una pestaña).
 - `plataforma`: `"web"` o `"mobile"`. Sin ella, vale para la plataforma elegida.
 - `grupo` (opcional): la sección `casos` de una fase con `grupos` muestra solo los suyos.
+- `rol` (opcional): id del rol con que corre; «Correr en la demo» lo pone en «Ver como». Sin él, si la app tiene un solo rol, vale ese.
+- `hu` (opcional): ids de las historias que recorre; en Casos son enlaces a su historia.
+- `flujo` (opcional): id del flujo que recorre; en Casos abre la pestaña de Flujos que lo contiene.
+- `resumen` (opcional): una línea con lo que demuestra; sale en la lista y en el detalle.
 - Con `?dev=1` el modo dev da el selector de lo que se pulsa. Los pasos se prueban en un iframe del mismo origen, **por http** (no `file://`).
 
 ## Documentación
