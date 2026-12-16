@@ -868,7 +868,10 @@ window.PROYECTOS = [
           "ambito": "demo",
           "detalle": "La lista larga corre del 01-05 al 30-05-2027 (Nacionales); la etapa «Intención de participación» de 2025 sale y la de deportes y modalidades muestra 01-08 al 30-08-2026. Las fechas de Paranacionales (lista larga 01-06 al 30-06, nominal 01-10 al 30-10) se ven al pasar el cursor sobre la etapa. El Admin ya no deja cerrar la numérica a partir del 01-05-2027.",
           "donde": "Delegado › Numérica · Menú Inscripciones · Admin › Ventana de la fase",
-          "fecha": "2026-12-16"
+          "fecha": "2026-12-16",
+          "commits": [
+            "e9f128c"
+          ]
         }
       ],
       "versiones": [
