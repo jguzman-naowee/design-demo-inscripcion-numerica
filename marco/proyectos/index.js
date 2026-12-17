@@ -816,6 +816,9 @@ window.PROYECTOS = [
               "ver": "../../../admin.html#numerica/a5",
               "commits": [
                 "fcb2621"
+              ],
+              "hu": [
+                "HU-IN-03"
               ]
             },
             {
@@ -864,6 +867,9 @@ window.PROYECTOS = [
               "ver": "../../../admin.html#numerica/a5",
               "commits": [
                 "4f1a951"
+              ],
+              "hu": [
+                "HU-IN-03"
               ]
             },
             {
@@ -892,7 +898,10 @@ window.PROYECTOS = [
               "ambito": "demo",
               "detalle": "El aviso pasa a ser el subtítulo de la ventana y ya no dice «apertura presunta». También sale «Fechas de ejemplo» del encabezado de las pestañas.",
               "donde": "Admin › Numérica › Ventana de la fase",
-              "fecha": "2026-12-17"
+              "fecha": "2026-12-17",
+              "hu": [
+                "HU-IN-03"
+              ]
             },
             {
               "id": "CH-083",
@@ -900,7 +909,10 @@ window.PROYECTOS = [
               "texto": "Admin: el pie del modal «Editar cupo» queda fijo abajo, con sombra, y el contenido pasa por detrás",
               "ambito": "demo",
               "donde": "Admin › Numérica › Cupos › Editar cupo",
-              "fecha": "2026-12-17"
+              "fecha": "2026-12-17",
+              "hu": [
+                "HU-IN-01"
+              ]
             },
             {
               "id": "CH-084",
@@ -912,6 +924,9 @@ window.PROYECTOS = [
               "doc": "cambios/CH-084-admin-la-ventana-de-registro-y-la.md",
               "commits": [
                 "8d3ab4e"
+              ],
+              "hu": [
+                "HU-IN-03"
               ]
             },
             {
@@ -923,6 +938,9 @@ window.PROYECTOS = [
               "ver": "../../../admin.html#numerica/a5",
               "commits": [
                 "8d3ab4e"
+              ],
+              "hu": [
+                "HU-IN-03"
               ]
             },
             {
@@ -934,6 +952,11 @@ window.PROYECTOS = [
               "ver": "../../../admin.html#numerica/a1",
               "commits": [
                 "8d3ab4e"
+              ],
+              "hu": [
+                "HU-IN-01",
+                "HU-IN-02",
+                "HU-IN-03"
               ]
             },
             {
@@ -945,6 +968,9 @@ window.PROYECTOS = [
               "ver": "../../../admin.html#numerica/a1",
               "commits": [
                 "8d3ab4e"
+              ],
+              "hu": [
+                "HU-IN-01"
               ]
             },
             {
@@ -956,6 +982,9 @@ window.PROYECTOS = [
               "ver": "../../../delegado.html#lista-larga",
               "commits": [
                 "8d3ab4e"
+              ],
+              "hu": [
+                "HU-LL-P05"
               ]
             },
             {
@@ -967,6 +996,9 @@ window.PROYECTOS = [
               "ver": "../../../delegado.html#lista-larga",
               "commits": [
                 "8d3ab4e"
+              ],
+              "hu": [
+                "HU-LL-P05"
               ]
             },
             {
@@ -978,6 +1010,10 @@ window.PROYECTOS = [
               "ver": "../../../admin.html#numerica/a1",
               "commits": [
                 "8d3ab4e"
+              ],
+              "hu": [
+                "HU-IN-01",
+                "HU-IN-03"
               ]
             },
             {
@@ -989,6 +1025,9 @@ window.PROYECTOS = [
               "ver": "../../../admin.html#numerica/a5",
               "commits": [
                 "8d3ab4e"
+              ],
+              "hu": [
+                "HU-IN-03"
               ]
             },
             {
@@ -1000,6 +1039,9 @@ window.PROYECTOS = [
               "ver": "../../../delegado.html#lista-larga",
               "commits": [
                 "8d3ab4e"
+              ],
+              "hu": [
+                "HU-LL-P07"
               ]
             }
           ],

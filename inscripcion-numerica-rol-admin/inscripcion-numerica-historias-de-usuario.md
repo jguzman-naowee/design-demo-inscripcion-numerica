@@ -80,6 +80,10 @@
 
 - El sistema acepta registros únicamente dentro de la ventana definida.
 - Al cerrar la ventana se congela lo registrado y se habilita el certificado de cierre
+- Configuración por card: la ventana (apertura y cierre) y la sobreestimación del cupo son dos cards independientes, cada una con «Editar», «Cancelar» y «Guardar»; los campos nacen bloqueados y nada se aplica hasta guardar.
+- Solo se edita antes de la apertura (en «Sin configurar» la edición nace abierta). Con la fase Abierta o Cerrada la ventana y el porcentaje quedan fijos y no hay prórroga del cierre.
+- «Estado de la fase» muestra la línea de etapas (edición de la configuración, registro de delegaciones y cierre) con la etapa vigente marcada y cada fecha una sola vez.
+- La pantalla se llama «Configuración de la fase» y es la última pestaña, después de Cupos y Límites conjuntos.
 - Precedente de la fase anterior: la intención de participación cerró el 30-08-2026, y esa fecha se imprime en el certificado.
 
 **Adjuntos/referencias:** Intención de participación.pdf (certificado fase anterior)

@@ -320,7 +320,7 @@ window.CASOS = [
       {
         "t": "note",
         "sel": ".ll-search",
-        "body": "Con búsqueda y filtro por estado: completa, parcial o sin inscribir."
+        "body": "Con búsqueda y filtro por estado: todas, con cupo o completas. Con la lista cerrada, «Inscritos por modalidad» deja solo el título y el acceso a todos los cupos."
       }
     ],
     "grupo": "Lista larga"

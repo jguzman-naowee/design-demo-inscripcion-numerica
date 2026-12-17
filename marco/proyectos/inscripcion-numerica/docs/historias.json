@@ -103,6 +103,10 @@
         "Sin configurar: mientras no tenga apertura y cierre, la fase no muestra fechas y las delegaciones no registran; al guardarlas pasa a «Aún no abre». El % de sobreestimación no cuenta hasta que se guarde.",
         "El sistema acepta registros únicamente dentro de la ventana definida.",
         "Al cerrar la ventana se congela lo registrado y se habilita el certificado de cierre",
+        "Configuración por card: la ventana (apertura y cierre) y la sobreestimación del cupo son dos cards independientes, cada una con «Editar», «Cancelar» y «Guardar»; los campos nacen bloqueados y nada se aplica hasta guardar.",
+        "Solo se edita antes de la apertura (en «Sin configurar» la edición nace abierta). Con la fase Abierta o Cerrada la ventana y el porcentaje quedan fijos y no hay prórroga del cierre.",
+        "«Estado de la fase» muestra la línea de etapas (edición de la configuración, registro de delegaciones y cierre) con la etapa vigente marcada y cada fecha una sola vez.",
+        "La pantalla se llama «Configuración de la fase» y es la última pestaña, después de Cupos y Límites conjuntos.",
         "Precedente de la fase anterior: la intención de participación cerró el 30-08-2026, y esa fecha se imprime en el certificado."
       ],
       "adjuntos": [
@@ -641,7 +645,9 @@
       "criterios": [
         "La cabecera sigue el mismo formato que la de la numérica: estado e indicadores de avance.",
         "El resumen muestra unas pocas modalidades y lleva a una vista con todas, con búsqueda y estado.",
-        "Sin configurar: ve los cupos que declaró, con 0 inscritos, sin fechas y sin poder inscribir."
+        "Sin configurar: ve los cupos que declaró, con 0 inscritos, sin fechas y sin poder inscribir.",
+        "Fase cerrada: «Inscritos por modalidad» deja solo el título y «Ver todos los cupos», sin cards ni «cupos libres»; lo mismo si ya no queda ningún cupo libre.",
+        "En la tabla de modalidades de la vista completa, el grupo por deporte queda fijo al desplazar, con fondo y sombra mientras está pegado."
       ],
       "pantallas": [
         "delegado:lista-larga"

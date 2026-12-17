@@ -186,7 +186,11 @@ nwt-modal.mw2{--naotech-modal-max-width:35rem}
 .tl u{position:absolute;top:-5px;width:2px;height:18px;background:var(--naotech-app-color-900);text-decoration:none}
 .lg{display:flex;justify-content:space-between;font-size:12px;color:var(--naotech-app-color-700)}
 /* DC-217: cada fecha sale una vez, en la etapa que cierra; la barra solo marca «hoy». */
-#w-et-w{margin-top:var(--naotech-sizing-12)}#w-tx:empty{display:none}
+/* DC-219: las etapas ya terminadas llevan otro color y el texto apagado (data-i = etapa vigente). */
+#w-et-w{margin-top:var(--naotech-sizing-12)}
+#w-tx:empty{display:none}
+#w-et-w[data-i="1"] .nwt-timeline__item:nth-child(-n+1) .nwt-timeline__dot,#w-et-w[data-i="2"] .nwt-timeline__item:nth-child(-n+2) .nwt-timeline__dot{background:var(--naotech-positive-color-500)}
+#w-et-w[data-i="1"] .nwt-timeline__item:nth-child(-n+1) .nwt-timeline__title,#w-et-w[data-i="2"] .nwt-timeline__item:nth-child(-n+2) .nwt-timeline__title{color:var(--naotech-app-color-700);font-weight:var(--naotech-font-weight-regular)}
 .sel{border:1px solid var(--naotech-app-color-300);border-radius:var(--naotech-radius-pill);height:42px;padding:0 14px;font-size:14px;background:var(--naotech-app-background);color:var(--naotech-app-color-900)}
 .cert{border:1px solid var(--naotech-app-color-200);border-radius:var(--naotech-radius-xl);overflow:hidden}
 .cert-b{text-align:center;padding:18px 16px}
@@ -905,7 +909,7 @@ function a5Wire(){
 /* DC-216/217: etapas de la fase con su tiempo; la edición termina en la apertura (DC-212). */
  function etSet(st,o,c,th){var i={'Abierta':1,'Cerrada':2}[st]||0,sd=st==='Sin configurar',h=function(x){return fd(x)+' · '+x.slice(11)};
   var L=[['Edición de la configuración',sd?'Hasta la apertura, sin definir':(i>0?'Terminó el ':'Hasta el ')+h(o)],['Registro de delegaciones',sd?'Hasta el cierre, sin definir':(i>1?'Terminó el ':'Hasta el ')+h(c)],['Cierre','Lo registrado queda congelado.']];
-  $('#w-et').items=L.map(function(x,k){var t={title:x[0]+(k===i?' · ahora':''),subtitle:x[1]};if(k===i)t.nwtTheme=th;return t})}
+  $('#w-et-w').setAttribute('data-i',i);$('#w-et').items=L.map(function(x,k){var t={title:x[0]+(k===i?' · ahora':''),subtitle:x[1]};if(k===i)t.nwtTheme=th;return t})}
  /* DC-212: con la fase abierta o cerrada la ventana queda fija: no hay Editar, ni siquiera para prorrogar el cierre. */
  function fechasUpd(st,o,c){var ab=st==='Abierta'||st==='Cerrada',ci=st==='Cerrada',la=llAbre(),lim=la?', siempre antes de que abra la lista larga ('+fd(la)+')':'';
   ['w-ao','w-ho'].forEach(function(i){$('#'+i).disabled=!WED||ab});['w-ac','w-hc'].forEach(function(i){$('#'+i).disabled=!WED||ab});edUpd(st);
@@ -1106,7 +1110,8 @@ mountTour({
  'HU-IN-03':{rol:'Administrador de la plataforma',title:'Ventana de la fase de inscripción numérica',
   purpose:'Como administrador de la plataforma, quiero definir la fecha y hora de apertura y de cierre de la fase de inscripción numérica, para que las delegaciones solo registren dentro del plazo oficial y el cierre dispare la emisión de certificados.',
   steps:[
-   {board:'a5',sel:'#w-vent',body:'La fase tiene su <b>propia ventana</b>, con fecha y hora de apertura y de cierre.'},
+   {board:'a5',sel:'#w-vent',body:'La ventana de registro tiene su <b>propia card</b>: apertura y cierre con fecha y hora, bloqueadas hasta pulsar <b>Editar</b>. Nada se aplica hasta <b>Guardar</b>, y con la fase abierta o cerrada ya no se edita.'},
+   {board:'a5',sel:'#w-et-w',body:'La <b>línea de etapas</b> muestra la edición de la configuración, el registro de las delegaciones y el cierre, con cada fecha una sola vez y la etapa vigente marcada.'},
    {board:'a5',sel:'#w-sob',body:'La <b>sobreestimación</b> es un solo porcentaje para todos los juegos: con '+(window.InscNumSobre?InscNumSobre.pct():40)+' %, un cupo de 10 atletas deja declarar hasta '+(window.InscNumSobre?InscNumSobre.max(10):14)+' (redondeo hacia arriba); los suplentes se quedan en su cupo oficial. La delegación ve el máximo ya elevado. Se edita solo antes de la apertura; con la fase abierta queda bloqueada. Lo declarado es el máximo de la lista larga, y en la nominal vuelve el cupo oficial: el comité organizador escoge quiénes quedan.'},
    {board:'a5',sel:'#a5-app .prev',body:'El sistema acepta registros <b>únicamente dentro de la ventana</b>: el estado cambia entre Aún no abre, Abierta y Cerrada según la fecha.'},
    {board:'a5',sel:'#a5-app .warnb',body:'Al cerrar, <b>se congela lo registrado</b> y se habilita el certificado de cierre.'}

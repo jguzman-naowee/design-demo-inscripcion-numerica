@@ -73,6 +73,8 @@ Estado de edición en memoria: `WED` (ventana) y `WEDP` (porcentaje). Se llaman 
 | Abierta | terminó el 01-03-2027 · 08:00 | **ahora** · hasta el 30-03-2027 · 23:59 | idem |
 | Cerrada | terminó el 01-03-2027 · 08:00 | terminó el 30-03-2027 · 23:59 | **ahora** · lo registrado queda congelado (+ botón «Ver certificado de cierre») |
 
+Las etapas ya terminadas llevan el punto en verde suave y el título en gris (clase por `data-i` en `#w-et-w`); la vigente y las pendientes no cambian.
+
 Si el borrador es inválido, el panel muestra «Fechas no válidas: rige la ventana guardada» y la línea de etapas sigue la ventana guardada. Se eliminó `#w-ew` y la alerta «Registros congelados».
 
 ---
@@ -111,6 +113,14 @@ Una auditoría de este bloque con la fase cerrada encontró más fallas y se apr
 
 - Admin `#numerica/a5`: recorrer los cuatro ciclos con el select «Ciclo de vida de la fase» y revisar botones, campos y la línea de etapas según las tablas de arriba. Alternar Cupos → Límites → Configuración: la pestaña marcada debe coincidir siempre y el encabezado no debe saltar.
 - Delegado `#lista-larga`: desplazar la tabla de modalidades (el grupo queda fijo con fondo y sombra); simular «Cerrada» y revisar que «Inscritos por modalidad» deje solo título y botón, con la insignia antes de «Descargar reporte».
+
+## 5b. Documentación alineada con este cambio
+
+- **HU-IN-03** (Configuración de la fase): criterios nuevos de Editar/Cancelar/Guardar, edición solo antes de la apertura, línea de etapas y orden de pestañas. Actualizada en el md del Admin, `docs/historias.json`, `shared/hu-data.js` y el recorrido guiado de `fase.html`.
+- **HU-LL-P05** (cupos del Delegado): criterios de fase cerrada y de grupo fijo; se corrigió la nota que decía que la demo no simula abierta/cerrada.
+- **Flujos:** `flujos-numerica.json` (nodos `a5`, `a5-cerrada`) y `flujos-lista-larga.json` (`ll-cup`, `ll-cerrada`). **Casos:** `casos/admin.js` (HU-IN-03) y `casos/delegado.js` (LL-3).
+- **Anexos** regenerados con `node scripts/anexos.mjs`. Las capturas (`npm run capturas`) no se regeneraron.
+- **Changelog:** cada cambio de esta tanda lleva su HU (HU-IN-01, HU-IN-02, HU-IN-03, HU-LL-P05, HU-LL-P07).
 
 ## 6. Archivos tocados
 

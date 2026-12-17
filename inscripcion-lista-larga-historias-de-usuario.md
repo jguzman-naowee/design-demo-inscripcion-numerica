@@ -99,6 +99,8 @@ saber qué me falta antes del cierre.
 
 - La cabecera sigue el mismo formato que la de la numérica: estado e indicadores de avance.
 - El resumen muestra unas pocas modalidades y lleva a una vista con todas, con búsqueda y estado.
+- Fase cerrada: «Inscritos por modalidad» deja solo el título y «Ver todos los cupos», sin cards ni «cupos libres»; lo mismo si ya no queda ningún cupo libre.
+- En la tabla de modalidades de la vista completa, el grupo por deporte queda fijo al desplazar, con fondo y sombra mientras está pegado.
 
 ## HU-LL-P06 — Seguir la lista larga de todas las delegaciones
 
@@ -127,6 +129,6 @@ frente a lo que declaró, para hacer seguimiento sin poder editar.
 
 - **Edad:** la nominal da por hecho que la edad «ya se validó en la lista larga», pero la demo solo limita
   la fecha de nacimiento (1980 a 2015); no valida la edad por deporte. Falta la regla de negocio.
-- **Ventana de la lista larga:** la demo no simula si está abierta o cerrada; solo muestra «Hasta el
-  30-05-2027» en el hero.
+- **Ventana de la lista larga:** la demo sí simula el ciclo (Sin configurar, Aún no abre, Abierta y Cerrada)
+  desde el panel «Simular»; con la fase cerrada la lista queda en firme y no se puede inscribir.
 - **Pruebas:** Marcha ↔ «Media Maratón Marcha» y si los deportes por peso se limitan a una sola categoría.

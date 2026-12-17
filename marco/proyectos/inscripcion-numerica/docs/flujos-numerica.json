@@ -29,10 +29,10 @@
           "id": "a5",
           "carril": "admin",
           "camino": "principal",
-          "t": "Ventana de la fase",
+          "t": "Configuración de la fase",
           "vista": "a5",
-          "d": "Define apertura, cierre y el % de sobreestimación. Hoy (simulado 15-03-2027) la fase está abierta.",
-          "tec": "Guarda naowee-inscnum-ventana {abre, cierra, hoy}; el delegado la lee al instante.",
+          "d": "Define apertura, cierre y el % de sobreestimación en dos cards, cada una con Editar, Cancelar y Guardar. «Estado de la fase» muestra las etapas con su tiempo. Hoy (simulado 15-03-2027) la fase está abierta y no se edita.",
+          "tec": "Guarda naowee-inscnum-ventana {abre, cierra, hoy} solo al pulsar Guardar; el delegado la lee al instante.",
           "hu": [
             "HU-IN-03"
           ]
@@ -58,7 +58,7 @@
           "query": {
             "v": "hoy:2027-04-05T12:00"
           },
-          "d": "Pasado el cierre lo declarado queda congelado y se habilita el informe de cierre.",
+          "d": "Pasado el cierre lo declarado queda congelado, se habilita el informe de cierre y la configuración ya no se edita.",
           "tec": "Fecha de hoy simulada después de cierra."
         },
         {

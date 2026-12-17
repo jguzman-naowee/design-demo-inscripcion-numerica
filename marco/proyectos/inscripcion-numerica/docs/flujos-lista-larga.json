@@ -129,7 +129,7 @@
           "query": {
             "v": "ciclo:cerrada"
           },
-          "d": "Su lista quedó en firme y pasa a la nominal; solo puede consultarla y descargarla.",
+          "d": "Su lista quedó en firme y pasa a la nominal; solo puede consultarla y descargarla. «Inscritos por modalidad» deja solo el título y «Ver todos los cupos».",
           "tec": "edita()=false · motivo()",
           "hu": [
             "HU-LL-P01",
@@ -192,7 +192,7 @@
           "query": {
             "v": "ll:ver-cupos"
           },
-          "d": "Atletas y suplentes declarados y cuánto queda de cada uno.",
+          "d": "Atletas y suplentes declarados y cuánto queda de cada uno. Con la lista cerrada, «Inscritos por modalidad» deja solo el título y el acceso a todos los cupos.",
           "tec": "data-act=ver-cupos",
           "hu": [
             "HU-LL-P05"
