@@ -909,7 +909,10 @@ window.PROYECTOS = [
               "fecha": "2026-12-17",
               "app": "admin",
               "ver": "../../../admin.html#numerica/a5",
-              "doc": "cambios/CH-084-admin-la-ventana-de-registro-y-la.md"
+              "doc": "cambios/CH-084-admin-la-ventana-de-registro-y-la.md",
+              "commits": [
+                "8d3ab4e"
+              ]
             },
             {
               "id": "CH-086",
@@ -917,7 +920,10 @@ window.PROYECTOS = [
               "texto": "Admin: la pestaña «Ventana de la fase» pasa a llamarse «Configuración de la fase»",
               "fecha": "2026-12-17",
               "app": "admin",
-              "ver": "../../../admin.html#numerica/a5"
+              "ver": "../../../admin.html#numerica/a5",
+              "commits": [
+                "8d3ab4e"
+              ]
             },
             {
               "id": "CH-087",
@@ -925,7 +931,10 @@ window.PROYECTOS = [
               "texto": "Admin: las pestañas Cupos, Límites conjuntos y Configuración de la fase marcan siempre la que se está mostrando, y el encabezado mantiene la misma altura en las tres",
               "fecha": "2026-12-17",
               "app": "admin",
-              "ver": "../../../admin.html#numerica/a1"
+              "ver": "../../../admin.html#numerica/a1",
+              "commits": [
+                "8d3ab4e"
+              ]
             },
             {
               "id": "CH-088",
@@ -933,7 +942,10 @@ window.PROYECTOS = [
               "texto": "Admin: en Cupos, el encabezado muestra el evento en una línea y los demás datos más compactos",
               "fecha": "2026-12-17",
               "app": "admin",
-              "ver": "../../../admin.html#numerica/a1"
+              "ver": "../../../admin.html#numerica/a1",
+              "commits": [
+                "8d3ab4e"
+              ]
             },
             {
               "id": "CH-089",
@@ -941,7 +953,10 @@ window.PROYECTOS = [
               "texto": "Delegado: en la lista larga, el grupo por deporte se queda arriba al desplazar y gana fondo y sombra solo mientras está pegado",
               "fecha": "2026-12-17",
               "app": "delegado",
-              "ver": "../../../delegado.html#lista-larga"
+              "ver": "../../../delegado.html#lista-larga",
+              "commits": [
+                "8d3ab4e"
+              ]
             },
             {
               "id": "CH-090",
@@ -949,7 +964,10 @@ window.PROYECTOS = [
               "texto": "Delegado: con la lista larga cerrada, «Inscritos por modalidad» deja solo el título y «Ver todos los cupos», sin cards ni «cupos libres»",
               "fecha": "2026-12-17",
               "app": "delegado",
-              "ver": "../../../delegado.html#lista-larga"
+              "ver": "../../../delegado.html#lista-larga",
+              "commits": [
+                "8d3ab4e"
+              ]
             },
             {
               "id": "CH-091",
@@ -957,7 +975,10 @@ window.PROYECTOS = [
               "texto": "Admin: «Configuración de la fase» pasa a ser la última pestaña, después de Cupos y Límites conjuntos, y el Admin entra por Cupos (antes entraba por la ventana de la fase)",
               "fecha": "2026-12-17",
               "app": "admin",
-              "ver": "../../../admin.html#numerica/a1"
+              "ver": "../../../admin.html#numerica/a1",
+              "commits": [
+                "8d3ab4e"
+              ]
             },
             {
               "id": "CH-092",
@@ -965,7 +986,10 @@ window.PROYECTOS = [
               "texto": "Admin: con la fase Abierta o Cerrada la ventana ya no se edita (sin prórroga del cierre), y «Estado de la fase» pasa a una línea de etapas (edición, registro y cierre) con la etapa vigente marcada y cada fecha una sola vez",
               "fecha": "2026-12-17",
               "app": "admin",
-              "ver": "../../../admin.html#numerica/a5"
+              "ver": "../../../admin.html#numerica/a5",
+              "commits": [
+                "8d3ab4e"
+              ]
             },
             {
               "id": "CH-093",
@@ -973,9 +997,13 @@ window.PROYECTOS = [
               "texto": "Delegado: en la lista larga cerrada, la insignia «quedó en firme» va antes de «Descargar reporte»",
               "fecha": "2026-12-17",
               "app": "delegado",
-              "ver": "../../../delegado.html#lista-larga"
+              "ver": "../../../delegado.html#lista-larga",
+              "commits": [
+                "8d3ab4e"
+              ]
             }
-          ]
+          ],
+          "hasta": "8d3ab4e"
         },
         {
           "version": "0.10.2",
