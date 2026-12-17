@@ -13,7 +13,7 @@ window.CASOS = [
       {
         "t": "note",
         "sel": "iframe[name=\"maqueta\"] >> #n2 .ini-flt",
-        "body": "La grilla lista únicamente los deportes, modalidades y géneros que la delegación declaró en la intención de participación (163 filas de captura; donde hay cupo mixto, Mixto se captura como hombres + mujeres). Ningún otro aparece para capturar."
+        "body": "La grilla lista únicamente los deportes, modalidades y géneros que la delegación declaró en la intención de participación (donde hay cupo mixto, Mixto se captura como hombres + mujeres). Ningún otro aparece para capturar."
       },
       {
         "t": "note",
@@ -194,7 +194,7 @@ window.CASOS = [
       {
         "t": "note",
         "sel": "iframe[name=\"maqueta\"] >> #n7 .doc thead",
-        "body": "Se añaden las columnas nuevas: Cupos MASC, Suplentes MASC, Cupos FEM, Suplentes FEM y Cupos mixtos (este último solo se llena en Ecuestre), con lo que capturaste en la grilla.",
+        "body": "Se añaden las columnas nuevas: Cupos MASC, Suplentes MASC, Cupos FEM, y Suplentes FEM, con lo que capturaste en la grilla.",
         "abrir": "iframe[name=\"maqueta\"] >> #n7 [data-act=\"cert\"]"
       }
     ],
@@ -237,7 +237,7 @@ window.CASOS = [
       {
         "t": "note",
         "sel": "iframe[name=\"maqueta\"] >> #n2 [data-act=\"avxlsx\"] button",
-        "body": "Descargar Excel genera un .xlsx con una hoja «Membrete» y otra con las columnas Delegación, Deporte, Modalidad, Sexo, cupos y suplentes masculinos y femeninos, cupos mixtos (solo Ecuestre), fecha de registro, rol registrador y correo. La vista previa PDF sigue disponible con «Imprimir / Guardar como PDF».",
+        "body": "Descargar Excel genera un .xlsx con una hoja «Membrete» y otra con las columnas Delegación, Deporte, Modalidad, Sexo, cupos y suplentes masculinos y femeninos, fecha de registro, rol registrador y correo. La vista previa PDF sigue disponible con «Imprimir / Guardar como PDF».",
         "abrir": "iframe[name=\"maqueta\"] >> #n2 .sidep [data-act=\"avance\"] || iframe[name=\"maqueta\"] >> #n2 [data-act=\"avance\"] || iframe[name=\"maqueta\"] >> #n2 [data-act=\"caps\"]"
       }
     ],

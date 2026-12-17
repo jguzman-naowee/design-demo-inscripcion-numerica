@@ -801,80 +801,182 @@ window.PROYECTOS = [
       "vistas": "docs/vistas.json"
     },
     "cambios": {
-      "pendiente": [
-        {
-          "id": "CH-075",
-          "tipo": "ajuste",
-          "texto": "Admin: en «Sin configurar», el porcentaje de sobreestimación muestra 0 mientras no se defina y se puede guardar así; antes el campo salía vacío",
-          "fecha": "2026-12-14",
-          "app": "admin",
-          "ver": "../../../admin.html#numerica/a5",
-          "commits": [
-            "fcb2621"
-          ]
-        },
-        {
-          "id": "CH-076",
-          "tipo": "ajuste",
-          "texto": "Admin: el encabezado de la parametrización ya no muestra «Fases del evento»",
-          "fecha": "2026-12-14",
-          "app": "admin",
-          "commits": [
-            "fcb2621"
-          ]
-        },
-        {
-          "id": "CH-077",
-          "tipo": "nuevo",
-          "texto": "Nominal: una solicitud de sobreestimación sin responder al cierre por fecha queda «Vencida» y la delegación se finaliza con el cupo oficial",
-          "detalle": "La tabla de solicitudes del Admin suma el filtro «Vencidas» y el detalle de la delegación muestra la solicitud vencida. Para verla: Simular › Ciclo de vida de la fase › Cerrada por fecha; Atlántico llega al cierre con una solicitud sin responder.",
-          "donde": "Admin › Nominal › Solicitudes de sobreestimación",
-          "hu": [
-            "HU-NO-P08"
-          ],
-          "fecha": "2026-12-14",
-          "app": "admin",
-          "commits": [
-            "38c7371"
-          ]
-        },
-        {
-          "id": "CH-078",
-          "tipo": "ajuste",
-          "texto": "Nominal: antes de abrir, la columna «Por decidir» de la tabla de delegaciones muestra «—» en vez de contar a todos los inscritos",
-          "donde": "Comité › Nominal · Admin › Nominal",
-          "fecha": "2026-12-14",
-          "commits": [
-            "38c7371"
-          ]
-        },
-        {
-          "id": "CH-079",
-          "tipo": "ajuste",
-          "texto": "Admin: el porcentaje de sobreestimación solo acepta números enteros de 0 a 100; el punto, la coma y otros caracteres no se pueden escribir ni pegar",
-          "detalle": "Al intentarlo, el campo avisa «Solo números enteros: sin decimales.» Con un valor inválido, «Así queda» muestra «—» en vez de un resultado viejo, y los ceros a la izquierda se quitan al salir del campo.",
-          "donde": "Admin › Numérica › Ventana de la fase",
-          "fecha": "2026-12-14",
-          "app": "admin",
-          "ver": "../../../admin.html#numerica/a5",
-          "commits": [
-            "4f1a951"
-          ]
-        },
-        {
-          "id": "CH-080",
-          "tipo": "ajuste",
-          "texto": "Fechas de las fases según Daniel (7-dic): la lista larga abre el 01-05-2027 y la línea de etapas queda en cuatro",
-          "ambito": "demo",
-          "detalle": "La lista larga corre del 01-05 al 30-05-2027 (Nacionales); la etapa «Intención de participación» de 2025 sale y la de deportes y modalidades muestra 01-08 al 30-08-2026. Las fechas de Paranacionales (lista larga 01-06 al 30-06, nominal 01-10 al 30-10) se ven al pasar el cursor sobre la etapa. El Admin ya no deja cerrar la numérica a partir del 01-05-2027.",
-          "donde": "Delegado › Numérica · Menú Inscripciones · Admin › Ventana de la fase",
-          "fecha": "2026-12-16",
-          "commits": [
-            "e9f128c"
-          ]
-        }
-      ],
+      "pendiente": [],
       "versiones": [
+        {
+          "version": "0.11.0",
+          "fecha": "2026-12-17",
+          "cambios": [
+            {
+              "id": "CH-075",
+              "tipo": "ajuste",
+              "texto": "Admin: en «Sin configurar», el porcentaje de sobreestimación muestra 0 mientras no se defina y se puede guardar así; antes el campo salía vacío",
+              "fecha": "2026-12-14",
+              "app": "admin",
+              "ver": "../../../admin.html#numerica/a5",
+              "commits": [
+                "fcb2621"
+              ]
+            },
+            {
+              "id": "CH-076",
+              "tipo": "ajuste",
+              "texto": "Admin: el encabezado de la parametrización ya no muestra «Fases del evento»",
+              "fecha": "2026-12-14",
+              "app": "admin",
+              "commits": [
+                "fcb2621"
+              ]
+            },
+            {
+              "id": "CH-077",
+              "tipo": "nuevo",
+              "texto": "Nominal: una solicitud de sobreestimación sin responder al cierre por fecha queda «Vencida» y la delegación se finaliza con el cupo oficial",
+              "detalle": "La tabla de solicitudes del Admin suma el filtro «Vencidas» y el detalle de la delegación muestra la solicitud vencida. Para verla: Simular › Ciclo de vida de la fase › Cerrada por fecha; Atlántico llega al cierre con una solicitud sin responder.",
+              "donde": "Admin › Nominal › Solicitudes de sobreestimación",
+              "hu": [
+                "HU-NO-P08"
+              ],
+              "fecha": "2026-12-14",
+              "app": "admin",
+              "commits": [
+                "38c7371"
+              ]
+            },
+            {
+              "id": "CH-078",
+              "tipo": "ajuste",
+              "texto": "Nominal: antes de abrir, la columna «Por decidir» de la tabla de delegaciones muestra «—» en vez de contar a todos los inscritos",
+              "donde": "Comité › Nominal · Admin › Nominal",
+              "fecha": "2026-12-14",
+              "commits": [
+                "38c7371"
+              ]
+            },
+            {
+              "id": "CH-079",
+              "tipo": "ajuste",
+              "texto": "Admin: el porcentaje de sobreestimación solo acepta números enteros de 0 a 100; el punto, la coma y otros caracteres no se pueden escribir ni pegar",
+              "detalle": "Al intentarlo, el campo avisa «Solo números enteros: sin decimales.» Con un valor inválido, «Así queda» muestra «—» en vez de un resultado viejo, y los ceros a la izquierda se quitan al salir del campo.",
+              "donde": "Admin › Numérica › Ventana de la fase",
+              "fecha": "2026-12-14",
+              "app": "admin",
+              "ver": "../../../admin.html#numerica/a5",
+              "commits": [
+                "4f1a951"
+              ]
+            },
+            {
+              "id": "CH-080",
+              "tipo": "ajuste",
+              "texto": "Fechas de las fases según Daniel (7-dic): la lista larga abre el 01-05-2027 y la línea de etapas queda en cuatro",
+              "ambito": "demo",
+              "detalle": "La lista larga corre del 01-05 al 30-05-2027 (Nacionales); la etapa «Intención de participación» de 2025 sale y la de deportes y modalidades muestra 01-08 al 30-08-2026. Las fechas de Paranacionales (lista larga 01-06 al 30-06, nominal 01-10 al 30-10) se ven al pasar el cursor sobre la etapa. El Admin ya no deja cerrar la numérica a partir del 01-05-2027.",
+              "donde": "Delegado › Numérica · Menú Inscripciones · Admin › Ventana de la fase",
+              "fecha": "2026-12-16",
+              "commits": [
+                "e9f128c"
+              ]
+            },
+            {
+              "id": "CH-081",
+              "tipo": "ajuste",
+              "texto": "Ecuestre sin campo «Mixto»: se declara por Hombres y Mujeres, con el cupo de la matriz (5 + 3 cada uno), en el admin, el comité, el delegado, la nominal y la lista larga; el reporte baja a 11 columnas, sin «Cupos Mixtos»",
+              "detalle": "Desaparecen el tercer campo del formulario de cupo, la card «Mixto abierto» de Límites conjuntos, el filtro de género «Mixto» y el ejemplo de Ecuestre.",
+              "fecha": "2026-12-17"
+            },
+            {
+              "id": "CH-082",
+              "tipo": "ajuste",
+              "texto": "Admin: la ventana de la fase avisa con claridad que al llegar la apertura ya no se modifican la apertura ni el %, y se quita «Fechas de ejemplo»",
+              "ambito": "demo",
+              "detalle": "El aviso pasa a ser el subtítulo de la ventana y ya no dice «apertura presunta». También sale «Fechas de ejemplo» del encabezado de las pestañas.",
+              "donde": "Admin › Numérica › Ventana de la fase",
+              "fecha": "2026-12-17"
+            },
+            {
+              "id": "CH-083",
+              "tipo": "ajuste",
+              "texto": "Admin: el pie del modal «Editar cupo» queda fijo abajo, con sombra, y el contenido pasa por detrás",
+              "ambito": "demo",
+              "donde": "Admin › Numérica › Cupos › Editar cupo",
+              "fecha": "2026-12-17"
+            },
+            {
+              "id": "CH-084",
+              "tipo": "ajuste",
+              "texto": "Admin: la ventana de registro y la sobreestimación del cupo son dos cards independientes, cada una con Editar, Cancelar y Guardar; los campos nacen bloqueados y solo se aplica al guardar (antes las fechas se guardaban solas)",
+              "fecha": "2026-12-17",
+              "app": "admin",
+              "ver": "../../../admin.html#numerica/a5",
+              "doc": "cambios/CH-084-admin-la-ventana-de-registro-y-la.md"
+            },
+            {
+              "id": "CH-086",
+              "tipo": "ajuste",
+              "texto": "Admin: la pestaña «Ventana de la fase» pasa a llamarse «Configuración de la fase»",
+              "fecha": "2026-12-17",
+              "app": "admin",
+              "ver": "../../../admin.html#numerica/a5"
+            },
+            {
+              "id": "CH-087",
+              "tipo": "arreglo",
+              "texto": "Admin: las pestañas Cupos, Límites conjuntos y Configuración de la fase marcan siempre la que se está mostrando, y el encabezado mantiene la misma altura en las tres",
+              "fecha": "2026-12-17",
+              "app": "admin",
+              "ver": "../../../admin.html#numerica/a1"
+            },
+            {
+              "id": "CH-088",
+              "tipo": "ajuste",
+              "texto": "Admin: en Cupos, el encabezado muestra el evento en una línea y los demás datos más compactos",
+              "fecha": "2026-12-17",
+              "app": "admin",
+              "ver": "../../../admin.html#numerica/a1"
+            },
+            {
+              "id": "CH-089",
+              "tipo": "ajuste",
+              "texto": "Delegado: en la lista larga, el grupo por deporte se queda arriba al desplazar y gana fondo y sombra solo mientras está pegado",
+              "fecha": "2026-12-17",
+              "app": "delegado",
+              "ver": "../../../delegado.html#lista-larga"
+            },
+            {
+              "id": "CH-090",
+              "tipo": "ajuste",
+              "texto": "Delegado: con la lista larga cerrada, «Inscritos por modalidad» deja solo el título y «Ver todos los cupos», sin cards ni «cupos libres»",
+              "fecha": "2026-12-17",
+              "app": "delegado",
+              "ver": "../../../delegado.html#lista-larga"
+            },
+            {
+              "id": "CH-091",
+              "tipo": "ajuste",
+              "texto": "Admin: «Configuración de la fase» pasa a ser la última pestaña, después de Cupos y Límites conjuntos, y el Admin entra por Cupos (antes entraba por la ventana de la fase)",
+              "fecha": "2026-12-17",
+              "app": "admin",
+              "ver": "../../../admin.html#numerica/a1"
+            },
+            {
+              "id": "CH-092",
+              "tipo": "ajuste",
+              "texto": "Admin: con la fase Abierta o Cerrada la ventana ya no se edita (sin prórroga del cierre), y «Estado de la fase» pasa a una línea de etapas (edición, registro y cierre) con la etapa vigente marcada y cada fecha una sola vez",
+              "fecha": "2026-12-17",
+              "app": "admin",
+              "ver": "../../../admin.html#numerica/a5"
+            },
+            {
+              "id": "CH-093",
+              "tipo": "ajuste",
+              "texto": "Delegado: en la lista larga cerrada, la insignia «quedó en firme» va antes de «Descargar reporte»",
+              "fecha": "2026-12-17",
+              "app": "delegado",
+              "ver": "../../../delegado.html#lista-larga"
+            }
+          ]
+        },
         {
           "version": "0.10.2",
           "fecha": "2026-12-14",
@@ -1128,7 +1230,7 @@ window.PROYECTOS = [
               "tipo": "ajuste",
               "texto": "Admin: el cierre de la numérica no puede llegar a la apertura de la lista larga",
               "ambito": "demo",
-              "detalle": "Si el Admin pone el cierre en la apertura de la lista larga (01-04-2027 · 08:00) o después, la ventana lo rechaza y explica por qué: cada fase abre cuando cierra la anterior. Con la fase abierta, el texto de la prórroga dice hasta dónde se puede. Una vez cerrada, las fechas siguen fijas.",
+              "detalle": "Si el Admin pone el cierre en la apertura de la lista larga (01-04-2027 · 08:00) o después, la ventana lo rechaza y explica por qué: cada fase abre cuando cierra la anterior. Con la fase abierta o cerrada, las fechas quedan fijas.",
               "donde": "Admin › Numérica › Ventana de la fase",
               "hu": [
                 "HU-IN-03"

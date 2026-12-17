@@ -74,9 +74,9 @@
         },
         {
           "nombre": "Género",
-          "tipo": "Hombres · Mujeres · Mixto",
+          "tipo": "Hombres · Mujeres",
           "obligatorio": "req",
-          "reglas": "Mixto solo en Ecuestre; las demás modalidades mixtas se declaran por Hombres y Mujeres con límite conjunto (D19)."
+          "reglas": "Las modalidades con cupo mixto se declaran por Hombres y Mujeres con límite conjunto (D19)."
         },
         {
           "nombre": "Pruebas",
@@ -218,7 +218,7 @@
           "nombre": "Cierre",
           "tipo": "Fecha y hora",
           "obligatorio": "req",
-          "reglas": "Se puede prorrogar mientras está abierta. En la nominal el cierre lo hace el comité a mano."
+          "reglas": "Con la fase abierta las fechas quedan fijas. En la nominal el cierre lo hace el comité a mano."
         },
         {
           "nombre": "Estado",

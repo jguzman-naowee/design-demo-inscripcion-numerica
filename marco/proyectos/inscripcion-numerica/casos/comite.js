@@ -25,7 +25,7 @@ window.CASOS = [
       {
         "t": "note",
         "sel": "iframe[name=\"maqueta\"] >> #c1 .cq-h .sh.j",
-        "body": "Una columna más, «Límite conjunto H+M», para las modalidades con pruebas mixtas. Se declaran Hombres y Mujeres, y el límite es la suma de los dos. «Mixto» queda solo para Ecuestre.",
+        "body": "Una columna más, «Límite conjunto H+M», para las modalidades con pruebas mixtas. Se declaran Hombres y Mujeres, y el límite es la suma de los dos.",
         "abrir": "iframe[name=\"maqueta\"] >> #c1 [data-a=\"fv:bySport\"]"
       },
       {
@@ -73,12 +73,12 @@ window.CASOS = [
       {
         "t": "note",
         "sel": "iframe[name=\"maqueta\"] >> #c5 .xl thead",
-        "body": "El reporte tiene doce columnas, de Delegación a Correo electrónico: Delegación, Deporte, Modalidad, Género, atletas y suplentes de Hombres y de Mujeres, Mixtos (vacía salvo Ecuestre), Fecha de registro, Rol registrador y Correo electrónico. El archivo descargado conserva los encabezados oficiales (Sexo, Cupos Masculinos…)."
+        "body": "El reporte tiene once columnas, de Delegación a Correo electrónico: Delegación, Deporte, Modalidad, Género, atletas y suplentes de Hombres y de Mujeres, Fecha de registro, Rol registrador y Correo electrónico. El archivo descargado conserva los encabezados oficiales (Sexo, Cupos Masculinos…)."
       },
       {
         "t": "note",
         "sel": "iframe[name=\"maqueta\"] >> #c5 .nota-conj",
-        "body": "Al pie está la nota «Límite conjunto Hombres + Mujeres». Esas modalidades salen con atletas y suplentes de Hombres y de Mujeres (el género va en cada fila) y «Mixtos» queda vacía; solo Ecuestre la usa."
+        "body": "Al pie está la nota «Límite conjunto Hombres + Mujeres». Esas modalidades salen con atletas y suplentes de Hombres y de Mujeres (el género va en cada fila)"
       },
       {
         "t": "note",
@@ -88,7 +88,7 @@ window.CASOS = [
       {
         "t": "note",
         "sel": "iframe[name=\"maqueta\"] >> #c5 .hdr-a .btn.pri",
-        "body": "Se descarga en Excel: un archivo .xlsx con las pestañas «Membrete» y «Consolidado» (doce columnas). Si no se puede preparar, se baja un CSV y te avisamos."
+        "body": "Se descarga en Excel: un archivo .xlsx con las pestañas «Membrete» y «Consolidado» (once columnas). Si no se puede preparar, se baja un CSV y te avisamos."
       }
     ],
     "grupo": "Inscripción numérica"

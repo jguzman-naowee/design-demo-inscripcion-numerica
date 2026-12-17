@@ -65,7 +65,9 @@
   function idsDe(m) { return m.reglaIds && m.reglaIds.length ? m.reglaIds : m.reglaId ? [m.reglaId] : []; }
   function lista(l) { return l.length > 1 ? l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1] : l[0] || ''; }
   function gen(r, sx) { return sx === 'Hombres' ? r.generos.H || r.generos.X : sx === 'Mujeres' ? r.generos.M || r.generos.X : r.generos.X; }
-  function cupoIgual(rs, f) { var a = rs.map(function (r) { return JSON.stringify([r[f].atletas, r[f].suplentes]); }); return a.every(function (x) { return x === a[0]; }) ? rs[0][f] : null; }
+  function juega(r, f) { return r.generos[f === 'masc' ? 'H' : 'M'] || r.generos.X; }
+  // Solo compara las modalidades donde el género juega: Greco (solo hombres) no rompe el cupo común de Lucha.
+  function cupoIgual(rs, f) { var c = rs.filter(function (r) { return juega(r, f); }), a = c.map(function (r) { return JSON.stringify([r[f].atletas, r[f].suplentes]); }); return c.length && c[0][f].atletas != null && a.every(function (x) { return x === a[0]; }) ? c[0][f] : null; }
   function vacio() { return { atletas: 0, suplentes: 0, nota: null }; }
 
   /* En una prueba mixta con un solo género en la hoja, el otro toma el límite conjunto como cupo (D19).
@@ -87,7 +89,7 @@
       var h = cupoIgual(rs, 'masc'), f = cupoIgual(rs, 'fem'), x = rs[0] || {};
       var r = { id: slug(dep) + '--deporte', deporte: x.deporte || dep.toUpperCase(), modalidad: etq, nivel: 'deporte', agrupaModalidades: ms.map(function (m) { return m.modalidad; }),
         generos: { H: rs.some(function (r) { return r.generos.H; }), M: rs.some(function (r) { return r.generos.M; }), X: false },
-        masc: h ? copia(h) : vacio(), fem: f ? copia(f) : vacio(), mixtaComposicion: null, notas: [], minimo: null, topeDelegacion: null, heredado: false, sinCupo: false, composicion: [], porAsignar: !h || !f };
+        masc: h ? copia(h) : vacio(), fem: f ? copia(f) : vacio(), mixtaComposicion: null, notas: [], minimo: null, topeDelegacion: null, heredado: false, sinCupo: false, composicion: [], porAsignar: (rs.some(function (r) { return juega(r, 'masc'); }) && !h) || (rs.some(function (r) { return juega(r, 'fem'); }) && !f) };
       return [{ etq: etq, regla: r, pruebas: pr, reemplaza: rs.map(function (r) { return r.id; }) }];
     }
     var m = ms.filter(function (x) { return x.modalidad === mod; })[0]; if (!m) return null;

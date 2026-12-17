@@ -5859,29 +5859,50 @@ window.INSCNUM_DATA = {
   {
    "deporte": "Ecuestre",
    "modalidad": "Adiestramiento",
-   "sexo": "Mixto",
+   "sexo": "Hombres",
    "fecha": "2026-08-24",
-   "reglaId": null,
-   "sinRegla": true,
-   "motivo": "genero"
+   "reglaId": "ecuestre--adiestramiento",
+   "sinRegla": false
+  },
+  {
+   "deporte": "Ecuestre",
+   "modalidad": "Adiestramiento",
+   "sexo": "Mujeres",
+   "fecha": "2026-08-24",
+   "reglaId": "ecuestre--adiestramiento",
+   "sinRegla": false
   },
   {
    "deporte": "Ecuestre",
    "modalidad": "Prueba Completa",
-   "sexo": "Mixto",
+   "sexo": "Hombres",
    "fecha": "2026-08-24",
-   "reglaId": null,
-   "sinRegla": true,
-   "motivo": "genero"
+   "reglaId": "ecuestre--prueba-completa",
+   "sinRegla": false
+  },
+  {
+   "deporte": "Ecuestre",
+   "modalidad": "Prueba Completa",
+   "sexo": "Mujeres",
+   "fecha": "2026-08-24",
+   "reglaId": "ecuestre--prueba-completa",
+   "sinRegla": false
   },
   {
    "deporte": "Ecuestre",
    "modalidad": "Salto",
-   "sexo": "Mixto",
+   "sexo": "Hombres",
    "fecha": "2026-08-24",
-   "reglaId": null,
-   "sinRegla": true,
-   "motivo": "genero"
+   "reglaId": "ecuestre--salto",
+   "sinRegla": false
+  },
+  {
+   "deporte": "Ecuestre",
+   "modalidad": "Salto",
+   "sexo": "Mujeres",
+   "fecha": "2026-08-24",
+   "reglaId": "ecuestre--salto",
+   "sinRegla": false
   },
   {
    "deporte": "Esgrima",
@@ -7309,7 +7330,7 @@ window.INSCNUM_DATA = {
   },
   {
    "nombre": "INSTITUTO DEPARTAMENTAL DE RECREACIÓN Y DEPORTE DEL ATLÁNTICO",
-   "filas": 180,
+   "filas": 183,
    "deportes": [
     "Actividades Subacuáticas",
     "Ajedrez",

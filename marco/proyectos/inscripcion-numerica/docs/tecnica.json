@@ -42,7 +42,7 @@
       "grupo": "Inscripción numérica",
       "id": "D19",
       "titulo": "Mixto pasa a Hombres y Mujeres",
-      "texto": "Solo Ecuestre conserva el cupo Mixto; el resto usa un límite conjunto H+M.",
+      "texto": "Las modalidades con cupo mixto usan un límite conjunto H+M.",
       "fuente": "Daniel, 19-oct-2026"
     },
     {
@@ -63,15 +63,15 @@
       "grupo": "Inscripción numérica",
       "id": "Fases en orden",
       "titulo": "Cada fase abre cuando cierra la anterior",
-      "texto": "Una configuración cuyas fechas se cruzan se rechaza: intención → numérica → lista larga → nominal, cada una después de que cierra la anterior. En la demo solo se edita la ventana de la numérica (A5): un cierre igual o posterior a la apertura de la lista larga (01-05-2027 · 08:00) no se guarda y el formulario dice por qué. El cierre se prorroga mientras la fase está abierta y siempre antes de esa apertura; una vez cerrada no se reabre, porque al cerrar se habilita el certificado de cierre de cada delegación. Si un procedimiento legal lo exige, se hace por soporte.",
+      "texto": "Una configuración cuyas fechas se cruzan se rechaza: intención → numérica → lista larga → nominal, cada una después de que cierra la anterior. En la demo solo se edita la ventana de la numérica (A5): un cierre igual o posterior a la apertura de la lista larga (01-05-2027 · 08:00) no se guarda y el formulario dice por qué. El cierre va siempre antes de esa apertura; con la fase abierta las fechas quedan fijas y una vez cerrada no se reabre, porque al cerrar se habilita el certificado de cierre de cada delegación. Si un procedimiento legal lo exige, se hace por soporte.",
       "fuente": "Jorge con César Meneses (backend), 9-dic-2026 · HU-IN-03"
     },
     {
       "grupo": "Inscripción numérica",
       "id": "P1",
-      "titulo": "Apertura presunta",
-      "texto": "La apertura del 01-03-2027 se muestra como presunta en A5 y en la barra de etapas hasta que haya fecha oficial.",
-      "fuente": "Jorge, 2-dic-2026"
+      "titulo": "Apertura confirmada",
+      "texto": "La apertura del 01-03-2027 ya es oficial: A5 y la barra de etapas dejaron de mostrarla como presunta.",
+      "fuente": "Daniel, 7-dic-2026"
     },
     {
       "grupo": "Inscripción numérica",
@@ -98,7 +98,7 @@
       "grupo": "Inscripción numérica",
       "id": "P6",
       "titulo": "Se corrige la intención",
-      "texto": "Las filas con un género que el instructivo no habilita salen de la intención: Ajedrez Hombres y el Mixto de Gimnasia Trampolín, Natación Carreras y Squash. Ecuestre conserva su Mixto (D19).",
+      "texto": "Las filas con un género que el instructivo no habilita salen de la intención: Ajedrez Hombres y el Mixto de Gimnasia Trampolín, Natación Carreras y Squash.",
       "fuente": "Jorge, 2-dic-2026"
     },
     {
@@ -486,7 +486,7 @@
         "filas": [
           [
             "Ventana de una fase",
-            "Leer · fijar fechas y % · prorrogar · cerrar (nominal)",
+            "Leer · fijar fechas y % · cerrar (nominal)",
             "Admin; cerrar la nominal, el comité"
           ],
           [

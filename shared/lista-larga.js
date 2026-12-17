@@ -19,7 +19,7 @@ window.InscNumLL = (function () {
     try { window.dispatchEvent(new CustomEvent('inscnum-local-sim')); } catch (_) { }
   }
   var CON = window.INSCNUM_CONSOLIDADO || { delegaciones: [], filas: [] };
-  var GL = { H: 'Hombres', M: 'Mujeres', X: 'Mixto' }, SXG = { Hombres: 'H', Mujeres: 'M', Mixto: 'X' };
+  var GL = { H: 'Hombres', M: 'Mujeres' }, SXG = { Hombres: 'H', Mujeres: 'M' };
   var SXN = { H: 'Hombre', M: 'Mujer' }, RLN = { A: 'Atleta', S: 'Suplente' };
   var PR = window.INSCNUM_PRUEBAS || {};
   /* Pruebas de la matriz para el sexo; las mixtas van para los dos (Ecuestre solo tiene mixtas). */
@@ -123,10 +123,7 @@ window.InscNumLL = (function () {
     var m = D.mapaNombres.filter(function (x) { return x.deporte === c.dep && x.modalidad === c.mod; })[0];
     var ids = m ? (m.reglaIds && m.reglaIds.length ? m.reglaIds : [m.reglaId]) : [];
     var rs = D.reglas.filter(function (r) { return ids.indexOf(r.id) >= 0; }), a, s;
-    if (c.g === 'X') rs.forEach(function (r) { var t = r.mixtaComposicion || '', x = /(\d+)\s*suplentes?/.exec(t), aa = (r.masc.atletas || 0) + (r.fem.atletas || 0), ss = x ? +x[1] : (r.masc.suplentes || 0) + (r.fem.suplentes || 0); if (aa && (a == null || aa > a)) { a = aa; s = ss; } });
-    else {
-      var f = c.g === 'H' ? 'masc' : 'fem'; a = maxOf(rs, f, 'atletas'); s = maxOf(rs, f, 'suplentes');
-    }
+    var f = c.g === 'H' ? 'masc' : 'fem'; a = maxOf(rs, f, 'atletas'); s = maxOf(rs, f, 'suplentes');
     return (OFI[c.k] = { a: a == null ? null : a, s: s == null ? (a == null ? null : 0) : s });
   }
   /* Declarado de ejemplo: atletas entre ~60 % y el máximo con sobreestimación (algunas filas sobre el oficial); suplentes nunca sobre su cupo. */
@@ -238,6 +235,9 @@ window.InscNumLL = (function () {
     el.addEventListener('keydown', comboTecla);
     el.addEventListener('nwtChange', onCambio);
     el.addEventListener('nwtClose', function (e) { if (e.target.localName === 'nwt-toast') e.target.visible = false; });
+    /* DC-202: el grupo gana fondo y sombra solo mientras queda fijo; el scroll es de la página, no de `el`. */
+    document.addEventListener('scroll', fijosPedir, true);
+    window.addEventListener('resize', fijosPedir);
     // El popover es fixed: si el modal se desplaza, se cierra para no quedar despegado.
     el.addEventListener('scroll', function (e) { if (!e.target.closest || !e.target.closest('.ll-pop')) comboAbrir(false); }, true);
     /* Variante pedida por ?v= (mapa de flujos): abre la acción sin que nadie haga clic. */
@@ -251,6 +251,19 @@ window.InscNumLL = (function () {
     if (edita() && V.ll === 'revision') { S.imp = { step: 1 }; S.dlg = 'imp'; ejemplo(); }
   }
 
+  var fijosRaf = 0;
+  function fijosPedir() { if (!fijosRaf) fijosRaf = requestAnimationFrame(fijos); }
+  function fijos() {
+    fijosRaf = 0;
+    if (!S.el) return;
+    S.el.querySelectorAll('.ll-dt:not(.ll-dt--box) .nwt-datatable__subheader').forEach(function (g) {
+      var sc = g.parentElement, tope = 0, t = g.closest('.nwt-datatable__table');
+      while (sc && sc !== document.body && !/auto|scroll|hidden/.test(getComputedStyle(sc).overflowY)) sc = sc.parentElement;
+      if (sc && sc !== document.body && sc !== document.documentElement) tope = sc.getBoundingClientRect().top + sc.clientTop;
+      g.classList.toggle('ll-fijo', g.getBoundingClientRect().top <= tope + 1 && !!t && t.getBoundingClientRect().bottom > tope + g.offsetHeight);
+    });
+  }
+
   function render() {
     if (!S.el) return;
     var d0 = S.el.querySelector('dialog'), sc = d0 ? d0.scrollTop : 0;
@@ -259,7 +272,7 @@ window.InscNumLL = (function () {
     if (d && !d.open) { try { d.showModal(); } catch (_) { d.setAttribute('open', ''); } }
     if (d && d0) d.scrollTop = sc;
     if (S.dlg === 'form') revelar(d);
-    segInit();
+    segInit(); fijosPedir();
     if (S.toast) toast(S.toast), S.toast = '';
     avisoDemo();
   }
@@ -359,11 +372,12 @@ window.InscNumLL = (function () {
   /* Resumen corto: 4 modalidades con cupo y el resto en su propia vista (DC-007). */
   var MUESTRA = 4;
   function resumenCupos(x) {
-    var libres = x.us.reduce(function (s, u) { return s + u.q; }, 0);
-    var l = x.us.filter(function (u) { return u.q > 0 || S.filtro === u.c.k; }).slice(0, MUESTRA);
-    return '<section class="ll-cupos" aria-labelledby="ll-tcup"><div class="ll-cupos__bar"><h2 id="ll-tcup">Inscritos por modalidad <span>· ' + fmt(libres) + ' cupo' + (libres === 1 ? '' : 's') + ' libre' + (libres === 1 ? '' : 's') + '</span></h2>' +
+    var libres = x.us.reduce(function (s, u) { return s + u.q; }, 0), cerrada = fase().st === 'cerrada';
+    /* Sin cupos que mostrar (fase cerrada o todo completo) no hay cards ni «libres»: queda el título y el acceso. */
+    var l = cerrada ? [] : x.us.filter(function (u) { return u.q > 0 || S.filtro === u.c.k; }).slice(0, MUESTRA);
+    return '<section class="ll-cupos" aria-labelledby="ll-tcup"><div class="ll-cupos__bar"><h2 id="ll-tcup">Inscritos por modalidad' + (l.length ? ' <span>· ' + fmt(libres) + ' cupo' + (libres === 1 ? '' : 's') + ' libre' + (libres === 1 ? '' : 's') + '</span>' : '') + '</h2>' +
       btn('Ver todos los cupos (' + x.cu.length + ')', { s: 'small', end: 'chevron-right', a: ' data-act="ver-cupos"' }) + '</div>' +
-      '<div class="ll-cupos__grid">' + l.map(cupoCard).join('') + '</div></section>';
+      (l.length ? '<div class="ll-cupos__grid">' + l.map(cupoCard).join('') + '</div>' : '') + '</section>';
   }
   function cupoCard(u) {
     var it = cupoItem(u), sel = S.filtro === u.c.k;
@@ -412,7 +426,7 @@ window.InscNumLL = (function () {
     if (foco && c.componentOnReady) c.componentOnReady().then(function () { var b = c.querySelector('[aria-checked="true"]'); if (b) b.focus(); });
   }
   function listaCupos(x) {
-    var tot = x.cu.reduce(function (s, c) { return s + c.n; }, 0), deps = [], por = {}, ic = { H: I.hombre, M: I.mujer, X: I.mixto || '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="12" r="4"/><circle cx="15" cy="12" r="4"/></svg>' };
+    var tot = x.cu.reduce(function (s, c) { return s + c.n; }, 0), deps = [], por = {}, ic = { H: I.hombre, M: I.mujer };
     var all = '<button type="button" class="ll-mx-row ll-mx-all' + (!S.filtro ? ' is-sel' : '') + '" data-filtro="" aria-pressed="' + !S.filtro + '"><span class="ll-mx-row__t">Todas las modalidades</span><span class="ll-mx-row__n">' + x.ins.length + ' / ' + tot + '</span></button>';
     x.us.forEach(function (u) { if (!por[u.c.dep]) { por[u.c.dep] = []; deps.push(u.c.dep); } por[u.c.dep].push(u); });
     deps.sort(function (p, q) { return p.localeCompare(q, 'es'); });
@@ -421,7 +435,7 @@ window.InscNumLL = (function () {
       var ins = us.reduce(function (t, u) { return t + u.u; }, 0), cap = us.reduce(function (t, u) { return t + u.c.n; }, 0), pct = cap ? Math.min(100, Math.round(ins / cap * 100)) : 0;
       return '<section class="ll-mx-dep" aria-label="' + esc(dep) + '"><div class="ll-mx-dep__h"><span class="ll-mx-dep__t"><b>' + esc(dep) + '</b><span>' + us.length + (us.length === 1 ? ' modalidad' : ' modalidades') + '</span></span><span class="ll-mx-row__n">' + ins + ' / ' + cap + '</span>' +
         '<span class="ll-mx-prog' + (ins >= cap ? ' is-full' : '') + '" aria-hidden="true"><i style="width:' + pct + '%"></i></span></div>' +
-        ['H', 'M', 'X'].filter(function (g) { return us.some(function (u) { return u.c.g === g; }); }).map(function (g) {
+        ['H', 'M'].filter(function (g) { return us.some(function (u) { return u.c.g === g; }); }).map(function (g) {
           return '<div class="ll-mx-gen" role="group" aria-label="' + GL[g] + '"><h3 class="ll-mx-gen__t">' + (ic[g] || '') + GL[g] + '</h3>' + us.filter(function (u) { return u.c.g === g; }).map(function (u) {
             var sel = S.filtro === u.c.k;
             return '<button type="button" class="ll-mx-row' + (sel ? ' is-sel' : '') + '" data-filtro="' + esc(u.c.k) + '" aria-pressed="' + sel + '"><span class="ll-mx-row__t">' + esc(u.c.mod) + '</span><span class="ll-mx-row__n">' + u.u + ' / ' + u.c.n + '</span><span class="ll-mx-row__rol">' + rolTxt(u) + '</span></button>';
@@ -443,7 +457,7 @@ window.InscNumLL = (function () {
     var vis = l.slice((S.page - 1) * PG, S.page * PG), f = S.filtro && x.cu.filter(function (c) { return c.k === S.filtro; })[0];
     var csv = btn('Descargar reporte', { icon: 'download', a: ' data-act="csv"' });
     var acts = !edita()
-      ? csv + (S.ro ? '' : badge(esc(motivo()), 'neutral', 'quiet', ' icon="padlock-close" nwt-size="medium"'))
+      ? (S.ro ? '' : badge(esc(motivo()), 'neutral', 'quiet', ' icon="padlock-close" nwt-size="medium"')) + csv
       : csv + btn('Importar inscripciones', { icon: 'upload', a: ' data-act="importar"' }) + btn('Inscribir deportista', { v: 'loud', icon: 'add', a: ' data-act="inscribir"' });
     var cols = edita() ? COLS_INS : COLS_INS.slice(0, -1);
     return '<div class="ll-bar">' + search('q', 'Buscar por nombre o documento', S.q) +

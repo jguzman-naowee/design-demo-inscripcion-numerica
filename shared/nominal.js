@@ -27,7 +27,7 @@ window.InscNumNom = (function () {
   var CON = window.INSCNUM_CONSOLIDADO || { delegaciones: [], filas: [] };
   var DATA = window.INSCNUM_DATA || { reglas: [], mapaNombres: [] };
   var LC = window.INSCNUM_LC || {};
-  var GL = { H: 'Hombres', M: 'Mujeres', X: 'Mixto' };
+  var GL = { H: 'Hombres', M: 'Mujeres' };
 
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function hash(s) { var x = 2166136261; for (var i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } return x; }
@@ -41,7 +41,6 @@ window.InscNumNom = (function () {
     search: ICO('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'), prev: ICO('<path d="m15 6-6 6 6 6"/>'), next: ICO('<path d="m9 6 6 6-6 6"/>'),
     lock: ICO('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'), cal: ICO('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/>'),
     mujer: ICO('<circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/>'), hombre: ICO('<circle cx="10" cy="14" r="5"/><path d="M13.5 10.5 20 4m-5 0h5v5"/>'),
-    mixto: ICO('<circle cx="9" cy="12" r="4"/><circle cx="15" cy="12" r="4"/>'),
     chev: ICO('<path d="m6 9 6 6 6-6"/>'),
     info: ICO('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'), x: ICO('<path d="M6 6l12 12M18 6 6 18"/>'), ok: ICO('<path d="m5 12 4 4 10-10"/>')
   };
@@ -99,12 +98,7 @@ window.InscNumNom = (function () {
   function gx(dep, mod) { var m = MAPA[dep + '|' + mod]; return m && m.cupoAparte ? mod : dep; }
   function oficial(dep, mod, g) {
     var rs = reglasDe(dep, mod).rs, a, s;
-    if (g === 'X') {
-      // Ecuestre: cupo mixto propio, igual que ecu() del comité.
-      rs.forEach(function (r) { var t = r.mixtaComposicion || '', x = /(\d+)\s*suplentes?/.exec(t), aa = (r.masc.atletas || 0) + (r.fem.atletas || 0), ss = x ? +x[1] : (r.masc.suplentes || 0) + (r.fem.suplentes || 0); if (aa && (a == null || aa > a)) { a = aa; s = ss; } });
-    } else {
-      var f = g === 'H' ? 'masc' : 'fem'; a = maxOf(rs, f, 'atletas'); s = maxOf(rs, f, 'suplentes');
-    }
+    var f = g === 'H' ? 'masc' : 'fem'; a = maxOf(rs, f, 'atletas'); s = maxOf(rs, f, 'suplentes');
     return { a: a == null ? null : a, s: s == null ? (a == null ? null : 0) : s };
   }
 
@@ -518,18 +512,18 @@ window.InscNumNom = (function () {
     var grupo = function (dep, i) {
       var fs = por[dep].slice().sort(function (x, y) { return 'HMX'.indexOf(x.g) - 'HMX'.indexOf(y.g) || x.mod.localeCompare(y.mod, 'es'); });
       var pro = fs.reduce(function (t, f) { return t + cuenta(m, d, [f], 'A'); }, 0), n = dc(dep), id = 'nm-dep' + i;
-      var gs = ['H', 'M', 'X'].filter(function (g) { return fs.some(function (f) { return f.g === g; }); });
+      var gs = ['H', 'M'].filter(function (g) { return fs.some(function (f) { return f.g === g; }); });
       return '<section class="nm-dep" aria-labelledby="' + id + '"><div class="nm-dep__h">' +
         '<span class="nm-dep__tt"><b id="' + id + '">' + esc(dep) + '</b><span>' + fs.length + ' mod. · ' + pro + ' atletas</span></span>' +
         nmProg(fs.reduce(function (t, f) { return t + f.todos.length; }, 0), n) + '</div>' +
         '<div class="nm-dep__b">' + gs.map(function (g) {
-          return '<div class="nm-gen" role="group" aria-label="' + GL[g] + '"><h3 class="nm-gen__t">' + ({ H: I.hombre, M: I.mujer, X: I.mixto }[g] || '') + GL[g] + '</h3>' + fs.filter(function (f) { return f.g === g; }).map(cards).join('') + '</div>';
+          return '<div class="nm-gen" role="group" aria-label="' + GL[g] + '"><h3 class="nm-gen__t">' + ({ H: I.hombre, M: I.mujer }[g] || '') + GL[g] + '</h3>' + fs.filter(function (f) { return f.g === g; }).map(cards).join('') + '</div>';
         }).join('') + '</div></section>';
     };
     // nwt-select del SDK; mismos valores que los segmentados anteriores (las opciones se cargan en selects()).
     var sel = function (k, lb, v, op) { return '<nwt-select class="nm-sel" nwt-size="medium"' + at({ 'data-sel': k, label: lb, 'data-val': v, 'data-opts': JSON.stringify(op.map(function (o) { return { label: o[1], value: o[0] }; })) }) + '></nwt-select>'; };
     var ctl = '<div class="nm-ctl"><nwt-searchbox class="ll-search nm-mq" nwt-size="medium" data-mq' + at({ placeholder: 'Buscar deporte o modalidad', value: S.mq }) + '></nwt-searchbox>' +
-      sel('gen', 'Género', S.gen, [['', 'Todos'], ['H', 'Hombres'], ['M', 'Mujeres'], ['X', 'Mixto']]) +
+      sel('gen', 'Género', S.gen, [['', 'Todos'], ['H', 'Hombres'], ['M', 'Mujeres']]) +
       sel('solo', 'Mostrar', S.soloDec ? '1' : '0', [['0', 'Todas las modalidades'], ['1', 'Por decidir']]) +
       sel('ord', 'Orden', S.ord, [['az', 'A–Z'], ['dec', 'Más por decidir']]) + '</div>';
     return { ctl: ctl, side: '<aside class="ll-card ll-side" aria-labelledby="nm-tmod"><h2 id="nm-tmod">Deportes y modalidades</h2>' +

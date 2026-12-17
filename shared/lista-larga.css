@@ -286,6 +286,10 @@
 .ll-dt .tab { font-variant-numeric: tabular-nums; }
 .ll-dt .muted { color: var(--text-secondary); }
 .ll-dt .nwt-datatable__subheader { padding-block: var(--naotech-sizing-8); color: var(--text-primary); }
+/* DC-202: el grupo por deporte queda fijo al desplazar; ll-fijo (JS) le da fondo y sombra solo mientras está pegado. */
+.ll-dt:not(.ll-dt--box):not(.nwt-datatable--cards) :is(.nwt-datatable__table, .nwt-datatable__body) { overflow: visible; }
+.ll-dt:not(.ll-dt--box) .nwt-datatable__subheader { position: sticky; top: 0; z-index: 2; transition: background-color var(--naotech-duration-fast) var(--naotech-animation-standard), box-shadow var(--naotech-duration-fast) var(--naotech-animation-standard); }
+.ll-dt:not(.ll-dt--box) .nwt-datatable__subheader.ll-fijo { background: var(--naotech-app-color-100); box-shadow: var(--naotech-shadow-4); }
 .ll-dt--box { --nwt-datatable-max-height: 320px; border: 1px solid var(--border); border-radius: var(--naotech-radius-xl); overflow: hidden; }
 /* La tabla ocupa el ancho de la card y las columnas «fr» se reparten el resto, sin scroll lateral (DC-018). */
 .ll-dt.nwt-datatable.nwt-datatable:not(.nwt-datatable--native) .nwt-datatable__table > table { width: 100%; }

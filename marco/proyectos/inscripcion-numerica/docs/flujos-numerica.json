@@ -231,21 +231,6 @@
           "tec": "a3Draw('tiro')"
         },
         {
-          "id": "a3-ecu",
-          "carril": "admin",
-          "de": "a3",
-          "t": "Ecuestre · Mixto",
-          "vista": "a3",
-          "query": {
-            "v": "ejemplo:ecu"
-          },
-          "d": "El cupo Mixto es un tercer campo junto a Hombres y Mujeres.",
-          "tec": "a3Draw('ecu')",
-          "hu": [
-            "HU-IN-02"
-          ]
-        },
-        {
           "id": "a4",
           "carril": "admin",
           "de": "a1",
@@ -254,7 +239,7 @@
           "et": "Pestaña Límites",
           "t": "Límites conjuntos",
           "vista": "a4",
-          "d": "Hombres + Mujeres comparten un límite general; solo Ecuestre conserva el cupo mixto.",
+          "d": "Hombres + Mujeres comparten un límite general.",
           "tec": "limites-conjuntos.js",
           "hu": [
             "HU-IN-02"

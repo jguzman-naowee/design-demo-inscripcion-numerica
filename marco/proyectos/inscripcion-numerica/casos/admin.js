@@ -23,7 +23,7 @@ window.CASOS = [
       {
         "t": "note",
         "sel": "iframe[name=\"maqueta\"] >> #a1-b nwt-datatable-record",
-        "body": "Cada fila es una modalidad: una sola celda resume el cupo de Hombres / Mujeres (atletas + suplentes) y un solo botón, «Editar cupo», abre el formulario con ambos géneros a la vez. Si la modalidad tenía cupo mixto, la fila lleva el límite conjunto Hombres + Mujeres; solo Ecuestre conserva el cupo Mixto."
+        "body": "Cada fila es una modalidad: una sola celda resume el cupo de Hombres / Mujeres (atletas + suplentes) y un solo botón, «Editar cupo», abre el formulario con ambos géneros a la vez. Si la modalidad tenía cupo mixto, la fila lleva el límite conjunto Hombres + Mujeres."
       },
       {
         "t": "note",
@@ -48,7 +48,7 @@ window.CASOS = [
       {
         "t": "note",
         "sel": "iframe[name=\"maqueta\"] >> #a3 #f-grid",
-        "body": "Hay un solo formulario por modalidad, con atletas y suplentes en secciones separadas por una línea. En «Atletas» van primero, lado a lado, el mínimo y el cupo máximo (entre ambos), y debajo Hombres y Mujeres (y, solo en Ecuestre, también Mixto), que se reparten ese máximo."
+        "body": "Hay un solo formulario por modalidad, con atletas y suplentes en secciones separadas por una línea. En «Atletas» van primero, lado a lado, el mínimo y el cupo máximo (entre ambos), y debajo Hombres y Mujeres, que se reparten ese máximo."
       },
       {
         "t": "note",
@@ -99,27 +99,6 @@ window.CASOS = [
         "sel": "iframe[name=\"maqueta\"] >> #a3 #f-lca",
         "body": "El cupo máximo (entre ambos) va primero, junto al mínimo, y se edita aquí y reparte el cupo: al cambiar Hombres, el máximo de Mujeres se recalcula en vivo (y al revés). No admite negativos y, si ya hay delegaciones que declararon la modalidad, avisa antes de guardar.",
         "abrir": "iframe[name=\"maqueta\"] >> #a3-ex button[data-e=\"lc\"]"
-      },
-      {
-        "t": "goto",
-        "url": "../../../admin.html?p=a4",
-        "body": "Volvemos a la lista de modalidades mixtas."
-      },
-      {
-        "t": "note",
-        "sel": "iframe[name=\"maqueta\"] >> #a4-mixto",
-        "body": "Solo Ecuestre es mixto abierto: hombres y mujeres compiten juntos, la delegación declara Mixto sin composición fija y conserva el cupo mixto."
-      },
-      {
-        "t": "goto",
-        "url": "../../../admin.html?p=a3",
-        "body": "Otra vez el formulario de cupo, ahora con el ejemplo de Ecuestre."
-      },
-      {
-        "t": "note",
-        "sel": "iframe[name=\"maqueta\"] >> #a3 #f-max-X",
-        "body": "El cupo Mixto de Ecuestre es un tercer campo del mismo formulario, junto a Hombres y Mujeres.",
-        "abrir": "iframe[name=\"maqueta\"] >> #a3-ex button[data-e=\"ecu\"]"
       }
     ],
     "grupo": "Inscripción numérica"
@@ -136,7 +115,7 @@ window.CASOS = [
       },
       {
         "t": "note",
-        "sel": "iframe[name=\"maqueta\"] >> #a5-app .win.new",
+        "sel": "iframe[name=\"maqueta\"] >> #w-vent",
         "body": "La fase tiene su propia ventana, con fecha y hora de apertura y de cierre."
       },
       {

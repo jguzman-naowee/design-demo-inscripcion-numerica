@@ -161,15 +161,15 @@
     },
     "a5": {
       "grupo": "admin",
-      "titulo": "Ventana de la fase",
+      "titulo": "Configuración de la fase",
       "app": "admin",
       "plataforma": "web",
       "rol": "admin",
       "pantalla": "a5",
       "para": "Fechas de apertura y cierre de la fase y el porcentaje de sobreestimación.",
       "contiene": [
-        "Ventana de registro",
-        "Sobreestimación (editable hasta la apertura)",
+        "Ventana de registro de inscripción numérica (se edita con Editar y Guardar)",
+        "Sobreestimación del cupo (editable hasta la apertura)",
         "Estado de la fase"
       ],
       "estados": [

@@ -68,7 +68,7 @@
           "admin": {
             "sin": "Cupos cargados; la ventana no tiene fechas ni % de sobreestimación. Al guardar apertura y cierre pasa a «Aún no abre».",
             "antes": "Carga y edita cupos; fija fechas y el % de sobreestimación.",
-            "abierta": "El % queda fijo; el cierre se puede prorrogar. Bajar un cupo ya declarado pasa por A6.",
+            "abierta": "El % y las fechas quedan fijos. Bajar un cupo ya declarado pasa por A6.",
             "cerrada": "Cupos y límites congelados: importar, editar y A6 bloqueados."
           },
           "delegado": {

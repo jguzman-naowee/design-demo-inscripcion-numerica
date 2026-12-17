@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo funciona «Nivel del cupo»</title>
+<meta name="description" content="Paso a paso del modal Nivel del cupo del Admin: qué hace cada nivel, cuándo se puede elegir y cuándo se habilita Aplicar.">
+<link rel="stylesheet" href="shared/vendor/foundations/styles.css">
+<link rel="stylesheet" href="shared/vendor/foundations/google-sans.css">
+<style>
+/* Los tokens semánticos de foundations viven en body; cada var() trae respaldo para abrir la página suelta. */
+body{
+  --ink:var(--naotech-app-color-900,#282834);--mut:var(--naotech-app-color-700,#646587);
+  --line:var(--naotech-app-color-200,#e7e9f3);--bg:var(--naotech-app-color-100,#f4f5f9);
+  --card:var(--naotech-app-background,#fff);--pri:var(--naotech-primary-color-700,#d74009);
+  --ok:var(--naotech-positive-color-700,#1f8923);--ok-bg:var(--naotech-positive-color-050,#f0fdf0);
+  --no:var(--naotech-negative-color-700,#c4161c);--no-bg:var(--naotech-negative-color-050,#fff1f1);
+  --inf-bg:var(--naotech-informative-color-050,#eef5ff);
+  margin:0;background:var(--bg);color:var(--ink);font-family:'Google Sans',system-ui,sans-serif;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:40px 0 28px}
+h1{font-size:32px;line-height:1.2;margin:0 0 10px}h1 em{font-style:normal;color:var(--pri)}
+.lead{font-size:17px;color:var(--mut);margin:0;max-width:760px}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:20px;overflow-x:auto;padding-top:12px;padding-bottom:12px}
+nav a{color:var(--mut);text-decoration:none;font-size:14px;white-space:nowrap}nav a:hover{color:var(--pri)}
+section{padding:36px 0 8px}
+h2{font-size:22px;margin:0 0 6px;display:flex;gap:10px;align-items:center}
+h2 .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pri);color:#fff;font-size:15px;flex:none}
+h3{font-size:17px;margin:22px 0 6px}
+p.sub{color:var(--mut);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:0 0 16px}
+ol.pasos{margin:0;padding-left:22px}ol.pasos li{margin:0 0 10px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--bg);font-weight:600;color:var(--mut);font-size:14px}
+tr:last-child td{border-bottom:0}
+.si{color:var(--ok);font-weight:600}.no{color:var(--no);font-weight:600}
+.shot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start;margin:0 0 26px}
+.shot figure{margin:0}.shot img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 6px 20px rgba(40,40,52,.08);display:block}
+.shot figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;margin:0 0 8px}
+.tag.on{background:var(--ok-bg);color:var(--ok)}.tag.off{background:var(--no-bg);color:var(--no)}
+.nota{background:var(--inf-bg);border-radius:12px;padding:14px 16px;font-size:15px}
+.est{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}.est.c{background:var(--no-bg);color:var(--no)}.est.v{background:var(--inf-bg);color:var(--naotech-informative-color-700,#1a5fb4)}.est.d{background:var(--naotech-caution-color-050,#fffbe6);color:var(--naotech-caution-color-900,#7a5a00)}
+.full img{width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 6px 20px rgba(40,40,52,.08);display:block}.full figcaption{font-size:13px;color:var(--mut);margin-top:6px}.full{margin:0 0 20px}
+.msg{font-family:inherit;background:var(--bg);border-radius:6px;padding:1px 6px}
+@media (max-width:760px){.shot{grid-template-columns:1fr}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Cómo funciona <em>Nivel del cupo</em></h1>
+  <p class="lead">El modal donde el Admin decide si el cupo de un deporte se asigna al deporte completo, a cada modalidad o a cada prueba. Aquí se explica, paso a paso, qué hace cada opción, cuándo se puede elegir y por qué a veces <b>Aplicar</b> no se deja presionar.</p>
+</div></header>
+
+<nav aria-label="Secciones"><div class="wrap">
+  <a href="#donde">Dónde está</a><a href="#niveles">Los tres niveles</a><a href="#pasos">Paso a paso</a><a href="#aplicar">Cuándo se habilita Aplicar</a><a href="#elegir">Cuándo se puede elegir</a><a href="#staging">Staging y qué sigue</a><a href="#resumen">Resumen</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="donde">
+  <h2><span class="n">1</span>Dónde está</h2>
+  <p class="sub">Rol Admin → fase Inscripción numérica → pestaña <b>Cupos</b> → botón <b>Nivel del cupo</b>, arriba a la derecha.</p>
+  <div class="card">El cupo oficial viene de la hoja de reglas <b>por modalidad</b>. Este modal no cambia esos números: cambia <b>cómo se agrupan</b> en filas de cupo. Esas mismas filas son las que ven el Delegado al declarar, el Comité, la lista larga y la nominal.</div>
+</section>
+
+<section id="niveles">
+  <h2><span class="n">2</span>Los tres niveles</h2>
+  <p class="sub">Ejemplo con Actividades Subacuáticas: dos modalidades, cada una con Hombres 18 + 2 y Mujeres 18 + 2.</p>
+  <table>
+    <thead><tr><th>Nivel</th><th>Filas que quedan</th><th>Qué significa</th></tr></thead>
+    <tbody>
+      <tr><td><b>Por modalidad</b><br><span style="color:var(--mut);font-size:13px">el valor por defecto</span></td><td>2: Cortas - Piscina · Largas - Aguas Abiertas</td><td>18 + 2 <b>en cada modalidad</b>. Entre las dos, la delegación puede llevar hasta 36 + 4 por género.</td></tr>
+      <tr><td><b>Por deporte</b></td><td>1: «Cortas - Piscina y Largas - Aguas Abiertas»</td><td>18 + 2 <b>para todo el deporte</b>, compartido entre las modalidades. No se suman: se toma el cupo que tienen en común. Una persona ocupa un solo cupo aunque compita en las dos modalidades.</td></tr>
+      <tr><td><b>Por prueba</b></td><td>Una por prueba de la matriz (24 en este deporte)</td><td>El cupo de cada modalidad se reparte entre sus pruebas. La demo lo reparte parejo y el Admin lo ajusta, pero cada género tiene que sumar exactamente el total de la modalidad.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="pasos">
+  <h2><span class="n">3</span>Paso a paso</h2>
+  <div class="card"><ol class="pasos">
+    <li><b>Abrir el modal.</b> Se abre en el deporte que esté filtrado en la tabla de Cupos o, si no hay filtro, en el primero de la lista. El radio marcado es el <b>nivel vigente</b> de ese deporte y la lista de abajo dice <span class="msg">Hoy, … queda en N filas</span>.</li>
+    <li><b>Elegir el deporte.</b> Al cambiarlo, el modal vuelve a su nivel vigente y descarta lo que se estuviera editando del deporte anterior.</li>
+    <li><b>Elegir el nivel.</b> El texto cambia a <span class="msg">Al aplicar, … queda en N filas</span> y muestra cómo quedarían las filas. Con <b>Por prueba</b> aparece una tabla editable por modalidad.</li>
+    <li><b>Revisar.</b> Si algo impide aplicar, la línea junto a los botones dice por qué (ver sección 4).</li>
+    <li><b>Aplicar.</b> Se guarda el nivel (y el reparto por prueba, si lo hay), queda registrado en el historial, se recarga la app y aparece el aviso <span class="msg">…: el cupo ahora se asigna por … Los tres roles ya ven las filas nuevas.</span></li>
+  </ol></div>
+  <div class="nota"><b>Ojo:</b> como cambian las filas que declara cada delegación, aplicar un nivel distinto <b>reinicia lo ya declarado</b> en la numérica y en la lista larga. Por eso solo se permite antes de que abra la numérica.</div>
+</section>
+
+<section id="aplicar">
+  <h2><span class="n">4</span>Cuándo se habilita Aplicar</h2>
+  <p class="sub">Aplicar solo se enciende si hay un cambio real y válido. En cada caso apagado, la línea junto a los botones dice el motivo.</p>
+
+  <div class="shot">
+    <div><span class="tag off">Apagado</span><h3>Al abrir: el nivel marcado es el vigente</h3>
+      <p>Es lo que pasó en tu captura. «Por modalidad» no lo elegiste tú: es lo que Actividades Subacuáticas ya tiene hoy, por eso dice <span class="msg">Hoy</span>. Aplicar eso no cambiaría nada, igual que un «Guardar» sin cambios.</p>
+      <p>Motivo: <span class="msg">Es el nivel vigente: elige otro para aplicar.</span></p></div>
+    <figure><img src="nivel-del-cupo/1-vigente.png" alt="Modal con Por modalidad marcado, el texto Hoy queda en 2 filas y Aplicar apagado"><figcaption>Actividades Subacuáticas al abrir.</figcaption></figure>
+  </div>
+
+  <div class="shot">
+    <div><span class="tag on">Encendido</span><h3>Eliges otro nivel</h3>
+      <p>Con «Por deporte», el texto pasa a <span class="msg">Al aplicar</span>, la lista muestra la fila única que quedaría y Aplicar se enciende.</p></div>
+    <figure><img src="nivel-del-cupo/2-por-deporte.png" alt="Modal con Por deporte marcado, 1 fila y Aplicar encendido"><figcaption>Por deporte: una sola fila de 18 + 2 por género.</figcaption></figure>
+  </div>
+
+  <div class="shot">
+    <div><span class="tag on">Encendido</span><h3>Por prueba, con el reparto completo</h3>
+      <p>Aparece una tabla por modalidad, con el cupo repartido parejo. Mientras cada género sume el total de su modalidad, Aplicar sigue encendido. Si las tablas son largas, el modal hace scroll y el pie con los botones queda siempre visible.</p></div>
+    <figure><img src="nivel-del-cupo/3-por-prueba.png" alt="Modal con Por prueba y la tabla de Cortas - Piscina, Aplicar encendido"><figcaption>Por prueba: reparto parejo, listo para aplicar.</figcaption></figure>
+  </div>
+
+  <div class="shot">
+    <div><span class="tag off">Apagado</span><h3>Por prueba, cuando no suma</h3>
+      <p>Si un género pasa o no alcanza el total de la modalidad, Aplicar se apaga. Debajo de la tabla, en rojo, dice cuánto sobra o falta. Una prueba que queda en 0 atletas se avisa aparte: no se le mostrará al Delegado.</p>
+      <p>Motivo: <span class="msg">Ajusta las pruebas para que sumen el total de la modalidad.</span></p></div>
+    <figure><img src="nivel-del-cupo/4-prueba-no-suma.png" alt="Tabla de pruebas con 3 atletas en 50 m superficie y Aplicar apagado"><figcaption>Se subió 50 m superficie de 1 a 3 atletas.</figcaption></figure>
+  </div>
+  <div class="shot">
+    <div><h3>El detalle del descuadre</h3><p>«Hombres: atletas 20 de 18 (sobran 2)». Al bajar ese valor, o quitarlo de otra prueba, Aplicar vuelve a encenderse.</p></div>
+    <figure><img src="nivel-del-cupo/4b-prueba-no-suma-detalle.png" alt="Mensaje en rojo: debe sumar el total de la modalidad, sobran 2"><figcaption>Mensaje bajo la tabla de la modalidad.</figcaption></figure>
+  </div>
+
+  <div class="shot">
+    <div><span class="tag off">Apagado</span><h3>Vuelves al nivel vigente</h3><p>Si regresas a «Por modalidad», todo vuelve al punto de partida y Aplicar se apaga otra vez.</p></div>
+    <figure><img src="nivel-del-cupo/5-vuelve-vigente.png" alt="Modal de vuelta en Por modalidad con Aplicar apagado"><figcaption>De nuevo en el nivel vigente.</figcaption></figure>
+  </div>
+
+  <h3>Todos los casos</h3>
+  <table>
+    <thead><tr><th>Situación</th><th>Aplicar</th><th>Qué dice</th></tr></thead>
+    <tbody>
+      <tr><td>El nivel marcado es el vigente</td><td class="no">Apagado</td><td><span class="msg">Es el nivel vigente: elige otro para aplicar.</span></td></tr>
+      <tr><td>Otro nivel, sin problemas</td><td class="si">Encendido</td><td>—</td></tr>
+      <tr><td>Por prueba y algún género no suma el total</td><td class="no">Apagado</td><td><span class="msg">Ajusta las pruebas para que sumen el total de la modalidad.</span></td></tr>
+      <tr><td>Alguna fila quedaría «por asignar» (la hoja no trae un cupo común)</td><td class="no">Apagado</td><td><span class="msg">Hay filas por asignar: la hoja no trae un cupo común.</span></td></tr>
+      <tr><td>La numérica ya abrió o cerró</td><td class="no">Apagado</td><td>Lo explica el aviso amarillo de arriba (sección 5).</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="elegir">
+  <h2><span class="n">5</span>Cuándo se puede elegir</h2>
+  <p class="sub">Antes de Aplicar hay dos filtros: la fecha de la numérica y lo que permite la hoja de cada deporte.</p>
+
+  <div class="shot">
+    <div><span class="tag off">Bloqueado</span><h3>La numérica ya abrió (o cerró)</h3>
+      <p>El nivel se fija <b>antes de abrir</b>, porque cambia las filas que declaran las delegaciones. Con la numérica Abierta o Cerrada, el modal solo se puede consultar: radios bloqueados y Aplicar apagado.</p>
+      <p>Para probarlo en la demo: Simular → Ciclo de vida → <b>Aún no abre</b>.</p></div>
+    <figure><img src="nivel-del-cupo/7-numerica-abierta.png" alt="Aviso amarillo La numérica ya abrió y radios deshabilitados"><figcaption>Numérica abierta: solo lectura.</figcaption></figure>
+  </div>
+
+  <div class="shot">
+    <div><span class="tag off">Opción apagada</span><h3>Un nivel que la hoja no permite</h3>
+      <p>Si un nivel dejaría el deporte sin cupo, no se ofrece: el radio se ve gris y debajo dice por qué. Hay tres motivos:</p>
+      <ul>
+        <li><b>Por deporte:</b> las modalidades tienen cupos distintos (Gimnasia, Natación, Baloncesto…), una modalidad lleva cupo aparte (BMX Freestyle en Ciclismo) o el deporte tiene una sola modalidad.</li>
+        <li><b>Por prueba:</b> la matriz no trae pruebas para sus modalidades.</li>
+      </ul></div>
+    <figure><img src="nivel-del-cupo/6-opcion-no-disponible.png" alt="Gimnasia con Por deporte en gris y la nota de cupos distintos"><figcaption>Gimnasia: por deporte no está disponible.</figcaption></figure>
+  </div>
+
+  <h3>Deportes que aparecen en el selector</h3>
+  <p>Solo los que tienen <b>al menos dos niveles posibles</b>. Si un deporte solo admite «por modalidad», no hay nada que decidir y no aparece.</p>
+  <table>
+    <thead><tr><th>Grupo</th><th>Deportes</th></tr></thead>
+    <tbody>
+      <tr><td>Deporte, modalidad y prueba</td><td>Actividades Subacuáticas, Ajedrez, Arquería, Atletismo, Canotaje, Ecuestre, Esgrima, Esquí Náutico, Judo, Karate, Lucha, Taekwondo, Tiro Deportivo, Triatlón</td></tr>
+      <tr><td>Deporte y modalidad</td><td>Billar</td></tr>
+      <tr><td>Modalidad y prueba</td><td>Bowling, Boxeo, Bádminton, Canotaje Velocidad, Ciclismo, Fútbol, Gimnasia, Hapkido, Levantamiento de Pesas, Natación, Patinaje, Porrismo, Softbol, Squash, Tejo, Tenis de Mesa, Tenis de Campo, Vela</td></tr>
+      <tr><td>No aparecen (solo por modalidad)</td><td>Baloncesto, Balonmano, Béisbol, Fútbol Salón, Golf, Rugby 7, Surf, Voleibol</td></tr>
+    </tbody>
+  </table>
+  <p style="color:var(--mut);font-size:14px">Por defecto, Canotaje va por deporte y Vela y Porrismo van por prueba; los demás, por modalidad.</p>
+</section>
+
+<section id="staging">
+  <h2><span class="n">7</span>Cómo quedó en staging y qué sigue</h2>
+  <p class="sub">El mismo modal en <b>staging-sports</b>, evento «XXIII Juegos Deportivos Nacionales - QA STG», con Actividades Subacuáticas. Lo hizo Diego Paloma; el 14-dic-2026 le preguntamos por Slack y respondió explicando la lógica del back (orc).</p>
+  <figure class="full"><img src="nivel-del-cupo/10-demo-vs-staging.png" alt="Comparativa en tres columnas: demo al abrir, staging al abrir y staging con las dos casillas de cupo propio marcadas y Aplicar encendido"><figcaption>Demo al abrir · staging al abrir · staging con las casillas marcadas (14-dic-2026).</figcaption></figure>
+
+  <h3>Lo que confirmó Diego</h3>
+  <table>
+    <thead><tr><th style="width:190px">Tema</th><th>Cómo funciona en el back</th><th style="width:150px">Veredicto</th></tr></thead>
+    <tbody>
+      <tr><td><b>Modalidades con cupo propio</b><br><span style="color:var(--mut);font-size:13px">DEP-1236</span></td><td>Es una marca por deporte que se guarda aparte del nivel y <b>solo tiene efecto con «Por deporte»</b>: la modalidad marcada sale de la bolsa común con su propia fila y su propio cupo, como BMX Freestyle en Ciclismo. Con «Por modalidad» se guarda, pero las filas no cambian. Por eso Aplicar se enciende sin que cambie nada visible. El back no impide marcarlas todas. Con cupos cargados no deja cambiar la marca (responde 409): primero hay que retirarlos.</td><td><span class="est c">Ajustar en el front</span></td></tr>
+      <tr><td><b>Por deporte sin cupos</b></td><td>El back solo lo bloquea si las filas que se juntan tienen cupos distintos. Sin cupos cargados no hay nada que comparar; después se cargan directamente por deporte.</td><td><span class="est v">Correcto</span><br><span style="font-size:13px;color:var(--mut)">Es la regla de la demo, que siempre tiene cupos.</span></td></tr>
+      <tr><td><b>Por prueba deshabilitado</b></td><td>El back lo calcula con la <b>oferta deportiva del evento</b>, no con la matriz. En QA STG cada modalidad de Subacuáticas tiene una sola prueba; con la oferta completa se habilita.</td><td><span class="est v">Correcto</span><br><span style="font-size:13px;color:var(--mut)">Son los datos del evento.</span></td></tr>
+      <tr><td><b>Aplicar sin motivo</b></td><td>Al abrir está apagado porque el nivel marcado es el vigente: correcto. Lo que falta es decirlo.</td><td><span class="est c">Ajustar en el front</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Qué hace Diego (front de staging)</h3>
+  <div class="card"><ol class="pasos">
+    <li><b>Casillas solo con «Por deporte».</b> Con «Por modalidad» o «Por prueba» no se muestran, así Aplicar no se enciende sin cambio real. Lo propuso él; falta nuestro ok.</li>
+    <li><b>Motivo junto a Aplicar</b>, como en la demo: <span class="msg">Es el nivel vigente: elige otro para aplicar.</span> Ya lo aceptó.</li>
+    <li><span class="est d">Por confirmar</span> <b>No permitir marcar todas.</b> Si con «Por deporte» se marcan todas (o todas menos una), el resultado es igual a «Por modalidad». Propuesta: exigir que al menos dos modalidades queden en la bolsa común, con el motivo junto a Aplicar.</li>
+  </ol></div>
+
+  <h3>Qué cambiamos en la demo</h3>
+  <div class="card"><ol class="pasos">
+    <li><span class="est v">Hecho</span> Motivo junto a Aplicar y pie fijo (sección 4).</li>
+    <li><span class="est v">Hecho</span> Lucha: «Por deporte» ya no se bloquea por una modalidad de un solo género.</li>
+    <li><span class="est d">Por decidir</span> <b>Llevar las casillas a la demo</b> con la regla de Diego: visibles solo con «Por deporte», al menos dos modalidades en la bolsa común. BMX Freestyle dejaría de ser un caso fijo en los datos y pasaría a ser una casilla marcada por defecto en Ciclismo, que hoy queda bloqueada para «Por deporte» por esa modalidad.</li>
+    <li><span class="est v">Sin cambio</span> «Por deporte» sin cupos y «Por prueba» según la oferta: la demo ya trae cupos y pruebas, así que su regla es la misma.</li>
+  </ol></div>
+</section>
+
+<section id="resumen" style="padding-bottom:48px">
+  <h2><span class="n">8</span>Resumen</h2>
+  <div class="card"><ol class="pasos">
+    <li>El radio marcado al abrir es <b>lo que hay hoy</b>, no una elección. Por eso Aplicar empieza apagado.</li>
+    <li>Aplicar se enciende cuando eliges <b>otro</b> nivel y ese nivel es válido.</li>
+    <li>Con «Por prueba», cada género tiene que sumar el total de su modalidad.</li>
+    <li>Todo esto solo se puede cambiar <b>antes de que abra la numérica</b>.</li>
+    <li>Si un nivel no se ofrece para un deporte, es porque la hoja oficial no lo permite.</li>
+  </ol></div>
+</section>
+</main>
+</body>
+</html>

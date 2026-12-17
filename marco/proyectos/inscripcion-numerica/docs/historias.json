@@ -77,7 +77,7 @@
       "texto": "Como administrador de la plataforma, quiero parametrizar el cupo de las modalidades de composición mixta, para que las delegaciones puedan declarar equipos mixtos dentro del tope reglamentario.",
       "criterios": [
         "El sistema soporta un cupo propio para las modalidades marcadas como mixtas.",
-        "(D19, 19-oct-2026) Solo Ecuestre conserva cupo mixto; en las demás modalidades el valor es un límite conjunto Hombres + Mujeres, el mismo que ven el comité y la delegación.",
+        "(D19, 19-oct-2026) El valor de las modalidades con cupo mixto es un límite conjunto Hombres + Mujeres, el mismo que ven el comité y la delegación.",
         "Las reglas oficiales sí definen composiciones mixtas: Tiro con Arco equipos mixtos (1 atleta de cada género), Natación artística equipos (máximo 2 hombres), Porrismo Nivel 4 (4 MASC + 8 FEM + 1 suplente de cualquier género), Triatlón relevo (2 FEM + 2 MASC)."
       ],
       "adjuntos": [
@@ -248,7 +248,7 @@
       "titulo": "Reporte consolidado de inscripción numérica",
       "texto": "Como comité organizador, quiero descargar un reporte consolidado de lo declarado por todas las delegaciones, para hacer seguimiento y soportar la planeación del evento.",
       "criterios": [
-        "El reporte tiene exactamente estas doce columnas, tomadas del reporte propuesto por Daniel: Delegación · Deporte · Modalidad · Sexo · Cupos MASC · Suplentes MASC · Cupos FEM · Suplentes FEM · Cupos mixtos (vacía salvo Ecuestre) · Fecha de Intención · Rol · Correo Electrónico.",
+        "El reporte tiene exactamente estas once columnas, tomadas del reporte propuesto por Daniel: Delegación · Deporte · Modalidad · Sexo · Cupos MASC · Suplentes MASC · Cupos FEM · Suplentes FEM · Fecha de Intención · Rol · Correo Electrónico.",
         "Una fila por combinación delegación × deporte × modalidad × sexo. Volumen actual del insumo: 3.467 filas (3.916 antes de D19).",
         "Descargable en Excel."
       ],
@@ -292,7 +292,7 @@
       "criterios": [
         "Mismo formato del certificado de la fase anterior, añadiendo las columnas del reporte propuesto (textual del documento guía).",
         "Estructura confirmada del certificado anterior: encabezado «XXIII Juegos deportivos nacionales / Córdoba – Sucre 2027»; «Informe generado el DD-MM-AAAA»; «Fecha de cierre de inscripción...: DD-MM-AAAA»; numeración «Pág X de Y»; título del reporte; «DELEGACIÓN: <nombre>»; párrafo de declaración; tabla Deporte · Modalidad · Género · Fecha de intención; y «Fecha de última actualización...».",
-        "Al certificado se le agregan las columnas: Cupos MASC · Suplentes MASC · Cupos FEM · Suplentes FEM · Cupos mixtos (solo Ecuestre; en las demás modalidades rige el límite conjunto Hombres + Mujeres).",
+        "Al certificado se le agregan las columnas: Cupos MASC · Suplentes MASC · Cupos FEM · Suplentes FEM.",
         "Sale en PDF, una delegación por documento."
       ],
       "adjuntos": [
@@ -395,7 +395,7 @@
       "titulo": "Resumen de la delegación",
       "texto": "Como Gestor de una Delegación, quiero ver el total de mi delegación por género y el estado de cada deporte, para revisar mi declaración antes del cierre.",
       "criterios": [
-        "Muestra totales de atletas y de suplentes por género (Hombre, Mujer; Mixto solo aparece cuando es mayor que cero, es decir, con Ecuestre, por D19).",
+        "Muestra totales de atletas y de suplentes por género (Hombre y Mujer).",
         "Muestra el estado de cada deporte (sin cantidades, con cantidades, con error de validación).",
         "Los totales coinciden con la suma de las filas de la grilla (HU-IN-04)."
       ],
@@ -437,7 +437,7 @@
         "El reporte lista por deporte, modalidad y género los atletas y suplentes declarados frente al cupo, con los totales, la delegación, la fecha y hora de generación y el estado «Borrador, sin confirmar».",
         "La vista previa en PDF (imprimir o guardar como PDF) conserva el membrete del certificado y la leyenda y marca de agua «BORRADOR — no es el certificado».",
         "«Descargar Excel» genera un archivo .xlsx real (D18) con una hoja inicial «Membrete» (evento, título del reporte, leyenda de borrador, delegación, estado, fecha de generación y fecha de cierre) y una hoja «Avance» con una fila por combinación deporte + modalidad + sexo y estas columnas exactas, en este orden: Delegación, Deporte, Modalidad, Sexo, Cupos Masculinos, Suplentes Masculinos, Cupos Femeninos, Suplentes Femeninos, Cupos Mixtos, Fecha de registro, Rol registrador, Correo electrónico.",
-        "En «Sexo» va Masculino, Femenino o Mixto según la fila (Mixto solo en Ecuestre, D19); las columnas de los otros géneros y las celdas sin suplentes quedan vacías. «Fecha de registro», «Rol registrador» (Gestor o Auxiliar) y «Correo electrónico» se llenan solo en las filas que alguien registró.",
+        "En «Sexo» va Masculino o Femenino según la fila; las columnas de los otros géneros y las celdas sin suplentes quedan vacías. «Fecha de registro», «Rol registrador» (Gestor o Auxiliar) y «Correo electrónico» se llenan solo en las filas que alguien registró.",
         "Si la librería del Excel no carga, se descarga el CSV con las mismas filas y un aviso en pantalla.",
         "No reemplaza al certificado de HU-IN-16, que solo se descarga al cierre."
       ],
@@ -520,7 +520,7 @@
       "titulo": "Declarado contra cupo en el consolidado",
       "texto": "Como comité organizador, quiero ver en cada fila del consolidado cuánto declaró la delegación frente al cupo, para detectar de un vistazo quién se pasa y quién se queda corto.",
       "criterios": [
-        "Cada chip de género (Hombre, Mujer y, solo en Ecuestre, Mixto) muestra «declarado / cupo» para atletas y para suplentes. En las modalidades con límite conjunto (D19) se compara la suma de hombres y mujeres contra ese límite.",
+        "Cada chip de género (Hombre y Mujer) muestra «declarado / cupo» para atletas y para suplentes. En las modalidades con límite conjunto (D19) se compara la suma de hombres y mujeres contra ese límite.",
         "Un valor por encima del cupo se marca con estado de alerta, y el filtro permite ver solo esos casos.",
         "Las combinaciones sin cupo parametrizado muestran «sin cupo» en lugar de un número."
       ],
