@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-16",
+  "fecha": "2026-12-17",
   "escala": 0.5,
   "items": {
     "../admin.html?rol=admin&p=a1&preview=1&marco=1 @1280x1182": {
@@ -64,9 +64,6 @@
     },
     "../admin.html?rol=admin&p=a3&v=ejemplo%3Abox&preview=1&marco=1 @1440x900": {
       "img": "aea65dc9a325.jpg"
-    },
-    "../admin.html?rol=admin&p=a3&v=ejemplo%3Aecu&preview=1&marco=1 @1440x900": {
-      "img": "f2e89f55f3ae.jpg"
     },
     "../admin.html?rol=admin&p=a3&v=ejemplo%3Alc&preview=1&marco=1 @1440x900": {
       "img": "d9a64014e9ff.jpg"
