@@ -829,6 +829,9 @@ window.PROYECTOS = [
               "app": "admin",
               "commits": [
                 "fcb2621"
+              ],
+              "hu": [
+                "HU-IN-03"
               ]
             },
             {
@@ -854,6 +857,9 @@ window.PROYECTOS = [
               "fecha": "2026-12-14",
               "commits": [
                 "38c7371"
+              ],
+              "hu": [
+                "HU-NO-P06"
               ]
             },
             {
@@ -882,6 +888,10 @@ window.PROYECTOS = [
               "fecha": "2026-12-16",
               "commits": [
                 "e9f128c"
+              ],
+              "hu": [
+                "HU-IN-P01",
+                "HU-IN-03"
               ]
             },
             {
@@ -889,7 +899,12 @@ window.PROYECTOS = [
               "tipo": "ajuste",
               "texto": "Ecuestre sin campo «Mixto»: se declara por Hombres y Mujeres, con el cupo de la matriz (5 + 3 cada uno), en el admin, el comité, el delegado, la nominal y la lista larga; el reporte baja a 11 columnas, sin «Cupos Mixtos»",
               "detalle": "Desaparecen el tercer campo del formulario de cupo, la card «Mixto abierto» de Límites conjuntos, el filtro de género «Mixto» y el ejemplo de Ecuestre.",
-              "fecha": "2026-12-17"
+              "fecha": "2026-12-17",
+              "hu": [
+                "HU-IN-01",
+                "HU-IN-02",
+                "HU-IN-04"
+              ]
             },
             {
               "id": "CH-082",
