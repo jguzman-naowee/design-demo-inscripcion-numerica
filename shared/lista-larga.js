@@ -462,7 +462,7 @@ window.InscNumLL = (function () {
     var cols = edita() ? COLS_INS : COLS_INS.slice(0, -1);
     return '<div class="ll-bar">' + search('q', 'Buscar por nombre o documento', S.q) +
       (f ? '<span class="ll-chip"><nwt-tag nwt-size="medium" active>' + esc(modLbl(f)) + '</nwt-tag>' + iconBtn('close', 'Quitar filtro', ' data-filtro=""') + '</span>' : '') +
-      '<span class="ll-spacer"></span>' + pager(pages) + '</div>' +
+      '<span class="ll-spacer"></span></div>' +
       '<div class="ll-bar"><h2 id="ll-tins">Deportistas inscritos <span class="ll-count">' + fmt(l.length) + '</span></h2><div class="ll-acts">' + acts + '</div></div>' +
       (vis.length ? tabla(cols, vis.map(function (p) {
         return fila(cols, [esc(p.nombres + ' ' + p.apellidos), '<span class="tab">' + esc(p.doc) + '</span>', SXN[p.sexo] || '', '<span class="tab">' + esc(p.fecha) + '</span>',
@@ -470,7 +470,7 @@ window.InscNumLL = (function () {
           iconBtn('delete', 'Quitar a ' + p.nombres + ' ' + p.apellidos + ' de la lista', ' data-quitar="' + esc(p.id) + '" title="Quitar de la lista"')].slice(0, cols.length));
       }), ' class="ll-dt"') :
         vacio(x.ins.length ? 'Nadie coincide con la búsqueda' : fase().st === 'sin' ? 'La lista larga aún no está configurada' : 'Todavía no hay deportistas inscritos',
-          x.ins.length ? 'Prueba con otro nombre o documento, o quita el filtro.' : (fase().st === 'sin' ? 'Cuando se definan sus fechas y abra, aquí aparecerán los deportistas inscritos.' : S.ro ? 'La delegación aún no ha inscrito a nadie en la lista larga.' : edita() ? 'Inscribe uno a uno o importa varios con la plantilla.' : motivo())));
+          x.ins.length ? 'Prueba con otro nombre o documento, o quita el filtro.' : (fase().st === 'sin' ? 'Cuando se definan sus fechas y abra, aquí aparecerán los deportistas inscritos.' : S.ro ? 'La delegación aún no ha inscrito a nadie en la lista larga.' : edita() ? 'Inscribe uno a uno o importa varios con la plantilla.' : motivo()))) + (vis.length ? '<div class="ll-pg">' + pager(pages) + '</div>' : '');
   }
   /* DC-075: la columna de documento va angosta; el dato es corto. */
   var COLS_INS = [{ t: 'Nombre completo', size: '2fr' }, { t: 'Documento', size: '112px' }, { t: 'Sexo', size: '80px' }, { t: 'Fecha de inscripción', size: '1fr' },

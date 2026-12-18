@@ -820,10 +820,10 @@ function c5Ahora(){
  var tb=part.map(function(r,i){return '<tr><td class="rn">'+(a+i+2)+'</td>'+pvCells(r).map(function(v,j){return '<td'+(pvCls(j)?' class="'+pvCls(j)+'"':'')+(j===0||j===8?' title="'+esc(v==null?'':v)+'"':'')+'>'+(j===0||j===8?'<div class="td-t">'+(v==null?'—':esc(v))+'</div>':(v==null?'—':esc(v)))+'</td>'}).join('')+'</tr>'}).join('');
  var sh='<div class="sheet"><div class="mb" role="img" aria-label="Membrete oficial: XXIII Juegos Deportivos Nacionales 2027"></div><div class="sheet-t"><b>Reporte consolidado de inscripción numérica</b><span>XXIII Juegos deportivos nacionales · Córdoba – Sucre 2027</span></div>'+
  '<div class="sc"><div class="xl scr" tabindex="0" role="region" aria-label="Tabla que se desplaza hacia los lados"><table class="nt"><thead>'+th+'</thead><tbody>'+tb+'</tbody></table></div></div></div>'+
+ '<div class="toolbar" style="justify-content:center;flex-direction:column;gap:6px;margin:12px 0">'+pager(st.page,pages,'c5p')+'<span class="pager-note">Filas '+fmt(a+1)+' a '+fmt(a+part.length)+' de '+fmt(ALL.length)+'</span></div>'+
  '<div class="tab-x"><span>Membrete</span><span class="on">Consolidado</span></div>'+
  '<p class="pager-note nota-conj">'+NOTA_CJ+'</p>'+
  '<p class="pager-note">Una fila por cada delegación × deporte × modalidad × sexo. Son '+fmt(ALL.length)+' en total; aquí ves '+PG5+' por página.</p>'+
- '<div class="toolbar">'+pager(st.page,pages,'c5p')+'<span class="pager-note">Filas '+fmt(a+1)+' a '+fmt(a+part.length)+' de '+fmt(ALL.length)+'</span></div>'+
  '<p class="pager-note">Correo electrónico: uno por delegación. Rol registrador: Gestor o Auxiliar; hoy todas son de Gestor. Fecha de registro: cuando la delegación hizo su intención en deportes y modalidades (2026), antes de abrir la inscripción numérica. VICHADA no tiene filas porque quedó habilitada por precaución. El Excel trae primero la pestaña «Membrete» y luego «Consolidado».</p>';
  return '<div class="page">'+HEAD({t:'Reporte consolidado de inscripción numérica',s:'Así se ve el reporte que se descarga en Excel.',a:BTN('loud','Descargar Excel',{'data-a':'c5d',icon:'download',class:'btn pri'}),back:1,kt:'Resumen del reporte',
   k:IND('Filas del reporte',fmt(ALL.length))+IND('Columnas',12)+IND('Delegaciones',DELN.length,'','<span class="np-n">'+DELTXT+'</span>')+IND('Filas por página',PG5)})+
