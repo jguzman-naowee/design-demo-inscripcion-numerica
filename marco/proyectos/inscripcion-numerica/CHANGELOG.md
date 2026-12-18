@@ -2,6 +2,15 @@
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
 
+## v0.11.1 · 2026-12-18 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/compare/8d3ab4e...528957c)
+
+### Demo
+
+- `CH-097` **Ajuste**: Delegado: el certificado de inscripción numérica también se descarga en Excel, con las mismas columnas del avance _(delegado)_ · **Dónde:** Delegado › Certificado de inscripción numérica · **Documentado en:** HU-IN-16 · 2026-12-18 · [abrir en la demo](../../../delegado.html#numerica/n7) · código en GitHub: [05ca36b](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/05ca36b)
+- `CH-096` **Ajuste**: El aviso de sobrestimación («Los cupos señalados… corresponden a una sobrestimación respecto a los… instructivos de competencia») aparece en la declaración numérica, el certificado, el avance y sus Excel — Solo se muestra cuando la sobreestimación está activa. Texto aprobado el 18-dic desde la retro de López, punto 11. _(delegado)_ · **Dónde:** Delegado › Declaración numérica · Certificado · Avance · **Documentado en:** HU-IN-06, HU-IN-16 · 2026-12-18 · [abrir en la demo](../../../delegado.html#numerica/n2) · código en GitHub: [05ca36b](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/05ca36b)
+- `CH-095` **Ajuste**: La sobreestimación del cupo también sube los suplentes y redondea de forma normal: con 40 %, 18 pasa a 25 y 4 a 6 (antes, hacia arriba y sin suplentes) — Aplica en la numérica de los tres roles, en la lista larga y en la excepción de la nominal; los mínimos y la composición no cambian. Origen: retro de López del 15-dic, confirmado el 18-dic. · **Dónde:** Admin › Configuración de la fase · Delegado › Declaración numérica · Comité › Cupos · Lista larga · Nominal › Excepción · **Documentado en:** HU-IN-03, HU-IN-07, HU-LL-P05, HU-NO-P07 · 2026-12-18 · código en GitHub: [05ca36b](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/05ca36b)
+- `CH-094` **Ajuste**: Los paginadores de las tablas quedan abajo y centrados: lista larga, vista previa de la carga masiva del Admin y reporte consolidado del Comité — Antes estaban arriba a la derecha (lista larga), a la derecha (vista previa del Admin) o a la izquierda (reporte del Comité). Los de Cupos del Admin y «Por deporte» del Comité ya estaban así. · **Dónde:** Lista larga · Admin › Carga masiva · Comité › Reporte consolidado · **Documentado en:** HU-LL-P05, HU-IN-P06 · 2026-12-17 · código en GitHub: [efefb2d](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/efefb2d)
+
 ## v0.11.0 · 2026-12-17 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/compare/cbb300e...8d3ab4e)
 
 ### Demo

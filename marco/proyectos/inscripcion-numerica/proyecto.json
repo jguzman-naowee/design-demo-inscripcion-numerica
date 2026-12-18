@@ -795,6 +795,80 @@
     "pendiente": [],
     "versiones": [
       {
+        "version": "0.11.1",
+        "fecha": "2026-12-18",
+        "cambios": [
+          {
+            "id": "CH-094",
+            "tipo": "ajuste",
+            "texto": "Los paginadores de las tablas quedan abajo y centrados: lista larga, vista previa de la carga masiva del Admin y reporte consolidado del Comité",
+            "detalle": "Antes estaban arriba a la derecha (lista larga), a la derecha (vista previa del Admin) o a la izquierda (reporte del Comité). Los de Cupos del Admin y «Por deporte» del Comité ya estaban así.",
+            "fecha": "2026-12-17",
+            "hu": [
+              "HU-LL-P05",
+              "HU-IN-P06"
+            ],
+            "donde": "Lista larga · Admin › Carga masiva · Comité › Reporte consolidado",
+            "commits": [
+              "efefb2d"
+            ]
+          },
+          {
+            "id": "CH-095",
+            "tipo": "ajuste",
+            "texto": "La sobreestimación del cupo también sube los suplentes y redondea de forma normal: con 40 %, 18 pasa a 25 y 4 a 6 (antes, hacia arriba y sin suplentes)",
+            "ambito": "demo",
+            "detalle": "Aplica en la numérica de los tres roles, en la lista larga y en la excepción de la nominal; los mínimos y la composición no cambian. Origen: retro de López del 15-dic, confirmado el 18-dic.",
+            "donde": "Admin › Configuración de la fase · Delegado › Declaración numérica · Comité › Cupos · Lista larga · Nominal › Excepción",
+            "hu": [
+              "HU-IN-03",
+              "HU-IN-07",
+              "HU-LL-P05",
+              "HU-NO-P07"
+            ],
+            "fecha": "2026-12-18",
+            "commits": [
+              "05ca36b"
+            ]
+          },
+          {
+            "id": "CH-096",
+            "tipo": "ajuste",
+            "texto": "El aviso de sobrestimación («Los cupos señalados… corresponden a una sobrestimación respecto a los… instructivos de competencia») aparece en la declaración numérica, el certificado, el avance y sus Excel",
+            "ambito": "demo",
+            "detalle": "Solo se muestra cuando la sobreestimación está activa. Texto aprobado el 18-dic desde la retro de López, punto 11.",
+            "donde": "Delegado › Declaración numérica · Certificado · Avance",
+            "hu": [
+              "HU-IN-06",
+              "HU-IN-16"
+            ],
+            "fecha": "2026-12-18",
+            "app": "delegado",
+            "ver": "../../../delegado.html#numerica/n2",
+            "commits": [
+              "05ca36b"
+            ]
+          },
+          {
+            "id": "CH-097",
+            "tipo": "ajuste",
+            "texto": "Delegado: el certificado de inscripción numérica también se descarga en Excel, con las mismas columnas del avance",
+            "ambito": "demo",
+            "donde": "Delegado › Certificado de inscripción numérica",
+            "hu": [
+              "HU-IN-16"
+            ],
+            "fecha": "2026-12-18",
+            "app": "delegado",
+            "ver": "../../../delegado.html#numerica/n7",
+            "commits": [
+              "05ca36b"
+            ]
+          }
+        ],
+        "hasta": "528957c"
+      },
+      {
         "version": "0.11.0",
         "fecha": "2026-12-17",
         "cambios": [
