@@ -1,5 +1,5 @@
-/* Sobreestimación: % global que el Admin fija antes de abrir la fase. Se inflan los máximos de
-   atletas (redondeo hacia arriba); suplentes y mínimos no. En la nominal vuelve el cupo oficial. */
+/* Sobreestimación: % global que el Admin fija antes de abrir la fase. Sube atletas y suplentes con
+   redondeo normal (.5 sube, retro de López 15-dic); los mínimos no. En la nominal vuelve el cupo oficial. */
 window.InscNumSobre = (function () {
   var KEY = 'naowee-inscnum-sobreestimacion';
   var DEF = (window.INSCNUM_CONFIG && window.INSCNUM_CONFIG.sobreestimacion) != null ? window.INSCNUM_CONFIG.sobreestimacion : 40;
@@ -12,7 +12,7 @@ window.InscNumSobre = (function () {
   }
   function set(p) { try { localStorage.setItem(KEY, JSON.stringify({ pct: p })); } catch (_) {} }
   function reset() { try { localStorage.removeItem(KEY); } catch (_) {} }
-  // Producto entero antes de dividir: Math.ceil(10*1.4) da 15 por el error de coma flotante.
-  function max(c) { return typeof c === 'number' && isFinite(c) ? Math.ceil(c * (100 + pct()) / 100) : c; }
+  // Enteros antes de dividir (sin coma flotante): 18 → 25, 4 → 6.
+  function max(c) { return typeof c === 'number' && isFinite(c) ? Math.floor((c * (100 + pct()) + 50) / 100) : c; }
   return { KEY: KEY, DEF: DEF, pct: pct, set: set, reset: reset, max: max };
 })();

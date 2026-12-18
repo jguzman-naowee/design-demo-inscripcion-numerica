@@ -106,7 +106,7 @@ window.InscNumNom = (function () {
   function leer() { if (OVER) { if (!OVER.st) overEstado(); return OVER.st; } if (sinCfg()) return { cerrada: null, d: {}, sol: [] }; try { var j = JSON.parse(lsGet(KEY) || 'null'); if (j && j.d) { j.sol = j.sol || []; return j; } } catch (_) { } return { cerrada: null, d: {}, sol: [] }; }
   function guardar(st) { if (OVER) { OVER.st = st; return; } if (sinCfg()) return; lsSet(KEY, JSON.stringify(st)); }
 
-  /* Excepción puntual (HU-NO-P07/P08): solo sube atletas, con el % global de la fase. */
+  /* Excepción puntual (HU-NO-P07/P08): sube atletas y suplentes con el % global de la fase. */
   function sobre(c) { return c == null ? null : window.InscNumSobre ? window.InscNumSobre.max(c) : c; }
   function solDe(st, idx) { return st.sol.filter(function (s) { return s.deleg === idx; }); }
   function aprobados(idx) { var o = {}; solDe(leer(), idx).forEach(function (s) { if (s.est === 'ok') o[s.dep] = s; }); return o; }
@@ -119,7 +119,7 @@ window.InscNumNom = (function () {
       var k = p.dep + '|' + p.mod + '|' + p.g, f = filas[k];
       if (!f) {
         var of = oficial(p.dep, p.mod, p.g);
-        var gk = gx(p.dep, p.mod); f = filas[k] = { k: k, dep: p.dep, mod: p.mod, g: p.g, gx: gk, of0: of, of: ap[gk] ? { a: sobre(of.a), s: of.s } : of, exc: ap[gk] || null, A: [], S: [], todos: [] }; orden.push(f);
+        var gk = gx(p.dep, p.mod); f = filas[k] = { k: k, dep: p.dep, mod: p.mod, g: p.g, gx: gk, of0: of, of: ap[gk] ? { a: sobre(of.a), s: sobre(of.s) } : of, exc: ap[gk] || null, A: [], S: [], todos: [] }; orden.push(f);
       }
       f[p.rol === 'S' ? 'S' : 'A'].push(p); f.todos.push(p);
     });
@@ -143,7 +143,7 @@ window.InscNumNom = (function () {
       if (!ids.length) return;
       var a = Math.max.apply(null, ids.map(function (i) { return LC[i].a || 0; })), s = ids.map(function (i) { return LC[i].s; }).filter(function (x) { return x != null; });
       var etq = fs[0].dep + ' · ' + (gm ? gm.modalidad + ' (todas las pruebas)' : fs[0].mod) + ' · Hombres + Mujeres';
-      grupo('lc:' + k + ':A', etq, a ? (ap[fs[0].gx] ? sobre(a) : a) : null, 'A', fs); if (s.length) grupo('lc:' + k + ':S', etq, Math.max.apply(null, s), 'S', fs);
+      grupo('lc:' + k + ':A', etq, a ? (ap[fs[0].gx] ? sobre(a) : a) : null, 'A', fs); if (s.length) grupo('lc:' + k + ':S', etq, ap[fs[0].gx] ? sobre(Math.max.apply(null, s)) : Math.max.apply(null, s), 'S', fs);
     });
     var m = { idx: idx, filas: orden, grupos: grupos, total: dt.inscritos.length, porId: {} };
     orden.forEach(function (f) { f.todos.forEach(function (p) { m.porId[p.id] = { p: p, f: f }; }); });
@@ -821,7 +821,7 @@ window.InscNumNom = (function () {
         campo('Justificación', area('just', 'Explique por qué esta delegación necesita más cupos de atletas en este deporte'), e.just) + '</div>';
     } else if (S.dlg === 'apr') {
       sol = solPorId(S.F.id) || {};
-      t = ['Aprobar solicitud', esc(nombre(sol.deleg) + ' · ' + sol.dep), 'En ' + esc(sol.dep) + ', el cupo de atletas de cada modalidad de esta delegación sube con la sobreestimación de la fase (' + pct() + ' %). Los suplentes siguen en el oficial. Si el comité había cambiado a un suplente por un atleta de ese deporte, el cambio se deshace: vuelve el suplente y el atleta queda como atleta. Las demás decisiones del comité no cambian.', 'Aprobar solicitud'];
+      t = ['Aprobar solicitud', esc(nombre(sol.deleg) + ' · ' + sol.dep), 'En ' + esc(sol.dep) + ', el cupo de atletas de cada modalidad de esta delegación sube con la sobreestimación de la fase (' + pct() + ' %), y el de suplentes también. Si el comité había cambiado a un suplente por un atleta de ese deporte, el cambio se deshace: vuelve el suplente y el atleta queda como atleta. Las demás decisiones del comité no cambian.', 'Aprobar solicitud'];
     } else if (S.dlg === 'dec') {
       var dd = dlgDec(); if (!dd) return '';
       t = [dd.t, dd.sub, null, 'Aplicar promoción']; body = dd.body;

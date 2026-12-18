@@ -126,13 +126,13 @@ window.InscNumLL = (function () {
     var f = c.g === 'H' ? 'masc' : 'fem'; a = maxOf(rs, f, 'atletas'); s = maxOf(rs, f, 'suplentes');
     return (OFI[c.k] = { a: a == null ? null : a, s: s == null ? (a == null ? null : 0) : s });
   }
-  /* Declarado de ejemplo: atletas entre ~60 % y el máximo con sobreestimación (algunas filas sobre el oficial); suplentes nunca sobre su cupo. */
+  /* Declarado de ejemplo: atletas entre ~60 % y el máximo con sobreestimación (algunas filas sobre el oficial); suplentes también hasta su máximo con sobreestimación. */
   function cupoEjemplo(c, idx) {
     var o = oficial(c), pct = (window.INSCNUM_CONFIG || {}).sobreestimacion;
     if (o.a == null) { c.n = 2 + hash(c.k + '#' + idx) % 9; c.s = c.n >= 4 ? 1 + hash(c.k + 's' + idx) % 2 : c.n >= 3 ? 1 : 0; c.a = c.n - c.s; return c; }
-    var tope = Math.ceil(o.a * (100 + (pct == null ? 40 : pct)) / 100), piso = Math.max(1, Math.ceil(o.a * 0.6)), h = hash(c.k + 'a' + idx);
+    var P = pct == null ? 40 : pct, tope = Math.floor((o.a * (100 + P) + 50) / 100), piso = Math.max(1, Math.ceil(o.a * 0.6)), h = hash(c.k + 'a' + idx);
     c.a = h % 100 < 18 && tope > o.a ? o.a + 1 + (h >>> 8) % (tope - o.a) : piso + (h >>> 8) % (o.a - piso + 1);
-    c.s = o.s ? hash(c.k + 's' + idx) % (o.s + 1) : 0; c.n = c.a + c.s; c.of = o.a;
+    c.s = o.s ? hash(c.k + 's' + idx) % (Math.floor((o.s * (100 + P) + 50) / 100) + 1) : 0; c.n = c.a + c.s; c.of = o.a;
     return c;
   }
   function cuposDe(idx) {

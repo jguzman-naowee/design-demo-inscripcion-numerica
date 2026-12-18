@@ -545,7 +545,7 @@ body.en-shell .sim-d{display:none}
 .doc.av h2{font-size:15px;margin:4px 0 8px}
 .doc.av .c3{font-size:11.5px;margin:2px 0}
 .doc.av .avb{margin:10px 56px 8px;padding:5px 10px;border:1.5px solid var(--naotech-color-amber-700);background:var(--naotech-primary-color-050);color:var(--naotech-caution-color-900);font-weight:700;font-size:11px;text-align:center;letter-spacing:.02em}
-.doc.av .avn2{margin:6px 56px 8px;font-size:10.5px;color:var(--naotech-app-color-800);line-height:1.4}
+.doc .avn2{margin:6px 56px 8px;font-size:10.5px;color:var(--naotech-app-color-800);line-height:1.4}
 .doc.av table.ct td{height:24px;padding:3px 4px;font-size:10px}
 .doc.av .ct th{padding:6px 4px;font-size:10px}
 .doc .ct tr.nt-grp+tr th{text-align:center;padding-left:4px}
@@ -585,7 +585,7 @@ body.en-shell .sim-d{display:none}
 <script src="../shared/limites-conjuntos.js?v=0.2.0"></script>
 <script src="../shared/pruebas-catalogo.js?v=0.3.0"></script>
 <script src="../shared/nivel-cupo.js?v=0.4.1"></script>
-<script src="../shared/sobreestimacion.js?v=0.1.1"></script>
+<script src="../shared/sobreestimacion.js?v=0.1.2"></script>
 <script src="../shared/ciclo.js?v=0.5.0"></script>
 <script src="../shared/iconos-deportes.js?v=0.3.0"></script>
 <script>
@@ -625,8 +625,10 @@ function nowHM(){var d=new Date();return p2(d.getHours())+':'+p2(d.getMinutes())
 var D=window.INSCNUM_DATA;
 if(!D){document.body.insertAdjacentHTML('afterbegin','<p style="padding:20px">No se cargó shared/datos-inscnum.js.</p>');return}
 var AT=D.atlantico,RL={};
-/* Máximo declarable: cupo oficial + sobreestimación (shared/sobreestimacion.js). Solo atletas: los suplentes van al oficial. */
+/* Máximo declarable: cupo oficial + sobreestimación (shared/sobreestimacion.js). Atletas y suplentes, con redondeo normal. */
 var SOB=window.InscNumSobre?window.InscNumSobre.max:function(c){return c};
+/* Aviso de retro 15-dic (pto. 11): va en pantalla y en todo lo que se descarga; solo con sobreestimación activa. */
+function avisoSobre(){return window.InscNumSobre&&InscNumSobre.pct()>0?'Los cupos señalados para cada deporte corresponden a una sobrestimación respecto a los establecidos en sus respectivos instructivos de competencia.':''}
 /* Ventana: la escribe la pantalla A5 del admin; sin clave se usan los valores por defecto. */
 var WK='naowee-inscnum-ventana',WDEF={abre:'2027-03-01T08:00',cierra:'2027-03-30T23:59',hoy:'2027-03-15T12:00'};
 function hoyD(h){return new Date(String(h).length===10?h+'T12:00':h)}
@@ -707,7 +709,7 @@ function cs(row,f){
  var r=row.rule;if(!r||r.sinCupo)return {k:'def'};
  var s=row.sx==='H'?r.masc:r.fem,c=fl[2]==='a'?s.atletas:s.suplentes;
  if(fl[2]==='s'&&s.sinSuplentes)return {k:'nosup'};
- return typeof c==='number'?{k:'cap',c:fl[2]==='a'?SOB(c):c}:{k:'def'};
+ return typeof c==='number'?{k:'cap',c:SOB(c)}:{k:'def'};
 }
 /* Equipo de rango (4 a 8): el mínimo vale para todos los géneros y la nota es de composición mixta. */
 function eqR(r){return !!(r&&r.composicion&&r.composicion.some(function(k){return k.tipo==='equipoRango'&&k.confirmado!==false}))}
@@ -789,7 +791,7 @@ function jointTopes(x){
  x.rows.forEach(function(row){
   var g=row.mj;if(!g||row.sx!=='H'||row.dis)return;
   var mr=ROWS[g.mi];
-  [['ah','am','atletas',SOB(g.a)],['sh','sm','suplentes',g.s]].forEach(function(p){
+  [['ah','am','atletas',SOB(g.a)],['sh','sm','suplentes',SOB(g.s)]].forEach(function(p){
    if(p[3]==null)return;
    out.push({n:row.dep+' · '+row.mod,sub:'Hombres + Mujeres · '+p[2],max:p[3],val:gv(x,row,p[0])+gv(x,mr,p[1]),cells:[row.i+'.'+p[0],mr.i+'.'+p[1]],conf:true,dep:row.dep,hint:'',jt:true,o:g.o});
   });
@@ -799,7 +801,7 @@ function jointTopes(x){
  x.rows.forEach(function(row){var gm=row.rule&&row.rule.grupoMod,v=gm&&LC[gm.id];if(!v||row.dis||row.sx==='X')return;
   var k=row.dep+'|'+gm.id;if(!GM[k]){GM[k]={dep:row.dep,mod:gm.modalidad,v:v,rows:[]};go.push(k)}GM[k].rows.push(row)});
  go.forEach(function(k){var G=GM[k];
-  [['ah','am','atletas',G.v.a!=null?SOB(G.v.a):null],['sh','sm','suplentes',G.v.s]].forEach(function(p){
+  [['ah','am','atletas',G.v.a!=null?SOB(G.v.a):null],['sh','sm','suplentes',G.v.s!=null?SOB(G.v.s):null]].forEach(function(p){
    if(p[3]==null)return;var cells=[],val=0;
    G.rows.forEach(function(row){var f=row.sx==='H'?p[0]:p[1];cells.push(row.i+'.'+f);val+=gv(x,row,f)});
    out.push({n:G.dep+' · '+G.mod,sub:'Hombres + Mujeres · '+p[2]+' · todas las pruebas',max:p[3],val:val,cells:cells,conf:true,dep:G.dep,hint:'',jt:true,o:{confirmado:true,fuente:'HOJA',citaHoja:'Límite conjunto de la modalidad'}});
@@ -983,7 +985,7 @@ function hdCard(x,an){
  return (EN_SHELL?(avanceN2(),'<inscnum-rail></inscnum-rail>'):railCard(avanceN2()||(window.INSCNUM_CONFIG||{}).avanceSimulado||0))+
   '<section class="ini-card np-dc" aria-labelledby="n2-h1">'+
   '<div class="np-h"><div class="np-tt"><h1 id="n2-h1">Declaración numérica</h1>'+bdg(st[1],NPT[st[0]],' class="np-st"','medium')+'<span class="np-acts">'+act+accs(x,an).hd+'</span></div>'+
-  '<p>'+(x.ro?'Resumen de lo que la delegación declaró al cierre de la ventana.':'Indique cuántos atletas y suplentes llevará en cada modalidad.')+'</p></div>'+
+  '<p>'+(x.ro?'Resumen de lo que la delegación declaró al cierre de la ventana.':'Indique cuántos atletas y suplentes llevará en cada modalidad.')+(avisoSobre()?' <span class="np-sobre">'+avisoSobre()+'</span>':'')+'</p></div>'+
   '<dl class="np-k">'+
    '<div><dt>Avance por deporte</dt><dd><span class="np-v"><b>'+comp+'</b>de '+tot+' completos</span>'+
     '<span class="np-sg" aria-hidden="true"><i style="background:var(--naotech-positive-color-700);width:'+w(comp,tot)+'%"></i><i style="background:var(--naotech-warning-color-900);width:'+w(par,tot)+'%"></i></span>'+
@@ -1037,7 +1039,7 @@ function autoOpen(x){
 }
 function instClick(b,e){
  var x=b.x,t;
- if(x.ro&&!e.target.closest('[data-open],[data-act="cert"],[data-act="certclose"],[data-act="print"]'))return false;
+ if(x.ro&&!e.target.closest('[data-open],[data-act="cert"],[data-act="certclose"],[data-act="certxlsx"],[data-act="print"]'))return false;
  if((x.dis||isLocked(x))&&e.target.closest('[data-step],[data-act="save"],[data-act="confirm"]'))return false;
  if((t=e.target.closest('[data-step]'))){var k=t.getAttribute('data-k');setV(x,k,(x.v[k]||0)+(+t.getAttribute('data-step')));return true}
  if((t=e.target.closest('[data-chip]'))){x.chip=t.getAttribute('data-chip');return true}
@@ -1055,6 +1057,7 @@ function instClick(b,e){
   else if(a==='avclose')x.av=false;
   else if(a==='avprint'){doPrint();return false}
   else if(a==='avxlsx'){dlAvance(b);return false}
+  else if(a==='certxlsx'){dlCert(BN.n2.x);return false}
   else if(a==='print'){doPrint();return false}
   else if(a==='caps')x.capsOpen=!x.capsOpen;
   else if(a==='expand')x.sports.forEach(function(id){x.open[id]=true});
@@ -1128,7 +1131,7 @@ function certHtml(x,of){
    '<div class="dh"><p class="c1">XXIII Juegos deportivos nacionales</p><p class="c2">Córdoba – Sucre 2027</p>'+
    '<h2>'+(of?'REPORTE DE<br>INSCRIPCIÓN NUMÉRICA EN DEPORTES, MODALIDADES Y GÉNERO':'Reporte de<br>inscripción numérica en deportes, modalidades y género')+'</h2>'+
    '<p class="c3">Fecha de última actualización de inscripción numérica: <mark>'+up+'</mark></p><p class="c3"><mark>'+(of?'DELEGACIÓN: '+esc(DELE_UP):'Delegación: '+esc(DELE))+'</mark></p>'+'</div>'+
-   (p===0?'<hr class="rule"><p class="dec">La delegación <mark>'+esc(DELE)+'</mark> ha declarado la cantidad de atletas y suplentes que llevará a los juegos, por deporte, modalidad y género, en los siguientes registros:</p>':'<hr class="rule">')+
+   (p===0?'<hr class="rule"><p class="dec">La delegación <mark>'+esc(DELE)+'</mark> ha declarado la cantidad de atletas y suplentes que llevará a los juegos, por deporte, modalidad y género, en los siguientes registros:</p>':'<hr class="rule">')+(avisoSobre()?'<p class="avn2">'+avisoSobre()+'</p>':'')+
    '<table class="ct"><colgroup><col style="width:15%"><col style="width:17%"><col style="width:8%"><col style="width:10%"><col style="width:12.5%"><col style="width:12.5%"><col style="width:12.5%"><col style="width:12.5%"></colgroup><thead>'+ctHead(of,['Deporte','Modalidad','Género','Fecha de intención'],function(f){return {ah:'Cupos MASC',sh:'Suplentes MASC',am:'Cupos FEM',sm:'Suplentes FEM'}[f[0]]})+'</thead><tbody>'+
    rs.map(function(r){return '<tr><td>'+esc(r.dep)+'</td><td>'+esc(r.mod)+'</td><td>'+SG[r.sx]+'</td><td>'+isoS(r.fecha)+'</td>'+FL.map(function(fl,i){var k=cs(r,fl[0]).k;return '<td'+(!of&&BD[i]?' class="'+BD[i]+'"':'')+'>'+(k==='off'||k==='nosup'?DS:gv(x,r,fl[0]))+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>'+
    '<div class="cf"><b>Informe generado el '+today+'</b><span>Fecha de cierre de inscripción numérica: '+cierreDmy()+'</span><div class="cf2"><img class="lg" src="../shared/logos/naowee.svg" alt="Naowee"><span class="pgn">Pág '+(p+1)+' de '+n+'</span></div></div></section>';
@@ -1138,7 +1141,7 @@ function certHtml(x,of){
 /* Avance del borrador: mismo diseño, banner y membrete del certificado, con marca de agua para no confundirlo con N7. */
 var AV_P1=22,AV_PER=29,AV_LEY='BORRADOR — no es el certificado';
 /* Cupo conjunto hombres + mujeres (D19) que cubre esta celda, si lo hay. */
-function jf(row,f){var g=row.mj;if(!g)return null;var m=(f==='ah'||f==='am')?g.a:g.s;return m==null?null:(f==='ah'||f==='am'?SOB(m):m)}
+function jf(row,f){var g=row.mj;if(!g)return null;var m=(f==='ah'||f==='am')?g.a:g.s;return m==null?null:SOB(m)}
 function avCap(x,row,f){var s=cs(row,f),m=jf(row,f),c=s.k==='cap'?s.c:null;return m==null?c:(c==null?m:Math.min(c,m))}
 function avCell(x,row,f,of){
  var s=cs(row,f);if(s.k==='off'||s.k==='nosup')return of?'–':'—';
@@ -1174,7 +1177,7 @@ function avHtml(x,of){
    '<div class="dh"><p class="c1">XXIII Juegos deportivos nacionales · Córdoba – Sucre 2027</p>'+
    '<h2>'+(of?'AVANCE DE LA INSCRIPCIÓN NUMÉRICA<br>DEPORTES, MODALIDADES Y GÉNERO':'Avance de la inscripción numérica<br>deportes, modalidades y género')+'</h2>'+
    (p===0?'<p class="c3">Estado: <mark>'+m.est+'</mark></p><p class="c3"><mark>'+(of?'DELEGACIÓN: '+esc(DELE_UP):'Delegación: '+esc(DELE))+'</mark></p><p class="c3">Generado el '+m.hoy+'</p>':'<p class="c3">'+(of?'DELEGACIÓN: '+esc(DELE_UP):'Delegación: '+esc(DELE))+' · '+m.est+'</p>')+'</div>'+
-   '<p class="avb">'+AV_LEY+' · Declaración sin confirmar</p>'+
+   '<p class="avb">'+AV_LEY+' · Declaración sin confirmar</p>'+(avisoSobre()?'<p class="avn2">'+avisoSobre()+'</p>':'')+
    (p===0?sum:'')+
    '<table class="ct at"><colgroup><col style="width:24%"><col style="width:28%"><col style="width:11%"><col style="width:18.5%"><col style="width:18.5%"></colgroup><thead><tr><th>Deporte</th><th>Modalidad</th><th>Género</th><th>Atletas</th><th>Suplentes</th></tr></thead><tbody>'+
    rs.map(function(r){var f=avFlds(r);return '<tr><td>'+esc(r.dep)+'</td><td>'+esc(r.mod)+'</td><td>'+SG[r.sx]+'</td><td>'+avCell(x,r,f[0],of)+'</td><td>'+(f[1]?avCell(x,r,f[1],of):DS)+'</td></tr>'}).join('')+'</tbody></table>'+
@@ -1187,7 +1190,7 @@ function avCsv(x){
  var l=function(a){L.push(a.map(q).join(';'))};
  l(['XXIII Juegos deportivos nacionales · Córdoba – Sucre 2027']);l(['Avance de la inscripción numérica en deportes, modalidades y género']);
  l([AV_LEY]);l(['Delegación: '+DELE_UP]);l(['Estado: '+m.est]);l(['Generado el '+m.hoy]);
- l(['Declaraciones con cantidades: '+st.nr+' de '+st.nd]);L.push('');
+ l(['Declaraciones con cantidades: '+st.nr+' de '+st.nd]);if(avisoSobre())l([avisoSobre()]);L.push('');
  l(['Deporte','Modalidad','Género','Atletas declarados','Cupo de atletas','Suplentes declarados','Cupo de suplentes']);
  var cp=function(row,f){if(!f)return '–';var s=cs(row,f),c=avCap(x,row,f);return c!=null?c:(s.k==='def'?'Sin tope':'–')};
  var dv=function(row,f){if(!f)return '–';var s=cs(row,f);return s.k==='off'||s.k==='nosup'?'–':gv(x,row,f)};
@@ -1216,11 +1219,12 @@ function avRows(x){
  });
  return out;
 }
-function xlsxBlob(X,x){
+function xlsxBlob(X,x,fin){
  var m=avMeta(x),st=avStat(x),wb=X.utils.book_new();
- var mem=[['XXIII Juegos deportivos nacionales · Córdoba – Sucre 2027'],['Avance de la inscripción numérica en deportes, modalidades y género'],[AV_LEY],['Delegación: '+DELE_UP],['Estado: '+m.est],['Generado el '+m.hoy],['Declaraciones con cantidades: '+st.nr+' de '+st.nd],['Fecha de cierre de inscripción numérica: '+cierreDmy()]];
+ var mem=fin?[['XXIII Juegos deportivos nacionales · Córdoba – Sucre 2027'],['Reporte de inscripción numérica en deportes, modalidades y género'],['Delegación: '+DELE_UP],['Estado: Confirmada · cerrada'],['Generado el '+m.hoy],['Fecha de cierre de inscripción numérica: '+cierreDmy()]]:[['XXIII Juegos deportivos nacionales · Córdoba – Sucre 2027'],['Avance de la inscripción numérica en deportes, modalidades y género'],[AV_LEY],['Delegación: '+DELE_UP],['Estado: '+m.est],['Generado el '+m.hoy],['Declaraciones con cantidades: '+st.nr+' de '+st.nd],['Fecha de cierre de inscripción numérica: '+cierreDmy()]];
+ if(avisoSobre())mem.push([avisoSobre()]);
  var w1=X.utils.aoa_to_sheet(mem);w1['!cols']=[{wch:84}];X.utils.book_append_sheet(wb,w1,'Membrete');
- var w2=X.utils.aoa_to_sheet([AV_COLS].concat(avRows(x)));w2['!cols']=[12,22,24,11,16,19,16,19,18,15,34].map(function(n){return {wch:n}});X.utils.book_append_sheet(wb,w2,'Avance');
+ var w2=X.utils.aoa_to_sheet([AV_COLS].concat(avRows(x)));w2['!cols']=[12,22,24,11,16,19,16,19,18,15,34].map(function(n){return {wch:n}});X.utils.book_append_sheet(wb,w2,fin?'Inscripción':'Avance');
  return new Blob([X.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
 }
 function dlBlob(name,blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(a.href)},500)}
@@ -1229,6 +1233,12 @@ function dlAvance(b){
  loadXlsx().then(function(X){var bl=xlsxBlob(X,x);dlBlob(base+'.xlsx',bl);x.avnote=''})
  .catch(function(){dlFile(base+'.csv','text/csv;charset=utf-8',avCsv(x));x.avnote='No se pudo cargar el generador de Excel; se descargó el avance en CSV.'})
  .then(function(){if(x.av)draw(b)});
+}
+/* Excel de la inscripción final (retro 15-dic, pto. 13.3): mismas columnas que el del avance. */
+function dlCert(x){
+ var dn=new Date(),base='inscripcion-numerica-'+norm(DELE).replace(/\s+/g,'-')+'-'+dn.getFullYear()+p2(dn.getMonth()+1)+p2(dn.getDate());
+ loadXlsx().then(function(X){dlBlob(base+'.xlsx',xlsxBlob(X,x,true))})
+ .catch(function(){dlFile(base+'.csv','text/csv;charset=utf-8',avCsv(x))});
 }
 function dlFile(name,mime,txt){
  var b=new Blob(['﻿'+txt],{type:mime}),a=document.createElement('a');
@@ -1243,7 +1253,7 @@ function doPrint(){
  try{window.print()}catch(_){}
  if(!printOn())document.body.classList.remove('cert-open');
 }
-function certBar(){return '<div class="cert-top"><span>Reporte de inscripción numérica</span><span class="acts">'+btnN('Volver',{v:'quiet',a:' data-act="certclose"'})+btnN('Imprimir / Guardar como PDF',{a:' data-act="print"'})+'</span></div>'}
+function certBar(){return '<div class="cert-top"><span>Reporte de inscripción numérica</span><span class="acts">'+btnN('Volver',{v:'quiet',a:' data-act="certclose"'})+btnN('Descargar Excel',{v:'quiet',icon:'download',a:' data-act="certxlsx"'})+btnN('Imprimir / Guardar como PDF',{a:' data-act="print"'})+'</span></div>'}
 function n7Ahora(b){
  return gridApp(b.x)+(b.x.cert?'<div class="modal-bg cert-bg"><div class="cert-pan">'+certBar()+'<div class="docbg">'+certHtml(BN.n2.x)+'</div></div></div>':'');
 }
@@ -1459,15 +1469,15 @@ mountTour({
   steps:[
    {board:'n2',sel:'#n2 .gr.gh',body:'Por cada fila habilitada se capturan <b>atletas y suplentes</b> de hombres y de mujeres. Donde hay cupo mixto, no hay columna mixta: el límite es la <b>suma hombres + mujeres</b>.'},
    {board:'n2',sel:'#n2 .stp',body:'Escriba la cantidad o use <b>− / +</b>. Los totales de la barra inferior se recalculan al instante.'},
-   {board:'n2',sel:'#n2 .cell small',body:'Debajo de cada celda se ve el <b>máximo declarable</b> de esa combinación («máx. '+SB.max(18)+'»): el cupo oficial (18) más la sobreestimación del '+SB.pct()+' %, redondeada hacia arriba. Al delegado no se le explica el cálculo: ve el máximo ya elevado. Cada valor se limita a ese máximo y lo declarado aquí es el tope de su lista larga.'},
+   {board:'n2',sel:'#n2 .cell small',body:'Debajo de cada celda se ve el <b>máximo declarable</b> de esa combinación («máx. '+SB.max(18)+'»): el cupo oficial (18) más la sobreestimación del '+SB.pct()+' %, con redondeo normal (.5 sube), y los suplentes suben igual. Al delegado no se le explica el cálculo: ve el máximo ya elevado. Cada valor se limita a ese máximo y lo declarado aquí es el tope de su lista larga.'},
    {board:'n6',sel:'#n6 nwt-modal .nwt-modal__component > p',body:'Tras confirmar, la declaración <b>sigue modificable hasta el cierre</b> con «Modificar declaración», las veces que sea necesario; vale la última versión guardada. El Auxiliar tiene los mismos permisos que el Gestor y el rol de quien registra queda guardado para el reporte.'}
   ]},
  'HU-IN-07':{rol:'Sistema · lo ve el Gestor',title:'Validación contra el cupo parametrizado',
-  purpose:'Como sistema, quiero validar que la cantidad de atletas no exceda el máximo declarable (cupo oficial más la sobreestimación) y la de suplentes no exceda el cupo oficial para esa combinación de deporte, modalidad y género, para que ninguna delegación declare por encima de ese tope.',
+  purpose:'Como sistema, quiero validar que la cantidad de atletas no exceda el máximo declarable (cupo oficial más la sobreestimación) y la de suplentes no exceda su máximo declarable para esa combinación de deporte, modalidad y género, para que ninguna delegación declare por encima de ese tope.',
   steps:[
    {board:'n3',sel:'#n3 .cell.lim',body:'<b>El tope es duro: no se puede superar.</b> Si escribes o pegas más del cupo de la <b>combinación exacta</b> (o de la suma hombres + mujeres del cupo mixto), el sistema limita el valor al máximo; no hay error ni bloqueo.'},
    {board:'n3',sel:'#n3 .cell.lim small',body:'Junto a cada campo se lee el máximo que le queda («máx. 2»). Al llegar a él el botón <b>+</b> se deshabilita.'},
-   {board:'n3',sel:'#n3 input[aria-label^="Suplentes hombres"]',body:'<b>Atletas y suplentes se limitan por separado</b>, cada uno a su propio máximo: aquí los suplentes llegan a 2, su cupo oficial (la sobreestimación no aplica a suplentes), y los atletas, en cambio, comparten la suma de '+SB.max(4)+' entre hombres y mujeres.'},
+   {board:'n3',sel:'#n3 input[aria-label^="Suplentes hombres"]',body:'<b>Atletas y suplentes se limitan por separado</b>, cada uno a su propio máximo: aquí los suplentes llegan a '+SB.max(2)+' (su cupo oficial de 2 más la sobreestimación), y los atletas, en cambio, comparten la suma de '+SB.max(4)+' entre hombres y mujeres.'},
    {board:'n3',sel:'#n3 .sidep',open:'#n3 [data-act="caps"]',body:'Como nada se puede exceder, <b>Confirmar no se bloquea por topes</b>; solo los mínimos de equipo impiden confirmar.'}
   ]},
  'HU-IN-08':{rol:'Sistema · lo ve el Gestor',title:'Validación de reglas de composición de equipo',
@@ -1491,7 +1501,8 @@ mountTour({
    {board:'n7',sel:'#n7 .closed-n',body:'Al cerrar la ventana la declaración queda en <b>solo lectura</b>: se consulta y se descargan los reportes y el certificado; solo un cambio extraordinario del comité la reabre.'},
    {board:'n7',sel:'#n7 .tbar [data-act="cert"] button',body:'Aparece <b>Descargar certificado (PDF)</b> al terminar la fase: un documento por delegación, descargable las veces que se quiera y siempre el mismo.'},
    {board:'n7',sel:'#n7 .doc .dh',open:'#n7 [data-act="cert"]',body:'Mismo formato del certificado de la fase anterior: banner, «XXIII Juegos deportivos nacionales · Córdoba – Sucre 2027», fecha de última actualización y delegación.'},
-   {board:'n7',sel:'#n7 .doc thead',open:'#n7 [data-act="cert"]',body:'Se añaden las <b>columnas nuevas</b>: Cupos MASC, Suplentes MASC, Cupos FEM, y Suplentes FEM, con lo que capturaste en la grilla.'}
+   {board:'n7',sel:'#n7 .doc thead',open:'#n7 [data-act="cert"]',body:'Se añaden las <b>columnas nuevas</b>: Cupos MASC, Suplentes MASC, Cupos FEM, y Suplentes FEM, con lo que capturaste en la grilla.'},
+   {board:'n7',sel:'#n7 [data-act="certxlsx"] button',open:'#n7 [data-act="cert"]',body:'<b>Descargar Excel</b> genera un .xlsx con la inscripción final, con las mismas columnas del avance. Si hay sobreestimación, el aviso va también en el archivo.'}
   ]},
  'HU-IN-P10':{rol:'Gestor de una delegación',title:'Descargar avance de la declaración',
   purpose:'Como Gestor de una Delegación, quiero descargar un reporte ligero de mi avance mientras inscribo, para revisar cómo voy antes de confirmar.',

@@ -463,7 +463,7 @@ body{background:var(--naotech-app-background);color:var(--naotech-app-color-900)
 <script src="../shared/limites-conjuntos.js?v=0.2.0"></script>
 <script src="../shared/pruebas-catalogo.js?v=0.3.0"></script>
 <script src="../shared/nivel-cupo.js?v=0.4.1"></script>
-<script src="../shared/sobreestimacion.js?v=0.1.1"></script>
+<script src="../shared/sobreestimacion.js?v=0.1.2"></script>
 <script src="../shared/ciclo.js?v=0.5.0"></script>
 <script>
 (function(){
@@ -648,7 +648,7 @@ function newMod(i,c,sx){
  var cp=c.cp,cj=cp.cj,m={d:c.deporte,m:c.modalidad,sx:sx,hon:!!sx.Hombres,mon:!!sx.Mujeres,mn:cp.mn,ha:0,hs:0,ma:0,ms:0};
  m.cj=!!cj;m.cja=cj?capOf(cj.a):null;m.cjs=cj&&capOf(cj.s)?capOf(cj.s):null;m.jA=m.cja!=null;m.jS=m.cjs!=null;
  m.cha=capOf(cp.mc);m.chs=capOf(cp.ms);m.cma=capOf(cp.fc);m.cms=capOf(cp.fs);
- m.o={};['cja','cjs','cha','chs','cma','cms'].forEach(function(k){m.o[k]=m[k];if(!/s$/.test(k))m[k]=SOB(m[k])});
+ m.o={};['cja','cjs','cha','chs','cma','cms'].forEach(function(k){m.o[k]=m[k];m[k]=SOB(m[k])});
  return m}
 function genMod(i,m,mode,f){
  var k=i+'|'+m.d+'|'+m.m,fc=function(s){return Math.max(.1,Math.min(.95,f+(hr(k+s)-.5)*.3))},p;
@@ -1126,7 +1126,7 @@ var TOURS_COM={
    {board:'c1',sel:'#c1 .toolbar',body:'Lo de antes sigue igual: <b>Por deporte / Por delegación</b>, filtros, buscador de delegaciones, conteo por fila y Exportar.'},
    {board:'c1',sel:'#c1 [data-t="po-list"]',open:'#c1 [data-a="fv:byOrg"]',body:'En <b>Por delegación</b> ves las 34 delegaciones con su avance y su estado (Completo, Parcial, Sin declarar o Habilitada). Busca por nombre, filtra por estado y elige una para ver su detalle al lado.'},
    {board:'c1',sel:'#c1 .po-hd',open:'#c1 [data-a="fv:byOrg"]',body:'El encabezado dice de qué delegación se trata: nombre, departamento, región, última modificación y estado (Completo, Parcial, Sin declarar o Habilitada).'},
-   {board:'c1',sel:'#c1 [data-t="po-chips"]',open:'#c1 [data-a="fv:byOrg"]',body:'Junto al cupo ves lo <b>declarado</b> en cada modalidad y si falta por declarar o ya está completo. Lo declarado se compara con el <b>máximo declarable</b> (cupo oficial + '+(window.InscNumSobre?InscNumSobre.pct():40)+' % de sobreestimación en atletas; los suplentes van contra el oficial) y debajo se lee el cupo oficial: en la nominal vuelve ese cupo y el comité escoge quiénes quedan. Los chips filtran por estado y cada deporte se abre o se cierra.'},
+   {board:'c1',sel:'#c1 [data-t="po-chips"]',open:'#c1 [data-a="fv:byOrg"]',body:'Junto al cupo ves lo <b>declarado</b> en cada modalidad y si falta por declarar o ya está completo. Lo declarado se compara con el <b>máximo declarable</b> (cupo oficial + '+(window.InscNumSobre?InscNumSobre.pct():40)+' % de sobreestimación en atletas y suplentes) y debajo se lee el cupo oficial: en la nominal vuelve ese cupo y el comité escoge quiénes quedan. Los chips filtran por estado y cada deporte se abre o se cierra.'},
    {board:'c1',sel:'#c1 .po-sp th.j',open:'#c1 [data-a="fv:byOrg"]',body:'Si la modalidad tiene límite conjunto, el estado compara la <b>suma de hombres y mujeres</b> con ese límite. Las columnas de cada género solo muestran lo declarado.'}
   ]},
  'HU-IN-10':{rol:'Comité organizador',title:'Renombrar y ajustar los indicadores del tablero',
