@@ -21,7 +21,7 @@
 - **El tope es lo declarado en la numérica**, no el cupo oficial. Si la delegación declaró 10 atletas, inscribe
   hasta 10; si declaró 14 (con la sobreestimación), hasta 14.
 - **Atletas y suplentes por separado** (1-dic-2026): cada inscrito se marca atleta o suplente y cada rol se
-  valida contra su propio máximo declarado. Los suplentes nunca vienen sobreestimados.
+  valida contra su propio máximo declarado. Los suplentes también se sobreestiman (18-dic-2026), igual que los atletas.
 - **Solo se inscriben modalidades declaradas.** Lo que la delegación no declaró en la numérica no aparece.
 - **Una persona, una inscripción:** el número de documento no se repite en la lista de la delegación.
 - **Sexo y modalidad deben coincidir**, salvo en las modalidades mixtas.

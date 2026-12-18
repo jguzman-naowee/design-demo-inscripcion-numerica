@@ -101,6 +101,7 @@
       "texto": "Como administrador de la plataforma, quiero definir la fecha y hora de apertura y de cierre de la fase de inscripción numérica, para que las delegaciones solo registren dentro del plazo oficial y el cierre dispare la emisión de certificados.",
       "criterios": [
         "Sin configurar: mientras no tenga apertura y cierre, la fase no muestra fechas y las delegaciones no registran; al guardarlas pasa a «Aún no abre». El % de sobreestimación no cuenta hasta que se guarde.",
+        "La sobreestimación sube atletas y suplentes con redondeo normal (.5 sube: con 40 %, 18 pasa a 25 y 4 a 6); los mínimos y las reglas de composición no cambian (retro del 15-dic, confirmado el 18-dic-2026).",
         "El sistema acepta registros únicamente dentro de la ventana definida.",
         "Al cerrar la ventana se congela lo registrado y se habilita el certificado de cierre",
         "Configuración por card: la ventana (apertura y cierre) y la sobreestimación del cupo son dos cards independientes, cada una con «Editar», «Cancelar» y «Guardar»; los campos nacen bloqueados y nada se aplica hasta guardar.",
@@ -191,10 +192,10 @@
       "grupo": "validaciones",
       "rol": "delegado",
       "titulo": "Validación contra el cupo parametrizado",
-      "texto": "Como sistema, quiero validar que la cantidad de atletas y suplentes registrada no exceda el cupo oficial para esa combinación de deporte, modalidad y género, para que ninguna delegación declare por encima del tope oficial.",
+      "texto": "Como sistema, quiero validar que la cantidad de atletas y suplentes registrada no exceda su máximo declarable (cupo oficial más la sobreestimación) para esa combinación de deporte, modalidad y género, para que ninguna delegación declare por encima de ese tope.",
       "criterios": [
         "La validación se resuelve contra el cupo parametrizado de la combinación exacta deporte + modalidad + género, no contra una regla general.",
-        "Atletas y suplentes se validan por separado, cada uno contra su propio tope.",
+        "Atletas y suplentes se validan por separado, cada uno contra su propio tope, ambos con la sobreestimación.",
         "El mensaje de error indica el cupo máximo de esa fila, no solo que el valor es inválido."
       ],
       "adjuntos": [
@@ -297,7 +298,8 @@
         "Mismo formato del certificado de la fase anterior, añadiendo las columnas del reporte propuesto (textual del documento guía).",
         "Estructura confirmada del certificado anterior: encabezado «XXIII Juegos deportivos nacionales / Córdoba – Sucre 2027»; «Informe generado el DD-MM-AAAA»; «Fecha de cierre de inscripción...: DD-MM-AAAA»; numeración «Pág X de Y»; título del reporte; «DELEGACIÓN: <nombre>»; párrafo de declaración; tabla Deporte · Modalidad · Género · Fecha de intención; y «Fecha de última actualización...».",
         "Al certificado se le agregan las columnas: Cupos MASC · Suplentes MASC · Cupos FEM · Suplentes FEM.",
-        "Sale en PDF, una delegación por documento."
+        "Sale en PDF y también en Excel, una delegación por documento; el Excel lleva las mismas columnas del avance.",
+        "Con sobreestimación activa, el aviso «Los cupos señalados para cada deporte corresponden a una sobrestimación respecto a los establecidos en sus respectivos instructivos de competencia» va en la pantalla de la declaración, en el certificado, en el avance y en sus Excel."
       ],
       "adjuntos": [
         "Intención de participación.pdf"
@@ -720,7 +722,7 @@
       "texto": "Como comité organizador, quiero manejar los suplentes contra su propio cupo y poder pasar a suplente a un atleta que se quedó por fuera, para no perder deportistas que ya estaban inscritos.",
       "criterios": [
         "Los suplentes se promueven contra el cupo oficial de suplentes, separado del de atletas, y respetan la composición (ej. 1 suplente por arma en Tiro Deportivo).",
-        "Un atleta no promovido puede pasar a «Promovido como suplente» si queda cupo de suplentes. Como la lista larga ya no deja inscribir suplentes por encima del oficial, solo hay espacio cuando la delegación inscribió menos suplentes que el cupo.",
+        "Un atleta no promovido puede pasar a «Promovido como suplente» si queda cupo de suplentes. La lista larga puede traer suplentes por encima del oficial (sobreestimación); en la nominal vale el cupo oficial, así que solo hay espacio cuando quedan menos suplentes promovidos que ese cupo.",
         "Si el cupo de suplentes está lleno, el comité puede sacar a un suplente ya inscrito para darle el puesto a un atleta no promovido, uno por uno: el total no cambia y el diálogo dice quién sale y cómo queda.",
         "Ese cambio se deshace si después se aprueba el cupo ampliado de ese deporte (HU-NO-P08).",
         "Si el cupo está lleno y no hay a quién sacar, la acción no está disponible y se dice por qué.",

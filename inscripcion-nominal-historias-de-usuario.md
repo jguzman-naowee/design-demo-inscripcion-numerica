@@ -89,8 +89,8 @@ pasar a suplente a un atleta que se quedó por fuera, para no perder deportistas
 - Los suplentes se promueven contra el **cupo oficial de suplentes**, separado del de atletas, y
   respetan la composición (ej. 1 suplente por arma en Tiro Deportivo).
 - Un atleta no promovido puede pasar a «Promovido como suplente» si queda cupo de suplentes.
-  Como la lista larga ya no deja inscribir suplentes por encima del oficial, solo hay espacio cuando
-  la delegación inscribió menos suplentes que el cupo.
+  La lista larga puede traer suplentes por encima del oficial (sobreestimación); en la nominal vale el
+  cupo oficial, así que solo hay espacio cuando quedan menos suplentes promovidos que ese cupo.
 - Si el cupo de suplentes está lleno, el comité puede sacar a un suplente ya inscrito para darle el puesto a
   un atleta no promovido, uno por uno: el total no cambia y el diálogo dice quién sale y cómo queda.
 - Ese cambio se deshace si después se aprueba el cupo ampliado de ese deporte (HU-NO-P08).

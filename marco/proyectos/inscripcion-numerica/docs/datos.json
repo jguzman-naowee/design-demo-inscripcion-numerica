@@ -129,7 +129,7 @@
           "nombre": "Cupo de suplentes",
           "tipo": "Entero ≥ 0",
           "obligatorio": "req",
-          "reglas": "Nunca se sobreestima. «Sin suplentes» = 0."
+          "reglas": "Se sobreestima igual que atletas (redondeo normal). «Sin suplentes» = 0."
         },
         {
           "nombre": "Mínimo de atletas",

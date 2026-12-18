@@ -26,9 +26,9 @@
 
 - Un solo porcentaje para todos los juegos (40 % en el demo). Lo fija el admin en la ventana de la fase (A5)
   y queda **bloqueado al abrir** la ventana.
-- **Máximo declarable de atletas** = cupo oficial × (1 + %), redondeado hacia arriba. También suben los topes
+- **Máximo declarable de atletas y de suplentes** = cupo oficial × (1 + %), con redondeo normal (.5 sube: 18 → 25, 4 → 6; retro de López, 15-dic-2026). También suben los topes
   de atletas por delegación.
-- **Suplentes, mínimos y reglas de composición no se sobreestiman** (1-dic-2026), incluido el suplente por arma.
+- **Mínimos y reglas de composición no se sobreestiman**, incluido el suplente por arma. Los suplentes sí suben desde el 18-dic-2026 (antes, 1-dic, quedaban en el oficial).
 - El delegado ve el máximo ya elevado como «máximo declarable», sin el cálculo.
 
 **Ventana**

@@ -121,7 +121,7 @@ window.CASOS = [
       {
         "t": "note",
         "sel": "iframe[name=\"maqueta\"] >> #w-sob",
-        "body": "La sobreestimación es un solo porcentaje para todos los juegos: con 40 %, un cupo de 10 atletas deja declarar hasta 14 (redondeo hacia arriba); los suplentes se quedan en su cupo oficial. La delegación ve el máximo ya elevado. Se edita solo antes de la apertura; con la fase abierta queda bloqueada. Lo declarado es el máximo de la lista larga, y en la nominal vuelve el cupo oficial: el comité organizador escoge quiénes quedan."
+        "body": "La sobreestimación es un solo porcentaje para todos los juegos: con 40 %, un cupo de 10 atletas deja declarar hasta 14 (redondeo normal: .5 sube), y los suplentes suben igual. La delegación ve el máximo ya elevado. Se edita solo antes de la apertura; con la fase abierta queda bloqueada. Lo declarado es el máximo de la lista larga, y en la nominal vuelve el cupo oficial: el comité organizador escoge quiénes quedan."
       },
       {
         "t": "note",
