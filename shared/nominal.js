@@ -18,6 +18,14 @@ window.InscNumNom = (function () {
     if (OVER.v === 'lista' || OVER.v === 'cerrada') finalizarTodas(OVER.st);
     if (OVER.v === 'cerrada') OVER.st.cerrada = { fecha: ahora() };
   }
+  /* Pestañas del Admin (shared/ventana.js): Delegaciones y Configuración de la fase, con la pestaña en la ruta. */
+  function VT() { return window.InscNumVentana || null; }
+  window.addEventListener('inscnum-fase-tab', function (e) {
+    if (!S.el || !document.body.contains(S.el) || e.detail.fase !== 'nominal') return;
+    S.tab = e.detail.tab; render();
+    if (window.InscNum && InscNum.ruta) InscNum.ruta(S.tab === 'config' ? 'configuracion' : '');
+  });
+  window.addEventListener('inscnum-ventana', function (e) { if (S.el && document.body.contains(S.el) && e.detail.fase === 'nominal') render(); });
   function dmy(x) { return x.slice(8, 10) + '-' + x.slice(5, 7) + '-' + x.slice(0, 4); }
   /* Sin configurar: se ve la lista larga heredada y la selección propia arranca en cero, sin borrar lo guardado. */
   function sinCfg() { return !OVER && ciclo().st === 'sin'; }
@@ -281,8 +289,8 @@ window.InscNumNom = (function () {
     try { window.dispatchEvent(new CustomEvent('inscnum-local-sim')); } catch (_) { }
   }
 
-  function mount(el, code) {
-    S.el = el; S.code = code; S.deleg = code === 'delegado' ? (LL() ? LL().ATL : 0) : null; S.fila = null; S.q = ''; S.est = ''; S.mq = ''; S.gen = ''; S.ord = 'az'; S.dlg = null; S.perfil = null;
+  function mount(el, code, o) {
+    S.el = el; S.code = code; S.tab = code === 'admin' && VT() && o && o.tab === 'configuracion' ? 'config' : 'del'; S.deleg = code === 'delegado' ? (LL() ? LL().ATL : 0) : null; S.fila = null; S.q = ''; S.est = ''; S.mq = ''; S.gen = ''; S.ord = 'az'; S.dlg = null; S.perfil = null;
     /* Variante pedida por ?v= (mapa de flujos): detalle de Atlántico, un diálogo o un filtro, sin clics. */
     var V = window.InscNumV ? window.InscNumV() : {};
     if (code !== 'delegado' && V.nom === 'detalle' && LL()) S.deleg = LL().ATL;
@@ -335,7 +343,7 @@ window.InscNumNom = (function () {
     var html = (S.perfil && S.deleg !== null && vistaPerfil()) || (S.code === 'delegado' ? vistaDelegado() : S.deleg === null ? vistaLista() : vistaDetalle());
     S.el.innerHTML = '<div class="ll nm">' + html + '</div>' + dlgHtml() + '<div class="ll-toast" role="status" aria-live="polite"></div>';
     if (clave) { var nv = S.el.querySelector(clave); if (nv) { nv.replaceWith(vivo); var qi = vivo.querySelector('input'); if (qi) { qi.focus({ preventScroll: true }); try { qi.setSelectionRange(pos, pos); } catch (_) { } } } }
-    selects(); props();
+    selects(); props(); if (VT()) VT().wire(S.el);
     var dl = S.el.querySelector('dialog'); if (dl && !dl.open) { try { dl.showModal(); } catch (_) { dl.setAttribute('open', ''); } }
     sc.forEach(function (x) { x[0].scrollTop = x[1]; }); window.scrollTo(0, wy);
     if (S.toast) { toast(S.toast); S.toast = ''; }
@@ -435,10 +443,12 @@ window.InscNumNom = (function () {
       : !faltan.length ? nota('positive', 'positive') + '<b>Las ' + l.length + ' delegaciones están finalizadas</b><span>' + (S.code === 'comite' ? 'Ya puede cerrar la inscripción nominal. Al cerrarla, la lista de quienes van a los Juegos queda en firme.' : 'Falta que el comité organizador cierre la inscripción nominal.') + '</span>' + NOTA_FIN
       : S.code === 'comite' && faltan.length ? nota('neutral', 'info') + '<b>Para cerrar la inscripción nominal faltan ' + faltan.length + ' delegaciones por finalizar</b><span>' + esc(faltan.slice(0, 6).map(function (x) { return x.nom; }).join(', ') + (faltan.length > 6 ? ' y ' + (faltan.length - 6) + ' más' : '')) + '. Si llega el ' + dmy(ciclo().cierra) + ' sin finalizarlas, la fase cierra sola y se les completan los pendientes: atleta si cabe, si no suplente, si no no promovido.</span>' + NOTA_FIN : '';
     var EST = [['', 'Todas'], ['pend', 'Pendientes'], ['borr', 'Promoción en curso'], ['fin', 'Finalizadas']];
+    var tabs = S.code === 'admin' && VT();
     return cabecera({ title: 'Inscripción nominal por delegación', pill: faseBadge(), acts: acts,
       p: 'El comité organizador define, dentro del cupo oficial, quiénes de la lista larga viajan a los Juegos.',
       dl: ind('Delegaciones finalizadas', fin, 'de ' + l.length, barra([[fin, C.ok], [borr, C.borr]], l.length) + leyenda([[borr + ' con promoción en curso', C.borr], [(l.length - fin - borr) + ' pendientes', C.vacio]])) +
-        ind('Deportistas promovidos', fmt(prom), 'de ' + fmt(tot) + ' inscritos', barra([[prom, C.ok]], tot)) + indCierre() }) + aviso + (S.code === 'admin' ? bandeja(st) : '') +
+        ind('Deportistas promovidos', fmt(prom), 'de ' + fmt(tot) + ' inscritos', barra([[prom, C.ok]], tot)) + indCierre() }) +
+      (tabs ? VT().tabs('nominal', S.tab) : '') + (tabs && S.tab === 'config' ? VT().html('nominal') : aviso + (S.code === 'admin' ? bandeja(st) : '') +
       '<section class="ll-card" aria-labelledby="nm-tdel"><div class="ll-bar"><h2 id="nm-tdel">Delegaciones <span class="ll-count">' + vis.length + '</span></h2><div class="ll-acts">' +
       '<div class="ll-seg" role="group" aria-label="Estado de la delegación">' + EST.map(function (o) { return '<button type="button" data-est="' + o[0] + '" aria-pressed="' + (S.est === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>' +
       search('q', 'Buscar delegación', S.q) + '</div></div>' +
@@ -446,7 +456,7 @@ window.InscNumNom = (function () {
         return fila(DCOL, ['<span class="ll-del">' + esc(x.nom) + '</span>', '<span class="nm-est">' + estBadge(x.r) + (pendiente(st, x.i) ? bdg('caution', 'mute', 'Sobreestimación pendiente', ' bordered') : '') + '</span>', fmt(x.m.total), fmt(x.rs.A + x.rs.S),
           !antes() && x.rs.dec ? '<span class="nm-dec">' + x.rs.dec + '</span>' : '<span class="muted">—</span>', '<span class="muted">' + (x.r.est === 'fin' && x.r.fin ? esc(x.r.fin.fecha) : '—') + '</span>',
           x.m.total ? btn('mute', S.code === 'comite' && !ro() && x.r.est !== 'fin' ? 'Revisar' : 'Ver detalle', { 'data-deleg': x.i, 'icon-end': 'chevron-right' }, 'small') : '']);
-      }), 'Ninguna delegación coincide con la búsqueda.') + '</section>';
+      }), 'Ninguna delegación coincide con la búsqueda.') + '</section>');
   }
   /* Mínimos que suman < 890px para que a 1280 siga como tabla y no pase a tarjetas (DC-179). */
   var DCOL = [['Delegación', 'minmax(150px, 2fr)'], ['Estado', 'minmax(150px, 1.4fr)'], ['Inscritos', '84px', 'nm-num'], ['Promovidos', '96px', 'nm-num'], ['Por decidir', '96px', 'nm-num'], ['Finalizada el', '132px'], ['Acción', '128px', 'nm-end', 1]];

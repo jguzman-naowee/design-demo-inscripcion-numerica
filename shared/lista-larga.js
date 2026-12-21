@@ -18,6 +18,14 @@ window.InscNumLL = (function () {
     window.__inscnumLocalSim = { grupos: function () { return [simGrupo()]; }, set: function (a, v) { if (a === 'ciclo') { CI.simular('lista-larga', v); S.dlg = null; S.imp = null; F = null; S.sub = null; S.q = ''; S.filtro = null; S.page = 1; render(); try { window.dispatchEvent(new CustomEvent('inscnum-ciclo')); } catch (_) { } } } };
     try { window.dispatchEvent(new CustomEvent('inscnum-local-sim')); } catch (_) { }
   }
+  /* Pestañas del Admin (shared/ventana.js): Delegaciones y Configuración de la fase, con la pestaña en la ruta. */
+  function VT() { return window.InscNumVentana || null; }
+  window.addEventListener('inscnum-fase-tab', function (e) {
+    if (!S.el || !document.body.contains(S.el) || e.detail.fase !== 'lista-larga') return;
+    S.tab = e.detail.tab; render();
+    if (window.InscNum && InscNum.ruta) InscNum.ruta(S.tab === 'config' ? 'configuracion' : '');
+  });
+  window.addEventListener('inscnum-ventana', function (e) { if (S.el && document.body.contains(S.el) && e.detail.fase === 'lista-larga') render(); });
   var CON = window.INSCNUM_CONSOLIDADO || { delegaciones: [], filas: [] };
   var GL = { H: 'Hombres', M: 'Mujeres' }, SXG = { Hombres: 'H', Mujeres: 'M' };
   var SXN = { H: 'Hombre', M: 'Mujer' }, RLN = { A: 'Atleta', S: 'Suplente' };
@@ -226,8 +234,8 @@ window.InscNumLL = (function () {
   /* ─── estado de la vista ─── */
   var S = { el: null, code: null, ro: false, deleg: null, sub: null, est: '', q: '', qd: '', qc: '', filtro: null, page: 1, dlg: null, imp: null, toast: '' };
 
-  function mount(el, code) {
-    S.el = el; S.code = code; S.ro = code !== 'delegado'; S.deleg = S.ro ? null : ATL; S.sub = null; S.q = ''; S.filtro = null; S.page = 1; S.dlg = null; S.imp = null; F = null;
+  function mount(el, code, o) {
+    S.el = el; S.code = code; S.ro = code !== 'delegado'; S.tab = code === 'admin' && VT() && o && o.tab === 'configuracion' ? 'config' : 'del'; S.deleg = S.ro ? null : ATL; S.sub = null; S.q = ''; S.filtro = null; S.page = 1; S.dlg = null; S.imp = null; F = null;
     el.addEventListener('click', onClick);
     el.addEventListener('input', onInput);
     el.addEventListener('change', onChange);
@@ -272,7 +280,7 @@ window.InscNumLL = (function () {
     if (d && !d.open) { try { d.showModal(); } catch (_) { d.setAttribute('open', ''); } }
     if (d && d0) d.scrollTop = sc;
     if (S.dlg === 'form') revelar(d);
-    segInit(); fijosPedir();
+    segInit(); fijosPedir(); if (VT()) VT().wire(S.el);
     if (S.toast) toast(S.toast), S.toast = '';
     avisoDemo();
   }
@@ -298,10 +306,12 @@ window.InscNumLL = (function () {
     var tIns = rows.reduce(function (s, r) { return s + r.ins; }, 0), tDec = rows.reduce(function (s, r) { return s + r.dec; }, 0);
     var con = rows.filter(function (r) { return r.ins > 0; }).length;
     var q = norm(S.qd), vis = rows.filter(function (r) { return !q || norm(r.nom + ' ' + r.full).indexOf(q) >= 0; });
+    var tabs = S.code === 'admin' && VT();
     return cabecera({ title: 'Lista larga por delegación', pill: estadoBadge(),
       p: 'Lo inscrito por cada delegación frente a lo que declaró.',
       dl: ind('Deportistas inscritos', fmt(tIns), 'de ' + fmt(tDec) + ' cupos', barra([[tIns, 'var(--naotech-positive-color-700)']], tDec)) +
         ind('Delegaciones con inscritos', con, 'de ' + rows.length, barra([[con, 'var(--naotech-informative-color-700)']], rows.length)) + indCierre() }) +
+      (tabs ? VT().tabs('lista-larga', S.tab) : '') + (tabs && S.tab === 'config' ? VT().html('lista-larga') :
       '<section class="ll-card" aria-labelledby="ll-tdel"><div class="ll-bar"><h2 id="ll-tdel">Delegaciones</h2><div class="ll-acts">' +
       search('qd', 'Buscar delegación', S.qd) +
       btn('Descargar consolidado', { icon: 'download', a: ' data-act="csv-del"' }) + '</div></div>' +
@@ -311,7 +321,7 @@ window.InscNumLL = (function () {
           fmt(r.ins), '<span class="muted">' + fmt(r.dec) + '</span>', '<div class="ll-av">' + meter(pct, pct >= 100) + '<span class="ll-av__n">' + pct + '%</span></div>',
           r.comp + ' de ' + r.mods, '<span class="muted">' + (r.ult || 'Sin inscripciones') + '</span>',
           btn('Ver detalle', { s: 'small', end: 'chevron-right', a: ' data-deleg="' + r.i + '"' })]);
-      }), ' class="ll-dt ll-dt--del"') : vacio('Sin coincidencias', 'Ninguna delegación coincide con «' + S.qd + '».')) + '</section>';
+      }), ' class="ll-dt ll-dt--del"') : vacio('Sin coincidencias', 'Ninguna delegación coincide con «' + S.qd + '».')) + '</section>');
   }
   /* DC-018: la tabla de delegaciones cabe en la card sin scroll lateral. */
   var COLS_DEL = [{ t: 'Delegación', size: '2fr' }, { t: 'Inscritos', size: '1fr', cls: 'll-num' }, { t: 'Cupos declarados', size: '1fr', cls: 'll-num' },

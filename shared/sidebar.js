@@ -112,9 +112,15 @@
   var FASES = [
     { id: 'intencion-dm', label: 'Intención en deportes y modalidades', done: true, nota: 'Del 01-08-2026 al 30-08-2026' },
     { id: 'numerica', label: 'Numérica', done: false, nota: 'Del 01-03-2027 al 30-03-2027' },
-    { id: 'lista-larga', label: 'Lista larga', done: false, nota: 'Hasta el 30-05-2027', para: 'Paranacionales: del 01-06-2027 al 30-06-2027' },
-    { id: 'nominal', label: 'Nominal', done: false, nota: 'Hasta el 30-09-2027', para: 'Paranacionales: del 01-10-2027 al 30-10-2027' }
+    { id: 'lista-larga', label: 'Lista larga', done: false, ciclo: true, para: 'Paranacionales: del 01-06-2027 al 30-06-2027' },
+    { id: 'nominal', label: 'Nominal', done: false, ciclo: true, para: 'Paranacionales: del 01-10-2027 al 30-10-2027' }
   ];
+  /* Lista larga y nominal leen su ventana de la configuración del Admin (shared/ciclo.js), no de un texto fijo. */
+  function notaDe(f) {
+    if (!f.ciclo || !window.InscNumCiclo) return f.nota || '';
+    var c = window.InscNumCiclo.cfg(f.id);
+    return c.st === 'sin' ? 'Sin configurar' : 'Del ' + dmy(c.abre) + ' al ' + dmy(c.cierra);
+  }
 
   /* Menú global por rol; 'insc' marca dónde cuelga Inscripciones. */
   var MENUS = {
@@ -179,11 +185,11 @@
     var w = numWin(), vi = -1, back = false;
     var iv = FASES.map(function (f) { return f.id; }).indexOf(view), inum = 1;
     var items = FASES.map(function (f, i) {
-      var k = f.done ? 'done' : 'next', sub = f.nota;
+      var k = f.done ? 'done' : 'next', sub = notaDe(f);
       if (iv > inum && i <= iv) {
         // En una fase futura se simula que las previas ya cerraron y esa está en curso (DC-025).
         k = i === iv ? 'cur' : 'done';
-        sub = i === iv ? 'En curso' : (f.id === 'numerica' ? 'Cerró el ' + dmy(w.cierra) : sub.replace(/^Hasta el/, 'Cerró el'));
+        sub = i === iv ? 'En curso' : (f.id === 'numerica' ? 'Cerró el ' + dmy(w.cierra) : f.ciclo ? 'Cerró el ' + dmy(window.InscNumCiclo.cfg(f.id).cierra) : sub.replace(/^Hasta el/, 'Cerró el'));
       } else if (f.id === 'numerica') {
         k = w.st === 'cerrada' ? 'done' : (w.st === 'abre' || w.st === 'sin' ? 'soon' : 'cur');
         sub = w.st === 'sin' ? 'Sin configurar' : w.st === 'cerrada' ? 'Cerró el ' + dmy(w.cierra) : (w.st === 'abre' ? 'Abre el ' + dmy(w.abre) : 'En curso');
@@ -219,7 +225,7 @@
     return '<div class="ph">' + railHtml(f.id) +
       '<section class="ph-card ph-dc" aria-labelledby="ph-h1"><div class="ph-tt"><h1 id="ph-h1">' + esc(f.label) + '</h1><span class="ph-st ' + est[0] + '">' + est[1] + '</span></div>' +
       '<p>' + esc(FASE_TXT[f.id] || '') + '</p>' +
-      '<div class="ph-k"><div class="cz"><span class="ph-kl">' + (f.done ? 'Etapa cerrada' : 'Cierre de la etapa') + '</span><span class="ph-d">' + CAL + esc(f.nota) + (f.para ? ' · ' + esc(f.para) : '') + '</span></div>' +
+      '<div class="ph-k"><div class="cz"><span class="ph-kl">' + (f.done ? 'Etapa cerrada' : 'Cierre de la etapa') + '</span><span class="ph-d">' + CAL + esc(notaDe(f)) + (f.para ? ' · ' + esc(f.para) : '') + '</span></div>' +
       '</div></section></div>';
   }
 
@@ -230,7 +236,7 @@
     var label = menuLabel(id);
     var estado = f ? (f.done ? 'Cerrada' : 'Próximamente') : 'Fuera del alcance de la demo';
     return '<section class="nsb-stub"><span class="nsb-stub__eyebrow">' + (f ? 'Inscripciones' : 'SUID') + '</span>' +
-      '<h1>' + esc(label) + '</h1><p class="nsb-stub__estado"><b>' + estado + '</b>' + (f ? ' · ' + esc(f.nota) : '') + '</p>' +
+      '<h1>' + esc(label) + '</h1><p class="nsb-stub__estado"><b>' + estado + '</b>' + (f ? ' · ' + esc(notaDe(f)) : '') + '</p>' +
       '<p class="nsb-stub__txt">' + (f ? 'Esta fase todavía no tiene pantallas en la demo. Desde aquí se gestionará con los mismos permisos por rol que la numérica.' : 'Esta sección existe en SUID pero no hace parte de esta demo.') + '</p></section>';
   }
 
@@ -262,6 +268,8 @@
     var code = current.code, role = ROLES[code];
     current.view = view;
     var sub = ''; try { if (view === 'numerica' && frame) sub = frame.contentWindow.location.hash; } catch (_) { }
+    // La pestaña del Admin en lista larga y nominal también viaja en la ruta (#lista-larga/configuracion).
+    var tab = INI.tab; INI.tab = null; if (tab && view !== 'lista-larga' && view !== 'nominal') tab = null; if (tab) sub = tab;
     reportar(view, sub);
     document.getElementById('nsb').menus = menusFor(code, view);
     // Cada vista vuelve a registrar su simulador local (la lista larga lo hace al montarse).
@@ -288,7 +296,7 @@
       frame = null;
       page.classList.remove('page--embed');
       stage.innerHTML = '<div class="ph-wrap"><div class="ph-m ph-m--top">' + railHtml(view) + '</div><div class="ph-m"><div class="ll-root"></div></div></div>';
-      window.InscNumLL.mount(stage.querySelector('.ll-root'), code);
+      window.InscNumLL.mount(stage.querySelector('.ll-root'), code, { tab: tab });
       /* ?v=ll:<acción> abre la lista larga con esa acción ya hecha (mapa de flujos). */
       var llv = INI.v && /(?:^|,)ll:([\w-]+)/.exec(INI.v); INI.v = null;
       var llb = llv && stage.querySelector('[data-act="' + llv[1] + '"]'); if (llb) llb.click();
@@ -296,7 +304,7 @@
       frame = null;
       page.classList.remove('page--embed');
       stage.innerHTML = '<div class="ph-wrap"><div class="ph-m ph-m--top">' + railHtml(view) + '</div><div class="ph-m"><div class="nm-root"></div></div></div>';
-      window.InscNumNom.mount(stage.querySelector('.nm-root'), code);
+      window.InscNumNom.mount(stage.querySelector('.nm-root'), code, { tab: tab });
     } else {
       frame = null;
       page.classList.remove('page--embed');
@@ -359,6 +367,7 @@
     bootSidebar();
     var ruta = location.hash.replace('#', '').split('/'), start = ruta[0];
     if (start === 'numerica' && ruta[1] && !INI.p) INI.p = ruta[1];
+    if ((start === 'lista-larga' || start === 'nominal') && ruta[1]) INI.tab = ruta[1];
     var valid = FASES.some(function (f) { return f.id === start; });
     render(valid ? start : 'numerica');
   }
@@ -366,7 +375,7 @@
   window.InscNum = {
     ROLES: ROLES, ORDER: ORDER, HU: HU, FASE: FASE,
     huVisible: function (n) { return TABLERO || HU_TABLERO.indexOf(String(n)) < 0; }, tablero: TABLERO,
-    husOf: husOf, bootRole: bootRole, go: go, resetDemo: resetDemo, esc: esc,
+    husOf: husOf, bootRole: bootRole, go: go, ruta: function (sub) { if (current.view) reportar(current.view, sub); }, resetDemo: resetDemo, esc: esc,
     lastRole: function () { var r = lsGet(ROL_KEY); return ROLES[r] ? r : null; },
     keys: { rol: ROL_KEY }
   };

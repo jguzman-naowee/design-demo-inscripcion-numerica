@@ -49,6 +49,24 @@ window.InscNumCiclo = (function () {
     if (st === 'sin') o.sin = true;
     try { localStorage.setItem(DEF[f].k, JSON.stringify(o)); } catch (_) { }
   }
+  /* Fases en orden (9-dic): cada una abre después de que cierra la anterior y cierra antes de que abra la siguiente. */
+  var NOM = { 'numerica': 'la inscripción numérica', 'lista-larga': 'la lista larga', 'nominal': 'la inscripción nominal' };
+  var T = /^\d{4}-\d\d-\d\dT\d\d:\d\d$/;
+  function validar(f, abre, cierra) {
+    if (!T.test(abre || '')) return 'Ingresa la fecha y la hora de apertura.';
+    if (!T.test(cierra || '')) return 'Ingresa la fecha y la hora de cierre.';
+    if (cierra <= abre) return 'El cierre debe ser posterior a la apertura.';
+    var i = ORDEN.indexOf(f), p = ORDEN[i - 1], n = ORDEN[i + 1], c;
+    if (p && abre <= (c = cfg(p)).cierra) return 'La apertura debe ser posterior al cierre de ' + NOM[p] + ' (' + dmy(c.cierra) + ' a las ' + c.cierra.slice(11) + '): cada fase abre cuando cierra la anterior.';
+    if (n && cierra >= (c = cfg(n)).abre) return 'El cierre debe ser anterior a la apertura de ' + NOM[n] + ' (' + dmy(c.abre) + ' a las ' + c.abre.slice(11) + '): cada fase cierra antes de que abra la siguiente.';
+    return '';
+  }
+  /* Guardar fechas a mano no reinicia la fase: sale de «Sin configurar» y queda en «Aún no abre». */
+  function guardar(f, abre, cierra) {
+    if (validar(f, abre, cierra)) return false;
+    delete FZ[f];
+    try { localStorage.setItem(DEF[f].k, JSON.stringify({ abre: abre, cierra: cierra, hoy: momento({ abre: abre, cierra: cierra }, 'antes') })); return true; } catch (_) { return false; }
+  }
   function dmy(s) { return s.slice(8, 10) + '-' + s.slice(5, 7) + '-' + s.slice(0, 4); }
   function dias(desde, hasta) { return Math.round((new Date(hasta.slice(0, 10)) - new Date(desde.slice(0, 10))) / 864e5); }
   /* Grupo de «Simular» con el mismo nombre y opciones en todos los roles. */
@@ -56,5 +74,5 @@ window.InscNumCiclo = (function () {
     return { attr: 'ciclo', label: 'Ciclo de vida de la fase', cur: cfg(f).st,
       opts: [['sin', ST.sin, det.sin || 'Lo heredado de la fase anterior ya está; lo propio de la fase arranca en cero.'], ['antes', ST.antes, det.antes], ['abierta', ST.abierta, det.abierta], ['cerrada', ST.cerrada, det.cerrada]] };
   }
-  return { cfg: cfg, simular: simular, reiniciar: reiniciar, forzado: function (f) { return FZ[f] || null; }, dmy: dmy, dias: dias, grupo: grupo, key: function (f) { return DEF[f].k; } };
+  return { cfg: cfg, simular: simular, validar: validar, guardar: guardar, nombre: function (f) { return NOM[f]; }, reiniciar: reiniciar, forzado: function (f) { return FZ[f] || null; }, dmy: dmy, dias: dias, grupo: grupo, key: function (f) { return DEF[f].k; } };
 })();

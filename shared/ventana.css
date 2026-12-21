@@ -1,0 +1,14 @@
+/* Pestaña «Configuración de la fase» (shared/ventana.js): mismo reparto que A5 de la numérica. */
+.vt { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 360px); gap: 24px; align-items: start; }
+.vt-col { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+@media (max-width: 960px) { .vt { grid-template-columns: minmax(0, 1fr); } }
+.vt-nota { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-secondary); }
+.vt-err { margin: 0; font-size: 13px; line-height: 1.4; color: var(--naotech-negative-color-700); }
+.vt .ll-f > input:disabled { background: var(--naotech-app-color-100); color: var(--text-secondary); cursor: not-allowed; }
+.vt-dl { margin: 0; display: flex; flex-direction: column; }
+.vt-dl > div { display: grid; grid-template-columns: minmax(160px, 220px) minmax(0, 1fr); gap: 4px 16px; padding: 12px 0; }
+.vt-dl > div + div { border-top: 1px solid var(--border); }
+.vt-dl dt { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+.vt-dl dd { margin: 0; display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 1.5; }
+.vt-dl small { font-size: 12.5px; color: var(--text-secondary); }
+@media (max-width: 560px) { .vt-dl > div { grid-template-columns: minmax(0, 1fr); } }
