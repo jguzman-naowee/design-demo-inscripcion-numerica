@@ -2,12 +2,13 @@
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
 
-## Sin publicar
+## v0.11.2 · 2026-12-21 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/compare/528957c...96e5b6e)
 
 ### Demo
 
-- `CH-099` **Arreglo**: Vela: cada prueba lleva 1 suplente por género; Wingfoil, Optimist y Snipe ganan su suplente y Snipe pasa a 2 atletas de cualquier sexo — Las tres mixtas quedan «N de cualquier sexo + 1 suplente» y su límite conjunto suma 1 suplente (antes sin suplentes); Snipe estaba como 1 hombre + 1 mujer. Confirmado por Producto el 21-dic sobre el Instructivo de Vela. · **Dónde:** Admin › Numérica › Cupos · Delegado › Declaración numérica · **Documentado en:** HU-IN-01, HU-IN-02 · 2026-12-21
-- `CH-098` **Arreglo**: Porrismo · Cheer Nivel 4: el cupo pasa a 8 hombres y 4 mujeres, como dice el instructivo (estaba invertido) — La composición mixta queda «MASC 8 / FEM 4 + 1 suplente de cualquier género»; el límite conjunto de 12 + 1 no cambia. Fuente: Instructivo de Competencia de Porrismo, firmado el 4-jul-2025. · **Dónde:** Admin › Numérica › Cupos · Delegado › Declaración numérica · **Documentado en:** HU-IN-01, HU-IN-02 · 2026-12-21
+- `CH-100` **Ajuste**: Porrismo · Pom y Hip Hop: la composición dice «6 de cualquier sexo + 1 suplente» (antes «MASC 6») — Confirmado por Producto el 21-dic sobre el Instructivo de Porrismo; el límite conjunto de 6 + 1 no cambia. · 2026-12-21 · código en GitHub: [96a3148](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/96a3148)
+- `CH-099` **Arreglo**: Vela: cada prueba lleva 1 suplente por género; Wingfoil, Optimist y Snipe ganan su suplente y Snipe pasa a 2 atletas de cualquier sexo — Las tres mixtas quedan «N de cualquier sexo + 1 suplente» y su límite conjunto suma 1 suplente (antes sin suplentes); Snipe estaba como 1 hombre + 1 mujer. Confirmado por Producto el 21-dic sobre el Instructivo de Vela. · **Dónde:** Admin › Numérica › Cupos · Delegado › Declaración numérica · **Documentado en:** HU-IN-01, HU-IN-02 · 2026-12-21 · código en GitHub: [96a3148](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/96a3148)
+- `CH-098` **Arreglo**: Porrismo · Cheer Nivel 4: el cupo pasa a 8 hombres y 4 mujeres, como dice el instructivo (estaba invertido) — La composición mixta queda «MASC 8 / FEM 4 + 1 suplente de cualquier género»; el límite conjunto de 12 + 1 no cambia. Fuente: Instructivo de Competencia de Porrismo, firmado el 4-jul-2025. · **Dónde:** Admin › Numérica › Cupos · Delegado › Declaración numérica · **Documentado en:** HU-IN-01, HU-IN-02 · 2026-12-21 · código en GitHub: [96a3148](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/96a3148)
 
 ## v0.11.1 · 2026-12-18 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/compare/8d3ab4e...528957c)
 
