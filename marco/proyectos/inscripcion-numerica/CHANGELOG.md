@@ -2,6 +2,13 @@
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
 
+## Sin publicar
+
+### Demo
+
+- `CH-102` **Ajuste**: El menú Inscripciones y la línea de etapas muestran las fechas de la lista larga y de la nominal que configuró el Admin (antes eran fijas) · **Dónde:** Menú Inscripciones · Etapas · **Documentado en:** HU-LL-P08, HU-NO-P11 · 2026-12-21 · código en GitHub: [2cca549](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/2cca549)
+- `CH-101` **Nuevo**: Admin: la lista larga y la nominal tienen pestañas «Delegaciones · Configuración de la fase», con la ventana de registro editable hasta la apertura, las etapas de la fase y lo heredado de las fases anteriores en solo lectura — Antes sus fechas solo cambiaban desde Simular. Cada fase abre después del cierre de la anterior y cierra antes de que abra la siguiente; si no, no se guarda y se explica el motivo. En la nominal se aclara que el cierre sigue siendo del comité organizador o de la fecha. _(admin)_ · **Dónde:** Admin › Lista larga › Configuración de la fase · Admin › Nominal › Configuración de la fase · **Documentado en:** HU-LL-P08, HU-NO-P11 · 2026-12-21 · [abrir en la demo](../../../admin.html#lista-larga/configuracion) · código en GitHub: [2cca549](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/commit/2cca549)
+
 ## v0.11.2 · 2026-12-21 · [ver en GitHub](https://github.com/jguzman-naowee/design-demo-inscripcion-numerica/compare/528957c...96e5b6e)
 
 ### Demo

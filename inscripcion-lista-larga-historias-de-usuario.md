@@ -13,6 +13,7 @@
 - **HU-LL-P05** · Delegado · Ver sus cupos y el avance
 - **HU-LL-P06** · Admin y comité · Seguir la lista larga de todas las delegaciones
 - **HU-LL-P07** · Todos · Descargar la lista larga
+- **HU-LL-P08** · Admin · Configurar la ventana de la lista larga
 
 ---
 
@@ -123,12 +124,28 @@ frente a lo que declaró, para hacer seguimiento sin poder editar.
   modalidad, pruebas y rol.
 - El admin y el comité descargan el resumen por delegación: inscritos y declarados por rol.
 
+## HU-LL-P08 — Configurar la ventana de la lista larga (admin)
+
+> Origen: Jorge Guzmán, 21-dic-2026: cada fase con su propia «Configuración de la fase», como la numérica.
+
+**Historia:** Como admin de plataforma, quiero fijar la apertura y el cierre de la lista larga, para que la fase abra y cierre en las fechas del evento sin depender de una fecha fija.
+
+**Criterios de aceptación:**
+
+- El admin ve dos pestañas en la lista larga, con el mismo formato que la numérica: «Delegaciones» y «Configuración de la fase». La pestaña abierta queda en la ruta (#lista-larga/configuracion).
+- La ventana de registro tiene apertura y cierre con fecha y hora. En «Sin configurar» los campos nacen vacíos y en edición; en «Aún no abre» se editan con Editar, Cancelar y Guardar. Con la fase abierta o cerrada las fechas quedan fijas.
+- Nada se aplica hasta Guardar. Guardar desde «Sin configurar» pasa la fase a «Aún no abre».
+- Orden entre fases: la apertura va después del cierre de la numérica y el cierre antes de la apertura de la nominal. Si no se cumple, no se guarda y se explica el motivo con la fecha que choca.
+- «Estado de la fase» muestra el momento actual y las etapas: edición de la configuración, inscripción de las delegaciones y cierre, cada una con su fecha.
+- «Heredado de las fases anteriores», en solo lectura: la ventana de la numérica y el % de sobreestimación que fija el máximo de cada delegación. Se cambian en su propia fase.
+- El menú Inscripciones y la línea de etapas muestran las fechas guardadas.
+
 ---
 
 ## Abiertos
 
 - **Edad:** la nominal da por hecho que la edad «ya se validó en la lista larga», pero la demo solo limita
   la fecha de nacimiento (1980 a 2015); no valida la edad por deporte. Falta la regla de negocio.
-- **Ventana de la lista larga:** la demo sí simula el ciclo (Sin configurar, Aún no abre, Abierta y Cerrada)
-  desde el panel «Simular»; con la fase cerrada la lista queda en firme y no se puede inscribir.
+- **Ventana de la lista larga:** el admin la fija en «Configuración de la fase» (HU-LL-P08); el panel «Simular»
+  sigue cambiando el momento. Con la fase cerrada la lista queda en firme y no se puede inscribir.
 - **Pruebas:** Marcha ↔ «Media Maratón Marcha» y si los deportes por peso se limitan a una sola categoría.

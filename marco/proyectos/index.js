@@ -801,7 +801,39 @@ window.PROYECTOS = [
       "vistas": "docs/vistas.json"
     },
     "cambios": {
-      "pendiente": [],
+      "pendiente": [
+        {
+          "id": "CH-101",
+          "tipo": "nuevo",
+          "texto": "Admin: la lista larga y la nominal tienen pestañas «Delegaciones · Configuración de la fase», con la ventana de registro editable hasta la apertura, las etapas de la fase y lo heredado de las fases anteriores en solo lectura",
+          "detalle": "Antes sus fechas solo cambiaban desde Simular. Cada fase abre después del cierre de la anterior y cierra antes de que abra la siguiente; si no, no se guarda y se explica el motivo. En la nominal se aclara que el cierre sigue siendo del comité organizador o de la fecha.",
+          "donde": "Admin › Lista larga › Configuración de la fase · Admin › Nominal › Configuración de la fase",
+          "hu": [
+            "HU-LL-P08",
+            "HU-NO-P11"
+          ],
+          "fecha": "2026-12-21",
+          "app": "admin",
+          "ver": "../../../admin.html#lista-larga/configuracion",
+          "commits": [
+            "2cca549"
+          ]
+        },
+        {
+          "id": "CH-102",
+          "tipo": "ajuste",
+          "texto": "El menú Inscripciones y la línea de etapas muestran las fechas de la lista larga y de la nominal que configuró el Admin (antes eran fijas)",
+          "donde": "Menú Inscripciones · Etapas",
+          "hu": [
+            "HU-LL-P08",
+            "HU-NO-P11"
+          ],
+          "fecha": "2026-12-21",
+          "commits": [
+            "2cca549"
+          ]
+        }
+      ],
       "versiones": [
         {
           "version": "0.11.2",

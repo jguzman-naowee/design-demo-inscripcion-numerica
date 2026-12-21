@@ -16,6 +16,7 @@
 - **HU-NO-P08** · Admin · Aprobar o rechazar la solicitud de sobreestimación
 - **HU-NO-P09** · Comité · Promover o no promover en lote y completar cupos
 - **HU-NO-P10** · Comité, admin y delegado · Consultar el perfil del deportista
+- **HU-NO-P11** · Admin · Configurar la ventana de la nominal
 
 ---
 
@@ -310,3 +311,18 @@ la tabla de la nominal, para ver sus datos y su deporte antes de decidir o al co
   la vez? Hoy llega a una modalidad y a una delegación.
 - **Registro de las acciones en lote:** ¿cada acción en lote deja un registro auditable (quién, cuándo,
   a quiénes)? Hoy no se guarda.
+
+## HU-NO-P11 — Configurar la ventana de la nominal (admin)
+
+> Origen: Jorge Guzmán, 21-dic-2026: cada fase con su propia «Configuración de la fase», como la numérica.
+
+**Historia:** Como admin de plataforma, quiero fijar la apertura y el cierre de la inscripción nominal, para que el comité organizador promueva dentro de las fechas del evento.
+
+**Criterios de aceptación:**
+
+- El admin ve dos pestañas en la nominal, con el mismo formato que la numérica: «Delegaciones» y «Configuración de la fase». La pestaña abierta queda en la ruta (#nominal/configuracion).
+- La ventana de registro se edita igual que en la lista larga (HU-LL-P08): vacía y en edición en «Sin configurar», con Editar, Cancelar y Guardar en «Aún no abre», y fija con la fase abierta o cerrada.
+- Orden entre fases: la apertura va después del cierre de la lista larga. Si no se cumple, no se guarda y se explica el motivo.
+- El admin fija las fechas, pero no cierra la fase: el cierre sigue siendo del comité organizador, a mano o solo al llegar la fecha de cierre (HU-NO-P04). La pestaña lo dice así y no tiene botón de cierre.
+- «Heredado de las fases anteriores», en solo lectura: las ventanas de la numérica y de la lista larga, y que en la nominal no aplica la sobreestimación (vuelve el cupo oficial).
+- El menú Inscripciones y la línea de etapas muestran las fechas guardadas.
