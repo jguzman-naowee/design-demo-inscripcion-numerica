@@ -73,6 +73,33 @@
       ]
     },
     {
+      "id": "instructivos",
+      "titulo": "Instructivos de competencia (Porrismo, Vela)",
+      "sub": "Instructivos oficiales de los Juegos Deportivos Nacionales 2027. La transcripción es para consulta; ante cualquier diferencia manda el PDF.",
+      "items": [
+        {
+          "titulo": "Instructivo de Porrismo · transcripción",
+          "url": "anexos/insumos/instructivos/Instructivo-JDN-2027-Porrismo.md",
+          "desc": "Cupos por prueba, suplentes y plan escalonado. Firmado el 4 de julio de 2025. Pom y Hip Hop, de cualquier sexo."
+        },
+        {
+          "titulo": "Instructivo de Porrismo · PDF oficial",
+          "url": "https://drive.google.com/file/d/1j9fdBTVzewa-7Hu76I5ECf0O5wB185-B/view",
+          "desc": "Original en Google Drive."
+        },
+        {
+          "titulo": "Instructivo de Vela · transcripción",
+          "url": "anexos/insumos/instructivos/Instructivo-JDN-2027-Vela.md",
+          "desc": "Cupos por prueba, suplentes y plan escalonado. Firmado el 8 de septiembre de 2025. 1 suplente por prueba y por género."
+        },
+        {
+          "titulo": "Instructivo de Vela · PDF oficial",
+          "url": "https://drive.google.com/file/d/1V7whrXUWkMw-Aq-fQzMJrlWfD2SDvqBi/view",
+          "desc": "Original en Google Drive."
+        }
+      ]
+    },
+    {
       "id": "apoyo",
       "titulo": "Material de apoyo",
       "items": [
