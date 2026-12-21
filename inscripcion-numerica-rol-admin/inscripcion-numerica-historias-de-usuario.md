@@ -66,7 +66,7 @@
 **Criterios de aceptación:**
 
 - El sistema soporta un cupo propio para las modalidades marcadas como mixtas.
-- El instructivo oficial sí define composiciones mixtas: Tiro con Arco equipos mixtos (1 atleta de cada género), Natación artística equipos (máximo 2 hombres), Porrismo Nivel 4 (4 MASC + 8 FEM + 1 suplente de cualquier género), Triatlón relevo (2 FEM + 2 MASC).
+- El instructivo oficial sí define composiciones mixtas: Tiro con Arco equipos mixtos (1 atleta de cada género), Natación artística equipos (máximo 2 hombres), Porrismo Nivel 4 (8 MASC + 4 FEM + 1 suplente de cualquier género), Triatlón relevo (2 FEM + 2 MASC).
 
 **Adjuntos/referencias:** Inscripción_Numérica_V3.xlsx · DEPORTES MODALIDADES JN 2027.xlsx
 
@@ -90,7 +90,7 @@
 
 ## Notas de revisión (8-oct-2026)
 
-- Cupos por género: la hoja de reglas trae cupos distintos según el género en varias modalidades (Boxeo 13+3 y 12+3; Rifle 27+3 y 21+3; Cheer nivel 4 con 4 MASC + 8 FEM). El parámetro debe guardar atletas y suplentes por modalidad y género, no un solo valor por modalidad.
+- Cupos por género: la hoja de reglas trae cupos distintos según el género en varias modalidades (Boxeo 13+3 y 12+3; Rifle 27+3 y 21+3; Cheer nivel 4 con 8 MASC + 4 FEM). El parámetro debe guardar atletas y suplentes por modalidad y género, no un solo valor por modalidad.
 - Géneros habilitados: no todas las modalidades admiten los tres géneros. El parámetro debe registrar cuáles aplican.
 - Celdas combinadas: en la hoja de reglas, los cupos de varias modalidades comparten celda. La carga debe asignar ese valor a cada modalidad de la celda.
 - Modalidades sin cupo: Billar y Lucha no tienen cupo en la hoja. Definir si se cargan sin tope o se bloquean. (Resuelto en D4, revisado: el Admin les asigna cupo.)

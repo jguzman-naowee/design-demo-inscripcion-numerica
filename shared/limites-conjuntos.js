@@ -23,7 +23,7 @@ window.INSCNUM_LC={
  "tiro-deportivo--pistola":{a:48,s:null},
  "triatlon--triathlon":{a:14,s:null},
  "triatlon--duathlon":{a:14,s:null},
- "vela--tabla-a-vela-wingfoil":{a:3,s:null},
- "vela--bote-optimist":{a:3,s:null},
- "vela--bote-snipe":{a:2,s:null}
+ "vela--tabla-a-vela-wingfoil":{a:3,s:1},
+ "vela--bote-optimist":{a:3,s:1},
+ "vela--bote-snipe":{a:2,s:1}
 };

@@ -87,7 +87,7 @@ window.CASOS = [
       {
         "t": "note",
         "sel": "iframe[name=\"maqueta\"] >> #a4-limites [data-r=\"porrismo-exhibicion--cheer-nivel-4\"]",
-        "body": "Por ejemplo, Porrismo Nivel 4 (Cheer): 4 hombres y 8 mujeres, y un límite conjunto de 12 atletas + 1 suplente. Cada género conserva su cupo y además aplica el total."
+        "body": "Por ejemplo, Porrismo Nivel 4 (Cheer): 8 hombres y 4 mujeres, y un límite conjunto de 12 atletas + 1 suplente. Cada género conserva su cupo y además aplica el total."
       },
       {
         "t": "goto",
@@ -174,7 +174,7 @@ window.CASOS = [
       {
         "t": "note",
         "sel": "iframe[name=\"maqueta\"] >> #a1-nv-u",
-        "body": "ILCA 7, Optimist, Sunfish, Snipe… La prueba mixta sin suplentes en la hoja queda «sin suplentes»."
+        "body": "ILCA 7, Optimist, Sunfish, Snipe… Cada prueba lleva 1 suplente por género; las mixtas aceptan atletas de cualquier sexo."
       },
       {
         "t": "goto",

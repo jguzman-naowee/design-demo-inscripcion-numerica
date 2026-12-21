@@ -2982,16 +2982,16 @@ window.INSCNUM_DATA = {
     "X": true
    },
    "masc": {
-    "atletas": 4,
-    "suplentes": null,
-    "nota": null
-   },
-   "fem": {
     "atletas": 8,
     "suplentes": null,
     "nota": null
    },
-   "mixtaComposicion": "MASC 4 / FEM 8 + 1 suplente de cualquier género",
+   "fem": {
+    "atletas": 4,
+    "suplentes": null,
+    "nota": null
+   },
+   "mixtaComposicion": "MASC 8 / FEM 4 + 1 suplente de cualquier género",
    "notas": [],
    "minimo": null,
    "topeDelegacion": null,
@@ -3024,7 +3024,7 @@ window.INSCNUM_DATA = {
     "suplentes": null,
     "nota": null
    },
-   "mixtaComposicion": "MASC 6 + 1 suplentes",
+   "mixtaComposicion": "6 de cualquier sexo + 1 suplente",
    "notas": [],
    "minimo": null,
    "topeDelegacion": null,
@@ -3057,7 +3057,7 @@ window.INSCNUM_DATA = {
     "suplentes": null,
     "nota": null
    },
-   "mixtaComposicion": "MASC 6 + 1 suplentes",
+   "mixtaComposicion": "6 de cualquier sexo + 1 suplente",
    "notas": [],
    "minimo": null,
    "topeDelegacion": null,
@@ -4054,7 +4054,7 @@ window.INSCNUM_DATA = {
    },
    "masc": {
     "atletas": 3,
-    "suplentes": null,
+    "suplentes": 1,
     "nota": null
    },
    "fem": {
@@ -4062,7 +4062,7 @@ window.INSCNUM_DATA = {
     "suplentes": null,
     "nota": null
    },
-   "mixtaComposicion": "MASC 3",
+   "mixtaComposicion": "3 de cualquier sexo + 1 suplente",
    "notas": [],
    "minimo": null,
    "topeDelegacion": null,
@@ -4170,7 +4170,7 @@ window.INSCNUM_DATA = {
    },
    "masc": {
     "atletas": 3,
-    "suplentes": null,
+    "suplentes": 1,
     "nota": null
    },
    "fem": {
@@ -4178,7 +4178,7 @@ window.INSCNUM_DATA = {
     "suplentes": null,
     "nota": null
    },
-   "mixtaComposicion": "MASC 3",
+   "mixtaComposicion": "3 de cualquier sexo + 1 suplente",
    "notas": [],
    "minimo": null,
    "topeDelegacion": null,
@@ -4320,16 +4320,16 @@ window.INSCNUM_DATA = {
     "X": true
    },
    "masc": {
-    "atletas": 1,
-    "suplentes": null,
+    "atletas": 2,
+    "suplentes": 1,
     "nota": null
    },
    "fem": {
-    "atletas": 1,
+    "atletas": null,
     "suplentes": null,
     "nota": null
    },
-   "mixtaComposicion": "MASC 1 / FEM 1",
+   "mixtaComposicion": "2 de cualquier sexo + 1 suplente",
    "notas": [],
    "minimo": null,
    "topeDelegacion": null,
@@ -8354,7 +8354,7 @@ window.INSCNUM_DATA = {
     {
      "deporte": "VELA",
      "modalidad": "Bote - Optimist",
-     "cupo": "Mixto 3 («MASC 3»)"
+     "cupo": "Mixto 3+1 («3 de cualquier sexo + 1 suplente»)"
     },
     {
      "deporte": "VELA",
@@ -8364,7 +8364,7 @@ window.INSCNUM_DATA = {
     {
      "deporte": "VELA",
      "modalidad": "Bote - Snipe",
-     "cupo": "Mixto 2 («MASC 1 / FEM 1»)"
+     "cupo": "Mixto 2+1 («2 de cualquier sexo + 1 suplente»)"
     }
    ],
    "tipo": "agrupacion",
@@ -8387,7 +8387,7 @@ window.INSCNUM_DATA = {
     {
      "deporte": "VELA",
      "modalidad": "Tabla a Vela - Wingfoil",
-     "cupo": "Mixto 3 («MASC 3»)"
+     "cupo": "Mixto 3+1 («3 de cualquier sexo + 1 suplente»)"
     },
     {
      "deporte": "VELA",
@@ -8423,7 +8423,7 @@ window.INSCNUM_DATA = {
     {
      "deporte": "PORRISMO (Exhibición)",
      "modalidad": "CHEER-NIVEL 4",
-     "cupo": "Mixto 12 («MASC 4 / FEM 8 + 1 suplente de cualquier género»)"
+     "cupo": "Mixto 12 («MASC 8 / FEM 4 + 1 suplente de cualquier género»)"
     }
    ],
    "tipo": "agrupacion",
@@ -8443,12 +8443,12 @@ window.INSCNUM_DATA = {
     {
      "deporte": "PORRISMO (Exhibición)",
      "modalidad": "PERFORMANCE CHEER-POMP",
-     "cupo": "Mixto 6 («MASC 6 + 1 suplentes»)"
+     "cupo": "Mixto 6+1 («6 de cualquier sexo + 1 suplente»)"
     },
     {
      "deporte": "PORRISMO (Exhibición)",
      "modalidad": "PERFORMANCE CHEER-HIPHOP",
-     "cupo": "Mixto 6 («MASC 6 + 1 suplentes»)"
+     "cupo": "Mixto 6+1 («6 de cualquier sexo + 1 suplente»)"
     }
    ],
    "tipo": "agrupacion",
@@ -8480,7 +8480,7 @@ window.INSCNUM_DATA = {
     {
      "id": "vela--bote-optimist",
      "modalidad": "Optimist",
-     "cupo": "Mixto 3 («MASC 3»)"
+     "cupo": "Mixto 3+1 («3 de cualquier sexo + 1 suplente»)"
     },
     {
      "id": "vela--bote-sunfish",
@@ -8490,7 +8490,7 @@ window.INSCNUM_DATA = {
     {
      "id": "vela--bote-snipe",
      "modalidad": "Snipe",
-     "cupo": "Mixto 2 («MASC 1 / FEM 1»)"
+     "cupo": "Mixto 2+1 («2 de cualquier sexo + 1 suplente»)"
     }
    ],
    "criterio": "Tope = mayor cupo documentado del grupo, para no bloquear de más",
@@ -8522,7 +8522,7 @@ window.INSCNUM_DATA = {
      "fuente": "HOJA",
      "confirmado": true,
      "agrupacion": true,
-     "citaHoja": "Optimist: MASC 3 · Snipe: MASC 1 / FEM 1"
+     "citaHoja": "Optimist: 3 de cualquier sexo + 1 suplente · Snipe: 2 de cualquier sexo + 1 suplente"
     }
    ]
   },
@@ -8535,7 +8535,7 @@ window.INSCNUM_DATA = {
     {
      "id": "vela--tabla-a-vela-wingfoil",
      "modalidad": "Tabla a Vela - Wingfoil",
-     "cupo": "Mixto 3 («MASC 3»)"
+     "cupo": "Mixto 3+1 («3 de cualquier sexo + 1 suplente»)"
     },
     {
      "id": "vela--tabla-kite-formula-kite",
@@ -8577,7 +8577,7 @@ window.INSCNUM_DATA = {
      "fuente": "HOJA",
      "confirmado": true,
      "agrupacion": true,
-     "citaHoja": "Tabla a Vela - Wingfoil: MASC 3"
+     "citaHoja": "Tabla a Vela - Wingfoil: 3 de cualquier sexo + 1 suplente"
     }
    ]
   },
@@ -8595,7 +8595,7 @@ window.INSCNUM_DATA = {
     {
      "id": "porrismo-exhibicion--cheer-nivel-4",
      "modalidad": "Cheer Nivel 4",
-     "cupo": "Mixto 12 («MASC 4 / FEM 8 + 1 suplente de cualquier género»)"
+     "cupo": "Mixto 12 («MASC 8 / FEM 4 + 1 suplente de cualquier género»)"
     }
    ],
    "criterio": "Tope = mayor cupo documentado del grupo, para no bloquear de más",
@@ -8627,7 +8627,7 @@ window.INSCNUM_DATA = {
      "fuente": "HOJA",
      "confirmado": true,
      "agrupacion": true,
-     "citaHoja": "Cheer Nivel 4: MASC 4 / FEM 8 + 1 suplente de cualquier género"
+     "citaHoja": "Cheer Nivel 4: MASC 8 / FEM 4 + 1 suplente de cualquier género"
     }
    ]
   },
@@ -8640,12 +8640,12 @@ window.INSCNUM_DATA = {
     {
      "id": "porrismo-exhibicion--performance-cheer-pomp",
      "modalidad": "Performance Cheer Pomp",
-     "cupo": "Mixto 6 («MASC 6 + 1 suplentes»)"
+     "cupo": "Mixto 6+1 («6 de cualquier sexo + 1 suplente»)"
     },
     {
      "id": "porrismo-exhibicion--performance-cheer-hiphop",
      "modalidad": "Performance Cheer Hip Hop",
-     "cupo": "Mixto 6 («MASC 6 + 1 suplentes»)"
+     "cupo": "Mixto 6+1 («6 de cualquier sexo + 1 suplente»)"
     }
    ],
    "criterio": "Tope = mayor cupo documentado del grupo, para no bloquear de más",
@@ -8677,7 +8677,7 @@ window.INSCNUM_DATA = {
      "fuente": "HOJA",
      "confirmado": true,
      "agrupacion": true,
-     "citaHoja": "Performance Cheer Pomp: MASC 6 + 1 suplentes · Performance Cheer Hip Hop: MASC 6 + 1 suplentes"
+     "citaHoja": "Performance Cheer Pomp: 6 de cualquier sexo + 1 suplente · Performance Cheer Hip Hop: 6 de cualquier sexo + 1 suplente"
     }
    ]
   }

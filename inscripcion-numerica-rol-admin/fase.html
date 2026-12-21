@@ -327,10 +327,10 @@ function two(n){return (n<10?'0':'')+n}
 function stamp(){var d=new Date();return two(d.getDate())+'-'+two(d.getMonth()+1)+'-'+d.getFullYear()+' '+two(d.getHours())+':'+two(d.getMinutes())}
 function fdate(iso){var p=iso.split('-');return p[2]+'-'+p[1]+'-'+p[0]}
 
-/* Composición mixta: la hoja la trae como texto («MASC 4 / FEM 8 + 1 suplente…»); se parte en campos editables. */
+/* Composición mixta: la hoja la trae como texto («MASC 8 / FEM 4…» o «6 de cualquier sexo…»); se parte en campos editables. */
 function parseCmp(t){var c={M:[null,null],F:[null,null],A:0,Ag:/cualquier g/i.test(t),T:null},
- m=/MASC\s*(\d+)/i.exec(t),f=/FEM\s*(\d+)/i.exec(t),s=/\+\s*(\d+)\s*suplentes?/i.exec(t),tt=/^\s*(\d+)\s*;/.exec(t),mx=/m[aá]x(?:imo)?\.?\s*(\d+)\s*hombres/i.exec(t);
- if(m)c.M=[+m[1],+m[1]];if(f)c.F=[+f[1],+f[1]];if(s)c.A=+s[1];if(tt)c.T=+tt[1];if(mx)c.M=[null,+mx[1]];return c}
+ m=/MASC\s*(\d+)/i.exec(t),f=/FEM\s*(\d+)/i.exec(t),s=/\+\s*(\d+)\s*suplentes?/i.exec(t),tt=/^\s*(\d+)\s*;/.exec(t),mx=/m[aá]x(?:imo)?\.?\s*(\d+)\s*hombres/i.exec(t),cs=/(\d+)\s*de cualquier sexo/i.exec(t);
+ if(cs)c.T=+cs[1];if(m)c.M=[+m[1],+m[1]];if(f)c.F=[+f[1],+f[1]];if(s)c.A=+s[1];if(tt)c.T=+tt[1];if(mx)c.M=[null,+mx[1]];return c}
 function partG(l,w,v){if(v[1]==null)return '';if(v[0]!=null&&v[0]===v[1])return v[1]+' '+l;if(v[0])return v[0]+'–'+v[1]+' '+l;return 'máx. '+v[1]+' '+w}
 function cmpText(c){var p=[],m=partG('MASC','hombres',c.M),f=partG('FEM','mujeres',c.F),t='';
  if(m)p.push(m);if(f)p.push(f);t=p.join(' + ');
@@ -1104,7 +1104,7 @@ mountTour({
   purpose:'Como administrador de la plataforma, quiero parametrizar el cupo de las modalidades de composición mixta, para que las delegaciones puedan declarar equipos mixtos dentro del tope reglamentario.',
   steps:[
    {board:'a4',sel:'#a4-limites',body:'Las modalidades con cupos mixtos por sus pruebas habilitan <b>Hombres y Mujeres</b>, y el límite general es la <b>suma de ambos</b>: atletas con atletas y suplentes con suplentes.'},
-   {board:'a4',sel:'#a4-limites [data-r="porrismo-exhibicion--cheer-nivel-4"]',body:'Por ejemplo, Porrismo Nivel 4 (Cheer): 4 hombres y 8 mujeres, y un límite conjunto de <b>12 atletas + 1 suplente</b>. Cada género conserva su cupo y además aplica el total.'},
+   {board:'a4',sel:'#a4-limites [data-r="porrismo-exhibicion--cheer-nivel-4"]',body:'Por ejemplo, Porrismo Nivel 4 (Cheer): 8 hombres y 4 mujeres, y un límite conjunto de <b>12 atletas + 1 suplente</b>. Cada género conserva su cupo y además aplica el total.'},
    {board:'a3',sel:'#a3 #f-lca',open:'#a3-ex button[data-e="lc"]',body:'El <b>cupo máximo (entre ambos)</b> va primero, junto al mínimo, y se edita aquí y reparte el cupo: al cambiar Hombres, el máximo de Mujeres se recalcula en vivo (y al revés). <b>No admite negativos</b> y, si ya hay delegaciones que declararon la modalidad, avisa antes de guardar.'},
   ]},
  'HU-IN-03':{rol:'Administrador de la plataforma',title:'Ventana de la fase de inscripción numérica',
