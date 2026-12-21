@@ -822,8 +822,8 @@ window.PROYECTOS = [
         {
           "id": "CH-102",
           "tipo": "ajuste",
-          "texto": "El menú Inscripciones y la línea de etapas muestran las fechas de la lista larga y de la nominal que configuró el Admin (antes eran fijas)",
-          "donde": "Menú Inscripciones · Etapas",
+          "texto": "La línea de etapas muestra las fechas de la lista larga y de la nominal que configuró el Admin (antes eran fijas)",
+          "donde": "Etapas de inscripción",
           "hu": [
             "HU-LL-P08",
             "HU-NO-P11"

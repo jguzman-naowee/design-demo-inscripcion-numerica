@@ -138,7 +138,7 @@ frente a lo que declaró, para hacer seguimiento sin poder editar.
 - Orden entre fases: la apertura va después del cierre de la numérica y el cierre antes de la apertura de la nominal. Si no se cumple, no se guarda y se explica el motivo con la fecha que choca.
 - «Estado de la fase» muestra el momento actual y las etapas: edición de la configuración, inscripción de las delegaciones y cierre, cada una con su fecha.
 - «Heredado de las fases anteriores», en solo lectura: la ventana de la numérica y el % de sobreestimación que fija el máximo de cada delegación. Se cambian en su propia fase.
-- El menú Inscripciones y la línea de etapas muestran las fechas guardadas.
+- La línea de etapas muestra las fechas guardadas.
 
 ---
 

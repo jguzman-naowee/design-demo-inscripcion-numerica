@@ -325,4 +325,4 @@ la tabla de la nominal, para ver sus datos y su deporte antes de decidir o al co
 - Orden entre fases: la apertura va después del cierre de la lista larga. Si no se cumple, no se guarda y se explica el motivo.
 - El admin fija las fechas, pero no cierra la fase: el cierre sigue siendo del comité organizador, a mano o solo al llegar la fecha de cierre (HU-NO-P04). La pestaña lo dice así y no tiene botón de cierre.
 - «Heredado de las fases anteriores», en solo lectura: las ventanas de la numérica y de la lista larga, y que en la nominal no aplica la sobreestimación (vuelve el cupo oficial).
-- El menú Inscripciones y la línea de etapas muestran las fechas guardadas.
+- La línea de etapas muestra las fechas guardadas.

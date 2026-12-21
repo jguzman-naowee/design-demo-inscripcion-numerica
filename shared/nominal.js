@@ -444,7 +444,7 @@ window.InscNumNom = (function () {
       : S.code === 'comite' && faltan.length ? nota('neutral', 'info') + '<b>Para cerrar la inscripción nominal faltan ' + faltan.length + ' delegaciones por finalizar</b><span>' + esc(faltan.slice(0, 6).map(function (x) { return x.nom; }).join(', ') + (faltan.length > 6 ? ' y ' + (faltan.length - 6) + ' más' : '')) + '. Si llega el ' + dmy(ciclo().cierra) + ' sin finalizarlas, la fase cierra sola y se les completan los pendientes: atleta si cabe, si no suplente, si no no promovido.</span>' + NOTA_FIN : '';
     var EST = [['', 'Todas'], ['pend', 'Pendientes'], ['borr', 'Promoción en curso'], ['fin', 'Finalizadas']];
     var tabs = S.code === 'admin' && VT();
-    return cabecera({ title: 'Inscripción nominal por delegación', pill: faseBadge(), acts: acts,
+    return cabecera({ title: 'Inscripción nominal por delegación', pill: faseBadge(), acts: tabs && S.tab === 'config' ? '' : acts,
       p: 'El comité organizador define, dentro del cupo oficial, quiénes de la lista larga viajan a los Juegos.',
       dl: ind('Delegaciones finalizadas', fin, 'de ' + l.length, barra([[fin, C.ok], [borr, C.borr]], l.length) + leyenda([[borr + ' con promoción en curso', C.borr], [(l.length - fin - borr) + ' pendientes', C.vacio]])) +
         ind('Deportistas promovidos', fmt(prom), 'de ' + fmt(tot) + ' inscritos', barra([[prom, C.ok]], tot)) + indCierre() }) +

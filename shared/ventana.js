@@ -20,7 +20,7 @@ window.InscNumVentana = (function () {
   function estado(f) {
     var c = CI.cfg(f);
     if (f === 'nominal' && c.st !== 'sin') {
-      try { var n = (JSON.parse(localStorage.getItem('naowee-inscnum-nominal') || 'null') || {}).cerrada; if (n) { c.st = 'cerrada'; c.label = 'Cerrada'; } } catch (_) { }
+      try { var n = (JSON.parse(localStorage.getItem('naowee-inscnum-nominal') || 'null') || {}).cerrada; if (n) { c.st = 'cerrada'; c.label = 'Cerrada'; c.cerro = n.fecha || ''; } } catch (_) { }
     }
     return c;
   }
@@ -63,7 +63,7 @@ window.InscNumVentana = (function () {
   function etapas(f, c) {
     var i = { abierta: 1, cerrada: 2 }[c.st] || 0, sd = c.st === 'sin', th = { 0: 'informative', 1: 'positive', 2: 'neutral' }[i];
     var L = [['Edición de la configuración', sd ? 'Hasta la apertura, sin definir' : (i > 0 ? 'Terminó el ' : 'Hasta el ') + fh(c.abre)],
-      [TXT[f].reg, sd ? 'Hasta el cierre, sin definir' : (i > 1 ? 'Terminó el ' : 'Hasta el ') + fh(c.cierra)],
+      [TXT[f].reg, sd ? 'Hasta el cierre, sin definir' : c.cerro ? 'Terminó el ' + c.cerro.replace(/\//g, '-') : (i > 1 ? 'Terminó el ' : 'Hasta el ') + fh(c.cierra)],
       ['Cierre', f === 'nominal' ? 'La lista de quienes viajan queda en firme.' : 'Lo inscrito queda en firme.']];
     return L.map(function (x, k) { var t = { title: x[0] + (k === i && !sd ? ' · ahora' : ''), subtitle: x[1] }; if (k === i && !sd) t.nwtTheme = th; return t; });
   }
