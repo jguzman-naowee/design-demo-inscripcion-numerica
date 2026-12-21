@@ -190,6 +190,9 @@
         // En una fase futura se simula que las previas ya cerraron y esa está en curso (DC-025).
         k = i === iv ? 'cur' : 'done';
         sub = i === iv ? 'En curso' : (f.id === 'numerica' ? 'Cerró el ' + dmy(w.cierra) : f.ciclo ? 'Cerró el ' + dmy(window.InscNumCiclo.cfg(f.id).cierra) : sub.replace(/^Hasta el/, 'Cerró el'));
+        // Una fase previa sin configurar no tiene fechas que mostrar: no se pinta cerrada con las de ejemplo.
+        var sinPrev = i < iv && (f.id === 'numerica' ? w.st === 'sin' : f.ciclo && window.InscNumCiclo && window.InscNumCiclo.cfg(f.id).st === 'sin');
+        if (sinPrev) { k = 'next'; sub = 'Sin configurar'; }
       } else if (f.id === 'numerica') {
         k = w.st === 'cerrada' ? 'done' : (w.st === 'abre' || w.st === 'sin' ? 'soon' : 'cur');
         sub = w.st === 'sin' ? 'Sin configurar' : w.st === 'cerrada' ? 'Cerró el ' + dmy(w.cierra) : (w.st === 'abre' ? 'Abre el ' + dmy(w.abre) : 'En curso');
