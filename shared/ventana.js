@@ -1,4 +1,4 @@
-/* Pestaña «Configuración de la fase» del Admin en lista larga y nominal: misma ventana de registro que A5
+/* Pestañas de fase (lista larga y nominal) y «Configuración de la fase» del Admin: misma ventana de registro que A5
    de la numérica, más lo heredado de las fases anteriores en solo lectura. La montan lista-larga.js y nominal.js. */
 window.InscNumVentana = (function () {
   'use strict';
@@ -26,8 +26,11 @@ window.InscNumVentana = (function () {
   }
   function editable(c) { return c.st === 'sin' || c.st === 'antes'; }
 
-  function tabs(f, cur) {
-    return '<nwt-tabs class="vt-tabs" data-vt-tabs="' + f + '" data-tab="' + (cur === 'config' ? 'config' : 'del') + '" aria-label="Secciones de la fase"></nwt-tabs>';
+  var TAB = { del: 'Delegaciones', cambios: 'Cambios de delegación', config: 'Configuración de la fase' };
+  /* `ids` lo decide cada fase según el rol; sin él quedan las dos pestañas del Admin (nominal). */
+  function tabs(f, cur, ids) {
+    ids = ids || ['del', 'config'];
+    return '<nwt-tabs class="vt-tabs" data-vt-tabs="' + f + '" data-tabs="' + ids.join(' ') + '" data-tab="' + (ids.indexOf(cur) >= 0 ? cur : 'del') + '" aria-label="Secciones de la fase"></nwt-tabs>';
   }
 
   function campo(f, id, lbl, type, val, dis) {
@@ -48,7 +51,7 @@ window.InscNumVentana = (function () {
       '<p class="vt-nota">' + esc(nota) + '</p>' +
       '<div class="ll-grid">' + campo(f, 'ao', 'Apertura (fecha)', 'date', v.ao, !d) + campo(f, 'ho', 'Apertura (hora)', 'time', v.ho, !d) +
       campo(f, 'ac', 'Cierre (fecha)', 'date', v.ac, !d) + campo(f, 'hc', 'Cierre (hora)', 'time', v.hc, !d) + '</div>' +
-      '<p class="vt-err" role="alert" hidden></p></section>' + heredado(f) + '</div>' +
+      '<p class="vt-err" role="alert" hidden></p></section>' + heredado(f) + (f === 'lista-larga' ? base2023() : '') + '</div>' +
       '<div class="vt-col vt-col--side"><section class="ll-card" aria-labelledby="vt-e-' + f + '"><div class="ll-bar"><h2 id="vt-e-' + f + '">Estado de la fase</h2>' + badge(PILL[c.st], c.label) + '</div>' +
       '<nwt-timeline class="vt-et" data-props="' + esc(JSON.stringify({ items: etapas(f, c) })) + '"></nwt-timeline>' +
       (f === 'nominal' ? '<p class="vt-nota">El cierre lo hace el comité organizador a mano, o la fase cierra sola al llegar la fecha de cierre.</p>' : '') +
@@ -64,7 +67,7 @@ window.InscNumVentana = (function () {
     var i = { abierta: 1, cerrada: 2 }[c.st] || 0, sd = c.st === 'sin', th = { 0: 'informative', 1: 'positive', 2: 'neutral' }[i];
     var L = [['Edición de la configuración', sd ? 'Hasta la apertura, sin definir' : (i > 0 ? 'Terminó el ' : 'Hasta el ') + fh(c.abre)],
       [TXT[f].reg, sd ? 'Hasta el cierre, sin definir' : c.cerro ? 'Terminó el ' + c.cerro.replace(/\//g, '-') : (i > 1 ? 'Terminó el ' : 'Hasta el ') + fh(c.cierra)],
-      ['Cierre', f === 'nominal' ? 'La lista de quienes viajan queda en firme.' : 'Lo inscrito queda en firme.']];
+      ['Cierre', f === 'nominal' ? 'La lista de quienes viajan queda en firme.' : 'Lo inscrito queda en firme, salvo los casos en revisión.']];
     return L.map(function (x, k) { var t = { title: x[0] + (k === i && !sd ? ' · ahora' : ''), subtitle: x[1] }; if (k === i && !sd) t.nwtTheme = th; return t; });
   }
   /* Lo heredado se ve aquí pero se cambia en su propia fase. */
@@ -79,17 +82,27 @@ window.InscNumVentana = (function () {
     return '<section class="ll-card" aria-labelledby="vt-r-' + f + '"><div class="ll-bar"><h2 id="vt-r-' + f + '">Heredado de las fases anteriores</h2>' + badge('neutral', 'Solo lectura') + '</div>' +
       '<p class="vt-nota">Se configura en su propia fase; aquí se muestra para tener a la vista todo lo que rige.</p><dl class="vt-dl">' + filas.join('') + '</dl></section>';
   }
+  /* La base ya viene cargada (D2): la tarjeta informa, sin acción de carga. */
+  function base2023() {
+    var B = (window.InscNumCambios || {}).INFO; if (!B) return '';
+    return '<section class="ll-card" aria-labelledby="vt-b23"><div class="ll-bar"><h2 id="vt-b23">Base 2023</h2>' + badge('neutral', 'Solo lectura') + '</div>' +
+      '<p class="vt-nota">Con esta base se detecta a quien compitió por otra delegación en 2023.</p><dl class="vt-dl">' +
+      fila('Registros', String(B.registros).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' deportistas', B.evento) +
+      fila('Recibida el', B.recibida.replace(/\//g, '-'), 'Origen: ' + B.origen) +
+      fila('Cruce', 'Cruce por número de documento', 'Al inscribir uno a uno o por archivo') + '</dl></section>';
+  }
   function fila(t, v, n) { return '<div><dt>' + esc(t) + '</dt><dd><span>' + esc(v) + '</span>' + (n ? '<small>' + esc(n) + '</small>' : '') + '</dd></div>'; }
 
   /* Conecta lo que es propiedad (items de nwt-tabs y nwt-timeline) y revalida el borrador. */
   function wire(root) {
     if (!root) return;
     [].forEach.call(root.querySelectorAll('nwt-tabs[data-vt-tabs]'), function (t) {
-      var set = function () { t.items = [{ id: 'del', label: 'Delegaciones', value: 'del' }, { id: 'config', label: 'Configuración de la fase', value: 'config' }]; t.value = t.getAttribute('data-tab'); };
+      var ids = t.getAttribute('data-tabs').split(' ');
+      var set = function () { t.items = ids.map(function (i) { return { id: i, label: TAB[i], value: i }; }); t.value = t.getAttribute('data-tab'); };
       if (window.customElements && !customElements.get('nwt-tabs')) customElements.whenDefined('nwt-tabs').then(set); else set();
       if (t._vt) return; t._vt = 1;
       t.addEventListener('nwtChange', function (e) {
-        var v = e.detail && (e.detail.value || e.detail); if (v !== 'del' && v !== 'config') return;
+        var v = e.detail && (e.detail.value || e.detail); if (ids.indexOf(v) < 0) return;
         if (v === t.getAttribute('data-tab')) return;
         try { window.dispatchEvent(new CustomEvent('inscnum-fase-tab', { detail: { fase: t.getAttribute('data-vt-tabs'), tab: v } })); } catch (_) { }
       });

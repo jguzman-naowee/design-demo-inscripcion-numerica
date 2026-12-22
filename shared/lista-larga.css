@@ -43,12 +43,16 @@
 
 .ll-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
 .ll-kpis--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ll-kpis--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 760px) { .ll-kpis--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .ll-kpi { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
 .ll-kpi__l { font-size: 13px; color: var(--text-secondary); }
 .ll-kpi__v { font-size: 26px; font-weight: 600; }
 .ll-kpi__v small { font-size: 14px; font-weight: 400; color: var(--text-secondary); }
 .ll-kpi--ok { background: var(--naotech-positive-color-100); border-color: transparent; }
 .ll-kpi--ok .ll-kpi__l, .ll-kpi--ok .ll-kpi__v { color: var(--naotech-positive-color-800); }
+.ll-kpi--camb { background: var(--naotech-informative-color-100); border-color: transparent; }
+.ll-kpi--camb .ll-kpi__l, .ll-kpi--camb .ll-kpi__v { color: var(--naotech-informative-color-900); }
 .ll-kpi--bad { background: var(--naotech-negative-color-050); border-color: transparent; }
 .ll-kpi--bad .ll-kpi__l, .ll-kpi--bad .ll-kpi__v { color: var(--naotech-caution-color-900); }
 
@@ -298,3 +302,29 @@
 .ll-dt.nwt-datatable--cards .nwt-datatable__cell[data-label]:not(.ll-go)::before { content: attr(data-label); display: block; margin-bottom: var(--naotech-sizing-2); font-size: var(--naotech-caption-font-size); font-weight: var(--naotech-font-weight-semibold); color: var(--text-secondary); }
 /* DC-161: nwt-datatable ignora `size` y reparte igual; plantilla fija con «Modalidades completas» angosta. */
 .ll-dt.ll-dt--del { --nwt-datatable-fallback-columns: minmax(150px, 2.2fr) minmax(72px, 1fr) minmax(88px, 1fr) 140px 96px minmax(96px, 1fr) 112px !important; }
+
+/* Cambio de delegación: avisos, estado apilado y diálogo del caso. */
+.ll-avisos { display: flex; flex-direction: column; gap: 12px; }
+.ll-aviso__acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.ll-est { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+.ll-est small { font-size: 12px; line-height: 16px; color: var(--text-secondary); }
+.ll-cruce { grid-column: 1 / -1; }
+.ll-cruce:empty { display: none; }
+.ll-caso { display: flex; flex-direction: column; gap: 16px; padding: 20px 24px; }
+.ll-cert { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+/* Mismo motivo que DC-161: plantillas fijas para que quepan la etiqueta y las acciones. */
+.ll-dt.ll-dt--ins { --nwt-datatable-fallback-columns: minmax(88px, 1.4fr) 88px 52px minmax(80px, 1fr) minmax(80px, 2fr) minmax(64px, 1fr) 152px 120px !important; }
+.ll-dt.ll-dt--ins7 { --nwt-datatable-fallback-columns: minmax(80px, 1.4fr) 88px 52px minmax(80px, 1fr) minmax(80px, 2fr) minmax(64px, 1fr) 152px !important; }
+.ll-dt.ll-dt--fuera { --nwt-datatable-fallback-columns: minmax(152px, 1.4fr) 88px minmax(120px, 1.6fr) minmax(88px, 1fr) minmax(140px, 1.6fr) 104px !important; }
+.ll-th { white-space: normal; line-height: 16px; }
+/* Bandeja del Comité y el Admin: «Ver documentos» arriba y la decisión debajo cuando no caben en línea. */
+.ll-del__camb { display: block; margin-top: 6px; }
+.ll-ban__seg { max-width: 100%; overflow-x: auto; }
+.ll-ban__acts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.ll-ban__acts > span { display: inline-flex; gap: 8px; }
+.ll-dt.ll-dt--ban { --nwt-datatable-fallback-columns: minmax(112px, 1.4fr) 112px minmax(80px, 1fr) minmax(112px, 1.4fr) 96px minmax(128px, 1.5fr) 232px !important; }
+.ll-ficha { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ll-ficha > div { padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--naotech-radius-lg); }
+.ll-ficha dt { font-size: 13px; color: var(--text-secondary); }
+.ll-ficha dd { margin: 2px 0 0; font-size: 14px; font-weight: 500; line-height: 1.4; }
+@media (max-width: 560px) { .ll-ficha { grid-template-columns: minmax(0, 1fr); } }

@@ -184,7 +184,7 @@
     var f = 'u1:' + D.mapaNombres.map(function (m) { return m.deporte + '|' + m.modalidad; }).join(';').length + ':' + (D.atlantico || []).length + ':' + JSON.stringify(guardado()) + JSON.stringify(cuposGuardados());
     var antes = lsGet(FIRMA); if (antes === f) return;
     if (antes !== null || lsGet('naowee-inscnum-declaracion') || lsGet('naowee-inscnum-lista-larga'))
-      ['naowee-inscnum-declaracion', 'naowee-inscnum-decl-resumen', 'naowee-inscnum-avance', 'naowee-inscnum-lista-larga', 'naowee-inscnum-lista-larga-src'].forEach(lsDel);
+      ['naowee-inscnum-declaracion', 'naowee-inscnum-decl-resumen', 'naowee-inscnum-avance', 'naowee-inscnum-lista-larga', 'naowee-inscnum-lista-larga-src', 'naowee-inscnum-cambios'].forEach(lsDel);
     lsSet(FIRMA, f);
   }
 

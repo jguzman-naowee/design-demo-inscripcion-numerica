@@ -5,7 +5,7 @@ window.InscNumCiclo = (function () {
   'use strict';
   var DEF = {
     'numerica': { datos: ['naowee-inscnum-declaracion', 'naowee-inscnum-decl-resumen', 'naowee-inscnum-avance', 'naowee-inscnum-sobreestimacion'], k: 'naowee-inscnum-ventana', abre: '2027-03-01T08:00', cierra: '2027-03-30T23:59', hoy: '2027-03-15T12:00' },
-    'lista-larga': { datos: ['naowee-inscnum-lista-larga', 'naowee-inscnum-lista-larga-src'], k: 'naowee-inscnum-ll-ventana', abre: '2027-05-01T08:00', cierra: '2027-05-30T23:59', hoy: '2027-05-15T12:00' },
+    'lista-larga': { datos: ['naowee-inscnum-lista-larga', 'naowee-inscnum-lista-larga-src', 'naowee-inscnum-cambios'], k: 'naowee-inscnum-ll-ventana', abre: '2027-05-01T08:00', cierra: '2027-05-30T23:59', hoy: '2027-05-15T12:00' },
     'nominal': { datos: ['naowee-inscnum-nominal'], k: 'naowee-inscnum-nom-ventana', abre: '2027-09-01T08:00', cierra: '2027-09-30T23:59', hoy: '2027-09-15T12:00' }
   };
   var ST = { sin: 'Sin configurar', antes: 'Aún no abre', abierta: 'Abierta', cerrada: 'Cerrada' };
@@ -13,7 +13,7 @@ window.InscNumCiclo = (function () {
      así la pantalla y el stepper dicen lo mismo. Simular desde el panel lo suelta. En la nominal, Cerrada es manual. */
   var FZ = {};
   (function () {
-    var v = window.InscNumV ? window.InscNumV() : {}, f = location.hash.slice(1), m = v.ciclo || '';
+    var v = window.InscNumV ? window.InscNumV() : {}, f = location.hash.slice(1).split('/')[0], m = v.ciclo || '';
     if (!DEF[f] || !/^(sin|antes|abierta|lista|cerrada)$/.test(m)) return;
     FZ[f] = m === 'sin' ? 'sin' : f === 'nominal' ? (m === 'antes' ? 'antes' : 'abierta') : (m === 'lista' ? 'abierta' : m);
   })();
