@@ -5,7 +5,7 @@
   },
   "titulo": "Responsive",
   "sub": "Cada vista de la fase a 375, 768 y 1280 px, con lo que se midió en cada ancho.",
-  "fecha": "01-12-2026",
+  "fecha": "22-12-2026",
   "anchos": [
     375,
     768,
@@ -117,6 +117,17 @@
         "ll-comite",
         "no-comite"
       ]
+    },
+    {
+      "id": "R-09",
+      "grupo": "Lista larga",
+      "tipo": "ajuste",
+      "titulo": "Cambios de delegación en celular: filtro recortado y «Rechazar» fuera de la tarjeta",
+      "que": "A 375 px la bandeja pasa a una tarjeta por caso y se lee bien, pero el filtro por estado queda en 229 px y sus seis opciones se recortan a la inicial, y el botón «Rechazar» se sale por la izquierda de la tarjeta. Propuesta: bajo 600 px, el filtro como lista desplegable y las acciones apiladas.",
+      "estado": "abierto",
+      "vistas": [
+        "ll-cambios"
+      ]
     }
   ],
   "vistas": {
@@ -140,6 +151,7 @@
     "ll-delegado": "375: tabla de inscritos en una ventana de 229 px (R-06). 768: se desplaza. 1280: sin desborde.",
     "ll-comite": "375 y 768: la lista de delegaciones se desplaza (R-06); los nombres largos se recortan (R-08). 1280: sin desborde.",
     "ll-admin": "Igual que la lista del comité, en solo lectura (R-06).",
+    "ll-cambios": "375: una tarjeta por caso; el filtro por estado se recorta a la inicial y «Rechazar» se sale de la tarjeta (R-09); las pestañas pasan a «Más». 768: la bandeja se apila en tarjetas y el filtro cabe. 1280: sin desborde; «Cierre de la etapa» baja a una segunda fila de indicadores.",
     "no-comite": "375: lista de 34 delegaciones en una ventana de 229 px (R-07). 768: se desplaza. 1280: sin desborde.",
     "no-delegado": "375: tabla de deportistas en una ventana de 229 px (R-07). 768: se desplaza. 1280: sin desborde.",
     "no-admin": "375 y 768: la bandeja de solicitudes y la lista se desplazan (R-07). 1280: sin desborde.",

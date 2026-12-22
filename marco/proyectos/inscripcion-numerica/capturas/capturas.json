@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-17",
+  "fecha": "2026-12-22",
   "escala": 0.5,
   "items": {
     "../admin.html?rol=admin&p=a1&preview=1&marco=1 @1280x1182": {
@@ -176,6 +176,9 @@
     "../admin.html?rol=admin&v=ciclo%3Alista&preview=1&marco=1#nominal @1440x900": {
       "img": "8e55cebb7987.jpg"
     },
+    "../admin.html?rol=admin&v=ll%3Acambios%2Cciclo%3Aabierta&preview=1&marco=1#lista-larga @1440x900": {
+      "img": "1e11e2014fbe.jpg"
+    },
     "../admin.html?rol=admin&v=ll%3Adetalle&preview=1&marco=1#lista-larga @1440x900": {
       "img": "96c8c6cbbbf3.jpg"
     },
@@ -337,6 +340,24 @@
     },
     "../comite.html?rol=comite&v=est%3Apend&preview=1&marco=1#nominal @1440x900": {
       "img": "f3e7b0fea499.jpg"
+    },
+    "../comite.html?rol=comite&v=ll%3Acambios%2Cciclo%3Aabierta&preview=1&marco=1#lista-larga @1280x1182": {
+      "img": "5fd4ae976041.jpg"
+    },
+    "../comite.html?rol=comite&v=ll%3Acambios%2Cciclo%3Aabierta&preview=1&marco=1#lista-larga @1280x800": {
+      "img": "a4f6f7bf7eb1.jpg"
+    },
+    "../comite.html?rol=comite&v=ll%3Acambios%2Cciclo%3Aabierta&preview=1&marco=1#lista-larga @1440x900": {
+      "img": "8c872ee6291b.jpg"
+    },
+    "../comite.html?rol=comite&v=ll%3Acambios%2Cciclo%3Aabierta&preview=1&marco=1#lista-larga @375x1182": {
+      "img": "5d4f9a8229c9.jpg"
+    },
+    "../comite.html?rol=comite&v=ll%3Acambios%2Cciclo%3Aabierta&preview=1&marco=1#lista-larga @768x1182": {
+      "img": "8468c530fba0.jpg"
+    },
+    "../comite.html?rol=comite&v=ll%3Acambios%2Cciclo%3Acerrada&preview=1&marco=1#lista-larga @1440x900": {
+      "img": "e989127bf843.jpg"
     },
     "../comite.html?rol=comite&v=ll%3Adetalle&preview=1&marco=1#lista-larga @1440x900": {
       "img": "2908479cc7e1.jpg"
@@ -544,6 +565,9 @@
     },
     "../delegado.html?rol=delegado&v=ciclo%3Alista&preview=1&marco=1#nominal @1440x900": {
       "img": "a540dbfaaee7.jpg"
+    },
+    "../delegado.html?rol=delegado&v=ll%3Acambio%2Cciclo%3Aabierta&preview=1&marco=1#lista-larga @1440x900": {
+      "img": "7672f25879b2.jpg"
     },
     "../delegado.html?rol=delegado&v=ll%3Aimportar&preview=1&marco=1#lista-larga @1440x900": {
       "img": "a9a2c402cecc.jpg"
