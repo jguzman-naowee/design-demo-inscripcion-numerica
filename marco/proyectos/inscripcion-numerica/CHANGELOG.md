@@ -2,7 +2,7 @@
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
 
-## Sin publicar
+## v0.12.0 · 2026-12-22
 
 ### Demo
 
