@@ -317,12 +317,25 @@
       "plataforma": "web",
       "rol": "delegado",
       "pantalla": "lista-larga",
-      "para": "La delegación inscribe atletas y suplentes hasta lo que declaró, con sus pruebas.",
+      "para": "La delegación inscribe atletas y suplentes hasta lo que declaró, con sus pruebas, y completa los cambios de delegación.",
+      "contiene": [
+        "Avisos de las decisiones del comité",
+        "Tabla de inscritos con la etiqueta «Cambio de delegación» y el estado del caso",
+        "«Fuera de la lista»: rechazados y vencidos"
+      ],
       "acciones": [
         "Inscribir deportista",
         "Importar lista",
         "Ver cupos",
+        "Completar un cambio de delegación",
         "Descargar"
+      ],
+      "estados": [
+        "Faltan documentos",
+        "En revisión",
+        "Inscrito",
+        "Rechazado",
+        "Vencido"
       ],
       "hu": [
         "HU-LL-P01",
@@ -330,7 +343,8 @@
         "HU-LL-P03",
         "HU-LL-P04",
         "HU-LL-P05",
-        "HU-LL-P07"
+        "HU-LL-P07",
+        "HU-LL-P09"
       ]
     },
     "ll-comite": {
@@ -340,10 +354,44 @@
       "plataforma": "web",
       "rol": "comite",
       "pantalla": "lista-larga",
-      "para": "Lo inscrito por cada delegación frente a lo declarado, en solo lectura.",
+      "para": "Lo inscrito por cada delegación frente a lo declarado, con los cambios de delegación por revisar.",
       "hu": [
         "HU-LL-P06",
         "HU-LL-P07"
+      ]
+    },
+    "ll-cambios": {
+      "grupo": "lista-larga",
+      "titulo": "Lista larga · cambios de delegación",
+      "app": "comite",
+      "plataforma": "web",
+      "rol": "comite",
+      "pantalla": "lista-larga",
+      "query": {
+        "v": "ll:cambios,ciclo:abierta"
+      },
+      "para": "El comité revisa los certificados de quienes cambiaron de delegación desde 2023 y aprueba o rechaza cada caso. El admin ve la misma bandeja sin decidir.",
+      "contiene": [
+        "Bandeja con deportista, documento, deporte, delegación de 2023 y actual, envío y estado",
+        "Filtro por estado",
+        "Detalle del caso con los dos certificados"
+      ],
+      "acciones": [
+        "Ver documentos",
+        "Aprobar",
+        "Rechazar con motivo"
+      ],
+      "estados": [
+        "Faltan documentos",
+        "En revisión",
+        "Aprobado",
+        "Rechazado",
+        "Vencido",
+        "Lista larga cerrada: solo se decide lo que está en revisión"
+      ],
+      "hu": [
+        "HU-LL-P06",
+        "HU-LL-P10"
       ]
     },
     "no-comite": {
@@ -469,10 +517,16 @@
       "plataforma": "web",
       "rol": "admin",
       "pantalla": "lista-larga",
-      "para": "El admin consulta lo inscrito por cada delegación, sin editar.",
+      "para": "El admin consulta lo inscrito y los cambios de delegación sin decidir, y fija la ventana de la fase.",
+      "contiene": [
+        "Pestaña «Delegaciones»",
+        "Pestaña «Cambios de delegación», solo consulta",
+        "Pestaña «Configuración de la fase», con la tarjeta «Base 2023»"
+      ],
       "hu": [
         "HU-LL-P06",
-        "HU-LL-P07"
+        "HU-LL-P07",
+        "HU-LL-P08"
       ]
     }
   }

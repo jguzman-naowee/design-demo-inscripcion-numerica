@@ -29,6 +29,7 @@ window.PROYECTOS = [
           "cambios-cupo",
           "nivel-cupo",
           "ll-consultar",
+          "ll-cambio-consultar",
           "ll-descargar",
           "no-aprobar",
           "no-avance"
@@ -47,6 +48,7 @@ window.PROYECTOS = [
           "certificado",
           "ll-inscribir",
           "ll-pruebas",
+          "ll-cambio-completar",
           "ll-descargar",
           "no-resultado"
         ]
@@ -62,6 +64,8 @@ window.PROYECTOS = [
           "quien-falta",
           "reportes",
           "ll-consultar",
+          "ll-cambio-consultar",
+          "ll-cambio-decidir",
           "ll-descargar",
           "no-promover",
           "no-finalizar",
@@ -167,10 +171,30 @@ window.PROYECTOS = [
         "origen": "HU-LL-P03"
       },
       {
+        "id": "ll-cambio-completar",
+        "etiqueta": "Completar el cambio de delegación de un deportista",
+        "grupo": "Lista larga",
+        "origen": "HU-LL-P09",
+        "desc": "Certificados de retiro y de ingreso, con un solo envío al comité."
+      },
+      {
         "id": "ll-consultar",
         "etiqueta": "Consultar la lista larga de todas las delegaciones",
         "grupo": "Lista larga",
         "origen": "HU-LL-P06"
+      },
+      {
+        "id": "ll-cambio-consultar",
+        "etiqueta": "Consultar los cambios de delegación",
+        "grupo": "Lista larga",
+        "origen": "HU-LL-P06"
+      },
+      {
+        "id": "ll-cambio-decidir",
+        "etiqueta": "Aprobar o rechazar cambios de delegación",
+        "grupo": "Lista larga",
+        "origen": "HU-LL-P10",
+        "desc": "Solo casos en revisión, hasta que abra la nominal."
       },
       {
         "id": "ll-descargar",
@@ -831,6 +855,160 @@ window.PROYECTOS = [
           "fecha": "2026-12-21",
           "commits": [
             "2cca549"
+          ]
+        },
+        {
+          "id": "CH-103",
+          "tipo": "nuevo",
+          "texto": "Delegado: al inscribir, la lista larga avisa si el deportista estaba en otra delegación en 2023 y lo deja inscrito con la etiqueta «Cambio de delegación»",
+          "ambito": "demo",
+          "detalle": "Dice qué delegación era y no bloquea: queda con «Faltan documentos», ocupa cupo y cuenta como inscrito. Si el comité ya lo rechazó en esa delegación, no deja volver a inscribirlo. El cruce es por número de documento, con una base ficticia.",
+          "donde": "Delegado › Lista larga › Inscribir deportista",
+          "hu": [
+            "HU-LL-P09"
+          ],
+          "fecha": "2026-12-22",
+          "app": "delegado",
+          "ver": "../../../delegado.html?v=ll:inscribir,ciclo:abierta#lista-larga",
+          "commits": [
+            "abc8c5e"
+          ]
+        },
+        {
+          "id": "CH-104",
+          "tipo": "nuevo",
+          "texto": "Delegado: la carga masiva cuenta aparte las filas con cambio de delegación, con la delegación de 2023 de cada una",
+          "ambito": "demo",
+          "detalle": "No son errores: se inscriben y después se completan desde la lista. Un documento ya rechazado por el comité sí sale como fila con error.",
+          "donde": "Delegado › Lista larga › Importar inscripciones › Revisar validación",
+          "hu": [
+            "HU-LL-P09",
+            "HU-LL-P04"
+          ],
+          "fecha": "2026-12-22",
+          "app": "delegado",
+          "ver": "../../../delegado.html?v=ll:revision,ciclo:abierta#lista-larga",
+          "commits": [
+            "abc8c5e"
+          ]
+        },
+        {
+          "id": "CH-105",
+          "tipo": "nuevo",
+          "texto": "Delegado: «Completar» abre el cambio de delegación para cargar los certificados de retiro y de ingreso y enviarlos al comité",
+          "ambito": "demo",
+          "detalle": "PDF, JPG o PNG de hasta 5 MB cada uno. Se envía una sola vez, con los dos; después el caso queda en revisión y en solo lectura.",
+          "donde": "Delegado › Lista larga › Completar",
+          "hu": [
+            "HU-LL-P09"
+          ],
+          "fecha": "2026-12-22",
+          "app": "delegado",
+          "ver": "../../../delegado.html?v=ll:cambio,ciclo:abierta#lista-larga",
+          "commits": [
+            "abc8c5e"
+          ]
+        },
+        {
+          "id": "CH-106",
+          "tipo": "nuevo",
+          "texto": "Delegado: la lista larga avisa qué decidió el comité sobre cada cambio de delegación, con el motivo si lo rechazó",
+          "ambito": "demo",
+          "detalle": "El aviso se queda hasta descartarlo. Los rechazados salen de la tabla, liberan su cupo y siguen en «Fuera de la lista» con «Ver decisión».",
+          "donde": "Delegado › Lista larga",
+          "hu": [
+            "HU-LL-P09"
+          ],
+          "fecha": "2026-12-22",
+          "app": "delegado",
+          "ver": "../../../delegado.html?v=ciclo:abierta#lista-larga",
+          "commits": [
+            "abc8c5e"
+          ]
+        },
+        {
+          "id": "CH-107",
+          "tipo": "nuevo",
+          "texto": "Comité: pestaña «Cambios de delegación» en la lista larga para ver los certificados y aprobar o rechazar cada caso",
+          "ambito": "demo",
+          "detalle": "Reúne los casos de todas las delegaciones, con filtro por estado. Rechazar exige un motivo, saca al deportista, libera el cupo e impide que esa delegación lo vuelva a inscribir. Antes el comité solo consultaba esta fase.",
+          "donde": "Comité › Lista larga › Cambios de delegación",
+          "hu": [
+            "HU-LL-P10"
+          ],
+          "fecha": "2026-12-22",
+          "app": "comite",
+          "ver": "../../../comite.html?v=ll:cambios,ciclo:abierta#lista-larga",
+          "commits": [
+            "abc8c5e"
+          ]
+        },
+        {
+          "id": "CH-108",
+          "tipo": "nuevo",
+          "texto": "Admin: la lista larga suma la pestaña «Cambios de delegación», solo de consulta, y la tarjeta «Base 2023» en Configuración de la fase",
+          "ambito": "demo",
+          "detalle": "La tarjeta dice cuántos registros trae la base, cuándo se recibió y que el cruce es por documento. No tiene carga.",
+          "donde": "Admin › Lista larga › Cambios de delegación · Admin › Lista larga › Configuración de la fase",
+          "hu": [
+            "HU-LL-P06",
+            "HU-LL-P08"
+          ],
+          "fecha": "2026-12-22",
+          "app": "admin",
+          "ver": "../../../admin.html?v=ll:cambios,ciclo:abierta#lista-larga",
+          "commits": [
+            "abc8c5e"
+          ]
+        },
+        {
+          "id": "CH-109",
+          "tipo": "ajuste",
+          "texto": "Al quitar a un deportista con un cambio de delegación en revisión, la confirmación avisa que el caso se retira y que deberá cargar los certificados otra vez",
+          "ambito": "demo",
+          "donde": "Delegado › Lista larga › Quitar",
+          "hu": [
+            "HU-LL-P09"
+          ],
+          "fecha": "2026-12-22",
+          "app": "delegado",
+          "ver": "../../../delegado.html?v=ciclo:abierta#lista-larga",
+          "commits": [
+            "abc8c5e"
+          ]
+        },
+        {
+          "id": "CH-110",
+          "tipo": "ajuste",
+          "texto": "A la nominal solo llegan los deportistas con el cambio de delegación aprobado y los que nunca tuvieron uno",
+          "ambito": "demo",
+          "donde": "Comité › Nominal",
+          "hu": [
+            "HU-LL-P10",
+            "HU-NO-P01"
+          ],
+          "fecha": "2026-12-22",
+          "app": "comite",
+          "ver": "../../../comite.html#nominal",
+          "commits": [
+            "abc8c5e"
+          ]
+        },
+        {
+          "id": "CH-111",
+          "tipo": "nuevo",
+          "texto": "Al cerrar la lista larga vencen los cambios de delegación sin documentos, y el comité todavía decide los que están en revisión hasta que abra la nominal",
+          "ambito": "demo",
+          "detalle": "El comité ve cuántos faltan y la fecha límite; el delegado solo conserva «Ver caso». Lo que quede sin decidir también vence.",
+          "donde": "Lista larga cerrada › Cambios de delegación",
+          "hu": [
+            "HU-LL-P09",
+            "HU-LL-P10"
+          ],
+          "fecha": "2026-12-22",
+          "ver": "../../../comite.html?v=ll:cambios,ciclo:cerrada#lista-larga",
+          "commits": [
+            "abc8c5e"
           ]
         }
       ],

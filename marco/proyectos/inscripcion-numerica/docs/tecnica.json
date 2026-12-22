@@ -6,14 +6,15 @@
     "entra": [
       "Tres apps por rol (admin, delegado, comité) montadas en el marco de demos.",
       "Numérica completa: cupos, ventana, declaración, validaciones, consolidado, reportes y certificado.",
-      "Lista larga con atletas, suplentes, pruebas y carga por plantilla.",
+      "Lista larga con atletas, suplentes, pruebas, carga por plantilla y cambios de delegación.",
       "Nominal con decisión del comité, finalización por delegación, cierre global y solicitudes de sobreestimación."
     ],
     "no_entra": [
       "**Conexión con el back de Naowee Suite.** La demo no guarda en un servidor: usa datos de ejemplo y lo que se hace queda en el navegador (localStorage). Su objetivo es validar el flujo, no integrarse.",
       "**Validación de edad por deporte.** No hay una regla de negocio que diga qué edad admite cada deporte, así que la lista larga no la revisa. Sigue abierta como pregunta de producto (ver «Por confirmar» de la lista larga).",
       "**Topes por prueba en la nominal.** Por la decisión D14 las pruebas salieron de la numérica para validarse en la nominal, pero esa validación se aplazó: hoy la nominal solo controla el cupo por modalidad y género.",
-      "**Fases anteriores** (intención de participación y deportes y modalidades). Ya cerraron antes de esta demo: solo se muestran su estado y su fecha en la cabecera de etapas."
+      "**Fases anteriores** (intención de participación y deportes y modalidades). Ya cerraron antes de esta demo: solo se muestran su estado y su fecha en la cabecera de etapas.",
+      "**La base nominal 2023 real y los archivos de los certificados.** La base trae datos personales, así que la demo cruza contra documentos inventados. Los certificados no se suben: solo se guardan el nombre y el peso del archivo."
     ]
   },
   "decisiones": [
@@ -172,6 +173,34 @@
       "fuente": "Daniel, correo del 2-dic-2026"
     },
     {
+      "grupo": "Lista larga",
+      "id": "Cambio de delegación",
+      "titulo": "El cruce con 2023 avisa, no bloquea",
+      "texto": "Si el documento figura en la base nominal 2023 con otra delegación, el deportista se inscribe, queda etiquetado y ocupa cupo mientras se resuelve. El cruce es solo por número de documento: uno mal digitado no se detecta. La base ya viene cargada y el admin la consulta en una tarjeta.",
+      "fuente": "Jorge, 21 y 22-dic-2026 · Carta Fundamental, art. 50 · HU-LL-P09"
+    },
+    {
+      "grupo": "Lista larga",
+      "id": "Certificados",
+      "titulo": "Dos certificados y un solo envío",
+      "texto": "El delegado carga el de retiro y el de ingreso (PDF, JPG o PNG de hasta 5 MB) y envía el caso una vez. En revisión queda en solo lectura. Si quita al deportista, el caso se retira; al volver a inscribirlo empieza de cero.",
+      "fuente": "Jorge, 22-dic-2026 · HU-LL-P09"
+    },
+    {
+      "grupo": "Lista larga",
+      "id": "Decisión del cambio",
+      "titulo": "El comité decide en la lista larga",
+      "texto": "Aprueba o rechaza antes de la nominal, no en ella. Rechazar exige un motivo que la delegación ve, saca al deportista, libera el cupo e impide que esa delegación lo vuelva a inscribir; otra delegación sí puede. El admin solo consulta. El resultado negativo se llama «Rechazado» en todo.",
+      "fuente": "Jorge, 22-dic-2026 · HU-LL-P10"
+    },
+    {
+      "grupo": "Lista larga",
+      "id": "Vencimiento del cambio",
+      "titulo": "Dos momentos de vencimiento",
+      "texto": "Al cerrar la lista larga vence el caso sin enviar. El que está en revisión lo decide el comité hasta que abra la nominal, con un aviso en su bandeja; si no decide, también vence. «Vencido» no se guarda: se calcula con las ventanas de las dos fases.",
+      "fuente": "Jorge, 22-dic-2026 · HU-LL-P09/P10"
+    },
+    {
       "grupo": "Inscripción nominal",
       "id": "Nominal",
       "titulo": "Solo el comité edita",
@@ -218,6 +247,31 @@
       "grupo": "Lista larga",
       "titulo": "Otras pruebas con el cupo por prueba",
       "texto": "Con el cupo por prueba, cada persona ocupa el cupo de una sola prueba y la lista larga no tiene dónde anotar las otras pruebas en las que compite. Falta definir dónde se registran. El máximo de pruebas por deportista y el de la delegación por prueba siguen aplazados a la nominal (D14)."
+    },
+    {
+      "grupo": "Lista larga",
+      "titulo": "Cruce real con la base 2023",
+      "texto": "La demo cruza en el navegador contra unos pocos documentos inventados. El back debe definir dónde vive la base del Ministerio, cómo se consulta por documento y qué responde si la consulta falla al inscribir o al importar."
+    },
+    {
+      "grupo": "Lista larga",
+      "titulo": "Campos de la base 2023",
+      "texto": "Falta confirmar con qué campos llega la base real, quién la carga y si se actualiza. El cruce necesita al menos el número de documento y la delegación."
+    },
+    {
+      "grupo": "Lista larga",
+      "titulo": "Almacenamiento de los certificados",
+      "texto": "El back debe definir dónde se guardan los archivos, por cuánto tiempo y quién los puede abrir: traen datos personales. El tope de 5 MB es una cifra propuesta."
+    },
+    {
+      "grupo": "Lista larga",
+      "titulo": "Subsanar un cambio rechazado",
+      "texto": "Hoy el envío es único y el rechazo es definitivo en la delegación. El PDF de López (3.2.1) pide corregir los certificados en impugnaciones, una etapa que la demo no tiene. Falta decidir si esa etapa reabre el caso."
+    },
+    {
+      "grupo": "Lista larga",
+      "titulo": "Plazo del comité frente a impugnaciones",
+      "texto": "Hoy el comité decide hasta que abre la nominal. Falta definir si ese plazo cambia cuando exista la etapa de impugnaciones."
     },
     {
       "grupo": "Inscripción nominal",
@@ -275,6 +329,11 @@
             "Lista larga",
             "Inscripción, plantilla y seguimiento.",
             "`shared/lista-larga.js`"
+          ],
+          [
+            "Cambios de delegación",
+            "Cruce con la base 2023, casos, decisiones y vencimientos (`window.InscNumCambios`).",
+            "`shared/cambio-delegacion.js`; los pinta `shared/lista-larga.js`"
           ],
           [
             "Nominal",
@@ -345,6 +404,11 @@
             "Delegado"
           ],
           [
+            "`cambios`",
+            "Casos de cambio de delegación: estado (`docs`, `rev`, `ok`, `rech`; `ret` si se quitó al deportista), nombre y peso de los certificados, fechas y motivo. «Vencido» se calcula. De las demás delegaciones solo guarda lo que decide el comité. Se borra al reiniciar la lista larga o una fase anterior, y al cambiar el nivel del cupo.",
+            "Delegado y Comité"
+          ],
+          [
             "`nominal`",
             "Decisiones, estado por delegación, cierre y solicitudes.",
             "Comité y Admin"
@@ -413,7 +477,7 @@
     {
       "grupo": "Lista larga",
       "titulo": "Carga por plantilla",
-      "texto": "CSV con una fila por deportista. Las filas válidas se inscriben; las demás se descargan con su motivo.",
+      "texto": "CSV con una fila por deportista. Las filas válidas se inscriben; las demás se descargan con su motivo. Un cambio de delegación no es error: la fila se inscribe y queda con «Faltan documentos».",
       "tabla": {
         "cols": [
           "Columna",
@@ -424,7 +488,7 @@
           [
             "`tipo_documento` · `numero_documento`",
             "TI o CC · 6 a 11 dígitos",
-            "«El número de documento no es válido (solo números, 6 a 11 dígitos).»"
+            "«El número de documento no es válido (solo números, 6 a 11 dígitos).» · «Este deportista ya fue rechazado por el comité. No puede volver a inscribirlo en su delegación.»"
           ],
           [
             "`nombres` · `apellidos`",
@@ -455,6 +519,51 @@
             "`rol`",
             "Atleta o Suplente",
             "«El rol debe ser Atleta o Suplente.» · «No declaraste suplentes en esta modalidad.»"
+          ]
+        ]
+      }
+    },
+    {
+      "grupo": "Lista larga",
+      "titulo": "Estados del cambio de delegación",
+      "texto": "Un caso por delegación y documento. Mientras la lista larga esté abierta, «Quitar» retira el caso que falte por completar o esté en revisión. La nominal recibe de `InscNumLL.datos()` solo a los aprobados y a quienes no tienen caso.",
+      "tabla": {
+        "cols": [
+          "Estado",
+          "Cómo llega",
+          "Cupo",
+          "Qué sigue"
+        ],
+        "filas": [
+          [
+            "Faltan documentos",
+            "Se inscribe un documento que en 2023 figura con otra delegación",
+            "Lo ocupa",
+            "El delegado carga los dos certificados y envía. Vence al cerrar la lista larga."
+          ],
+          [
+            "En revisión",
+            "El delegado envía el caso",
+            "Lo ocupa",
+            "El comité aprueba o rechaza. Con la lista larga cerrada, vence al abrir la nominal."
+          ],
+          [
+            "Aprobado",
+            "El comité aprueba",
+            "Lo ocupa",
+            "Figura como Inscrito y pasa a la nominal."
+          ],
+          [
+            "Rechazado",
+            "El comité rechaza con motivo",
+            "Lo libera",
+            "Sale de la lista; esa delegación no lo puede volver a inscribir."
+          ],
+          [
+            "Vencido",
+            "Llega la fecha sin envío o sin decisión",
+            "Lo libera",
+            "Queda fuera de la lista y no pasa a la nominal."
           ]
         ]
       }
@@ -508,6 +617,16 @@
             "Inscritos de la lista larga",
             "Leer · inscribir · importar · quitar",
             "Delegado; consulta, Admin y Comité"
+          ],
+          [
+            "Base nominal 2023",
+            "Consultar un documento · ver registros y fecha de recibo",
+            "El sistema, al inscribir; consulta, el Admin"
+          ],
+          [
+            "Casos de cambio de delegación",
+            "Leer · adjuntar y ver certificados · enviar · retirar · aprobar · rechazar con motivo",
+            "El Delegado completa y envía; el Comité decide; consulta, el Admin"
           ],
           [
             "Decisiones de la nominal",

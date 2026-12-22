@@ -55,6 +55,23 @@
           ]
         },
         {
+          "id": "ll-cam",
+          "carril": "admin",
+          "de": "ll",
+          "rel": "accion",
+          "et": "Cambios de delegación",
+          "t": "Cambios de delegación (consulta)",
+          "vista": "ll-admin",
+          "query": {
+            "v": "ll:cambios,ciclo:abierta"
+          },
+          "d": "La misma bandeja del comité, con los documentos, sin aprobar ni rechazar.",
+          "tec": "bandejaHtml() con casosTodos() · decide()=false",
+          "hu": [
+            "HU-LL-P06"
+          ]
+        },
+        {
           "id": "ll-antes",
           "carril": "admin",
           "de": "ll",
@@ -80,7 +97,7 @@
           "query": {
             "v": "ciclo:cerrada"
           },
-          "d": "Lo inscrito queda en firme y la etapa muestra la fecha de cierre.",
+          "d": "Lo inscrito queda en firme, salvo los cambios de delegación en revisión, y la etapa muestra la fecha de cierre.",
           "tec": "InscNumCiclo.cfg('lista-larga').st=cerrada",
           "hu": [
             "HU-LL-P06"
@@ -129,11 +146,12 @@
           "query": {
             "v": "ciclo:cerrada"
           },
-          "d": "Su lista quedó en firme y pasa a la nominal; solo puede consultarla y descargarla. «Inscritos por modalidad» deja solo el título y «Ver todos los cupos».",
-          "tec": "edita()=false · motivo()",
+          "d": "Su lista quedó en firme y pasa a la nominal, salvo los cambios de delegación en revisión, que esperan al comité; los casos sin documentos vencen y quedan fuera. Solo puede consultarla y descargarla. «Inscritos por modalidad» deja solo el título y «Ver todos los cupos».",
+          "tec": "edita()=false · motivo() · InscNumCambios: docs → venc al cerrar",
           "hu": [
             "HU-LL-P01",
-            "HU-LL-P07"
+            "HU-LL-P07",
+            "HU-LL-P09"
           ]
         },
         {
@@ -145,12 +163,13 @@
           "query": {
             "v": "ll:inscribir"
           },
-          "d": "Alta individual como atleta o suplente, contra el máximo declarado de ese rol.",
-          "tec": "data-act=inscribir",
+          "d": "Alta individual como atleta o suplente, contra el máximo declarado de ese rol. Si el documento figura en 2023 con otra delegación, avisa y deja inscribir; si el comité ya lo rechazó aquí, no.",
+          "tec": "data-act=inscribir · InscNumCambios.cruce(), vetado() y abrir()",
           "hu": [
             "HU-LL-P01",
             "HU-LL-P02",
-            "HU-LL-P03"
+            "HU-LL-P03",
+            "HU-LL-P09"
           ]
         },
         {
@@ -177,10 +196,11 @@
           "query": {
             "v": "ll:revision"
           },
-          "d": "Antes de inscribir a nadie: filas listas, filas con error y qué corregir en cada una (cupo lleno, sin suplentes, sexo, duplicado, pruebas).",
-          "tec": "validarArchivo() con el archivo de ejemplo",
+          "d": "Antes de inscribir a nadie: filas listas, filas con cambio de delegación (se inscriben) y filas con error, con qué corregir en cada una (cupo lleno, sin suplentes, sexo, duplicado, pruebas, rechazado por el comité).",
+          "tec": "validarArchivo() con el archivo de ejemplo · InscNumCambios.cruce() y vetado()",
           "hu": [
-            "HU-LL-P04"
+            "HU-LL-P04",
+            "HU-LL-P09"
           ]
         },
         {
@@ -207,19 +227,37 @@
           "query": {
             "v": "ll:quitar"
           },
-          "d": "Confirma antes de sacar a un deportista; al quitarlo se libera su cupo.",
-          "tec": "S.dlg={quitar}",
+          "d": "Confirma antes de sacar a un deportista; al quitarlo se libera su cupo. Si tenía un cambio de delegación sin resolver, el caso se retira.",
+          "tec": "S.dlg={quitar} · InscNumCambios.retirar()",
           "hu": [
-            "HU-LL-P01"
+            "HU-LL-P01",
+            "HU-LL-P09"
+          ]
+        },
+        {
+          "id": "ll-caso",
+          "carril": "delegado",
+          "de": "ll",
+          "rel": "accion",
+          "et": "Completar",
+          "t": "Cambio de delegación",
+          "vista": "ll-delegado",
+          "query": {
+            "v": "ll:cambio,ciclo:abierta"
+          },
+          "d": "Carga el certificado de retiro y el de ingreso, y los envía al comité una sola vez. Después consulta aquí la decisión y, si fue rechazado, el motivo.",
+          "tec": "data-act=caso · InscNumCambios.adjuntar() y enviar() · naowee-inscnum-cambios",
+          "hu": [
+            "HU-LL-P09"
           ]
         },
         {
           "id": "ll",
           "carril": "comite",
           "camino": "principal",
-          "t": "Lista larga (consulta)",
+          "t": "Lista larga",
           "vista": "ll-comite",
-          "d": "El comité consulta lo inscrito.",
+          "d": "El comité consulta lo inscrito y ve qué delegaciones tienen cambios por revisar.",
           "tec": "shared/lista-larga.js",
           "hu": [
             "HU-LL-P06"
@@ -240,6 +278,40 @@
           "tec": "vistaDelegacion() con S.ro",
           "hu": [
             "HU-LL-P06"
+          ]
+        },
+        {
+          "id": "ll-cam",
+          "carril": "comite",
+          "de": "ll",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Cambios de delegación",
+          "t": "Cambios de delegación",
+          "vista": "ll-cambios",
+          "query": {
+            "v": "ll:cambios,ciclo:abierta"
+          },
+          "d": "Abre los dos certificados de cada caso en revisión y lo aprueba, o lo rechaza con un motivo que la delegación ve.",
+          "tec": "bandejaHtml() · resolver() → InscNumCambios.aprobar() o rechazar()",
+          "hu": [
+            "HU-LL-P10"
+          ]
+        },
+        {
+          "id": "ll-cam-cerrada",
+          "carril": "comite",
+          "de": "ll-cam",
+          "et": "Después del 30-05",
+          "t": "Cerrada · casos por decidir",
+          "vista": "ll-cambios",
+          "query": {
+            "v": "ll:cambios,ciclo:cerrada"
+          },
+          "d": "Los casos sin documentos vencen. El comité todavía decide los que están en revisión, hasta que abra la nominal; lo que quede sin decidir también vence.",
+          "tec": "InscNumCambios.casos(): docs → venc al cerrar · rev → venc al abrir la nominal",
+          "hu": [
+            "HU-LL-P10"
           ]
         },
         {
@@ -268,7 +340,7 @@
           "query": {
             "v": "ciclo:cerrada"
           },
-          "d": "Lo inscrito por cada delegación queda en firme para la nominal.",
+          "d": "Lo inscrito por cada delegación queda en firme para la nominal, salvo los cambios de delegación en revisión.",
           "tec": "InscNumCiclo.cfg('lista-larga').st=cerrada",
           "hu": [
             "HU-LL-P06"
@@ -295,6 +367,21 @@
           "de": "delegado:ll-cerrada",
           "a": "comite:ll-cerrada",
           "et": "La lista en firme pasa a la nominal"
+        },
+        {
+          "de": "delegado:ll-caso",
+          "a": "comite:ll-cam",
+          "et": "Envía los dos certificados"
+        },
+        {
+          "de": "comite:ll-cam",
+          "a": "delegado:ll-caso",
+          "et": "Aprueba, o rechaza con motivo"
+        },
+        {
+          "de": "delegado:ll-caso",
+          "a": "admin:ll-cam",
+          "et": "El caso se consulta"
         }
       ]
     }

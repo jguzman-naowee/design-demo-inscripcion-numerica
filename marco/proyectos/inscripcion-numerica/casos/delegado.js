@@ -326,6 +326,71 @@ window.CASOS = [
     "grupo": "Lista larga"
   },
   {
+    "id": "LL-4",
+    "hu": ["HU-LL-P09"],
+    "titulo": "Completar un cambio de delegación",
+    "plataforma": "web",
+    "steps": [
+      {
+        "t": "goto",
+        "url": "../../../delegado.html?v=ciclo:abierta#lista-larga",
+        "body": "Al inscribir, el sistema cruza el documento con la base de 2023. Si el deportista estaba en otra delegación, queda en la lista con la etiqueta «Cambio de delegación»."
+      },
+      {
+        "t": "note",
+        "sel": ".ll-hd",
+        "body": "La cabecera cuenta los cambios de delegación por completar y los que están en revisión."
+      },
+      {
+        "t": "note",
+        "sel": ".ll-dt--ins [data-act=\"caso\"]",
+        "body": "«Completar», en la fila del deportista, abre su caso. Si ya se envió, el botón dice «Ver caso»."
+      },
+      {
+        "t": "goto",
+        "url": "../../../delegado.html?v=ll:cambio,ciclo:abierta#lista-larga",
+        "body": "Abrimos un caso al que le faltan documentos."
+      },
+      {
+        "t": "note",
+        "sel": "dialog",
+        "body": "Arriba, de qué delegación viene y a cuál llega. El caso ocupa cupo mientras se resuelve."
+      },
+      {
+        "t": "note",
+        "sel": "dialog [data-cert=\"retiro\"]",
+        "body": "Certificado de retiro, de la liga anterior: PDF, JPG o PNG de hasta 5 MB."
+      },
+      {
+        "t": "note",
+        "sel": "dialog [data-cert=\"ingreso\"]",
+        "body": "Certificado de ingreso, de la liga nueva, con las mismas condiciones."
+      },
+      {
+        "t": "note",
+        "sel": "dialog [data-act=\"caso-enviar\"]",
+        "body": "Se habilita con los dos certificados. Se envía una sola vez: después el caso queda en revisión y ya no se cambian los archivos."
+      },
+      {
+        "t": "click",
+        "sel": "dialog [data-act=\"cerrar\"]",
+        "body": "Cerramos el caso para ver qué pasa cuando el comité decide."
+      },
+      {
+        "t": "note",
+        "sel": "section[aria-labelledby=\"ll-tfuera\"]",
+        "body": "El rechazado sale de la lista, libera su cupo y queda aquí con el motivo. Esta delegación no puede volver a inscribirlo."
+      },
+      {
+        "t": "note",
+        "sel": ".ll-avisos",
+        "body": "Cada decisión llega como aviso y se queda hasta que el delegado la descarta. El aprobado ya figura como Inscrito."
+      }
+    ],
+    "falta": "El recorrido no escribe ni adjunta archivos: el aviso al digitar el documento, la carga de los certificados, el envío y el bloqueo al inscribir de nuevo a un rechazado se prueban a mano. Si ya se envió el caso de ejemplo o se descartaron los avisos, hay que reiniciar la demo.",
+    "grupo": "Lista larga"
+  },
+  {
     "id": "NO-1",
     "hu": ["HU-NO-P05"],
     "titulo": "Consultar el resultado de la nominal",

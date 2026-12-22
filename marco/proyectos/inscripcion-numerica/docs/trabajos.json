@@ -109,28 +109,28 @@
           }
         ],
         "hace": {
-          "admin": "Consulta lo inscrito frente a lo declarado.",
-          "delegado": "Inscribe **quiénes** pueden ir, hasta lo declarado, como atleta o suplente.",
-          "comite": "Consulta lo inscrito por delegación."
+          "admin": "Consulta lo inscrito frente a lo declarado y los cambios de delegación.",
+          "delegado": "Inscribe **quiénes** pueden ir, hasta lo declarado, como atleta o suplente, y soporta los cambios de delegación.",
+          "comite": "Consulta lo inscrito y **decide** los cambios de delegación."
         },
         "detalle": {
           "admin": {
             "sin": "Solo lectura: cupos declarados a la vista, 0 inscritos y sin fechas.",
             "antes": "Solo lectura: todavía no hay inscritos.",
-            "abierta": "Solo lectura del avance por delegación.",
+            "abierta": "Solo lectura del avance por delegación y de los cambios de delegación.",
             "cerrada": "Solo lectura: la lista pasa a la nominal."
           },
           "delegado": {
             "sin": "Ve los cupos que declaró; todavía no inscribe ni importa, y no hay fechas.",
             "antes": "Ve sus cupos; inscribir e importar abren con la etapa.",
-            "abierta": "Inscribe, importa y quita deportistas.",
-            "cerrada": "Solo lectura: la lista pasa a la nominal."
+            "abierta": "Inscribe, importa y quita deportistas; carga los certificados de los cambios de delegación.",
+            "cerrada": "Solo lectura: la lista pasa a la nominal. Los cambios sin documentos vencen; los que están en revisión esperan al comité."
           },
           "comite": {
             "sin": "Solo lectura: cupos declarados a la vista, 0 inscritos y sin fechas.",
             "antes": "Solo lectura: todavía no hay inscritos.",
-            "abierta": "Solo lectura del avance por delegación.",
-            "cerrada": "Solo lectura: la lista pasa a la nominal."
+            "abierta": "Sigue el avance por delegación y aprueba o rechaza cambios de delegación.",
+            "cerrada": "La lista pasa a la nominal; todavía decide los cambios en revisión, hasta que esta abra."
           }
         }
       },
@@ -313,6 +313,23 @@
         "ll-delegado"
       ],
       "fuente": "Decisión del 1-dic-2026"
+    },
+    {
+      "grupo": "Lista larga",
+      "titulo": "Soportar a quien cambió de delegación",
+      "cuando": "un deportista que compitió en 2023 por otra delegación se inscribe",
+      "quiero": "que la delegación cargue los certificados y el comité decida",
+      "para": "que a la nominal solo lleguen cambios de delegación soportados",
+      "bien": "Nadie con un cambio sin aprobar llega a la nominal, y la delegación sabe el motivo de cada rechazo.",
+      "hu": [
+        "HU-LL-P09",
+        "HU-LL-P10"
+      ],
+      "vistas": [
+        "ll-delegado",
+        "ll-cambios"
+      ],
+      "fuente": "Decisión del 22-dic-2026"
     },
     {
       "grupo": "Inscripción nominal",

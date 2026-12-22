@@ -11,17 +11,17 @@
         {
           "titulo": "A-01 · Historias de usuario · Inscripción numérica",
           "url": "anexos/A-01_Historias-de-usuario_Inscripcion-numerica.html",
-          "desc": "23 historias con sus criterios de aceptación, por submódulo."
+          "desc": "24 historias con sus criterios de aceptación, por submódulo."
         },
         {
           "titulo": "A-02 · Historias de usuario · Lista larga",
           "url": "anexos/A-02_Historias-de-usuario_Lista-larga.html",
-          "desc": "7 historias: inscribir, atleta o suplente, pruebas, plantilla, cupos y seguimiento."
+          "desc": "10 historias: inscribir, atleta o suplente, pruebas, plantilla, cupos, seguimiento, descarga, configuración y cambio de delegación."
         },
         {
           "titulo": "A-03 · Historias de usuario · Inscripción nominal",
           "url": "anexos/A-03_Historias-de-usuario_Inscripcion-nominal.html",
-          "desc": "8 historias: promover, suplentes, finalizar, cerrar, consultar y sobreestimación por deporte."
+          "desc": "11 historias: promover, suplentes, finalizar, cerrar, consultar, seguimiento, sobreestimación por deporte, lote, perfil del deportista y configuración."
         },
         {
           "titulo": "A-04 · Reglas de negocio y decisiones",
@@ -31,7 +31,7 @@
         {
           "titulo": "A-05 · Modelo de datos",
           "url": "anexos/A-05_Modelo-de-datos.html",
-          "desc": "16 entidades con sus campos, reglas y relaciones entre fases."
+          "desc": "17 entidades con sus campos, reglas y relaciones entre fases."
         },
         {
           "titulo": "A-06 · Pendientes por confirmar",

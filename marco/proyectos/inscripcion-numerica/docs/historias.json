@@ -663,11 +663,13 @@
       "id": "HU-LL-P06",
       "grupo": "lista-larga",
       "titulo": "Seguir la lista larga de todas las delegaciones",
-      "texto": "Como comité organizador (o admin de plataforma), quiero ver lo inscrito por cada delegación frente a lo que declaró, para hacer seguimiento sin poder editar.",
+      "texto": "Como comité organizador (o admin de plataforma), quiero ver lo inscrito por cada delegación frente a lo que declaró, para hacer seguimiento de la fase sin modificar sus listas.",
       "criterios": [
         "Lista de delegaciones con inscritos, atletas y suplentes frente a lo declarado.",
-        "El detalle de cada delegación es la misma vista del delegado, en solo lectura.",
-        "Si la delegación aún no inscribe a nadie, se dice así."
+        "El detalle de cada delegación muestra sus cupos y su lista con el estado de cada inscrito, sin inscribir, importar ni quitar. Los casos de cambio de delegación se abren desde su pestaña.",
+        "Si la delegación aún no inscribe a nadie, se dice así.",
+        "La cabecera cuenta los cambios por revisar y en cuántas delegaciones están; cada delegación con casos por revisar lo indica en su fila.",
+        "La pestaña «Cambios de delegación» reúne los casos de todas las delegaciones. El comité los decide (HU-LL-P10); el admin ve la misma bandeja, con los documentos, sin aprobar ni rechazar."
       ],
       "pantallas": [
         "comite:lista-larga",
@@ -675,7 +677,9 @@
       ],
       "recorrido": false,
       "vistas": [
-        "ll-comite"
+        "ll-comite",
+        "ll-admin",
+        "ll-cambios"
       ]
     },
     {
@@ -700,18 +704,73 @@
       "titulo": "Configurar la ventana de la lista larga",
       "texto": "Como admin de plataforma, quiero fijar la apertura y el cierre de la lista larga, para que la fase abra y cierre en las fechas del evento sin depender de una fecha fija.",
       "criterios": [
-        "El admin ve dos pestañas en la lista larga, con el mismo formato que la numérica: «Delegaciones» y «Configuración de la fase». La pestaña abierta queda en la ruta (#lista-larga/configuracion).",
+        "El admin ve tres pestañas en la lista larga, con el mismo formato que la numérica: «Delegaciones», «Cambios de delegación» (solo consulta, HU-LL-P06) y «Configuración de la fase». La pestaña abierta queda en la ruta (#lista-larga/configuracion).",
         "La ventana de registro tiene apertura y cierre con fecha y hora. En «Sin configurar» los campos nacen vacíos y en edición; en «Aún no abre» se editan con Editar, Cancelar y Guardar. Con la fase abierta o cerrada las fechas quedan fijas.",
         "Nada se aplica hasta Guardar. Guardar desde «Sin configurar» pasa la fase a «Aún no abre».",
         "Orden entre fases: la apertura va después del cierre de la numérica y el cierre antes de la apertura de la nominal. Si no se cumple, no se guarda y se explica el motivo con la fecha que choca.",
         "«Estado de la fase» muestra el momento actual y las etapas: edición de la configuración, inscripción de las delegaciones y cierre, cada una con su fecha.",
         "«Heredado de las fases anteriores», en solo lectura: la ventana de la numérica y el % de sobreestimación que fija el máximo de cada delegación. Se cambian en su propia fase.",
-        "La línea de etapas muestra las fechas guardadas."
+        "La línea de etapas muestra las fechas guardadas.",
+        "«Base 2023», en solo lectura: cuántos registros trae la base con la que se detectan los cambios de delegación, cuándo se recibió, su origen y que el cruce es por número de documento. No tiene carga; en la demo la base es ficticia."
       ],
       "pantallas": [
         "admin:lista-larga"
       ],
       "recorrido": false
+    },
+    {
+      "id": "HU-LL-P09",
+      "grupo": "lista-larga",
+      "rol": "delegado",
+      "titulo": "Completar el cambio de delegación de un deportista",
+      "texto": "Como Gestor de una Delegación, quiero cargar los certificados de un deportista que en 2023 compitió por otra delegación, para que el comité apruebe el cambio y pueda llegar a la nominal.",
+      "criterios": [
+        "Al inscribir, por formulario o por plantilla, el sistema cruza el número de documento con la base nominal 2023. Si figura con otra delegación, dice cuál y deja inscribir.",
+        "El deportista queda en la lista con la etiqueta «Cambio de delegación» y el estado «Faltan documentos». Ocupa cupo y cuenta como inscrito. Con la fase abierta, la cabecera cuenta los casos por completar y los que están en revisión.",
+        "En la carga por plantilla los cambios de delegación se cuentan aparte de las filas listas y de las filas con error: no son errores y se inscriben. Cada uno muestra su delegación en 2023.",
+        "«Completar» abre el caso y pide dos certificados: el de retiro (liga anterior) y el de ingreso (liga nueva). Cada archivo es PDF, JPG o PNG de hasta 5 MB; si no cumple, se explica el motivo y no se carga.",
+        "«Enviar al comité» se habilita con los dos certificados. Se envía una sola vez: hasta entonces se pueden cambiar los archivos; después el caso queda «En revisión» y en solo lectura.",
+        "Si el comité aprueba, el deportista figura como «Inscrito» y conserva «Ver caso». Si rechaza, sale de la lista, se libera su cupo y el delegado ve el motivo.",
+        "La decisión se avisa en la lista larga, y el aviso se queda hasta que el delegado lo descarta. Los rechazados y los vencidos quedan en «Fuera de la lista», debajo de la tabla, con el motivo y «Ver decisión», también con la fase abierta.",
+        "Un documento rechazado no se puede volver a inscribir en la misma delegación, ni por formulario ni por plantilla: «Este deportista ya fue rechazado por el comité. No puede volver a inscribirlo en su delegación.»",
+        "«Quitar» sigue disponible con la fase abierta: retira el caso sin resolver y libera el cupo. Si faltan documentos, la confirmación avisa que al volver a inscribirlo deberá cargar los certificados. Con el caso en revisión dice: «El caso se retira de la revisión y se libera el cupo. Si vuelve a inscribirlo, deberá cargar los certificados otra vez.»",
+        "Al cerrar la lista larga, el caso sin enviar pasa a «Vencido» y queda fuera de la lista. El caso en revisión espera la decisión del comité; el delegado solo conserva «Ver caso».",
+        "Si la nominal abre y el comité no decidió, el caso también pasa a «Vencido» y no llega a la nominal.",
+        "El reporte de la delegación trae en «Estado» el del caso; los rechazados y los vencidos no salen en él."
+      ],
+      "pantallas": [
+        "delegado:lista-larga"
+      ],
+      "recorrido": false,
+      "vistas": [
+        "ll-delegado"
+      ]
+    },
+    {
+      "id": "HU-LL-P10",
+      "grupo": "lista-larga",
+      "rol": "comite",
+      "titulo": "Aprobar o rechazar un cambio de delegación",
+      "texto": "Como comité organizador, quiero revisar los certificados de quienes cambiaron de delegación y aprobar o rechazar cada caso, para que a la nominal solo lleguen los cambios soportados.",
+      "criterios": [
+        "El comité ve dos pestañas en la lista larga: «Delegaciones» y «Cambios de delegación». La pestaña abierta queda en la ruta (#lista-larga/cambios).",
+        "La bandeja muestra deportista, documento, deporte, delegación de 2023 y actual, fecha de envío y estado. Se filtra por estado; primero van los casos en revisión y, en cada estado, el más reciente arriba.",
+        "«Ver documentos» abre el caso con los dos certificados, la inscripción y la fecha de envío. Se puede aprobar o rechazar desde la fila o desde el caso.",
+        "Solo se decide sobre casos «En revisión». Si faltan documentos, la fila dice «Espera a la delegación» y no tiene acciones.",
+        "Aprobar pide confirmación: el deportista queda inscrito, conserva el cupo que ya ocupa y llega a la nominal con el resto de la lista.",
+        "Rechazar exige un motivo, que la delegación ve; sin motivo no se rechaza. El deportista sale de la lista, libera su cupo y esa delegación no puede volver a inscribirlo. Otra delegación sí puede.",
+        "El resultado negativo se llama «Rechazado» en todas las pantallas.",
+        "Con la lista larga cerrada, el comité todavía decide los casos en revisión hasta que abra la nominal. Un aviso dice cuántos faltan y la fecha límite.",
+        "Al abrir la nominal, lo que quede sin decidir pasa a «Vencido» y no llega a la nominal.",
+        "Un caso resuelto no se vuelve a decidir: muestra la decisión, su fecha y, si fue rechazado, el motivo."
+      ],
+      "pantallas": [
+        "comite:lista-larga"
+      ],
+      "recorrido": false,
+      "vistas": [
+        "ll-cambios"
+      ]
     },
     {
       "id": "HU-NO-P01",

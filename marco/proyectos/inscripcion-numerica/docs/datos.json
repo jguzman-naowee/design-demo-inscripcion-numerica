@@ -469,7 +469,7 @@
           "nombre": "Tipo y número de documento",
           "tipo": "TI o CC · 6 a 11 dígitos",
           "obligatorio": "req",
-          "reglas": "No se repite en la delegación."
+          "reglas": "No se repite en la delegación. Si el comité rechazó su cambio de delegación, esa delegación no puede volver a inscribirlo."
         },
         {
           "nombre": "Nombres y apellidos",
@@ -521,12 +521,14 @@
         "**D-08 Línea de declaración** (tope)",
         "**D-02 Catálogo** (pruebas)",
         "**D-12 Carga por plantilla**",
-        "**D-13 Decisión de la nominal** (una por inscrito)"
+        "**D-13 Decisión de la nominal** (una por inscrito)",
+        "**D-17 Caso de cambio de delegación** (cero o uno)"
       ],
       "hu": [
         "HU-LL-P01",
         "HU-LL-P02",
-        "HU-LL-P03"
+        "HU-LL-P03",
+        "HU-LL-P09"
       ]
     },
     {
@@ -548,6 +550,12 @@
           "reglas": "Se inscriben solo esas."
         },
         {
+          "nombre": "Filas con cambio de delegación",
+          "tipo": "Lista con la delegación en 2023",
+          "obligatorio": "auto",
+          "reglas": "No son errores: se inscriben y quedan con «Faltan documentos»."
+        },
+        {
           "nombre": "Filas con error",
           "tipo": "Lista con motivo",
           "obligatorio": "auto",
@@ -555,10 +563,12 @@
         }
       ],
       "relaciones": [
-        "**D-11 Inscrito**"
+        "**D-11 Inscrito**",
+        "**D-17 Caso de cambio de delegación** (lo abre cada fila que cruza con 2023)"
       ],
       "hu": [
-        "HU-LL-P04"
+        "HU-LL-P04",
+        "HU-LL-P09"
       ]
     },
     {
@@ -709,6 +719,72 @@
       "hu": [
         "HU-NO-P07",
         "HU-NO-P08"
+      ]
+    },
+    {
+      "id": "D-17",
+      "grupo": "Lista larga",
+      "titulo": "Caso de cambio de delegación",
+      "desc": "Se abre cuando el documento de un inscrito figura en la base nominal 2023 con otra delegación. Uno por delegación y documento.",
+      "campos": [
+        {
+          "nombre": "Delegación y documento",
+          "tipo": "Llave",
+          "obligatorio": "auto",
+          "reglas": "El cruce es solo por número de documento, al inscribir uno a uno o por plantilla. No revisa nombres ni fechas."
+        },
+        {
+          "nombre": "Delegación en 2023",
+          "tipo": "Id de D-01",
+          "obligatorio": "auto",
+          "reglas": "Sale de la base nominal 2023. Si es la misma delegación, no hay caso."
+        },
+        {
+          "nombre": "Estado",
+          "tipo": "Faltan documentos · En revisión · Aprobado · Rechazado · Vencido",
+          "obligatorio": "auto",
+          "reglas": "Faltan documentos y En revisión ocupan cupo. Rechazado y Vencido salen de la lista y lo liberan. Vencido no se guarda: sale de las ventanas de D-05. A la nominal solo pasa Aprobado."
+        },
+        {
+          "nombre": "Certificado de retiro",
+          "tipo": "PDF, JPG o PNG · hasta 5 MB",
+          "obligatorio": "req",
+          "reglas": "De la liga anterior. Se puede cambiar hasta enviar el caso."
+        },
+        {
+          "nombre": "Certificado de ingreso",
+          "tipo": "PDF, JPG o PNG · hasta 5 MB",
+          "obligatorio": "req",
+          "reglas": "De la liga nueva. Se puede cambiar hasta enviar el caso."
+        },
+        {
+          "nombre": "Fecha de envío",
+          "tipo": "Fecha",
+          "obligatorio": "auto",
+          "reglas": "Un solo envío, con los dos certificados."
+        },
+        {
+          "nombre": "Decisión",
+          "tipo": "Fecha y motivo",
+          "obligatorio": "auto",
+          "reglas": "La toma el comité organizador, solo sobre casos en revisión. El motivo es obligatorio al rechazar y la delegación lo ve."
+        },
+        {
+          "nombre": "Aviso visto",
+          "tipo": "Sí o no",
+          "obligatorio": "auto",
+          "reglas": "El aviso de la decisión queda en la lista del delegado hasta que lo descarta."
+        }
+      ],
+      "relaciones": [
+        "**D-11 Inscrito** (por documento)",
+        "**D-01 Delegación** (la actual y la de 2023)",
+        "**D-05 Ventana de la fase** (al cerrar la lista larga vence el caso sin enviar; al abrir la nominal, el que sigue en revisión)",
+        "**D-13 Decisión de la nominal** (solo llegan los aprobados y quienes nunca tuvieron caso)"
+      ],
+      "hu": [
+        "HU-LL-P09",
+        "HU-LL-P10"
       ]
     }
   ]

@@ -301,5 +301,75 @@ window.CASOS = [
       }
     ],
     "grupo": "Lista larga"
+  },
+  {
+    "id": "LL-2",
+    "hu": ["HU-LL-P10"],
+    "titulo": "Aprobar o rechazar un cambio de delegación",
+    "plataforma": "web",
+    "steps": [
+      {
+        "t": "goto",
+        "url": "../../../comite.html?v=ciclo:abierta#lista-larga",
+        "body": "Quien compitió en 2023 por otra delegación necesita la aprobación del comité antes de la nominal."
+      },
+      {
+        "t": "note",
+        "sel": ".ll-hd",
+        "body": "La cabecera dice cuántos cambios hay por revisar y en cuántas delegaciones."
+      },
+      {
+        "t": "note",
+        "sel": "[data-vt-tabs=\"lista-larga\"]",
+        "body": "La pestaña «Cambios de delegación» reúne los casos de todas las delegaciones."
+      },
+      {
+        "t": "goto",
+        "url": "../../../comite.html?v=ll:cambios,ciclo:abierta#lista-larga",
+        "body": "Abrimos esa pestaña."
+      },
+      {
+        "t": "note",
+        "sel": "section[aria-labelledby=\"ll-tban\"]",
+        "body": "Primero los casos en revisión. Si faltan documentos, la fila espera a la delegación y no tiene acciones."
+      },
+      {
+        "t": "click",
+        "sel": ".ll-dt--ban [data-act=\"caso\"]",
+        "body": "«Ver documentos» abre el caso."
+      },
+      {
+        "t": "note",
+        "sel": "dialog",
+        "body": "La delegación de 2023, la actual, cuándo se envió y los dos certificados."
+      },
+      {
+        "t": "click",
+        "sel": "dialog [data-act=\"caso-aprobar\"]",
+        "body": "«Aprobar» pide confirmación."
+      },
+      {
+        "t": "note",
+        "sel": "dialog",
+        "body": "Al aprobar conserva su cupo y llega a la nominal con el resto de la lista. La delegación ve la decisión."
+      },
+      {
+        "t": "click",
+        "sel": "dialog [data-act=\"cerrar\"]",
+        "body": "Cerramos sin confirmar para ver el otro camino."
+      },
+      {
+        "t": "click",
+        "sel": ".ll-dt--ban [data-act=\"caso-rechazar\"]",
+        "body": "«Rechazar» también está en la fila."
+      },
+      {
+        "t": "note",
+        "sel": "dialog [data-motivo]",
+        "body": "El motivo es obligatorio y la delegación lo ve. El deportista sale de la lista, libera el cupo y esa delegación no puede volver a inscribirlo."
+      }
+    ],
+    "falta": "El recorrido no escribe ni confirma: el motivo del rechazo, la confirmación de cada decisión y cómo la ve la delegación se prueban a mano. Si ya no quedan casos en revisión, hay que reiniciar la demo.",
+    "grupo": "Lista larga"
   }
 ];
