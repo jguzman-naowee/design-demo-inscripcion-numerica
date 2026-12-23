@@ -43,6 +43,22 @@
                 },
                 "url": {
                   "type": "string"
+                },
+                "fecha": {
+                  "type": "string",
+                  "pattern": "^\\d{2}-\\d{2}-\\d{4}$",
+                  "description": "Fecha de llegada (DD-MM-AAAA). Si algún ítem la trae, el grupo se ordena por ella."
+                },
+                "tipo": {
+                  "type": "string",
+                  "enum": [
+                    "hoja",
+                    "doc",
+                    "pdf",
+                    "pagina",
+                    "enlace"
+                  ],
+                  "description": "Icono del ítem, cuando el enlace no deja deducirlo."
                 }
               }
             }

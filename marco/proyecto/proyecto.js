@@ -1562,13 +1562,20 @@
   /* Anexos: insumos y enlaces, agrupados. */
   /* Abren en modal los .md y los .html del propio sitio; externos y descargas siguen como estaban. */
   const enModal = (h) => { try { const u = new URL(h, location.href); return /\.md$/i.test(u.pathname) || (u.origin === location.origin && /\.html?$/i.test(u.pathname)); } catch (e) { return false; } };
+  /* Icono por tipo de archivo: sale del enlace, o de `tipo` si el enlace no lo dice. */
+  const ANX = { hoja: ["Hoja de cálculo", '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>'], doc: ["Documento", '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'],
+    pdf: ["PDF", '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>'], pagina: ["Página", '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/>'], enlace: ["Enlace", '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'] };
+  const anxTipo = (x) => { const u = x.url || ""; return ANX[x.tipo] ? x.tipo : /spreadsheets|\.(xlsx?|csv)(\?|$)/i.test(u) ? "hoja" : /\.pdf(\?|$)|drive\.google\.com\/file/i.test(u) ? "pdf" : /\.(md|docx?)(\?|$)|docs\.google\.com\/document/i.test(u) ? "doc" : /\.html?(\?|#|$)/i.test(u) ? "pagina" : u ? "enlace" : "doc"; };
+  const anxIco = (x) => { const t = ANX[anxTipo(x)]; return '<span class="anx-i" title="' + t[0] + '"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + t[1] + '</svg><span class="sr">' + t[0] + ": </span></span>"; };
+  /* Con `fecha` (DD-MM-AAAA) el grupo se ordena por llegada; lo que no la trae queda al final, en su orden. */
+  const porLlegada = (its) => { const k = (x) => (x.fecha ? x.fecha.split("-").reverse().join("") : "9"); return its.some((x) => x.fecha) ? its.map((x, i) => [x, i]).sort((p, q) => k(p[0]).localeCompare(k(q[0])) || p[1] - q[1]).map((p) => p[0]) : its; };
   function secAnexos(d, dst) {
     const gs = d.grupos || [];
     if (!gs.length) { dst.innerHTML = M.vacio("Sin anexos"); return; }
     const sitio = (r) => (/^https?:/.test(r) ? r : new URL(r, base).href);
     dst.innerHTML = '<div class="wrap sec-doc">' + cab(d.titulo || "Anexos", d.sub) + gs.map((g) => M.tarjeta((g.sub ? '<p class="mu">' + md(g.sub) + "</p>" : "") +
-      '<ul class="anx">' + (g.items || []).map((x) => "<li>" + (x.url ? '<a class="nwt-textlink" href="' + esc(sitio(x.url)) + '" target="_blank" rel="noopener"' + (enModal(sitio(x.url)) ? ' data-md="' + esc(x.titulo) + '"' : "") + ">" + esc(x.titulo) + " ↗</a>" : "<b>" + esc(x.titulo) + "</b>") +
-        (x.desc ? '<span class="mu">' + md(x.desc) + "</span>" : "") + "</li>").join("") + "</ul>", { tag: "section", cabeza: "<h2>" + esc(g.titulo) + "</h2>" })).join("") + "</div>";
+      '<ul class="anx">' + porLlegada(g.items || []).map((x) => "<li>" + anxIco(x) + '<span class="anx-t">' + (x.url ? '<a class="nwt-textlink" href="' + esc(sitio(x.url)) + '" target="_blank" rel="noopener"' + (enModal(sitio(x.url)) ? ' data-md="' + esc(x.titulo) + '"' : "") + ">" + esc(x.titulo) + " ↗</a>" : "<b>" + esc(x.titulo) + "</b>") +
+        (x.desc ? '<span class="mu">' + md(x.desc) + "</span>" : "") + (x.fecha ? '<span class="mu anx-f">Recibido el ' + esc(x.fecha) + "</span>" : "") + "</span></li>").join("") + "</ul>", { tag: "section", cabeza: "<h2>" + esc(g.titulo) + "</h2>" })).join("") + "</div>";
     M.indicadores(dst);
     dst.addEventListener("click", (e) => {
       const a = e.target.closest("a[data-md]");

@@ -48,12 +48,14 @@
         {
           "titulo": "PR-08 · Módulo de inscripción numérica",
           "url": "https://docs.google.com/spreadsheets/d/1Qhh1jiNRdnF5628IZlsMCULt3c1aELsD2XuZrz7RNJM",
-          "desc": "Hoja de Producto con HU-IN-01 a HU-IN-17 (Google Sheets)."
+          "desc": "Hoja de Producto con HU-IN-01 a HU-IN-17 (Google Sheets).",
+          "fecha": "01-10-2026"
         },
         {
           "titulo": "Inscripción_Numérica_V3.xlsx",
           "desc": "Reglas por deporte y volumen de referencia: 3.467 combinaciones, 33 delegaciones, 40 deportes. Copia en CSV de la hoja «Intención de participación», sin la columna de correos.",
-          "url": "anexos/insumos/Inscripcion-Numerica-V3_Intencion-de-participacion.csv"
+          "url": "anexos/insumos/Inscripcion-Numerica-V3_Intencion-de-participacion.csv",
+          "fecha": "29-09-2026"
         },
         {
           "titulo": "DEPORTES MODALIDADES JN 2027.xlsx · Matriz",
@@ -68,17 +70,22 @@
         {
           "titulo": "Levantamiento Inscripción Numérica.docx",
           "desc": "Boceto a mano del levantamiento; adjunto de HU-IN-04. Copia en HTML con sus imágenes.",
-          "url": "anexos/insumos/levantamiento/Levantamiento-Inscripcion-Numerica.html"
+          "url": "anexos/insumos/levantamiento/Levantamiento-Inscripcion-Numerica.html",
+          "fecha": "29-09-2026",
+          "tipo": "doc"
         },
         {
           "titulo": "Base nominal JN 2023 · estructura",
           "url": "anexos/insumos/base-2023/Base-nominal-JN-2023_Estructura.md",
-          "desc": "Columnas, formatos y totales del reporte de inscripción de 2023 que envió el Ministerio del Deporte: 7.886 deportistas, 18 columnas, 33 delegaciones. Sin datos de personas. Insumo del cambio de delegación (HU-LL-P09 y P10)."
+          "desc": "Columnas, formatos y totales del reporte de inscripción de 2023 que envió el Ministerio del Deporte: 7.886 deportistas, 18 columnas, 33 delegaciones. Sin datos de personas. Insumo del cambio de delegación (HU-LL-P09 y P10).",
+          "fecha": "25-11-2026"
         },
         {
           "titulo": "Base nominal JN 2023 · Excel original",
           "url": "https://drive.google.com/file/d/17op-wWcSr8qTH-7LjRxtRiM5SIBR7lim/view",
-          "desc": "Original en Google Drive, con acceso restringido: trae datos personales de los deportistas y no se copia en este repositorio."
+          "desc": "Original en Google Drive, con acceso restringido: trae datos personales de los deportistas y no se copia en este repositorio.",
+          "fecha": "25-11-2026",
+          "tipo": "hoja"
         }
       ]
     },
