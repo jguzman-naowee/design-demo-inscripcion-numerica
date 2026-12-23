@@ -119,6 +119,11 @@
           "titulo": "Archivos generables · comparativo de descargas",
           "url": "../../../comparativo-descargas.html",
           "desc": "Reporte consolidado (.xlsx) y certificado PDF de la numérica (HU-IN-14, 16 y 17): cómo quedaría, cómo sale hoy, qué falta y quién lo resuelve."
+        },
+        {
+          "titulo": "Cambio de delegación, paso a paso",
+          "url": "../../../explicador-cambio-delegacion/index.html",
+          "desc": "La regla de los 3 años y cómo se aplica en la lista larga: ocho pasos con captura y enlace a la pantalla de la demo (HU-LL-P09 y P10)."
         }
       ]
     }
