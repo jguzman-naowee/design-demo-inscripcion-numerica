@@ -480,7 +480,7 @@
           "nombre": "Fecha de nacimiento",
           "tipo": "dd/mm/aaaa",
           "obligatorio": "req",
-          "reglas": "La edad por deporte todavía no se valida (por confirmar)."
+          "reglas": "La edad por deporte todavía no se valida."
         },
         {
           "nombre": "Sexo",

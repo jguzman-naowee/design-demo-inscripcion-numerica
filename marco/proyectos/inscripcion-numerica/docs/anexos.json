@@ -32,11 +32,6 @@
           "titulo": "A-05 · Modelo de datos",
           "url": "anexos/A-05_Modelo-de-datos.html",
           "desc": "17 entidades con sus campos, reglas y relaciones entre fases."
-        },
-        {
-          "titulo": "A-06 · Pendientes por confirmar",
-          "url": "anexos/A-06_Pendientes-por-confirmar.html",
-          "desc": "Lo que la demo deja abierto, por fase, con lo que hoy asume."
         }
       ]
     },

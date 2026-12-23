@@ -45,7 +45,7 @@
 2. **La delegación viene con nombre corto** («Valle», «Bogotá D.C.», «FEDEM»). La plataforma de 2027 usa el nombre oficial del instituto departamental. Hace falta una tabla de equivalencias de 33 filas antes de comparar.
 3. **Son 33 delegaciones; en 2027 hay 34.** En la base no aparece Vichada.
 4. **Tipo de documento con una variante de escritura:** «Cédula De Ciudadanía» en 2 filas. Una tarjeta de identidad de 2023 puede ser hoy una cédula con otro número: ese cambio no lo detecta el cruce.
-5. **«Nominal» vacío en 3.134 filas (40 %).** El archivo no dice si esas personas compitieron. Falta definir con el Ministerio si el cruce toma a todos los inscritos o solo a «Nominado» y «Suplente».
+5. **«Nominal» vacío en 3.134 filas (40 %).** El archivo no dice si esas personas compitieron.
 6. **67 deportistas con dos deportes** en la misma celda, separados por coma.
 7. **La fecha de inscripción no trae año** y no sirve para ordenar ni para calcular la vigencia.
 

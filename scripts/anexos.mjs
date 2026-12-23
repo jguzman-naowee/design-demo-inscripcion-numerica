@@ -77,13 +77,7 @@ function datos(codigo) {
     ((e.relaciones || []).length ? `<p><b>Se relaciona con:</b> ${e.relaciones.map(md).join(" · ")}</p>` : "") + ((e.hu || []).length ? `<p class="mu">Historias: ${e.hu.map(esc).join(", ")}</p>` : "")).join("");
   return pagina(codigo, "Modelo de datos", es.length + " entidades del módulo, sus campos y cómo se cruzan entre fases.", cuerpo, es.map((e) => [e.id, e.id + " · " + e.titulo]));
 }
-function pendientes(codigo) {
-  const ab = T.abiertos || [];
-  const cuerpo = porFase(ab).map(([g, l]) => `<h2 id="p-${esc(g || "todas").replace(/\s/g, "-")}">${esc(g || "Todas las fases")}</h2><ol>` + l.map((x) => `<li><b>${esc(x.titulo)}.</b> ${md(x.texto)}</li>`).join("") + "</ol>").join("");
-  return pagina(codigo, "Pendientes por confirmar", ab.length + " decisiones de producto que la demo deja abiertas, por fase.", cuerpo, porFase(ab).map(([g]) => ["p-" + (g || "todas").replace(/\s/g, "-"), g || "Todas las fases"]));
-}
-
 const docs = [];
 FASES.forEach((f, i) => docs.push(["A-0" + (i + 1), "Historias-de-usuario_" + f.nombre.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, "-"), historias(f, "A-0" + (i + 1))]));
-docs.push(["A-04", "Reglas-de-negocio-y-decisiones", reglas("A-04")], ["A-05", "Modelo-de-datos", datos("A-05")], ["A-06", "Pendientes-por-confirmar", pendientes("A-06")]);
+docs.push(["A-04", "Reglas-de-negocio-y-decisiones", reglas("A-04")], ["A-05", "Modelo-de-datos", datos("A-05")]);
 docs.forEach(([c, n, html]) => { writeFileSync(join(salida, c + "_" + n + ".html"), html); console.log("anexos/" + c + "_" + n + ".html"); });

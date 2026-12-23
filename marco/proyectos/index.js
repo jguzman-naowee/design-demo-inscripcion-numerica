@@ -578,7 +578,7 @@ window.PROYECTOS = [
                   "fuente": "docs/tecnica.json",
                   "comunes": false,
                   "titulo": "Reglas de la fase",
-                  "sub": "Cómo calcula y valida la demo en esta fase, qué se decidió y qué falta confirmar. La arquitectura, el almacenamiento y el contrato con el back están en «Base técnica»."
+                  "sub": "Cómo calcula y valida la demo en esta fase, y qué se decidió. La arquitectura, el almacenamiento y el contrato con el back están en «Base técnica»."
                 }
               ]
             },
@@ -682,7 +682,7 @@ window.PROYECTOS = [
                   "fuente": "docs/tecnica.json",
                   "comunes": false,
                   "titulo": "Reglas de la fase",
-                  "sub": "Cómo calcula y valida la demo en esta fase, qué se decidió y qué falta confirmar. La arquitectura, el almacenamiento y el contrato con el back están en «Base técnica»."
+                  "sub": "Cómo calcula y valida la demo en esta fase, y qué se decidió. La arquitectura, el almacenamiento y el contrato con el back están en «Base técnica»."
                 }
               ]
             },
@@ -786,7 +786,7 @@ window.PROYECTOS = [
                   "fuente": "docs/tecnica.json",
                   "comunes": false,
                   "titulo": "Reglas de la fase",
-                  "sub": "Cómo calcula y valida la demo en esta fase, qué se decidió y qué falta confirmar. La arquitectura, el almacenamiento y el contrato con el back están en «Base técnica»."
+                  "sub": "Cómo calcula y valida la demo en esta fase, y qué se decidió. La arquitectura, el almacenamiento y el contrato con el back están en «Base técnica»."
                 }
               ]
             },

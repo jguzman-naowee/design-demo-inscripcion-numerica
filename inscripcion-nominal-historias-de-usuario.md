@@ -300,17 +300,7 @@ la tabla de la nominal, para ver sus datos y su deporte antes de decidir o al co
 - La pestaña Promociones sigue el permiso `canManagePromotions` de SUID: la ve quien gestiona la
   promoción (comité y admin), no el delegado.
 
-## Preguntas abiertas
-
-- **Topes por prueba:** se aplazaron desde la numérica (D14); la nominal todavía no los valida y no se ha hablado de ellos.
-- **Salida del cierre:** ¿listado oficial, certificado, o ambos?
-- **Criterio de negocio para promover (HU-NO-P09):** ¿a quién se promueve primero cuando no caben todos?
-  Juanma dio como ejemplos los primeros inscritos, el orden alfabético y los más jóvenes. Hoy «Completar
-  cupo» usa el orden de inscripción.
-- **Promoción en lote para todas las delegaciones:** ¿el comité puede resolver los pendientes de las 34 a
-  la vez? Hoy llega a una modalidad y a una delegación.
-- **Registro de las acciones en lote:** ¿cada acción en lote deja un registro auditable (quién, cuándo,
-  a quiénes)? Hoy no se guarda.
+---
 
 ## HU-NO-P11 — Configurar la ventana de la nominal (admin)
 

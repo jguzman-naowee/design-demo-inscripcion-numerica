@@ -223,19 +223,3 @@ aprobar o rechazar cada caso, para que a la nominal solo lleguen los cambios sop
 - Al abrir la nominal, lo que quede sin decidir pasa a «Vencido» y no llega a la nominal.
 - Un caso resuelto no se vuelve a decidir: muestra la decisión, su fecha y, si fue rechazado, el motivo.
 
----
-
-## Abiertos
-
-- **Edad:** la nominal da por hecho que la edad «ya se validó en la lista larga», pero la demo solo limita
-  la fecha de nacimiento (1980 a 2015); no valida la edad por deporte. Falta la regla de negocio.
-- **Ventana de la lista larga:** el admin la fija en «Configuración de la fase» (HU-LL-P08); el panel «Simular»
-  sigue cambiando el momento. Con la fase cerrada la lista queda en firme y no se puede inscribir; solo siguen
-  abiertos los cambios de delegación en revisión, hasta que abra la nominal.
-- **Pruebas:** Marcha ↔ «Media Maratón Marcha» y si los deportes por peso se limitan a una sola categoría.
-- **Subsanar un rechazo:** hoy el envío es único y el rechazo es definitivo en la delegación. El PDF de López
-  (§3.2.1) prevé subsanar certificados en impugnaciones; falta decidir si esa etapa reabre el caso.
-- **Hasta cuándo decide el comité:** hoy, hasta que abra la nominal. El PDF (§2.1.5) pide validar los
-  certificados antes de las impugnaciones, etapa que no existe en la demo; falta definir cuál de las dos fechas
-  manda.
-- **Base 2023 real:** ya se conocen sus campos (18 columnas, 7.886 deportistas, una fila por documento; ver el anexo «Base nominal JN 2023 · estructura»). Falta definir quién la carga y si se actualiza, la tabla de equivalencias entre el nombre corto de la delegación en 2023 y el oficial de 2027, y si el cruce toma a todos los inscritos o solo a «Nominado» y «Suplente» (el 40 % viene sin ese dato).
