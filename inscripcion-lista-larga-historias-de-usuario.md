@@ -238,5 +238,4 @@ aprobar o rechazar cada caso, para que a la nominal solo lleguen los cambios sop
 - **Hasta cuándo decide el comité:** hoy, hasta que abra la nominal. El PDF (§2.1.5) pide validar los
   certificados antes de las impugnaciones, etapa que no existe en la demo; falta definir cuál de las dos fechas
   manda.
-- **Base 2023 real:** falta confirmar con qué campos llega. El cruce necesita al menos el número de documento y
-  la delegación.
+- **Base 2023 real:** ya se conocen sus campos (18 columnas, 7.886 deportistas, una fila por documento; ver el anexo «Base nominal JN 2023 · estructura»). Falta definir quién la carga y si se actualiza, la tabla de equivalencias entre el nombre corto de la delegación en 2023 y el oficial de 2027, y si el cruce toma a todos los inscritos o solo a «Nominado» y «Suplente» (el 40 % viene sin ese dato).

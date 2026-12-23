@@ -256,7 +256,7 @@
     {
       "grupo": "Lista larga",
       "titulo": "Campos de la base 2023",
-      "texto": "Falta confirmar con qué campos llega la base real, quién la carga y si se actualiza. El cruce necesita al menos el número de documento y la delegación."
+      "texto": "Ya se conocen los campos de la base real (18 columnas, 7.886 deportistas, una fila por documento; ver el anexo «Base nominal JN 2023 · estructura»). Falta definir quién la carga y si se actualiza, la tabla de equivalencias entre el nombre corto de la delegación en 2023 y el oficial de 2027, y si el cruce toma a todos los inscritos o solo a «Nominado» y «Suplente» (el 40 % viene sin ese dato)."
     },
     {
       "grupo": "Lista larga",
